@@ -1,0 +1,1181 @@
+/* ==========================================================================
+   首页专用样式 —— Editorial Digital Garden × Personal Lab
+   规格：COYA-Landing-Page-Revision-v1.md 第 5 节
+
+   ⚠️ 全部挂 .home 命名空间，并只在首页引入 —— 不改 :root 全局色，
+   不污染其他页面的既有视觉（规格第 9 节 Foundation 要求）。
+   ========================================================================== */
+
+.home {
+  /* 规格 5.1 建议值，落在首页局部作用域 */
+  --home-bg: #f7f6f1;
+  --home-surface: #ffffff;
+  --home-text: #202521;
+  --home-muted: #606b63;
+  --home-border: #dadfd6;
+  --home-accent: #285b46;
+  --home-accent-soft: #e7efe7;
+  --home-secondary: #c8724a;
+  --home-radius-sm: 6px;
+  --home-radius-md: 12px;
+  --home-radius-lg: 18px;
+  --home-container: 1120px;
+  --home-reading: 720px;
+
+  background: var(--home-bg);
+  color: var(--home-text);
+  /* 让纸张底色铺满视口宽度，内容仍居中 */
+  width: 100%;
+  margin: 0;
+  padding-bottom: var(--space-10);
+}
+
+/* 首页底色要连 header 一起铺，否则顶部会露出旧底色 */
+.home-shell-bg {
+  background: var(--home-bg);
+}
+
+.home > section {
+  width: min(var(--home-container), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.home-section {
+  padding-top: 72px;
+}
+
+.home > section:first-child {
+  padding-top: var(--space-8);
+}
+
+/* ---------------------------------------------------------------- 标题体系 */
+
+.home h1,
+.home h2,
+.home h3 {
+  letter-spacing: -0.01em;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--home-border);
+  margin-bottom: var(--space-6);
+}
+
+.home-section-heading-main {
+  max-width: 640px;
+}
+
+.home-section-heading h2 {
+  margin: var(--space-2) 0 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.home-section-note {
+  margin: var(--space-2) 0 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-section-action {
+  flex: none;
+  font-size: 14px;
+  color: var(--home-accent);
+  white-space: nowrap;
+}
+
+.home-section-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ H02 Hero */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+.home-hero-main h1 {
+  margin: var(--space-3) 0 0;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+.home-hero-accent {
+  color: var(--home-accent);
+}
+
+.home-hero-lede {
+  margin: var(--space-5) 0 0;
+  max-width: var(--home-reading);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--home-muted);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.home-hero-actions .button.primary {
+  background: var(--home-accent);
+  color: #fff;
+}
+
+.home-hero-actions .button.primary:hover {
+  background: #1f4736;
+}
+
+.home-hero-actions .button.secondary {
+  background: var(--home-surface);
+  color: var(--home-text);
+  box-shadow: inset 0 0 0 1px var(--home-border);
+}
+
+.home-hero-actions .button.secondary:hover {
+  box-shadow: inset 0 0 0 1px var(--home-accent);
+  color: var(--home-accent);
+}
+
+.home-hero-meta {
+  margin: var(--space-5) 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--home-muted);
+}
+
+/* Current Status 卡：排版式，不用人像 */
+.home-status {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius-lg);
+  padding: var(--space-5);
+}
+
+.home-status-kicker {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-utility);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--home-muted);
+}
+
+.home-status-list {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.home-status-list dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--home-muted);
+  margin-bottom: 6px;
+}
+
+.home-status-list dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.home-status-list dd a {
+  color: var(--home-text);
+  border-bottom: 1px solid var(--home-border);
+}
+
+.home-status-list dd a:hover {
+  color: var(--home-accent);
+  border-color: var(--home-accent);
+}
+
+.home-status-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-status-foot {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--home-border);
+  font-size: 12px;
+  color: var(--home-muted);
+}
+
+/* -------------------------------------------------------- H03 Latest Activity */
+
+.home-activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-activity-row {
+  display: grid;
+  grid-template-columns: 104px 60px 1fr 44px;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.home-activity-row:first-child {
+  border-top: 1px solid var(--home-border);
+}
+
+.home-activity-date {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-activity-kind {
+  font-size: 12px;
+  color: var(--home-accent);
+  background: var(--home-accent-soft);
+  border-radius: var(--home-radius-sm);
+  padding: 2px 8px;
+  text-align: center;
+}
+
+.home-activity-kind.kind-gallery {
+  color: var(--home-secondary);
+  background: #fbeee8;
+}
+
+.home-activity-body {
+  min-width: 0;
+}
+
+.home-activity-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--home-text);
+}
+
+.home-activity-title:hover {
+  color: var(--home-accent);
+}
+
+.home-activity-summary {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--home-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-activity-flag {
+  font-size: 11px;
+  color: var(--home-muted);
+  text-align: right;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------- H04 Learning Index */
+
+.home-learning {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.home-learning-lead {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius-lg);
+  padding: var(--space-5);
+}
+
+.home-learning-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--home-muted);
+  text-transform: uppercase;
+}
+
+.home-learning-lead h3 {
+  margin: var(--space-3) 0 var(--space-3);
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.home-learning-lead h3 a:hover {
+  color: var(--home-accent);
+}
+
+.home-learning-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--home-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-learning-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-size: 12px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-learning-meta strong {
+  color: var(--home-accent);
+  font-weight: 600;
+}
+
+.home-learning-enter {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-size: 14px;
+  color: var(--home-accent);
+}
+
+.home-learning-enter:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-learning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.home-learning-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.home-learning-list li:first-child .home-learning-item {
+  border-top: 1px solid var(--home-border);
+}
+
+.home-learning-item:hover .home-learning-item-title {
+  color: var(--home-accent);
+}
+
+.home-learning-item-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.home-learning-item-meta {
+  flex: none;
+  font-size: 12px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------- H05 Featured Projects */
+
+.home-projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.home-project-lead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.home-project-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--home-radius-md);
+  border: 1px solid var(--home-border);
+}
+
+.home-project-body h3 {
+  margin: var(--space-3) 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.home-project-body h3 a:hover {
+  color: var(--home-accent);
+}
+
+.home-project-body > p {
+  margin: 0;
+  max-width: var(--home-reading);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--home-muted);
+}
+
+.home-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  background: var(--home-surface);
+  color: var(--home-muted);
+  box-shadow: inset 0 0 0 1px var(--home-border);
+}
+
+.home-badge--accent {
+  background: var(--home-accent-soft);
+  color: var(--home-accent);
+  box-shadow: none;
+}
+
+.home-project-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--home-border);
+}
+
+.home-project-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--home-muted);
+  margin-bottom: 6px;
+}
+
+.home-project-facts dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.home-project-enter {
+  display: inline-block;
+  margin-top: var(--space-5);
+  font-size: 14px;
+  color: var(--home-accent);
+}
+
+.home-project-enter:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-project-rest {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.home-project-card {
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius-md);
+  padding: var(--space-5);
+}
+
+.home-project-card h3 {
+  margin: var(--space-3) 0;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.home-project-card h3 a:hover {
+  color: var(--home-accent);
+}
+
+.home-project-card > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--home-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-project-role {
+  margin-top: var(--space-4) !important;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--home-border);
+  font-size: 13px !important;
+  color: var(--home-text) !important;
+}
+
+.home-project-role span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--home-muted);
+  margin-bottom: 4px;
+}
+
+/* ------------------------------------------------------ H06 Featured Writing */
+
+.home-writing {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.home-writing-lead h3 {
+  margin: var(--space-3) 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.home-writing-lead h3 a:hover {
+  color: var(--home-accent);
+}
+
+.home-writing-meta {
+  margin: 0;
+  font-family: var(--font-utility);
+  font-size: 12px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-writing-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--home-muted);
+}
+
+.home-writing-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.home-writing-tags a {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--home-muted);
+  box-shadow: inset 0 0 0 1px var(--home-border);
+}
+
+.home-writing-tags a:hover {
+  color: var(--home-accent);
+  box-shadow: inset 0 0 0 1px var(--home-accent);
+}
+
+.home-writing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-writing-list a {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.home-writing-list li:first-child a {
+  border-top: 1px solid var(--home-border);
+}
+
+.home-writing-list time {
+  font-family: var(--font-utility);
+  font-size: 11px;
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-writing-item-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.home-writing-list a:hover .home-writing-item-title {
+  color: var(--home-accent);
+}
+
+/* ------------------------------------------------------------- H07 AI Lab */
+
+.home-lab-works {
+  min-width: 0;
+}
+
+.home-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.home-lab-column-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--home-border);
+  margin-bottom: var(--space-3);
+}
+
+.home-lab-column-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.home-lab-column-head a {
+  font-size: 12px;
+  color: var(--home-muted);
+}
+
+.home-lab-column-head a:hover {
+  color: var(--home-accent);
+}
+
+.home-lab-skills ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-lab-skills li + li {
+  border-top: 1px solid var(--home-border);
+}
+
+.home-lab-skills li a {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-4) 0;
+}
+
+.home-lab-tag {
+  justify-self: start;
+  font-size: 11px;
+  color: var(--home-accent);
+  background: var(--home-accent-soft);
+  border-radius: var(--home-radius-sm);
+  padding: 2px 8px;
+}
+
+.home-lab-skill-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.home-lab-skills li a:hover .home-lab-skill-title {
+  color: var(--home-accent);
+}
+
+.home-lab-origin {
+  font-size: 12px;
+  color: var(--home-muted);
+}
+
+.home-lab-work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.home-lab-work-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--home-radius-sm);
+  border: 1px solid var(--home-border);
+  background: var(--home-surface);
+}
+
+.home-lab-work-title {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.home-lab-work-model {
+  display: block;
+  font-size: 11px;
+  color: var(--home-muted);
+}
+
+.home-lab-work-grid a:hover .home-lab-work-title {
+  color: var(--home-accent);
+}
+
+.home-lab-foot {
+  margin: var(--space-4) 0 0;
+  font-size: 12px;
+  color: var(--home-muted);
+}
+
+.home-lab-foot a {
+  color: var(--home-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-lab-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--home-muted);
+}
+
+/* ------------------------------------------------------ H08 About & Contact */
+
+.home-about {
+  border-top: 1px solid var(--home-border);
+  margin-top: var(--space-9);
+}
+
+.home-about-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: var(--space-8);
+}
+
+.home-about-main p {
+  margin: 0 0 var(--space-4);
+  max-width: var(--home-reading);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--home-muted);
+}
+
+.home-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: 14px;
+}
+
+.home-about-links a {
+  color: var(--home-accent);
+}
+
+.home-about-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-contact-list li {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.home-contact-list li:first-child {
+  border-top: 1px solid var(--home-border);
+}
+
+.home-contact-list span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--home-muted);
+}
+
+.home-contact-list a {
+  font-size: 15px;
+  word-break: break-all;
+}
+
+.home-contact-list a:hover {
+  color: var(--home-accent);
+}
+
+/* --------------------------------------------------------------- EmptyState */
+
+.home-empty {
+  padding: var(--space-6) var(--space-5);
+  border: 1px dashed var(--home-border);
+  border-radius: var(--home-radius-md);
+}
+
+.home-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.home-empty-body {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--home-muted);
+}
+
+.home-empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  font-size: 14px;
+}
+
+.home-empty-links a {
+  color: var(--home-accent);
+}
+
+/* -------------------------------------------------------------- 响应式 */
+
+@media (max-width: 1023px) {
+  .home-hero,
+  .home-learning,
+  .home-writing,
+  .home-about-grid,
+  .home-lab-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .home-section {
+    padding-top: 56px;
+  }
+
+  .home-hero {
+    padding-bottom: var(--space-8);
+  }
+}
+
+@media (max-width: 767px) {
+  .home > section {
+    width: calc(100% - 40px);
+  }
+
+  .home-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero-actions .button {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* 活动行在手机压成两行：日期 + 类型一行，标题占满下一行 */
+  .home-activity-row {
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "date kind flag"
+      "body body body";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) 0;
+  }
+
+  .home-activity-date {
+    grid-area: date;
+  }
+
+  .home-activity-kind {
+    grid-area: kind;
+    justify-self: start;
+  }
+
+  .home-activity-flag {
+    grid-area: flag;
+  }
+
+  .home-activity-body {
+    grid-area: body;
+  }
+
+  .home-activity-summary {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .home-project-rest {
+    grid-template-columns: 1fr;
+  }
+
+  .home-project-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .home-lab-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-section {
+    padding-top: 48px;
+  }
+}
+
+/* 尊重系统偏好：动效只做反馈，不做装饰性持续动画 */
+@media (prefers-reduced-motion: reduce) {
+  .home * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   H01 — Header / Navigation（全站共用，但仅在需要时增强）
+   规格要求：360px 无横向溢出、导航不拥挤、菜单含完整导航与焦点管理。
+   ========================================================================== */
+
+/* 折叠按钮：桌面隐藏 */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.nav-toggle:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+/* 折叠面板 */
+.nav-panel[hidden] {
+  display: none;
+}
+
+.nav-panel {
+  position: fixed;
+  inset: var(--header-height) 0 auto 0;
+  z-index: 9;
+  background: var(--background);
+  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.1), 0 24px 32px -16px rgba(0, 0, 0, 0.18);
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  padding: var(--space-4) 0 var(--space-5);
+}
+
+.nav-panel nav {
+  width: min(var(--container), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.nav-panel-heading {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-utility);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.nav-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-panel li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(17, 19, 15, 0.07);
+}
+
+.nav-panel li a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.nav-panel li a:hover {
+  color: var(--accent);
+}
+
+/* 窄屏：主位导航收进折叠面板，只留品牌 + 搜索 + 菜单按钮 */
+@media (max-width: 900px) {
+  .site-header {
+    width: calc(100% - 32px);
+    gap: var(--space-3);
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* 联系我按钮在窄屏让位给折叠菜单，避免挤压 */
+  .nav-contact {
+    display: none;
+  }
+}
+
+/* 极窄屏：品牌描述语隐藏，保证不换行不溢出 */
+@media (max-width: 420px) {
+  .brand-descriptor,
+  .brand-divider {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   H05 补充：无封面时的事实型数据图
+   规格禁止「制造假界面」——这里只用 frontmatter 里真实存在的 stack / impact。
+   ========================================================================== */
+
+.home-project-facts-art {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius-md);
+}
+
+.home-project-art-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.home-project-art-label {
+  padding-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--home-muted);
+}
+
+.home-project-art-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.home-project-art-chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--home-text);
+  background: var(--home-accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-project-art-impact {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
+.home-project-art-impact li::marker {
+  color: var(--home-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .home-project-art-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+/* ==========================================================================
+   可访问性收口（规格第 8 节：所有交互拥有可见焦点）
+   ========================================================================== */
+
+.home a:focus-visible,
+.home button:focus-visible,
+.home-lab a:focus-visible,
+.home-learning a:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 3px;
+  border-radius: var(--home-radius-sm);
+}
+
+/* 首页纸张底要延伸到 header 与 footer 之间，避免上下露出旧底色 */
+body:has(.home) {
+  background: #f7f6f1;
+}

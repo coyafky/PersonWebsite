@@ -1,177 +1,126 @@
-import Link from "next/link";
-import { BusinessWorkflow } from "@/components/business-workflow";
-import { getBlogPosts, getProjectPosts } from "@/lib/content";
+import type { Metadata } from "next";
+import { AboutContact } from "@/components/home/about-contact";
+import { FeaturedProjects, type FeaturedProject } from "@/components/home/featured-projects";
+import { FeaturedWriting, type FeaturedPost } from "@/components/home/featured-writing";
+import { LabPreview, type LabSkill, type LabWork } from "@/components/home/lab-preview";
+import { LatestActivity } from "@/components/home/latest-activity";
+import { LearningIndex } from "@/components/home/learning-index";
+import { PersonalHero } from "@/components/home/personal-hero";
+import { getBlogPosts, getGalleryPosts, getProjectPosts, getSkillPosts } from "@/lib/content";
+import { readingTimeLabel } from "@/lib/reading-time";
+import {
+  getLastUpdated,
+  getLearningTopics,
+  getRecentActivity,
+} from "@/lib/home-activity";
+import { buildUrl } from "@/lib/metadata";
 import { portfolioCases } from "@/lib/portfolio";
 
+/**
+ * 首页需要独立 title/description —— 基线审计发现首页原先退化成站点名
+ * `Coya's Site`，而全站最能承载关键词的位置正是首页。
+ * canonical 也只补首页（规格第 8 节明确不扩大为全站 SEO 改造）。
+ */
+export const metadata: Metadata = {
+  title: "冯科雅 Coya｜AI 应用、外贸业务与数字化工作流",
+  description:
+    "冯科雅 Coya 的个人知识花园与实践档案：AI 应用、外贸业务与数字化工作流的学习笔记、项目案例与写作。",
+  alternates: { canonical: buildUrl("/") },
+  openGraph: {
+    title: "冯科雅 Coya｜AI 应用、外贸业务与数字化工作流",
+    description:
+      "个人知识花园与实践档案：学习笔记、项目案例与写作，记录 AI 如何接进真实业务。",
+    url: buildUrl("/"),
+    type: "website",
+  },
+};
+
+/** 精选文章：优先 featured，不足则按日期补足到 3 篇。 */
+const FEATURED_POST_SLUGS = [
+  "2026-10-17-multi-bot-specialized-workflow",
+  "2026-10-18-ai-answer-harvest",
+  "2026-09-21-json-render-generative-ui-architecture",
+];
+
 export default async function HomePage() {
-  const [projects, posts] = await Promise.all([
-    getProjectPosts(),
-    getBlogPosts(),
-  ]);
-  const selectedCases = portfolioCases.flatMap((item) => {
-    const project = projects.find((project) => project.slug === item.slug);
-    return project ? [{ ...item, project }] : [];
+  const [activity, lastUpdated, topics, projects, posts, skills, galleries] =
+    await Promise.all([
+      getRecentActivity(7),
+      getLastUpdated(),
+      getLearningTopics(5),
+      getProjectPosts(),
+      getBlogPosts(),
+      getSkillPosts(),
+      getGalleryPosts(),
+    ]);
+
+  // ---- 精选项目：沿用 lib/portfolio.ts 里已有的编辑化摘要，数据仍来自真实项目 ----
+  const featured: FeaturedProject[] = portfolioCases.flatMap((item) => {
+    const project = projects.find((entry) => entry.slug === item.slug);
+    if (!project) return [];
+    return [
+      {
+        slug: item.slug,
+        category: item.category,
+        title: item.title,
+        summary: item.summary,
+        responsibility: item.responsibility,
+        stage: project.stage ?? "实践中",
+        boundary: item.boundary,
+        cover: project.cover,
+        coverAlt: project.cover ? `${item.title} 的项目截图` : undefined,
+        stack: project.stack,
+        impact: project.impact,
+      },
+    ];
   });
 
+  // ---- 精选写作：显式精选优先，其余按日期补齐；不重复活动区的前两条 ----
+  const picked = FEATURED_POST_SLUGS.flatMap((slug) => {
+    const post = posts.find((entry) => entry.slug === slug);
+    return post ? [post] : [];
+  });
+  const fallback = posts.filter((post) => !picked.some((p) => p.slug === post.slug));
+  const writingPosts: FeaturedPost[] = [...picked, ...fallback]
+    .slice(0, 3)
+    .map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      date: post.date,
+      summary: post.summary,
+      tags: post.tags ?? [],
+      // 复用仓库既有 readingTimeLabel（与文章详情页同一口径），不另造算法。
+      readingTime: readingTimeLabel(post.body),
+    }));
+
+  const labSkills: LabSkill[] = skills.slice(0, 2).map((skill) => ({
+    slug: skill.slug,
+    title: skill.title,
+    summary: skill.summary,
+    contribution: skill.contribution,
+    origin: skill.origin,
+  }));
+
+  const labWorks: LabWork[] = galleries.slice(0, 4).map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    image: item.image,
+    model: item.model,
+  }));
+
   return (
-    <div className="page-shell portfolio-home">
-      <section className="portfolio-hero" aria-labelledby="home-hero-title">
-        <div className="portfolio-intro">
-          <span className="section-kicker">COYA FENG / 冯科雅</span>
-          <p className="portfolio-role">企业 AI 应用 · 营销工作流</p>
-          <h1 id="home-hero-title">
-            把 AI 接进业务，
-            <br />
-            让想法落到<span>日常工作。</span>
-          </h1>
-          <p className="portfolio-description">
-            我关注企业里具体而重复的问题：客户如何跟进、内容如何生产、知识如何被使用。用
-            AI 和合适的工具，把它们做成可执行、可复盘的工作流程。
-          </p>
-          <div className="hero-actions">
-            <Link className="button primary" href="#selected-work">
-              查看项目案例 <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="button secondary" href="/about">
-              关于我与经历
-            </Link>
-          </div>
-          <p className="portfolio-location">
-            计算机科学背景 <span aria-hidden="true">/</span> 广州 · 佛山
-          </p>
-        </div>
-        <BusinessWorkflow
-          availableSlugs={selectedCases.map((item) => item.slug)}
-        />
-      </section>
-
-      <div className="practice-strip" aria-label="实践领域">
-        <span>从实际业务出发</span>
-        <p>销售与客户管理</p>
-        <p>营销内容生产</p>
-        <p>企业知识应用</p>
-      </div>
-
-      <section
-        className="portfolio-section"
-        id="selected-work"
-        aria-labelledby="selected-work-title"
-      >
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">SELECTED WORK</span>
-            <h2 id="selected-work-title">做过的事，留下的结果。</h2>
-          </div>
-          <Link href="/projects">
-            全部项目 <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <div className="business-case-grid">
-          {selectedCases.map((item) => (
-            <article className="business-case" key={item.slug}>
-              <div className="business-case-top">
-                <span className="section-kicker">{item.category}</span>
-                <span aria-hidden="true">↗</span>
-              </div>
-              <h3>
-                <Link href={`/projects/${item.slug}`}>{item.title}</Link>
-              </h3>
-              <p>{item.summary}</p>
-              <div className="business-case-role">
-                <span>我的工作</span>
-                <p>{item.responsibility}</p>
-              </div>
-              <div className="business-case-state">
-                <span>{item.project.stage}</span>
-                <p>{item.boundary}</p>
-              </div>
-              <Link className="case-read-link" href={`/projects/${item.slug}`}>
-                阅读完整案例 <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        className="portfolio-method portfolio-section"
-        aria-labelledby="method-title"
-      >
-        <div>
-          <span className="section-kicker">HOW I WORK</span>
-          <h2 id="method-title">
-            先理解业务，
-            <br />
-            再选择工具。
-          </h2>
-          <p>
-            技术是实现路径。更重要的是，谁会使用、怎样融入现有流程，以及结果如何检查。
-          </p>
-          <Link className="text-link" href="/about">
-            了解我的工作方式 ↗
-          </Link>
-        </div>
-        <ol className="method-list">
-          <li>
-            <span>01</span>
-            <div>
-              <h3>把问题说清楚</h3>
-              <p>梳理使用者、业务目标和输入资料，明确哪些环节值得交给 AI。</p>
-            </div>
-          </li>
-          <li>
-            <span>02</span>
-            <div>
-              <h3>做出能用的流程</h3>
-              <p>
-                连接现有工具，把业务规则、人工确认和异常处理放进同一条工作流。
-              </p>
-            </div>
-          </li>
-          <li>
-            <span>03</span>
-            <div>
-              <h3>验证，也记录边界</h3>
-              <p>保留实际交付、使用反馈和失败记录，让下一次迭代有依据。</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section className="portfolio-section" aria-labelledby="writing-title">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">FIELD NOTES</span>
-            <h2 id="writing-title">持续实践，也持续记录。</h2>
-          </div>
-          <Link href="/blog">全部文章 ↗</Link>
-        </div>
-        <div className="recent-writing">
-          {posts.slice(0, 3).map((post) => (
-            <Link href={`/blog/${post.slug}`} key={post.slug}>
-              <time dateTime={post.date}>{post.date}</time>
-              <h3>{post.title}</h3>
-              <span aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-        <div className="explore-links">
-          <Link href="/notes">学习笔记 ↗</Link>
-          <Link href="/gallery">AI 视觉作品 ↗</Link>
-          <Link href="/tools">实用小工具 ↗</Link>
-        </div>
-      </section>
-
-      <section className="portfolio-contact" aria-labelledby="contact-title">
-        <div>
-          <span className="section-kicker">LET’S TALK</span>
-          <h2 id="contact-title">聊聊企业里的下一个 AI 应用。</h2>
-          <p>关注企业 AI 应用、营销运营与效率工具方向的工作机会。</p>
-        </div>
-        <a className="button primary" href="mailto:coya20020824@gmail.com">
-          联系我 <span aria-hidden="true">↗</span>
-        </a>
-      </section>
+    <div className="home">
+      <PersonalHero
+        lastUpdated={lastUpdated}
+        latestActivity={activity[0] ?? null}
+        topTopic={topics[0] ?? null}
+      />
+      <LatestActivity items={activity} />
+      <LearningIndex topics={topics} />
+      <FeaturedProjects projects={featured} />
+      <FeaturedWriting posts={writingPosts} />
+      <LabPreview skills={labSkills} works={labWorks} />
+      <AboutContact />
     </div>
   );
 }

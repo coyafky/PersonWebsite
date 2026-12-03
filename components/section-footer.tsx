@@ -1,5 +1,41 @@
 import Link from "next/link";
 
+/**
+ * H09 — Footer v2
+ *
+ * 规格要求：左侧品牌 + 短介绍；右侧 2–3 组导航（Knowledge / Work / Connect）；
+ * 年份自动计算；保留 RSS；不重复 Hero 文案；外链带安全属性。
+ */
+const GROUPS = [
+  {
+    heading: "Knowledge",
+    links: [
+      { href: "/blog", label: "写作" },
+      { href: "/notes", label: "学习笔记" },
+      { href: "/timeline", label: "时间线" },
+      { href: "/tags", label: "标签索引" },
+    ],
+  },
+  {
+    heading: "Work",
+    links: [
+      { href: "/projects", label: "项目案例" },
+      { href: "/skills", label: "AI 工作流实践" },
+      { href: "/gallery", label: "视觉作品" },
+      { href: "/tools", label: "实用工具" },
+    ],
+  },
+  {
+    heading: "Connect",
+    links: [
+      { href: "/about", label: "关于与经历" },
+      { href: "https://github.com/coyafky", label: "GitHub", external: true },
+      { href: "/rss.xml", label: "RSS 订阅", external: true },
+      { href: "mailto:coya20020824@gmail.com", label: "邮件联系", external: true },
+    ],
+  },
+] as const;
+
 export function SectionFooter() {
   return (
     <footer className="site-footer">
@@ -8,40 +44,41 @@ export function SectionFooter() {
           COYA / 冯科雅
         </Link>
         <p>
-          企业 AI 应用与营销工作流。
+          个人知识花园与实践档案。
           <br />
-          从业务问题开始，留下真实的实践记录。
+          学习、实验，并记录过程。
         </p>
         <a href="mailto:coya20020824@gmail.com">coya20020824@gmail.com ↗</a>
       </div>
       <nav className="footer-navigation" aria-label="页脚导航">
-        <div>
-          <h2>了解我的工作</h2>
-          <Link href="/projects">项目案例</Link>
-          <Link href="/about">关于与经历</Link>
-          <Link href="/gallery">视觉作品</Link>
-          <Link href="/skills">AI 工作流实践</Link>
-        </div>
-        <div>
-          <h2>记录与探索</h2>
-          <Link href="/blog">文章</Link>
-          <Link href="/notes">学习笔记</Link>
-          <Link href="/tools">工具</Link>
-          <Link href="/timeline">时间线</Link>
-        </div>
-        <div>
-          <h2>保持联系</h2>
-          <a
-            href="https://github.com/coyafky/PersonWebsite"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub ↗
-          </a>
-          <a href="/rss.xml" rel="alternate" type="application/rss+xml">
-            RSS 订阅 ↗
-          </a>
-        </div>
+        {GROUPS.map((group) => (
+          <div key={group.heading}>
+            <h2>{group.heading}</h2>
+            {group.links.map((link) =>
+              "external" in link && link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  {...(link.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  {...(link.href === "/rss.xml"
+                    ? { rel: "alternate", type: "application/rss+xml" }
+                    : {})}
+                >
+                  {link.label}
+                  {link.href.startsWith("http") || link.href === "/rss.xml"
+                    ? " ↗"
+                    : ""}
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ),
+            )}
+          </div>
+        ))}
       </nav>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Coya Feng</span>
