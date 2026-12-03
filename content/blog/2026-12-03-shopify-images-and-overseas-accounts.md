@@ -122,6 +122,15 @@ cwebp -q 82 input.png -o output.webp
 
 我今天花时间最多的地方，其实在这儿。
 
+## 附：一个复杂度的对比
+
+下面这张图不是 mermaid 画的，是 draw.io XML 渲染成的 PNG。
+它比 mermaid 多一层控制：节点位置是手工摆的，因此「布局本身」也能承载含义。
+
+![skill-deconstructor 结构示意：SKILL.md 主入口分出 references 与 scripts 两支，主链为固定版本、仓库地图、单技能解剖、加载边界、出报告、验证六步](/images/blog/2026-12-03-shopify-images-and-overseas-accounts/diagram-wide-test.png)
+
+这张图在手机上是**可以横向滚动**的，不会被压扁到看不清字。
+
 ## 明天要补的
 
 - 记下图片目录的总体积和首屏时间，把「少了很多」换成数字

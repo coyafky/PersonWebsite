@@ -1,0 +1,233 @@
+---
+title: "第三讲：描述对象的形状，然后描述函数"
+date: "2026-12-04"
+summary: >-
+  真实应用里绝大多数数据是对象和对象数组，所以「描述形状」是 TypeScript 的主要工作。这一讲讲可选属性、interface 与 type 的取舍、交叉类型，以及函数类型为什么是类型真正开始回本的地方。
+status: published
+course: "typescript-fundamentals"
+tags:
+  - "TypeScript"
+  - "类型系统"
+  - "Interface"
+lang: zh
+chapter: "第 3 讲 · 对象与函数"
+readingOrder: 3
+---
+
+## 大部分时间你在描述形状
+
+讲师原话的意思是：真实应用里的数据，绝大多数是对象，或者对象的列表。
+
+用户、商品、任务，都是这个形状。
+
+所以**描述一个对象有哪些属性、每个属性是什么类型**，会是你在 TypeScript 里做得最多的事。
+
+## 一个对象类型
+
+```typescript title="task.ts"
+type Status = "todo" | "done";
+
+type Task = {
+  id: number;
+  title: string;
+  status: Status;
+  notes?: string;
+};
+```
+
+三个必填字段，加一个带问号的。
+
+`notes?` 里的问号意思是**可选**：这个属性可以存在，也可以不存在。
+
+少写会怎样，报错说得很清楚。
+
+```typescript title="missing.ts"
+type Task = { id: number; title: string; status: "todo" | "done" };
+
+const t: Task = { id: 1, title: "x" };
+```
+
+<Terminal title="缺必填属性的报错" lines={[
+  { command: "npx tsc", output: "error TS2741: Property 'status' is missing in type '{ id: number; title: string; }' but required in type 'Task'." }
+]} />
+
+补上 `status`，报错消失。
+
+## 对象数组
+
+数组的写法是在类型后面加方括号。
+
+```typescript title="tasks.ts"
+const tasks: Task[] = [
+  { id: 1, title: "a", status: "todo" },
+  { id: 2, title: "b", status: "done", notes: "x" },
+];
+```
+
+两个元素形状不同，但都合法。
+
+因为 `notes` 是可选的，第一个没有它不算错。
+
+每一个元素都会被逐个检查，不是只查第一个。
+
+## interface 与 type 的分工
+
+对象还能用 `interface` 描述。
+
+对对象来说，两者做的事完全一样。区别在能力范围：
+
+| | 能描述什么 |
+|---|---|
+| `type` | 任何东西：联合、字面量、对象、函数类型 |
+| `interface` | **只能是对象** |
+
+```typescript title="interface.ts"
+interface Task {
+  id: number;
+  title: string;
+  status: string;
+  notes?: string;
+}
+```
+
+语法差别只有一个：`interface` 没有等号，花括号里完全一致。
+
+讲师的日常选择是**对象用 `interface`**，这也符合 TypeScript 官方文档的建议。他的原话可以概括成一句：
+
+> 用 `interface`，直到你遇到只有 `type` 才能做的事。
+
+但也要能读得懂两种写法，因为真实项目里两种都会遇到。
+
+## 交叉类型：同时满足两边
+
+场景很具体：某些任务需要截止日期。
+
+如果只是给 `Task` 加一个可选的 `due`，那**没有任何东西能保证「需要截止日期的任务真的有截止日期」**。
+
+所以拆出一个新类型。
+
+```typescript title="due.ts"
+interface Task {
+  id: number;
+  title: string;
+  status: "todo" | "done";
+}
+
+interface TaskWithDue extends Task {
+  due: string;
+}
+```
+
+`extends` 的意思是「先拿 `Task` 的全部，再加上这个」。
+
+用 `type` 写同一个东西，用的是 `&`。
+
+```typescript title="due-intersection.ts"
+type TaskWithDue = Task & { due: string };
+```
+
+这两个符号的读法值得记牢：
+
+| 符号 | 读作 | 含义 |
+|---|---|---|
+| `\|` | 或 | 满足任意一边即可 |
+| `&` | 与 | **两边都要满足** |
+
+漏掉 `due` 会怎样：
+
+<Terminal title="交叉类型缺字段" lines={[
+  { command: "npx tsc", output: "Property 'due' is missing in type '{ id: number; title: string; status: \"todo\"; }' but required in type '{ due: string; }'." }
+]} />
+
+<Callout type="tip" title="联合与交叉，方向正好相反">
+
+联合是**放宽**：能装的东西变多，`|` 连接。
+
+交叉是**收紧**：要求变多，成员变少。
+
+这正是集合运算里并集与交集的关系。
+
+</Callout>
+
+## 函数：类型开始回本的地方
+
+函数的类型由两块组成，进来的和出去的。
+
+```typescript title="make-task.ts"
+interface Task {
+  id: number;
+  title: string;
+  status: "todo" | "done";
+  notes?: string;
+}
+
+function makeTask(title: string, notes?: string): Task {
+  return { id: 1, title, status: "todo", notes };
+}
+```
+
+三个可以注意的点。
+
+1. `notes?` 让第二个参数可以不传
+2. 参数后面那个 `: Task` 是返回类型
+3. 声明这里必须有 `status`，因为 `Task` 要求它
+
+要是返回了个字符串会怎样：
+
+<Terminal title="返回类型不匹配" lines={[
+  { command: "npx tsc", output: "Type 'string' is not assignable to type 'Task'." }
+]} />
+
+`void` 用在完全不返回东西的函数上。
+
+```typescript title="log-task.ts"
+function logTask(task: Task): void {
+  console.log(`${task.id}: ${task.title}`);
+}
+```
+
+严格来说 `void` 表示「调用者不该使用这个返回值」。
+
+它跟「返回 `undefined`」在类型层面不是一回事，虽然在这个例子里看不出区别。
+
+## 函数类型的写法
+
+把函数本身当一个类型来描述，语法是参数表加箭头加返回类型。
+
+```typescript title="callback.ts"
+type OnToggle = (id: number) => void;
+```
+
+这一行在下一讲的 React 里会直接用到。
+
+**记住这个形状**：括号里是参数，箭头后面是返回。
+
+## 把它们串起来跑一次
+
+```typescript title="run.ts"
+const tasks: Task[] = [makeTask("a"), makeTask("b", "note")];
+
+tasks.forEach((task) => logTask(task));
+
+console.log(tasks.length);
+```
+
+<Terminal title="实际输出" lines={[
+  { command: "node run.ts", output: "1: a\n1: b\n2" }
+]} />
+
+注意两个任务的 `id` 都是 `1`。
+
+`makeTask` 里写死了 `id: 1`，这不是 bug，是这一讲刻意简化。真实代码里应该算出来。
+
+## 一句话小结
+
+**对象用 `interface`，组合用 `&` 或 `extends`，函数写明进出的类型。**
+
+到了函数这一层，注释式的类型说明才真正变成机器能检查的约束。
+
+## 待深入
+
+- `interface` 可以声明合并（同名声明会叠加），`type` 不行，视频没有涉及
+- 函数参数的可变参数与重载写法，本讲没有覆盖
+- `readonly` 修饰符与 `ReadonlyArray` 的取舍，属于同一主题但独立

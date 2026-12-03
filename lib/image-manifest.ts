@@ -14,6 +14,11 @@ export type ImageMeta = {
 };
 
 export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
+  "/apple-touch-icon.png": {
+    "width": 180,
+    "height": 180,
+    "blurDataURL": "data:image/webp;base64,UklGRkQCAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSBQBAAABkHNb27G52p+x7ek8sVPZtt0mna3ONivb7NzZtp10o+vc1Yv1TURMgGvwqA5Ll7WLRMYlLvYbmx2BZVwZMXtYcgSm6RfY5/7OxYRbXIPX6pYk72gRZjJmGJipWqeigxI/gQFmSOcSXWD2IBlIAol7SWkBW56BzACE9KhNwJw/kgABkk5E+SWu2Q9CyItOtfVLn/BVvnj0fk+Fnxt1IATS9KkuMLv9TZBAkq5MWd8zwOW3+ixhZqi+RrfmtPaL6rL3By+FZ9MzrLaP38S5/2urDYEE6OfhKJ/+b58ceosBhvfcxxw/1YBHCIPHu6N8Ei+/AQMDTI8O7oh2/sntnxJ8psm6YhcyoaTzvNVrVs9u1y7ONTRWUDggCgEAALAGAJ0BKhgAGAA+3WKqT6ilI6IoCqkQG4liALsDLBhgpnHjK1AN0r/WYMvz9Iv05u/i2GWEaQXN/Dfw74NAAP3PYEQ5p+SeZGrPUlKKgQ0V3sOP0uCaewg8FGQOAnDBm/oSRy4uCw6q8QdyEMl8jnnZtuQdliEqOB2tCMQwwWE+W3tuK67YQTEeG7Jjna8G4jzI3Anq7KyV0OP5Us3lKPPlGnyvlqcU+Np4kNU76VD/njeIrbGJy5UfQ+p+IJxE3fxUp/WS5XW2/Dln4ssMFTs/cOT0Y1gNRy18HFGFP+vtProeLeF1Jgu6v43/QnxJ+TJ/LlAtM4tkbl8hoXCVMtZq4du0YvloWAAA"
+  },
   "/diagrams/api-swap-internal.png": {
     "width": 1200,
     "height": 860,
@@ -163,6 +168,11 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 1200,
     "height": 860,
     "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoYABIAPt1eqU6opKOiMBgIARAbiWkAy6QREfyoAlWlFky5QAAA/vA5mFuOUCaXQyPiqGNW/EATc5EJMbaK/4bxYAe8Z/ieKBRovqqkdxdX7f/Go9uxqAAA"
+  },
+  "/favicon-32.png": {
+    "width": 32,
+    "height": 32,
+    "blurDataURL": "data:image/webp;base64,UklGRvwCAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSHABAAABkCvbtmlba6yDe59tv5cqsv0iO2Rs27atzDYzW5lte68xZrQPfiEiJsBlhU8WAC5/lOwzY1aHwvxQY+vrQ9261vT5oGAuTw0c3r1eGg7IxReb8/fFd/t3eRBQyucATHsRJJEfRlVZ2DyBTEgOM5pMsqDf/zeUyeLrXAsSKTMFnawAlxHFBn6ikaRE6lLxYj5DwdJbksxMEkU73zKDx6K3ESkTKTLwULkMKD9zVxDFzMF2N85Ua/DlSCSpGB+vrIOY830Pfw4kZaTC9zEDCjOhWtujDIGUyOj4iHltChBzKNP4WfRPZia9/RzuLGsMxEr3WPfpx1uTGXXgbqSv3RycA3rPevTndxBN4refjL7uytT/0p3dL2kmmgIZzj2sCDigx5+PPyVTRhNvLC2Acw4193y0KJBiCOHv/QNra8HFUbrRxWfv/0v69/bV6voTGiRcZvhabXtNWrBw/tjuXauWKgeXHT7hEwUF6YRPeMDFAVZQOCBmAQAAEAgAnQEqGAAYAD7dYqVPKKWjIigNURAbiWIArCDnhAHqc7x55M1HkS4IY746/o32AOZA9hoMYSUADGeWk1N9NKSBKfuhm9SYAAD9zYP03DJm5KdMkX9EOMCKMYxnmjwqdbUv99S6kqQzE1WZNgSKuEB8+QXDzxwwifMjahnTNZmn+g/EO+C+/+3VnWK+1D6jGFBDs9lvfsi3lDcMyY1HYhws8YJS8huHIBHW0L67/TNc2AXeAQpGkgaSVNBFhJ5BDTmgeot/hW7hI/O3hS01D1tgOdyixsLt5xBuKyxG6kdXqHb9l323z2yyHsmFgi9noQxCV2kR63EMpxAemPgUr2b+5EXDAmu7p9KunAVr+eDZiz+f/P/MrlI28XfRc7gUri9rK37fdgtz0n/Aqzbpr3nWYmBoTc5BJQRcEgPFZu//+26zs2FWfTT9c6HWBYyKN6rVUfvsXff81TAGUE5rrLcpjAAAAA=="
   },
   "/gallery/2026-08-22-ming-dynasty-hanfu-film.webp": {
     "width": 1088,
@@ -423,6 +433,11 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 1080,
     "height": 1920,
     "blurDataURL": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABwBQCdASoYACsAPt1qq1GopaOipWmZEBuJaQDRCYv2ZIdh32LBir0woPtX0LahEa/Zaq4AAP6LYfr0mw+cp3VBHJcP7tNAgzXYxdILFhfCQ6GrwJQFy8fZOlCsWR19Dhqtrcxvj97QBvzyViE39HJMpvI/RVcAYKzu2GdipZtqM3V9fVaqV+iB8ONsYHHCYoyy/+XKgboA4d7wMRGPocejFhERtEuKYHlRdc+Hpu1i/jJpu+v4WBAzA7n+qX7Q+AAAAA=="
+  },
+  "/icon-192.png": {
+    "width": 192,
+    "height": 192,
+    "blurDataURL": "data:image/webp;base64,UklGRj4CAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSA8BAAABkHNb27HH2p/YdpmOY7Oz7ZnWtjvbrGzbZbqxbauLrnNX7/N+60tETIBr/E7LV7SORtYVrvQcmReFFdwZPGdQShSm6Tdmn3s5FxPZ0nrAMC1L2dM0kvGYYWCmGp2NIPEzGGCGdCEpLLefDEkCibsp6SHbnoHMAIT0qFXI3L+SAAkknXb+xI0HQAgF0ZnWvvRxX+UloPd7ynxu+CGfeWZMdKG5bapBgsDtCVu6hbjCZp8lzAw11Kl6TouQrvt/8FIEtjzF6nr4xs7/X19jCCQM/Tzm6/328dG3GMgIXviS7aMOPAiDJ/ucN/naK8zAAOPhod2xPpfS9inh5yo2lrgIk0q7LFi7du3c1q0TXGMDAFZQOCAIAQAA0AUAnQEqGAAYAD7dYqpPKKUjoigKqRAbiWIAt7ncC3ivun7ABOkBgpnGlz4Eyesa85VJ8qKWgAD9z1uD7MAu3l+L2Srf7lYOeWTk9Nk/Fv7354sKBA+ubqfriYVyR4LJhf8vuojIOG29T6wTnCDNBx2jBiqmg+GhHeLrNJBwHa02QunhRLNmHm0FaBtiyip/PKFa8ny4UxQu/R2rBLW7sFwnRSB1lHjj0lfEPnfj3R69PNv80gFtOrFgAhBPZ9tP3GkY3TS3jecEO+M5idqdgImDQQ0H96C5zNQ2vc+cQT0h8Qev29tGmZyz+OBnaWP5ds3/XCjE+i1UHvpWaFs1cOmMfXmQWAAA"
   },
   "/images/blog/2026-03-21-openclaw-youtube-reading-comprehension/cover.webp": {
     "width": 1600,
@@ -879,6 +894,11 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 936,
     "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYAA8APt1apkyopSOiMAgBEBuJaQAAW+/QRSNeEQAA/vJDZyEwLgW0M3yOD/dAP0xm30d/wEGwpK1dp7GAAA=="
   },
+  "/images/blog/2026-12-03-shopify-images-and-overseas-accounts/diagram-wide-test.png": {
+    "width": 2736,
+    "height": 772,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAAcAPt1cp0yopSOiMAgBEBuJZwAu/8CAvLfibqmcl0gAAP7v+/d6LxIEn1nKL0piVJNAYIkFGStI2FoQO/vRs0jYY6TqnQ5ge30o84VONgAA"
+  },
   "/images/blog/图片提示词/01-比例.png": {
     "width": 1448,
     "height": 1086,
@@ -1023,6 +1043,11 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 1254,
     "height": 1254,
     "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAQBgCdASoYABgAPt1mq1EopSOiqAgBEBuJQBftXlDAazUN2zEFAEZgL31VLOQ3qTdqwPF/wXx3rgAAyfyBMF6NBLNScfigonfHKiMw1SeNmCGIZY++vgjciO01ruycER8TBam+TIodCCZ/Nq07IHPa1jDqPw06CkNBSSut8ClTPDg5tfZJZuzra691qpw5jLMdaX5gEOyoXYzlX53EjIFE936wlGcdInvMMEd9R8ZRGNNCIAoNFKoBhhQtRrt8lPZqGEd9ECGtmtd0gTsqFjdpL8FvSyH50HfXNDj5ZfGWgBFDExYn2HFmgLvjj0VaoyS76e8Qvr6ImmTuomg123Z+dY29of65S7vlPCMQNIiBQsOOUAAAAA=="
+  },
+  "/logo-mark-512.png": {
+    "width": 512,
+    "height": 512,
+    "blurDataURL": "data:image/webp;base64,UklGRj4CAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSAgBAAABkLpt2/HJ8t+x7TbRnklq1tqott1sK3k32Y67ybbtNHivu/3e93f8JiImwAx83cpVNaFIuagLraPTQrBKN4fMGxIXghn8QvrYZkxYcMv7QJL6V8TtKw1morzQw6kgoj9JAiHgbIwvrQsJkADuxCZ6dj6VH9Cjas+CP0hIAgEnjDtq0yEJOQJPVbsSJnxBWDzv9he4zIjDBEoKmDnZeNNrbgEKhJuTtjd5TFb5ZxfYPm7Pq/A0HvjOSxCw7Snqa3FNWPi/vweLVz+Pu9rfPD7+BgHCgs5+TnPRBxaLlQV4vN84Y6+8kvDa+0f2hrtMXO0TIUBwumBTngkyJr9h0fr16+dV10SZgQZWUDggEAEAALAFAJ0BKhgAGAA+3WSoT6ilI6IoCqkQG4liDqgSXGuZWO0aCEA1ZwwKRUjfORX/oaqGEbmKAAD9z2BElWHfONanTRTXy2AgCXwKUtqhux2sBw0byNUi2ufFX4bHPeClvlRIFerzM89GZ544r+dcVlKpoNbC1M42odTdC8sf//6Z0j78bOIfGMYT8WuPqPfWmxFu40mr6Z9wZkjq5wt4C8AYVKicm66X6wCuDRJUXdu8/KtTJrss8ehrHdviZ3G0xBRDnHVSFK/RAvHuW609+lKZ68bW7gIxxr2t2tbk11vNYfEzF+pMJqznFZN3W+OCUlxM5ds3/Y/1tZxigHygfpBBsoRVxd/OhULWgBa8/gAA"
   }
 };
 

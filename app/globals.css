@@ -1057,6 +1057,27 @@ main {
   text-decoration: none;
 }
 
+/* 宽图（真实像素 > 1200）：窄屏不再等比压扁，改为保持可读宽度 + 容器横滚 */
+.markdown-image-link--wide {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-image-link--wide .markdown-image {
+  width: auto;
+  min-width: 720px;
+  max-width: none;
+}
+
+@media (max-width: 820px) {
+  .markdown-image-link--wide .markdown-image {
+    /* 375px 屏：720px 内容 → 缩放约 52%，14px 字号 ≈ 7.3px 仍偏小，
+       所以直接用可读下限宽度，靠横滚浏览 */
+    min-width: 640px;
+    max-height: none;
+  }
+}
+
 .markdown-image {
   display: block;
   width: 100%;

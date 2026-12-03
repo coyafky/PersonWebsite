@@ -1,0 +1,156 @@
+---
+title: "第五讲：React 里的三处类型"
+date: "2026-12-04"
+summary: >-
+  React 里没有新概念，前面四种类型换了个地方用：props 是对象类型，state 需要显式泛型否则被推成 never[]，event 则是 React 自带的一套类型。这一讲把三处都跑一遍，并记录真实的报错文案。
+status: published
+course: "typescript-fundamentals"
+tags:
+  - "TypeScript"
+  - "React"
+  - "props"
+lang: zh
+chapter: "第 5 讲 · React"
+readingOrder: 5
+---
+
+## 没有新东西，只是换了地方用
+
+讲师的原话很直接：这里几乎没有什么新内容。
+
+就是前面那些类型，用在三个位置上：**props、state、events。**
+
+用 Vite 起步，选 TypeScript，它会自己建好 `.ts` 和 `.tsx`。
+
+浏览器不能跑 TypeScript 这件事没变。Vite 负责剥类型，`tsc` 负责检查，分工和 Node 环境一模一样。
+
+## props 就是一个对象
+
+既然是对象，就能用类型描述。
+
+```typescript title="TaskList.tsx"
+type Status = "todo" | "done";
+interface Task { id: number; title: string; status: Status }
+
+interface TaskListProps {
+  tasks: Task[];
+  onToggle: (id: number) => void;
+}
+
+function TaskList({ tasks, onToggle }: TaskListProps) {
+  return (
+    <ul>
+      {tasks.map((t) => (
+        <li key={t.id} onClick={() => onToggle(t.id)}>
+          {t.title} — {t.status}
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+`onToggle: (id: number) => void` 这一行，就是上一讲结尾那个函数类型。
+
+括号里是参数，箭头后面是返回。
+
+忘传一个 props 会怎样：
+
+<Terminal title="漏传 props" lines={[
+  { command: "npx tsc", output: "error TS2741: Property 'onToggle' is missing in type '{ tasks: never[]; }' but required in type 'TaskListProps'." }
+]} />
+
+注意它同时指出了两件事：`onToggle` 没传，以及 `tasks` 被推成了 `never[]`。
+
+第二个问题下面就会遇到。
+
+## state 需要显式泛型
+
+`useState` 是个泛型函数，但**空数组没法推断元素类型**。
+
+```typescript title="state-bad.tsx"
+const [tasks, setTasks] = useState([]);
+setTasks([{ id: 1, title: "x" }]);
+```
+
+<Terminal title="never[] 装不下任何东西" lines={[
+  { command: "npx tsc", output: "error TS2322: Type '{ id: number; title: string; }' is not assignable to type 'never'." }
+]} />
+
+空数组被推成 `never[]`，而 `never` 是空集，**什么都装不进去**。
+
+按第二讲的说法，这里正好是那个模型的直接推论：集合里没有成员，任何值都放不进去。
+
+补上类型就行。
+
+```typescript title="state-ok.tsx"
+const [tasks, setTasks] = useState<Task[]>([]);
+setTasks([{ id: 1, title: "x" }]);
+```
+
+这就是讲师说「看到尖括号，说明有东西在被告知该处理什么类型」的地方。
+
+## events 有现成的类型
+
+React 给每种事件都准备了类型。
+
+```typescript title="handle.tsx"
+function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+  console.log(e.target.value);
+}
+```
+
+这段不需要背。
+
+**把鼠标停在 `onChange` 上，编辑器会告诉你它要什么类型。** 这是最实际的做法。
+
+## 三处对比
+
+| 位置 | 类型从哪来 | 需要注意 |
+|---|---|---|
+| props | 自己定义的对象类型 | 漏传会报错 |
+| state | 泛型参数 | 空数组必须显式标注 |
+| events | React 内置 | 悬停看提示即可 |
+
+## 跑起来的完整样子
+
+```typescript title="app.tsx"
+const initial: Task[] = [
+  { id: 1, title: "写笔记", status: "todo" },
+  { id: 2, title: "跑检查", status: "done" },
+];
+
+export function App() {
+  return <TaskList tasks={initial} onToggle={(id) => console.log(id)} />;
+}
+```
+
+<Terminal title="全量类型检查" lines={[
+  { command: "npx tsc --noEmit", output: "（无输出，退出码 0）" }
+]} />
+
+## 讲师回到开头那两句话
+
+结尾他没有加新内容，而是绕回开场。
+
+> **类型只存在于代码运行之前，一个类型就是一个值集合。**
+
+他说，把这两句记住，TypeScript 的行为和它的大部分报错就都能想通了。
+
+我认同这个判断，而且可以补一句具体的：
+
+**这两句话一个解释时序，一个解释判定。**
+
+时序决定「报错出现在什么时候」，判定决定「为什么会报错」。
+
+## 一句话小结
+
+**props 用对象类型，state 用泛型，events 用 React 内置类型。**
+
+React 里没有新的类型系统，只有新的使用位置。
+
+## 待深入
+
+- `React.FC` 与直接标注 props 的取舍，社区意见已经偏向后一种，视频没有讨论
+- `useRef`、`useReducer` 的泛型写法各有坑，本讲没有覆盖
+- 组件泛型（如 `<List<T> ...>`）属于进阶用法，需要单独一篇

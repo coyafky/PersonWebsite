@@ -1,0 +1,255 @@
+---
+title: "第四讲：收窄、运行期数据，以及泛型"
+date: "2026-12-04"
+summary: >-
+  联合类型带来一个新问题：TypeScript 只允许你做两边都成立的操作。收窄就是解药，而且它用的全是普通 JavaScript 判断。这一讲还处理一个更根本的矛盾，类型只存在于运行之前，那 API 响应这种运行期数据怎么办；以及泛型为什么是「类型的占位符」。
+status: published
+course: "typescript-fundamentals"
+tags:
+  - "TypeScript"
+  - "类型收窄"
+  - "泛型"
+lang: zh
+chapter: "第 4 讲 · 收窄与泛型"
+readingOrder: 4
+---
+
+## 联合类型带来的新问题
+
+一个值可能是 `string` 也可能是 `number` 时，TypeScript 只允许你做两边都成立的操作。
+
+```typescript title="format.ts"
+function formatId(id: string | number): string {
+  return id.toUpperCase();
+}
+```
+
+这会报错，因为 `number` 没有 `toUpperCase`。
+
+**收窄**（narrowing）就是告诉它「在这个分支里，它确定是字符串」。
+
+而且用的全是普通 JavaScript 判断，TypeScript 只是跟着你的判断走。
+
+```typescript title="format.ts"
+function formatId(id: string | number): string {
+  if (typeof id === "string") {
+    return id.toUpperCase();
+  }
+  return `#${id}`;
+}
+```
+
+`typeof` 是原生 JavaScript。检查器识别这个模式，进到 `if` 里面就收窄成 `string`。
+
+出了 `if` 之后只剩 `number`，因为字符串那条路已经提前 `return` 了。
+
+<Terminal title="两种输入都跑通" lines={[
+  { command: "node format.ts", output: "ABC #42" }
+]} />
+
+## 三种常用的收窄手段
+
+| 判断 | 收窄成 |
+|---|---|
+| `typeof x === "string"` | `string` |
+| `x === null` / `x !== null` | 去掉 `null` |
+| `"title" in x` | 确认有这个属性 |
+
+第三种是属性检查，在下一节会用到。
+
+## 类型只在运行前存在，那 API 数据怎么办
+
+这是整门课最尖锐的一处矛盾。
+
+类型在编译期就被剥掉了。可**运行期才出现的数据，编译器根本没见过**，比如 API 响应、JSON 文件、读取的配置。
+
+讲师说有两种应对方式：一种是让 TypeScript 相信你，一种是先验证。
+
+第一种的写法是 `as`。
+
+```typescript title="as-crash.ts"
+type Task = { id: number; title: string };
+
+const json = '{"id": 1, "name": "write notes"}';
+const data = JSON.parse(json) as Task;
+
+console.log(data.title.toUpperCase());
+```
+
+注意 `JSON.parse` 返回的是 `any`，因为编译器看不见字符串里有什么。
+
+`as Task` 只是**声明**它是 `Task`，不检查、不转换。
+
+<Terminal title="检查通过，运行时崩溃" lines={[
+  { command: "npx tsc", output: "（无输出，退出码 0）" },
+  { command: "node as-crash.ts", output: "TypeError: Cannot read properties of undefined (reading 'toUpperCase')" }
+]} />
+
+字段名是 `name`，代码读的是 `title`，拿到 `undefined`，然后炸了。
+
+**`as` 不是检查，是口头保证。** 保证错了，运行时照收账单。
+
+<Callout type="danger" title="`as` 最容易掩盖的一类 bug">
+
+它就是那种「检查器全绿，线上必崩」的写法。
+
+而崩溃位置离出错位置很远，字段名写错的地方在 JSON，崩的地方在 `.toUpperCase()`。
+
+</Callout>
+
+## 更安全的做法：unknown
+
+`unknown` 跟 `any` 一样能装任何值，但有一处关键差别：
+
+**在你验证它是什么之前，不许用它。**
+
+```typescript title="unknown-raw.ts"
+const data: unknown = JSON.parse('{"id":1}');
+console.log(data.title);
+```
+
+<Terminal title="unknown 不许直接用" lines={[
+  { command: "npx tsc", output: "error TS2339: Property 'title' does not exist on type 'unknown'." }
+]} />
+
+报错的意思是：我不知道它是什么，所以你不能访问它的属性。
+
+所以把三步检查写出来。它的类型是对象、它不是 `null`、它有 `title`。
+
+```typescript title="unknown-guard.ts"
+interface Task { id: number; title: string; status: "todo" | "done" }
+
+function isTask(v: unknown): v is Task {
+  return (
+    typeof v === "object" &&
+    v !== null &&
+    "title" in v &&
+    typeof (v as { title: unknown }).title === "string"
+  );
+}
+
+const data: unknown = JSON.parse('{"id": 1, "name": "write notes"}');
+
+if (isTask(data)) {
+  console.log(data.title.toUpperCase());
+} else {
+  console.log("not a task:", JSON.stringify(data));
+}
+```
+
+`v is Task` 这个返回类型叫**类型谓词**，它让检查器相信这次判断。
+
+`v !== null` 那一步不能省。因为在 JavaScript 里 `typeof null` 也是 `"object"`。
+
+<Terminal title="拒绝而不是崩溃" lines={[
+  { command: "node unknown-guard.ts", output: "not a task: {\"id\":1,\"name\":\"write notes\"}" }
+]} />
+
+**拿到一条消息，而不是一次崩溃。** 这就是 `unknown` 换来的东西。
+
+讲师顺带提了一句：真实项目里这一步通常交给 Zod 这类库，它还能从同一份代码里推出类型，不用写两遍。
+
+## 泛型：类型的占位符
+
+讲师说这是最容易让人卡住的一节，但它的想法其实很简单。
+
+> **普通参数是值的占位符，泛型是类型的占位符。**
+
+先看没有泛型时会怎样。
+
+```typescript title="first-any.ts"
+function first(arr: any[]): any {
+  return arr[0];
+}
+```
+
+传任务数组进去，回来的是 `any`。
+
+**类型信息在这里断掉了。** 检查器不知道回来的是什么，后面全部失控。
+
+加一个尖括号就好了。
+
+```typescript title="first-generic.ts"
+function first<T>(arr: T[]): T | undefined {
+  return arr[0];
+}
+```
+
+`T` 是类型的占位符，名字随便取，`T` 只是惯例。
+
+参数是 `T` 的数组，返回 `T` 或者 `undefined`（空数组的情况）。
+
+调用时，TypeScript 自己把 `T` 换成真实类型。
+
+<Terminal title="类型跟着数据走" lines={[
+  { command: "node first.ts", output: "a 2" }
+]} />
+
+传任务数组就回任务，传数字数组就回数字。**一个函数，类型跟着数据穿透过去。**
+
+```mermaid
+flowchart LR
+    A["传任务数组"] --> B["T 推成 Task"]
+    B --> C["回来的是 Task | undefined"]
+    D["传数字数组"] --> E["T 推成 number"]
+    E --> F["回来的是 number | undefined"]
+    G["传 any 数组"] --> H["T 推成 any"]
+    H --> I["类型信息丢失"]
+```
+
+看到尖括号就说明有东西在被告知它该处理什么类型。React 的 `useState` 就是最典型的例子。
+
+## 工具类型：别人写好的泛型
+
+TypeScript 自带一批泛型类型，叫**工具类型**。
+
+它们拿一个你已有的类型，生成一个新的，省得你为了改一两个字段重写一遍。
+
+最常用的两个：
+
+```typescript title="utility.ts"
+interface Task {
+  id: number;
+  title: string;
+  status: "todo" | "done";
+}
+
+type NewTask = Omit<Task, "id">;
+type TaskPatch = Partial<Task>;
+
+const newTask: NewTask = { title: "c", status: "todo" };
+const patch: TaskPatch = { status: "done" };
+```
+
+- `Omit<T, K>` 去掉 `K` 里点名的属性。做表单时正好，那时还没有 `id`
+- `Partial<T>` 把每个属性都变成可选。做更新时正好，只改一个字段
+
+另外两个是同一套路：
+
+| 工具类型 | 作用 |
+|---|---|
+| `Pick<T, K>` | 只保留点名的属性 |
+| `Required<T>` | 全变成必填，`Partial` 的反面 |
+
+用错会怎样：
+
+```typescript title="omit-err.ts"
+type NewTask = Omit<{ id: number; title: string }, "id">;
+const n: NewTask = { id: 5, title: "x" };
+```
+
+<Terminal title="Omit 掉之后不许再传" lines={[
+  { command: "npx tsc", output: "error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'NewTask'." }
+]} />
+
+## 一句话小结
+
+**收窄用普通 JavaScript 判断，`unknown` 逼你验证，泛型让类型跟着数据走。**
+
+`as` 和 `any` 都能让报错消失，代价是把检查器关掉了。
+
+## 待深入
+
+- 类型谓词 `v is T` 之外，TypeScript 还有断言函数 `asserts`，本讲没有涉及
+- 泛型约束 `T extends ...` 与默认值 `T = ...`，视频完全没有覆盖
+- Zod 那类运行期校验库如何与类型推导配合，讲师说会另做一期

@@ -109,13 +109,23 @@ function MdxImage(props: ComponentPropsWithoutRef<"img">) {
     />
   );
 
+  /*
+    宽图在手机上会被 `width:100%` 压扁到读不清文字。
+    判据用清单里的真实像素宽度（不靠 CSS 猜）：
+      像素宽 > 1200 → 标记为横向可滚动图，窄屏保持最小可读宽度，由容器横滚
+      其余照旧等比缩放（普通截图/封面不受影响）
+    与 mermaid 的处理思路一致：先量真实宽度，再决定缩放还是横滚。
+  */
+  const isWide = (meta?.width ?? 0) > 1200;
+
   return (
     <ImageLightbox src={src} alt={alt}>
       <a
-        className="markdown-image-link"
+        className={isWide ? "markdown-image-link markdown-image-link--wide" : "markdown-image-link"}
         href={src}
         target="_blank"
         rel="noreferrer"
+        data-wide={isWide ? "1" : undefined}
       >
         {image}
       </a>

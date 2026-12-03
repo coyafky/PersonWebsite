@@ -1,0 +1,211 @@
+---
+title: "第二讲：推断、注解，以及「类型就是值集合」"
+date: "2026-12-04"
+summary: >-
+  把第二个心智模型展开。TypeScript 自己推断的类型比你想象的多，所以注解只该写在它猜不出来的地方。这一讲还解释字面量类型与联合类型为什么能把拼写错误变成编译错误，以及为什么 `any` 等于把检查器关掉。
+status: published
+course: "typescript-fundamentals"
+tags:
+  - "TypeScript"
+  - "类型系统"
+  - "any"
+lang: zh
+chapter: "第 2 讲 · 类型即集合"
+readingOrder: 2
+---
+
+## 那两个天天听到的词
+
+`inference` 和 `annotation`，推断与注解。
+
+- **推断**是你没写类型，TypeScript 从值本身推出来
+- **注解**是你自己把类型写上去
+
+讲师的态度很明确：**它推得比多数人以为的多**，所以注解该只出现在它推不出来的地方。
+
+这也是他建议所有人都用 `.ts` 和 `.tsx` 的理由。哪怕你一点都不懂 TypeScript，光靠推断就已经赚到了。
+
+```typescript title="infer.ts"
+const title = "learn TypeScript";
+let count = 3;
+```
+
+把鼠标停在变量上，会看到 `title` 是 `string`、`count` 是 `number`。
+
+这两处没有写过一个类型。
+
+## 推错的时候，报错长什么样
+
+把值换掉，问题立刻出现。
+
+```typescript title="bad.ts"
+let count: number = 3;
+count = "three";
+```
+
+<Terminal title="真实的报错原文" lines={[
+  { command: "npx tsc", output: "error TS2322: Type 'string' is not assignable to type 'number'." },
+  { command: "node bad.ts", output: "count = three" }
+]} />
+
+`Type 'string' is not assignable to type 'number'` 这句会跟你很久。
+
+直译过来就是：**这个值放不进那个盒子。**
+
+注意它同时给了文件名、行号和列号。检查器不是喊一句「有错」，是给你坐标。
+
+## 函数参数是推断的盲区
+
+这是注解用得最多的地方。
+
+```typescript title="add-task.ts"
+function addTask(title, priority) {
+  return `${title} [${priority}]`;
+}
+```
+
+`tsc` 对这两个参数都报错，因为它不知道调用的人会传什么进来。
+
+加上注解，问题消失。
+
+```typescript title="add-task.ts"
+function addTask(title: string, priority: number): string {
+  return `${title} [${priority}]`;
+}
+```
+
+注意返回值那处 `: string`，其实可以不写。
+
+TypeScript 自己算得出来，函数体里返回的就是字符串。
+
+**注解的纪律：只在推断做不到的地方补。**
+
+## 类型就是一个值集合
+
+第二个心智模型在这里真正开始工作。
+
+把类型想成「所有合法值的集合」：
+
+| 类型 | 集合里有什么 |
+|---|---|
+| `string` | 所有可能的字符串 |
+| `number` | 所有可能的数字 |
+| `boolean` | 只有 `true` 和 `false` |
+
+按这个思路往下推一步，会发现一件很有意思的事。
+
+**一个单独的值，也可以当成一个类型。** 集合里只有一个成员。
+
+```typescript title="literal.ts"
+type Status = "todo" | "done";
+const s: Status = "todo";
+```
+
+`"todo"` 这个字符串本身就是一个类型，这叫**字面量类型**。
+
+中间那个 `|` 读作「或」，把两个集合并起来，这叫**联合类型**。
+
+现在再看拼错的情况。
+
+```typescript title="typo.ts"
+type Status = "todo" | "done";
+const s: Status = "in-progress";
+```
+
+<Terminal title="拼错立刻被抓" lines={[
+  { command: "npx tsc", output: "error TS2322: Type '\"in-progress\"' is not assignable to type 'Status'." }
+]} />
+
+`"in-progress"` 不在那个集合里。
+
+这就是「类型即集合」带来的直接好处：**拼写错误变成编译错误，不用等运行时。**
+
+## type 只是起名字
+
+`type` 关键字做的事很朴素：给右边的表达式一个名字。
+
+```typescript title="status.ts"
+type Status = "todo" | "done";
+
+function setStatus(s: Status) {
+  console.log(`status is now ${s}`);
+}
+```
+
+技术上它叫**类型别名**（type alias）。它不创造新东西，只是贴标签。
+
+价值在于**只写一次**。
+
+将来要加 `"in-progress"`，改这一行，所有用到的地方同时生效。这比在十个函数签名里各改一遍可靠得多。
+
+约定上，自定义类型用大写开头。这不是语法要求，是为了跟普通变量一眼分开。
+
+## any：把检查器关掉
+
+有一个类型需要专门警告。
+
+`any` 是所有集合的并集，什么都装得下。
+
+后果是：**TypeScript 对那个值的检查全部停止。**
+
+```typescript title="any-case.ts"
+type Status = "todo" | "done";
+let status: Status = "todo";
+
+const loose: any = status;
+loose.toUpperCase();
+```
+
+`loose` 声明之后，`tsc` 一句话都不说。
+
+<Terminal title="检查器沉默，运行期才炸" lines={[
+  { command: "npx tsc", output: "（无输出，退出码 0）" }
+]} />
+
+讲师的说法是「它基本上等于把 TypeScript 对那个值关掉」。
+
+而且它有几个很典型的来历，基本都是为了让一条报错消失。
+
+> 你通常会在有人只想让一个错误消失的时候见到它，而且通常是用错的方式。
+
+```mermaid
+flowchart LR
+    A["一个值"] --> B{"写 any?"}
+    B -->|"是"| C["检查器停止<br/>报错消失"]
+    B -->|"否"| D["检查器继续<br/>报错保留"]
+    C --> E["错误只是推迟<br/>到运行时"]
+    D --> F["现在就知道"]
+```
+
+**报错不是消失了，是延期了。** 账单总会在运行时寄到。
+
+讲师的结论很克制：**应该用它的场景非常少。**
+
+## 其余内置类型快速过一遍
+
+除 `string`、`number`、`boolean`，还有几个会见到。
+
+| 类型 | 含义 | 日常频率 |
+|---|---|---|
+| `null` | 明确表示「没有值」 | 常见 |
+| `undefined` | 未赋值 | 常见 |
+| `bigint` | 超大整数 | 少见 |
+| `symbol` | 唯一值 | 很少 |
+| `any` | 全集，关掉检查 | **应避免** |
+| `unknown` | 全集，但不许直接用 | 见第五讲 |
+| `void` | 函数不返回东西 | 见第四讲 |
+| `never` | 不可能发生 | 很少 |
+
+`never` 讲师只点了一句：**用于永远不会返回的函数**，比如一个必然抛异常的函数。
+
+## 一句话小结
+
+**推断优先，注解补位。**
+
+而所有类型，归根结底都是一个个值集合，只是成员多少不同。
+
+## 待深入
+
+- `let` 与 `const` 的推断结果不同，`const` 会收窄成字面量类型，本讲没有展开
+- 对象属性的推断比变量更松，赋值时会做「多余属性检查」，这是另一个话题
+- `any` 与 `unknown` 的边界，第五讲会正面处理

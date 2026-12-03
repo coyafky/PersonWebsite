@@ -1,0 +1,342 @@
+---
+title: "用两句话记住 TypeScript：类型只活在运行之前，类型就是一个值集合"
+date: "2026-12-04"
+summary: >-
+  看完一份 TypeScript 速成课后，我把三十多分钟的内容压缩成两个心智模型，然后把每个语法点都从这两句话推出去验证了一遍。结果是：所有让人困惑的报错，都能用「时序」和「集合」其中一个解释。为了确认不是想当然，我在本机把八种典型报错全部重跑了一遍，记录真实的错误码与退出码。
+tags:
+  - "TypeScript"
+  - "类型系统"
+  - "学习方法"
+status: draft
+lang: zh
+englishSummary: "Two mental models that explain almost every TypeScript error: types exist only before runtime, and a type is a set of values. I re-ran eight typical errors locally to check the claims instead of trusting the video."
+domains: [ai-native, communication-learning]
+---
+
+我最近看了一份 TypeScript 速成课。
+
+讲师一开场没有讲语法，先给了两句话，然后说后面三十分钟都在展开它们。
+
+> **类型只存在于代码运行之前。**
+>
+> **一个类型就是一个值集合。**
+
+看完之后我做了件别的事：把这两个模型当成假设，在本机把课里的例子重跑了一遍。
+
+八条报错，全部复现。这篇记下结论。
+
+## 第一句解释「什么时候报错」
+
+先说这句话的字面含义。
+
+TypeScript 在代码运行之前做两件互不相干的事。
+
+```mermaid
+flowchart LR
+    SRC["源码<br/>类型 + 代码"] --> A["检查<br/>tsc"]
+    SRC --> B["剥离<br/>Node / Vite"]
+    A --> A1["报错清单<br/>退出码 2"]
+    A1 -.->|"不进入运行时"| B
+    B --> B1["纯 JavaScript<br/>引擎执行"]
+```
+
+这个分叉不是实现细节，它直接决定你什么时候看到错误。
+
+我写了一个三行的文件，故意把字符串赋给数字。
+
+```typescript title="bad.ts"
+let count: number = 3;
+count = "three";
+console.log("count =", count);
+```
+
+然后分别用检查器和运行时跑。
+
+<Terminal title="同一个文件，两种结果" lines={[
+  { command: "npx tsc --noEmit bad.ts", output: "error TS2322: Type 'string' is not assignable to type 'number'.\n（退出码 2）" },
+  { command: "node bad.ts", output: "count = three\n（退出码 0）" }
+]} />
+
+这两行输出放在一起就是第一句话的全部证据。
+
+**检查器拒绝了它，运行时毫不在意。** 因为 Node 根本不检查类型，它只负责把类型剥掉。
+
+这正是为什么类型检查必须挂进 CI。否则那个退出码 `2` 只在你的编辑器里出现过一次，「代码能跑」就成了通过的借口。
+
+<Callout type="info" title="退出码比报错文本更适合当判据">
+
+`tsc` 有问题时退出码是 `2`，没问题时是 `0`。
+
+所以在流水线上判断成败，看退出码就行，不用去 grep 报错文本。
+
+</Callout>
+
+## 第二句解释「为什么报错」
+
+第一句话讲时序，第二句话讲判定。
+
+**一个类型就是它所有合法值的集合。** 把类型想成集合，很多规则立刻变得可推导。
+
+| 类型 | 集合里有几个成员 |
+|---|---|
+| `boolean` | 2 个：`true`、`false` |
+| `"todo" \| "done"` | 2 个：两个字符串 |
+| `string` | 无限个 |
+| `never` | 0 个 |
+
+从上往下读，会发现一件有意思的事。
+
+**`never` 是空集，所以什么都装不进去。** 这条推论在后面会以报错的形式出现。
+
+## 从集合推出来的三条规则
+
+这三条我没有照抄课程，是拿模型自己推的，然后用编译器验证。
+
+### 联合是并集
+
+```typescript title="typo.ts"
+type Status = "todo" | "done";
+const s: Status = "in-progress";
+```
+
+<Terminal title="不在集合里" lines={[
+  { command: "npx tsc --noEmit typo.ts", output: "error TS2322: Type '\"in-progress\"' is not assignable to type 'Status'." }
+]} />
+
+`"in-progress"` 不在那个集合里。`|` 读作「或」，做的是并集运算。
+
+### 交叉是交集
+
+`&` 读作「与」，做法正好相反。
+
+两个集合取交集，结果要求**同时满足两边**。
+
+这是我认为最值得记住的一对对称：
+
+| 符号 | 集合运算 | 效果 |
+|---|---|---|
+| `\|` | 并集 | 允许的值变多 |
+| `&` | 交集 | 允许的值变少 |
+
+很多人第一次看交叉类型会觉得它「放宽了要求」，其实正好相反。
+
+### `any` 是全集，等于关掉检查
+
+`any` 是所有集合的并集，什么都装得下。
+
+代价是检查器对它完全沉默。
+
+```typescript title="any-case.ts"
+type Status = "todo" | "done";
+let status: Status = "todo";
+
+const loose: any = status;
+loose.toUpperCase();
+```
+
+<Terminal title="检查器一句话都不说" lines={[
+  { command: "npx tsc --noEmit any-case.ts", output: "（无输出，退出码 0）" }
+]} />
+
+注意这里没有报错，但代码本身确实有问题。`"todo"` 有 `toUpperCase`，可这不代表 `loose` 里永远是字符串。
+
+**`any` 不是让错误消失，是让错误延期。** 账单会在运行时寄到。
+
+## `never` 的那条推论
+
+第二讲的模型在这里给出了一个我看课的时候没想到的结。
+
+React 里这段很常见。
+
+```typescript title="state.tsx"
+const [tasks, setTasks] = useState([]);
+setTasks([{ id: 1, title: "x" }]);
+```
+
+<Terminal title="空集装不下任何东西" lines={[
+  { command: "npx tsc --noEmit state.tsx", output: "error TS2322: Type '{ id: number; title: string; }' is not assignable to type 'never'." }
+]} />
+
+空数组被推断成 `never[]`。
+
+按集合模型，`never` 是空集，`never[]` 是「只能装空集元素的数组」。
+
+**任何值都放不进去**，包括这个看起来完全正常的对象。
+
+补上泛型参数就好。
+
+```typescript title="state.tsx"
+const [tasks, setTasks] = useState<Task[]>([]);
+```
+
+我原本以为 `never` 只是个冷门类型，看到这条报错才明白它是集合模型的直接产物。
+
+## `as` 和 `unknown` 的分界
+
+第一句话还有一个推论：**运行期才出现的数据，编译器没见过。**
+
+API 响应、JSON 文件都属于这一类。
+
+课里给了两种处理方式，差别很大。
+
+```typescript title="as-bad.ts"
+type Task = { id: number; title: string };
+const json = '{"id": 1, "name": "write notes"}';
+const data = JSON.parse(json) as Task;
+console.log(data.title.toUpperCase());
+```
+
+`as Task` 只是声明，不检查也不转换。
+
+<Terminal title="检查通过，运行时崩溃" lines={[
+  { command: "npx tsc --noEmit as-bad.ts", output: "（无输出，退出码 0）" },
+  { command: "node as-bad.ts", output: "TypeError: Cannot read properties of undefined (reading 'toUpperCase')\n（退出码 1）" }
+]} />
+
+字段叫 `name`，代码读 `title`。检查器全绿，运行时崩了。
+
+换成 `unknown`，检查器会逼你先验证。
+
+```typescript title="unknown-raw.ts"
+const data: unknown = JSON.parse('{"id":1}');
+console.log(data.title);
+```
+
+<Terminal title="不许直接访问" lines={[
+  { command: "npx tsc --noEmit unknown-raw.ts", output: "error TS2339: Property 'title' does not exist on type 'unknown'." }
+]} />
+
+区别可以概括成一句话。
+
+| 写法 | 谁承担风险 |
+|---|---|
+| `as T` | 你，而且错在运行时才发现 |
+| `unknown` | 编译器强制你先检查，风险前移到编译期 |
+
+<Callout type="danger" title="`as` 最擅长掩盖跨文件的错位">
+
+这个例子里，错误的位置（JSON 的字段名）和崩溃的位置（`.toUpperCase()`）隔了好几行。
+
+线上排查时，这两个点往往离得更远。
+
+</Callout>
+
+## 泛型也是集合模型的产物
+
+泛型常被讲得很玄，但用集合模型看很朴素。
+
+> **普通参数是值的占位符，泛型是类型的占位符。**
+
+```typescript title="first.ts"
+function first<T>(arr: T[]): T | undefined {
+  return arr[0];
+}
+```
+
+调用时 `T` 被替换成真实类型，**类型跟着数据穿过去**。
+
+```mermaid
+flowchart LR
+    A["传任务数组"] --> B["T 推成 Task"]
+    B --> C["回来的是 Task | undefined"]
+    D["传 any 数组"] --> E["T 推成 any"]
+    E --> F["类型信息断掉"]
+```
+
+对比下面这个版本就明白了。
+
+```typescript title="first-any.ts"
+function first(arr: any[]): any {
+  return arr[0];
+}
+```
+
+传任务数组进去，回来的是 `any`。
+
+**集合坍缩成全集，信息全丢了。**
+
+## 验证时踩的两个坑
+
+既然是重跑，就有跑错的时候。这两处都值得记。
+
+### 一、我在错误的目录里跑，读到了别人的报错
+
+第一次验证 `any` 应该「无报错」时，`tsc` 退出了 `2`，还附了三条跟我的代码毫无关系的错误。
+
+```
+error TS2304: Cannot find name 'Iterable'.
+error TS2456: Type alias 'ReactNode' circularly references itself.
+```
+
+我差点以为「`any` 其实也会报错」。
+
+真相是那个目录向上有一层 `@types/react`，`tsc` 自动加载了它，而我的 `lib` 配的是 `ES2022`，没带 `DOM`。
+
+**结论：`tsc` 的报错可能来自你根本没写的文件。** 看到陌生文件名的报错，先查目录层级，别急着改代码。
+
+### 二、`unknown` 到底报哪个错码，我记错了
+
+我先前写的是 `TS18046`。在干净目录重跑后，真实报错是：
+
+```
+error TS2339: Property 'title' does not exist on type 'unknown'.
+```
+
+`TS18046` 是「值本身是 `unknown`，不能当成别的类型用」，`TS2339` 是「在 `unknown` 上访问属性」。
+
+**我的代码属于后者。** 记错的那一版已经改掉了。
+
+### 顺带一个真实的踩坑
+
+我的变量原本叫 `status`，结果 `tsc` 报 `TS2451: Cannot redeclare block-scoped variable 'status'`。
+
+因为 `lib.dom.d.ts` 里已经有一个全局的 `window.status`。
+
+改名加 `export {}` 之后才通过。**这类冲突只在你没意识到「文件是脚本还是模块」时出现。**
+
+## 我改变了什么
+
+看完加上重跑之后，有三处习惯变了。
+
+**第一，注解只写在推断的盲区。**
+
+函数参数是主要盲区，因为 TypeScript 不知道调用的人会传什么。
+
+变量赋值基本不用写，推断就够了。
+
+**第二，`as` 从「顺手解决方案」降级为「需要理由的动作」。**
+
+凡是外来的运行期数据，一律先当 `unknown`。
+
+**第三，把退出码当判据。**
+
+`tsc` 有问题退 `2`，没问题退 `0`。
+
+这比读报错文本可靠，也能直接进 CI。
+
+## 一句诚实的边界说明
+
+这份速成课是入门定位，有些东西它没讲。
+
+我列一下自己在用的时候明显感觉到缺口的地方。
+
+- **泛型约束** `T extends ...` 完全没提，而实际写库的时候绕不开
+- **`interface` 的声明合并**没讲，这是它和 `type` 的真正区别
+- **`enum` 与原生剥离类型的冲突**没涉及，Node 直接跑 `.ts` 时这是真实限制
+- **`satisfies`** 这个新操作符没有出现，它在「既想保留推断又想校验」时很有用
+
+这些不影响它作为入门材料的价值，但别把它当成完整手册。
+
+## 最后
+
+回到那两句话。
+
+**第一句管时序：类型活不到运行期，所以错误只在编译期被抓住。**
+
+**第二句管判定：类型是值集合，所以能不能放进去，是一次成员判断。**
+
+我原先对 TypeScript 的印象是「一堆要记的语法」。
+
+用这两个模型过一遍之后，它变成了一套可以推导的规则。
+
+推导不出来的地方，就是该去看文档的地方。

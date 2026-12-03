@@ -1,0 +1,174 @@
+---
+title: "第一讲：类型只活在代码运行之前"
+date: "2026-12-04"
+summary: >-
+  先把整门课的地基打掉重铺：TypeScript 做的是两件独立的工作，检查类型与剥离类型。理解这一点，就能解释为什么同一个文件 `tsc` 报错、`node` 照样能跑，以及为什么 `noEmit` 是最常见的配置。
+status: published
+course: "typescript-fundamentals"
+tags:
+  - "TypeScript"
+  - "类型系统"
+  - "Node.js"
+lang: zh
+chapter: "第 1 讲 · 两个心智模型"
+readingOrder: 1
+---
+
+## 这门课只有两个支点
+
+讲师在开场就把答案交出来了，后面三十分钟全是在展开它。
+
+> **第一句，类型只存在于代码运行之前。**
+>
+> **第二句，一个类型就是一个值集合。**
+
+这两句话不是修辞。它们是两个可以拿来推断的规则。
+
+遇到任何 TypeScript 行为解释不通的时候，先回头问这两句。
+
+## TypeScript 到底加了多少东西
+
+它是 JavaScript 的超集，由微软维护。
+
+「超集」的准确含义是：**JavaScript 里合法的代码，TypeScript 里也合法**。
+
+多出来的那部分主要是类型。一个类型描述「这个值是什么种类」，比如字符串、数字，或者一个带特定属性的对象。
+
+```typescript title="double.ts"
+function double(n: number): number {
+  return n * 2;
+}
+```
+
+上面这段里，`number` 那两处是 TypeScript，其余全是普通 JavaScript。
+
+讲师给了一个类比：**它像拼写检查器**。
+
+函数要数字，你传了字符串，编辑器当场标红。不是在浏览器里跑崩了才回头找。
+
+## 环境：Node 已经能直接跑 .ts
+
+最省事的起点不是打包工具，是 Node 本身。
+
+装两个包就够了。
+
+```bash
+npm i -D typescript @types/node
+```
+
+- `typescript` 提供检查器，也就是 `tsc`
+- `@types/node` 提供 Node 内置模块的类型，比如文件系统
+
+配置写在 `tsconfig.json`。多数脚手架会自带一份，也可以自己生成。
+
+```bash
+npx tsc --init
+```
+
+这份配置里只需要先看懂一项：`noEmit`。
+
+<Callout type="info" title="noEmit 就是「只检查，不产出」">
+
+打开之后，`tsc` 只做检查，不写出任何 JavaScript 文件。
+
+因为运行这件事交给 Node，编译器不必再生产一份代码。
+
+</Callout>
+
+写一个最普通的文件。
+
+```typescript title="basics.ts"
+const title = "learn TypeScript";
+let count = 3;
+console.log(title, count);
+```
+
+这几行现在还是纯 JavaScript。这不影响它成为合法的 TypeScript。
+
+跑起来，没有构建步骤。
+
+<Terminal title="直接运行 TypeScript" lines={[
+  { command: "node basics.ts", output: "learn TypeScript 3" },
+  { command: "node -v", output: "v26.14.0" }
+]} />
+
+再用编译器检查一遍。
+
+<Terminal title="检查与运行的两种结果" lines={[
+  { command: "npx tsc", output: "（无输出，退出码 0）" }
+]} />
+
+**没有输出就是好消息。** `tsc` 只在发现问题时说话。
+
+视频里的环境是 Node 22.18 或更高，我自己这台是 26.14.0。原生剥离类型都能用。
+
+## 两件独立的工作
+
+这是整门课最关键的一段，值得单独画出来。
+
+```mermaid
+flowchart LR
+    SRC["basics.ts<br/>类型 + 代码"] --> CHK["tsc<br/>只读检查"]
+    SRC --> STRIP["Node<br/>剥离类型"]
+    CHK --> ERR["报错清单<br/>退出码 2"]
+    STRIP --> RUN["纯 JavaScript<br/>交给引擎执行"]
+    ERR -.->|"不进运行时"| RUN
+```
+
+一个 JavaScript 引擎并不认识类型。
+
+所以在代码真正执行之前，类型必须先被剥掉。剥完之后剩下的那部分，才是跑起来的东西。
+
+于是就有了两个互不相干的动作：
+
+| 动作 | 谁在做 | 结果 |
+|---|---|---|
+| 检查 | `tsc`、编辑器 | 报错清单，没有产物 |
+| 剥离 | Node、Vite | 可执行的 JavaScript |
+
+讲师在视频里反复强调这句：**那两个工作到处都能看到。**
+
+## 这条区分能解释什么
+
+看一个故意写错的例子。
+
+```typescript title="bad.ts"
+let count: number = 3;
+count = "three";
+console.log("count =", count);
+```
+
+先检查，再运行。
+
+<Terminal title="同一文件，两种命运" lines={[
+  { command: "npx tsc", output: "error TS2322: Type 'string' is not assignable to type 'number'.\n（退出码 2）" },
+  { command: "node bad.ts", output: "count = three\n（退出码 0）" }
+]} />
+
+这就是那个区分最直接的证据。
+
+`tsc` 报错退出了，`node` 一样跑得出来，还打印了 `count = three`。
+
+因为 **Node 不检查类型，它只负责剥掉**。检查器拦得住你的编辑器，拦不住已经写进文件的字符串。
+
+<Callout type="warning" title="所以检查必须进 CI">
+
+在真实项目里，这个检查通常挂在流水线上，每次推送都跑。
+
+否则 `tsc` 的报错只在你的编辑器里出现过一次，代码照样合进去。
+
+</Callout>
+
+## 一句话小结
+
+**类型是编译期的第二层信息，不是运行时的一部分。**
+
+它的作用范围，就到「代码开始执行」为止。
+
+理解了这条边界，后面所有看起来奇怪的现象都有地方解释了。
+
+## 待深入
+
+- `tsc` 的 `target` 与 `lib` 怎么选，视频没有展开
+- 原生剥离类型对 `enum`、`namespace` 这类「会产生运行时代码」的语法有额外限制，本讲没有涉及
+- 编辑器里的红线和 `tsc` 的报告，理论上来自同一个检查器，但版本可能不同
