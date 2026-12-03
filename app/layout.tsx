@@ -6,6 +6,7 @@ import "./globals.css";
 import "./portfolio.css";
 import "./mdx.css";
 import "./home.css";
+import "./gallery.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(buildUrl("/")),
