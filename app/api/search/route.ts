@@ -7,6 +7,7 @@ import {
   getGalleryPosts,
   getSkillPosts,
 } from "@/lib/content";
+import { getRoleList } from "@/lib/content/role-reader";
 
 type SearchHit = {
   title: string;
@@ -35,6 +36,8 @@ export async function GET(request: Request) {
   }
 
   // Diary 与 Weekly 已下架（内容归档），搜索不再收录。
+  const roles = await getRoleList();
+
   const [blog, projects, gallery, skills] = await Promise.all([
     getBlogPosts(),
     getProjectPosts(),
@@ -62,6 +65,20 @@ export async function GET(request: Request) {
   for (const post of skills) {
     const score = matchScore({ ...post, body: `${post.body} ${post.scenario} ${post.origin} ${post.contributionSummary}` }, q);
     if (score > 0) hits.push({ title: post.title, summary: post.summary, url: `/skills/${post.slug}`, date: post.date });
+  }
+
+  // 人物：只索引已公开（reader 已过滤 draft），摘要用 headline + 研究领域
+  for (const role of roles) {
+    const haystack = { title: role.displayName, summary: `${role.headline} ${role.domains.join(" ")}` };
+    const score = matchScore(haystack, q);
+    if (score > 0) {
+      hits.push({
+        title: role.displayName,
+        summary: role.headline,
+        url: `/research/roles/${role.slug}`,
+        date: role.latestObservation ?? "",
+      });
+    }
   }
 
   // Notes：学习主题 / 书 / 课程三合一，URL 扁平 `/notes/<collection>/<slug>`

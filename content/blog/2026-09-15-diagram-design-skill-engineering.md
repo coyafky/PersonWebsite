@@ -11,6 +11,7 @@ lang: zh
 englishSummary: "A teardown of cathrynlavery/diagram-design (40k stars, 554 files, 11 ADRs, 58 local gate commands). The thesis: a skill's quality is not how well its prompt is written but how many of its rules are expressed as checkers. Every aesthetic claim in this repo is backed by a geometric gate — and every gate carries adversarial tests, because the author learned the hard way that a rule living only in prose ships broken examples."
 cover: /images/blog/2026-09-15-diagram-design-skill-engineering/cover.webp
 coverAlt: 一排等距竖立的窄纸条，其中一条被蓝线贯穿
+domains: [ai-native, creative-production]
 ---
 上一篇我拆了[夏林果真人 IP 封面 Skill](/blog/2026-09-15-xialingguo-ip-cover-skill/)，300 行提示词、9 张样图、9 KB，值得抄的是 4 条设计决策。
 

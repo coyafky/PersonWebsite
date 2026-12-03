@@ -62,7 +62,7 @@ Stack: Next.js 16.2.7 (App Router) · React 19 · TypeScript · MDX · Zod · gr
 
 All Chinese content under `content/` must follow `docs/agent/content-style-guide.md`.
 
-Voice-driven authoring (口述 → 博客) follows `docs/agent/voice-to-blog-workflow.md`.
+Voice-driven authoring (口述 → 博客) follows `docs/agent/voice-to-blog-workflow.md`. Skill deconstruction and capability governance follow `docs/agent/skill-deconstruction-workflow.md`.
 Visual asset selection follows `docs/research/visual-writing-tools.md`; mermaid
 sizing behavior is documented in `docs/agent/mermaid-mobile-readability.md`.
 Private raw material lives in `~/Documents/Coya/VoiceToBlog/`, never in this repository.

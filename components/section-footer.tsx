@@ -12,6 +12,7 @@ const GROUPS = [
     links: [
       { href: "/blog", label: "写作" },
       { href: "/notes", label: "学习笔记" },
+      { href: "/research", label: "人物研究" },
       { href: "/timeline", label: "时间线" },
       { href: "/tags", label: "标签索引" },
     ],

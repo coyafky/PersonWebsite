@@ -12,6 +12,7 @@ tags:
 status: draft
 lang: zh
 englishSummary: "Product images were loading slowly on our Shopify store. The root cause was our own source files: 1.5-2 MB PNGs that platform-side compression could not fix. This records how we cut a single image from 2 MB to 240 KB — and why the overseas account work in the afternoon was far harder than the images."
+domains: [ecommerce, digital-marketing]
 ---
 
 网站图片加载卡了很久，一直没顾上处理。

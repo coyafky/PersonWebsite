@@ -10,6 +10,7 @@ englishSummary: "Google's cwebp is a single-file encoder with no built-in batch 
 status: published
 cover: /images/blog/2026-09-17-cwebp-batch-image-conversion/cover.webp
 coverAlt: 两张图案相同的纸并排，一张厚重、一张轻薄
+domains: [creative-production]
 ---
 > **TL;DR**：`cwebp` 每次处理一张图片，`for` / `find` / `xargs` 去编排。实测一张 2.3 MB 的 PNG，`q=80` → **191 KB（12.6×）**，`q=75` → **153 KB（15.8×）**。
 

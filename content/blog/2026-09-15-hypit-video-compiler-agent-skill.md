@@ -11,6 +11,7 @@ lang: zh
 englishSummary: "A teardown of hypit-ai/hypit: an agent skill backed by a real language, compiler and runtime for video. 112 packages, 2,026 files, 2,315 stars in under seven weeks. Its single most important design decision is anchoring the timeline to words instead of seconds — the authored source contains no seconds and no frames, and time is derived from speech evidence. That decision is what makes re-timing on a line rewrite, near-free second variants, and a genuinely $0 render path possible."
 cover: /images/blog/2026-09-15-hypit-video-compiler-agent-skill/cover.webp
 coverAlt: 一条贯穿全幅的细蓝线上分布着若干精确的小标记
+domains: [ai-native, creative-production]
 ---
 这是我这轮拆的第三个仓库，也是三个里野心最大的一个。
 

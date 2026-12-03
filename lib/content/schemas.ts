@@ -4,6 +4,11 @@ import { z } from "zod";
 // Node 的 ESM 解析器不认无扩展名导入（Next/Turbopack 才认）。去掉扩展名会让
 // reader.test.ts 直接 ERR_MODULE_NOT_FOUND。
 import { normalizeTags } from "./tag-aliases.ts";
+import {
+  CONTENT_FORMATS,
+  DOMAIN_SLUGS,
+  MATURITY_STATES,
+} from "../../config/content-domains.ts";
 
 export const contentStatusSchema = z.enum(["draft", "published", "archived"]);
 
@@ -17,6 +22,36 @@ const stringArraySchema = z.array(z.string()).default([]);
  */
 const tagArraySchema = stringArraySchema.transform((tags) => normalizeTags(tags));
 
+/**
+ * 领域 / 形态 / 成熟状态 / 显式关系 —— 全部**可选且有默认值**。
+ *
+ * 为什么默认值这么重要：仓库里已有 289 个内容文件没有这些字段，
+ * 加默认值能让它们一个都不用改就继续通过校验（规格第 7 节要求
+ * 「已有文件不需要全部迁移才可构建」）。
+ *
+ * 注意 `domains` 刻意**不做归一化 transform** —— 与 tags 不同，
+ * domain 是受控枚举，非法值应该在校验期报错，而不是被静默改写。
+ */
+const domainArraySchema = z.array(z.enum(DOMAIN_SLUGS)).default([]);
+const maturitySchema = z.enum(MATURITY_STATES).optional();
+const formatSchema = z.enum(CONTENT_FORMATS).optional();
+
+/** 显式关系：只允许「类型 + 稳定 id」，URL 由 resolver 统一计算，不在内容里写死。 */
+export const relationRefSchema = z.object({
+  kind: z.enum([
+    "blog",
+    "notes",
+    "projects",
+    "skills",
+    "gallery",
+    "role",
+    "observation",
+  ]),
+  id: z.string(),
+});
+
+const relatedSchema = z.array(relationRefSchema).default([]);
+
 const baseContentSchema = z.object({
   slug: z.string(),
   filePath: z.string(),
@@ -29,6 +64,14 @@ const baseContentSchema = z.object({
   englishSummary: z.string().optional(),
   series: z.string().optional(),
   seriesOrder: z.number().optional(),
+  /** 方向关联：一条内容可属于多个领域，不复制正文。 */
+  domains: domainArraySchema,
+  /** 成熟状态：不填就不显示，绝不伪造学习进度。 */
+  maturity: maturitySchema,
+  /** 内容形态。 */
+  format: formatSchema,
+  /** 显式关系，双向展示从同一份数据计算。 */
+  related: relatedSchema,
 });
 
 export const blogSchema = baseContentSchema.extend({

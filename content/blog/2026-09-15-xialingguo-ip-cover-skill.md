@@ -11,6 +11,7 @@ lang: zh
 englishSummary: "A teardown of the xialingguo-ip cover-design Skill. Nine visual styles are just the library; what actually makes it reliable are four other things: the principle that style governs visual language while visual focus governs hierarchy, an intake form that never interrogates the user, a public boundary that refuses to hard-code anyone's real-person IP, and a self-imposed rule against delivering thumbnails as finished work."
 cover: /images/blog/2026-09-15-xialingguo-ip-cover-skill/cover.webp
 coverAlt: 九张卡片按三乘三排布，每张的表面质感与边缘都不同
+domains: [ai-native, creative-production]
 ---
 我平时做封面踩过的最大一个坑，是**九种风格做出来长一个样**。
 

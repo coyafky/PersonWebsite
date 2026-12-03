@@ -10,6 +10,7 @@ lang: zh
 englishSummary: "How I wired a 1,188-document product-fitment knowledge base into my sales assistant, and why the hard part of knowledge-base integration is not connecting the API but matching four things: document shape to call chain, capability access to behavioral guardrails, model weakness to a wrapped one-shot script, and the library's content to what the assistant is allowed to say. Includes the exact three-step read chain, the empty-folder trap, and end-to-end verification evidence."
 cover: /images/blog/2026-09-10-ai-knowledge-base-matching/cover.webp
 coverAlt: 一大片散落的纸片被收拢成右侧一个紧密的小块
+domains: [ai-native, international-trade]
 ---
 上一篇写了 CRM 销售助理（[用飞书多维表格 + AI 做销售助理](/blog/2026-08-23-crm-sales-assistant-feishu/)），那篇解决的是"销售愿不愿意把信息记下来"。这篇解决它旁边那个问题：**销售被客户问住了怎么办。**
 

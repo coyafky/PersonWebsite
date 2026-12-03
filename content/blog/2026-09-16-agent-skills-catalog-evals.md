@@ -11,6 +11,7 @@ lang: zh
 englishSummary: "A teardown of addyosmani/agent-skills (95k stars, 25 skills). The first three repos I tore down solved 'how do I get an agent to do one thing right'; this one solves 'how do I know my 25 rules still work'. Its answer is a three-tier eval framework whose middle tier turns routing into a deterministic, free, CI-safe check via lexical approximation. Two other things worth stealing: an anti-rationalization table in every skill, and the insight that architectural rot never reaches the weights — a ratchet is the missing penalty, written down where the build can see it."
 cover: /images/blog/2026-09-16-agent-skills-catalog-evals/cover.webp
 coverAlt: 一排相同的小方块中，几个开始轻微倾斜与淡出
+domains: [ai-native]
 ---
 这是我这两天拆的第四个 Skill 仓库。
 

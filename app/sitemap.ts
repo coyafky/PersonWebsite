@@ -8,18 +8,24 @@ import {
   getSkillPosts,
 } from "@/lib/content";
 import { buildUrl } from "@/lib/metadata";
+import { getRoles } from "@/lib/content/role-reader";
+import { getDomainSummaries } from "@/lib/content/domains";
 import { TOOLS } from "@/lib/tools/registry";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // /career 已合并到 /about（app/(site)/career/page.tsx 仅 307 跳转）。
   // 不暴露 /career 条目，避免搜索引擎索引跳转链。
   // /diary 与 /weekly 已下架（内容已归档，路由只剩 308 跳转桩），同样不产出条目。
-  const [blog, projects, skills, gallery] = await Promise.all([
+  const [blog, projects, skills, gallery, roles] = await Promise.all([
     getBlogPosts(),
     getProjectPosts(),
     getSkillPosts(),
     getGalleryPosts(),
+    getRoles(),
   ]);
+
+  // 领域聚合页：只收有真实内容的领域，空领域不进 sitemap（规格 4.1 禁止薄页）
+  const domains = (await getDomainSummaries()).filter((domain) => domain.count > 0);
 
   /**
    * 静态页的 lastModified 以前清一色用 `new Date()` —— 每次构建都宣称
@@ -45,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: buildUrl("/skills"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
     { url: buildUrl("/notes"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
     { url: buildUrl("/tools"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
+    { url: buildUrl("/research"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
   ];
 
   const toolUrls: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
@@ -108,6 +115,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // 人物页：只收已公开（getRoles 已过滤 draft 与无来源的）
+  const roleUrls: MetadataRoute.Sitemap = roles.map((role) => ({
+    url: buildUrl(`/research/roles/${role.slug}`),
+    lastModified: role.since ? new Date(role.since) : new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const domainUrls: MetadataRoute.Sitemap = domains.map((domain) => ({
+    url: buildUrl(`/topics/${domain.slug}`),
+    lastModified: domain.latestDate ? new Date(domain.latestDate) : new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
   return [
     ...staticPages,
     ...blogUrls,
@@ -117,5 +139,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...noteDetailUrls,
     ...toolUrls,
     ...galleryUrls,
+    ...roleUrls,
+    ...domainUrls,
   ];
 }

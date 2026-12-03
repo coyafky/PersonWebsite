@@ -27,6 +27,7 @@ const primaryNav = [
 
 /** 次级入口：主位放不下，但在菜单/页脚必须可达。 */
 const secondaryNav = [
+  { href: "/research", label: "研究" },
   { href: "/gallery", label: "视觉作品" },
   { href: "/tools", label: "工具" },
   { href: "/timeline", label: "时间线" },
