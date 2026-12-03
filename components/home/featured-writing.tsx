@@ -26,7 +26,6 @@ export function FeaturedWriting({ posts }: { posts: FeaturedPost[] }) {
         id="home-writing-title"
         kicker="WRITING"
         title="值得深入阅读"
-        note="技术决策、工作流设计与踩过的坑，都留在文章里。"
         action={{ href: "/blog", label: "所有写作" }}
       />
 

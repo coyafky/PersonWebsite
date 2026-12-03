@@ -42,7 +42,7 @@ export function LabPreview({
         id="home-lab-title"
         kicker="AI LAB"
         title="AI 实验室"
-        note="把工具研究、工作流和视觉创意做成可复用的实验。"
+        note="工具研究、工作流与视觉实验。"
       />
 
       <div className="home-lab-grid">

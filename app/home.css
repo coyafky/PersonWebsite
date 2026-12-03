@@ -806,6 +806,11 @@
   color: var(--home-muted);
 }
 
+/* About 区已精简为「标题 + 入口链接」，去掉正文后不要留空段间距 */
+.home-about-links:first-child {
+  margin-top: 0;
+}
+
 .home-about-links {
   display: flex;
   flex-wrap: wrap;

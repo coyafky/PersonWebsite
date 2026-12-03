@@ -19,7 +19,7 @@ export function LearningIndex({ topics }: { topics: LearningTopic[] }) {
         id="home-learning-title"
         kicker="LEARNING & KNOWLEDGE"
         title="学习中的事"
-        note="按主题整理的公开笔记，记录我读什么、拆什么、试什么。"
+        note="按主题整理的公开笔记。"
         action={{ href: "/notes", label: "进入学习笔记" }}
       />
 

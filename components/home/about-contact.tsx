@@ -22,10 +22,6 @@ export function AboutContact() {
       />
       <div className="home-about-grid">
         <div className="home-about-main">
-          <p>
-            我在广州 / 佛山，计算机科学背景，做过外贸销售与电商运营，
-            现在关注企业里那些具体而重复的问题：客户怎么跟进、内容怎么生产、知识怎么被用起来。
-          </p>
           <p className="home-about-links">
             <Link href="/about">关于与经历 →</Link>
             <Link href="/projects">项目案例 →</Link>

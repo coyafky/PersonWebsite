@@ -17,7 +17,6 @@ export function LatestActivity({ items }: { items: ActivityItem[] }) {
         id="home-activity-title"
         kicker="LATEST ACTIVITY"
         title="最近在做什么"
-        note="一点点更新，长期积累。"
         action={{ href: "/timeline", label: "查看全部记录" }}
       />
 

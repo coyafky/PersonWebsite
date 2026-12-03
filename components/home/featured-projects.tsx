@@ -69,7 +69,6 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
         id="home-projects-title"
         kicker="SELECTED PROJECTS"
         title="从学习到实践"
-        note="保留真实的过程、结果和边界。"
         action={{ href: "/projects", label: "查看全部项目" }}
       />
 
