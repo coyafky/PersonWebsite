@@ -34,7 +34,11 @@ export const metadata: Metadata = {
       "冯科雅 Coya 的个人作品集：企业 AI 应用、营销工作流、销售助理与知识库实践。",
   },
   icons: {
-    icon: "/site-mark.svg",
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 

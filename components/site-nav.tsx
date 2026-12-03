@@ -66,7 +66,14 @@ export function SiteNav() {
       </a>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Coya 冯科雅，首页">
-          <Image src="/site-mark.svg" alt="" width={32} height={32} priority />
+          <Image
+            src="/logo-mark-512.png"
+            alt=""
+            width={34}
+            height={34}
+            priority
+            className="brand-mark"
+          />
           <span>
             COYA<span className="brand-divider"> / </span>
             <span className="brand-descriptor">AI &amp; BUSINESS</span>

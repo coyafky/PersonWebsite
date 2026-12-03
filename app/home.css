@@ -1699,3 +1699,44 @@ body:has(.home) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   品牌标识：Coya 头像（原图为 1254² 含 COYA 字标，导航只用头像部分）
+   裁切逻辑见 public/logo-mark-512.png —— 头像是 783×908 的竖长构图，
+   方形裁切时左右补齐，再留 6% 内边距避免头发贴边。
+   ========================================================================== */
+
+/* 必须用 `.brand img.brand-mark` 提权：globals.css 里已有
+   `.brand img { border-radius: var(--radius) }`（优先级 0,1,1），
+   单用 `.brand-mark`（0,1,0）会被它盖掉，实测渲染仍是 10px 圆角。 */
+.brand img.brand-mark,
+.brand-mark {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  /* 米白底的头像放在浅色页面上需要一圈极淡的边界，否则轮廓会糊掉 */
+  box-shadow: 0 0 0 1px rgba(40, 91, 70, 0.16);
+  background: #f7f6f1;
+}
+
+/* 首页是温纸底，边界可以再淡一点 */
+.home .brand-mark {
+  box-shadow: 0 0 0 1px rgba(40, 91, 70, 0.1);
+}
+
+/* 尺寸也要提权：`.brand img { width: 32px }` 同样是 0,1,1。
+   头像细节（发丝、徽章）在 32px 下偏糊，34→36px 更清楚。 */
+.brand img.brand-mark,
+.brand-mark {
+  width: 36px;
+  height: 36px;
+}
+
+/* 极窄屏：品牌描述语已隐藏，图标缩小以留出呼吸空间 */
+@media (max-width: 420px) {
+  .brand img.brand-mark,
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+}
