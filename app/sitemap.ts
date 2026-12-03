@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import {
   getBlogPosts,
+  getGalleryPosts,
   getNoteCollections,
   getNoteCollectionNotes,
   getProjectPosts,
@@ -13,20 +14,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // /career 已合并到 /about（app/(site)/career/page.tsx 仅 307 跳转）。
   // 不暴露 /career 条目，避免搜索引擎索引跳转链。
   // /diary 与 /weekly 已下架（内容已归档，路由只剩 308 跳转桩），同样不产出条目。
-  const [blog, projects, skills] = await Promise.all([
+  const [blog, projects, skills, gallery] = await Promise.all([
     getBlogPosts(),
     getProjectPosts(),
     getSkillPosts(),
+    getGalleryPosts(),
   ]);
 
+  /**
+   * 静态页的 lastModified 以前清一色用 `new Date()` —— 每次构建都宣称
+   * 「全站刚刚更新」，对搜索引擎是噪音。改为：站点级页面取真实内容的最新日期，
+   * 只有确实没有内容可依据的页面（/about、/tools 列表）才退回构建时间。
+   */
+  const latestContentDate = [...blog, ...projects, ...skills, ...gallery]
+    .map((item) => item.date)
+    .sort()
+    .at(-1);
+
+  /** 有真实内容日期就用它，没有才退回构建时间。 */
+  const contentDate = (): Date =>
+    latestContentDate ? new Date(latestContentDate) : new Date();
+
   const staticPages: MetadataRoute.Sitemap = [
-    { url: buildUrl("/"), lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: buildUrl("/blog"), lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: buildUrl("/timeline"), lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: buildUrl("/projects"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: buildUrl("/gallery"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: buildUrl("/skills"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: buildUrl("/notes"), lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildUrl("/"), lastModified: contentDate(), changeFrequency: "weekly", priority: 1 },
+    { url: buildUrl("/about"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: buildUrl("/blog"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.8 },
+    { url: buildUrl("/timeline"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildUrl("/projects"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
+    { url: buildUrl("/gallery"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
+    { url: buildUrl("/skills"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
+    { url: buildUrl("/notes"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
     { url: buildUrl("/tools"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
   ];
 
@@ -84,6 +101,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  const galleryUrls: MetadataRoute.Sitemap = gallery.map((item) => ({
+    url: buildUrl(`/gallery/${item.slug}`),
+    lastModified: new Date(item.updated ?? item.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   return [
     ...staticPages,
     ...blogUrls,
@@ -92,5 +116,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...noteIndexUrls,
     ...noteDetailUrls,
     ...toolUrls,
+    ...galleryUrls,
   ];
 }
