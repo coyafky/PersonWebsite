@@ -1415,9 +1415,30 @@ main {
 }
 
 .markdown-body .mermaid svg {
-  max-width: 100%;
+  /* 尺寸由 Mermaid 组件按 viewBox 归属：宽图（>480px）在组件里钉成固有尺寸，
+     由这里的外层容器（已有 overflow-x: auto）横向滚动，避免整图压扁导致文字不可读
+     （实测最宽一张 viewBox 2414px，压到 375px 屏上字号只剩 2px）。 */
+  max-width: none;
   height: auto;
   display: block;
+  flex: 0 0 auto;
+}
+
+.markdown-body .mermaid svg[data-fit="1"] {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+.markdown-body .mermaid svg[data-fit="1"] {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+.markdown-body .mermaid svg[data-fit="1"] {
+  max-width: 100%;
+  flex: 0 1 auto;
 }
 
 .markdown-body pre.mermaid-error {

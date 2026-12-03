@@ -1,26 +1,8 @@
 import Link from "next/link";
-import { SectionHeading } from "./section-heading";
-import { StatusBadge } from "./status-badge";
+import { SectionHeading } from "../section-heading";
+import { StatusBadge } from "../status-badge";
+import type { FeaturedProject } from "@/lib/home-types";
 
-export type FeaturedProject = {
-  slug: string;
-  category: string;
-  title: string;
-  summary: string;
-  responsibility: string;
-  /** 事实型状态措辞，例如「已在门店日常使用」。 */
-  stage: string;
-  boundary: string;
-  /** 有真实封面才渲染图片，缺省走事实型数据图（规格禁止假界面）。 */
-  cover?: string;
-  coverAlt?: string;
-  /**
-   * 项目的真实构成事实（来自 frontmatter 的 stack / impact），
-   * 用于在没有截图时画一张「有依据的」结构图，而不是假 UI。
-   */
-  stack?: string[];
-  impact?: string[];
-};
 
 /**
  * 无封面时的事实型视觉：只用项目 frontmatter 里真实存在的 stack / impact，

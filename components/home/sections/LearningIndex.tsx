@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { LearningTopic } from "@/lib/home-activity";
-import { EmptyState } from "./empty-state";
-import { SectionHeading } from "./section-heading";
+import { EmptyState } from "../empty-state";
+import { SectionHeading } from "../section-heading";
 
 /**
  * H04 — Learning & Knowledge

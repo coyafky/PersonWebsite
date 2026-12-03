@@ -1,2 +1,2 @@
-export * from "./reader";
-export * from "./schemas";
+export * from "./reader.ts";
+export * from "./schemas.ts";

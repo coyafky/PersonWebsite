@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SectionHeading } from "./section-heading";
+import { SectionHeading } from "../section-heading";
 
 const CONTACTS = [
   { label: "邮件", value: "coya20020824@gmail.com", href: "mailto:coya20020824@gmail.com" },

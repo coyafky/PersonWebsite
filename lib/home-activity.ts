@@ -16,7 +16,7 @@ import {
   getProjectPosts,
   getSkillPosts,
   type NoteKind,
-} from "@/lib/content";
+} from "./content/index.ts";
 
 export type ActivityKind = "note" | "article" | "project" | "skill" | "gallery";
 

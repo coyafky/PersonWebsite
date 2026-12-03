@@ -1,21 +1,8 @@
 import Link from "next/link";
-import { SectionHeading } from "./section-heading";
+import { SectionHeading } from "../section-heading";
+import type { LabSkill, LabWork } from "@/lib/home-types";
 
-export type LabSkill = {
-  slug: string;
-  title: string;
-  summary: string;
-  /** original = 原创开发；adaptation = 第三方改造；analysis = 解析实测 */
-  contribution: "original" | "adaptation" | "analysis";
-  origin: string;
-};
 
-export type LabWork = {
-  slug: string;
-  title: string;
-  image: string;
-  model: string;
-};
 
 const CONTRIBUTION_LABEL: Record<LabSkill["contribution"], string> = {
   original: "原创开发",

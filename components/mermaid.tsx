@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Mermaid as MermaidInstance } from "mermaid";
 
 type MermaidChart = MermaidInstance;
@@ -30,10 +30,49 @@ async function getMermaid(): Promise<MermaidChart> {
   return mermaidInitPromise;
 }
 
+/**
+ * 让图表按「够不够装得下」决定缩放还是横滚。
+ *
+ * 背景：mermaid 输出的是 <svg width="100%" viewBox="0 0 <自然宽> <高>">。
+ * 那个 "100%" 是「缩放到容器宽」，所以 CSS 里的 width/max-width: auto 都斗不过它。
+ * 后果：实测最宽的一张 viewBox 宽 2414px，在 375px 屏上被压成 315px，
+ * 节点字号从 16px 缩到 2px，等于不可读。
+ *
+ * 做法：在这里按 viewBox 的固有宽与容器宽度比，给 SVG 打两种标记之一：
+ *   - data-fit="1"      自然宽 ≤ 容器宽 × 1.1  → 等比缩放到 100%，不留滚动条
+ *   - data-natural="1"  装不下                  → 钉成固有尺寸，由容器横滚
+ * 判定用的是 CSS 像素，与设备无关，所以同一张图在桌面能完整显示、在手机上横滚。
+ */
+const FIT_TOLERANCE = 1.1;
+
+function normalizeSvgSize(svg: string, containerWidth: number): string {
+  const match = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!match) return svg;
+  const naturalWidth = Number.parseFloat(match[1]);
+  const naturalHeight = Number.parseFloat(match[2]);
+  if (!Number.isFinite(naturalWidth) || naturalWidth <= 0) return svg;
+
+  const fits = containerWidth > 0 && naturalWidth <= containerWidth * FIT_TOLERANCE;
+  if (fits) {
+    return svg.replace("<svg", '<svg data-fit="1"');
+  }
+
+  return svg.replace(/<svg([^>]*)>/, (_full, attrs: string) => {
+    const cleaned = attrs
+      .replace(/\s+width="[^"]*"/g, "")
+      .replace(/\s+height="[^"]*"/g, "")
+      .replace(/\s+style="[^"]*"/g, "");
+    return `<svg${cleaned} width="${naturalWidth}" height="${naturalHeight}" data-natural="1">`;
+  });
+}
+
 export function Mermaid({ chart }: MermaidProps) {
   const definition = (chart ?? "").trim();
   const [svg, setSvg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [rawSvg, setRawSvg] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
 
   useEffect(() => {
     if (!definition) return;
@@ -47,6 +86,7 @@ export function Mermaid({ chart }: MermaidProps) {
         const id = `mermaid-${Math.random().toString(36).slice(2, 9)}`;
         const { svg } = await mermaid.render(id, definition);
         if (cancelled || currentId !== requestId) return;
+        setRawSvg(svg);
         setSvg(svg);
         setError(null);
       } catch (err) {
@@ -60,6 +100,35 @@ export function Mermaid({ chart }: MermaidProps) {
       cancelled = true;
     };
   }, [definition]);
+
+  // 测量可用的内容宽度：容器 padding 之外的真实空间。
+  // 用 useLayoutEffect + 父级宽度，避开首帧 clientWidth 为 0 的问题。
+  useLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const measure = () => {
+      const parentWidth = el.parentElement?.clientWidth ?? 0;
+      const styles = getComputedStyle(el);
+      const pad = parseFloat(styles.paddingLeft || "0") + parseFloat(styles.paddingRight || "0");
+      const available = Math.min(el.clientWidth, parentWidth) - pad;
+      if (available > 0) setContainerWidth(available);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const observer = new ResizeObserver(measure);
+    if (el.parentElement) observer.observe(el.parentElement);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [definition, rawSvg]);
+
+  // 按容器宽度把原始 SVG 定型：装得下就缩放，装不下就横滚
+  const sizedSvg = useMemo(
+    () => (rawSvg ? normalizeSvgSize(rawSvg, containerWidth) : null),
+    [rawSvg, containerWidth],
+  );
 
   if (!definition) return null;
 
@@ -75,11 +144,12 @@ export function Mermaid({ chart }: MermaidProps) {
   if (svg) {
     return (
       <div
+        ref={containerRef}
         className="mermaid"
         tabIndex={0}
         role="region"
-        aria-label="流程图，可横向滚动"
-        dangerouslySetInnerHTML={{ __html: svg }}
+        aria-label="流程图，可横向滚动查看完整内容"
+        dangerouslySetInnerHTML={{ __html: sizedSvg ?? svg }}
       />
     );
   }

@@ -1,14 +1,7 @@
 import Link from "next/link";
-import { SectionHeading } from "./section-heading";
+import { SectionHeading } from "../section-heading";
+import type { FeaturedPost } from "@/lib/home-types";
 
-export type FeaturedPost = {
-  slug: string;
-  title: string;
-  date: string;
-  summary: string;
-  tags: string[];
-  readingTime?: string;
-};
 
 /**
  * H06 — Writing
