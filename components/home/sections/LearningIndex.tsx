@@ -17,7 +17,6 @@ export function LearningIndex({ topics }: { topics: LearningTopic[] }) {
     <section className="home-section" aria-labelledby="home-learning-title">
       <SectionHeading
         id="home-learning-title"
-        kicker="LEARNING & KNOWLEDGE"
         title="学习中的事"
         note="按主题整理的公开笔记。"
         action={{ href: "/notes", label: "进入学习笔记" }}

@@ -27,7 +27,6 @@ export function LabPreview({
     <section className="home-section home-lab" aria-labelledby="home-lab-title">
       <SectionHeading
         id="home-lab-title"
-        kicker="AI LAB"
         title="AI 实验室"
         note="工具研究、工作流与视觉实验。"
       />
@@ -74,8 +73,6 @@ export function LabPreview({
                       src={work.image}
                       alt={work.title}
                       loading="lazy"
-                      width={320}
-                      height={400}
                     />
                     <span className="home-lab-work-title">{work.title}</span>
                     <span className="home-lab-work-model">{work.model}</span>

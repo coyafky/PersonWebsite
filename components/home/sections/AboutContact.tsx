@@ -17,8 +17,7 @@ export function AboutContact() {
     <section className="home-section home-about" aria-labelledby="home-about-title">
       <SectionHeading
         id="home-about-title"
-        kicker="ABOUT & CONTACT"
-        title="如果你也在探索 AI 与真实业务的连接"
+        title="联系方式"
       />
       <div className="home-about-grid">
         <div className="home-about-main">

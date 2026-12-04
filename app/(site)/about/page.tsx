@@ -45,7 +45,6 @@ export default async function AboutPage() {
     <div className="page-shell profile-page">
       <header className="profile-hero">
         <div>
-          <span className="section-kicker">ABOUT / COYA FENG</span>
           <h1>
             冯科雅 <span>Coya</span>
           </h1>
@@ -94,8 +93,7 @@ export default async function AboutPage() {
       <section className="portfolio-section" aria-labelledby="ability-title">
         <div className="section-heading">
           <div>
-            <span className="section-kicker">WHAT I BRING</span>
-            <h2 id="ability-title">把业务和工具连接起来。</h2>
+              <h2 id="ability-title">把业务和工具连接起来。</h2>
           </div>
         </div>
         <div className="profile-abilities">
@@ -114,8 +112,7 @@ export default async function AboutPage() {
       >
         <div className="section-heading">
           <div>
-            <span className="section-kicker">PROJECT EXPERIENCE</span>
-            <h2 id="profile-work-title">项目实践</h2>
+              <h2 id="profile-work-title">项目实践</h2>
           </div>
           <Link href="/projects">全部项目 ↗</Link>
         </div>
@@ -138,7 +135,6 @@ export default async function AboutPage() {
         aria-labelledby="experience-title"
       >
         <div>
-          <span className="section-kicker">EXPERIENCE</span>
           <h2 id="experience-title">经历与教育</h2>
         </div>
         <div className="experience-list">
@@ -187,7 +183,6 @@ export default async function AboutPage() {
       ))}
       <section className="portfolio-contact">
         <div>
-          <span className="section-kicker">CONTACT</span>
           <h2>从一个具体的业务问题聊起。</h2>
           <p>欢迎交流企业 AI 应用与营销方向的工作机会。</p>
         </div>

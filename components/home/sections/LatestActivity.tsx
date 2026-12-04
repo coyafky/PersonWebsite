@@ -15,7 +15,6 @@ export function LatestActivity({ items }: { items: ActivityItem[] }) {
     <section className="home-section" aria-labelledby="home-activity-title">
       <SectionHeading
         id="home-activity-title"
-        kicker="LATEST ACTIVITY"
         title="最近在做什么"
         action={{ href: "/timeline", label: "查看全部记录" }}
       />
@@ -32,10 +31,16 @@ export function LatestActivity({ items }: { items: ActivityItem[] }) {
         </EmptyState>
       ) : (
         <ol className="home-activity-list">
-          {items.map((item) => (
+          {items.map((item, i) => {
+            // 同一年的日期只在第一次出现年份，其余省略；跨年时重新显示
+            const year = item.date.slice(0, 4);
+            const prevYear = i > 0 ? items[i - 1].date.slice(0, 4) : null;
+            const showYear = year !== prevYear;
+            const md = item.date.slice(5);
+            return (
             <li key={item.id} className="home-activity-row">
               <time className="home-activity-date" dateTime={item.date}>
-                {item.date}
+                {showYear ? `${year} ${md}` : md}
               </time>
               <span className={`home-activity-kind kind-${item.kind}`}>
                 {item.kindLabel}
@@ -48,11 +53,15 @@ export function LatestActivity({ items }: { items: ActivityItem[] }) {
                   <p className="home-activity-summary">{item.summary}</p>
                 ) : null}
               </div>
-              <span className="home-activity-flag" aria-hidden="true">
-                {item.dateKind === "updated" ? "更新" : "发布"}
-              </span>
+              {/* 只有「更新」携带信息；「发布」是默认状态，每行都写等于每行都没说 */}
+              {item.dateKind === "updated" ? (
+                <span className="home-activity-flag">更新</span>
+              ) : (
+                <span className="home-activity-flag" aria-hidden="true" />
+              )}
             </li>
-          ))}
+            );
+          })}
         </ol>
       )}
     </section>

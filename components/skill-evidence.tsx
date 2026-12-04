@@ -4,7 +4,6 @@ export function SkillEvidence({ skill }: { skill: SkillPost }) {
   return (
     <section className="skill-evidence" aria-labelledby="skill-evidence-title">
       <div>
-        <span className="section-kicker">EVIDENCE / BOUNDARIES</span>
         <h2 id="skill-evidence-title">改造点与验证记录</h2>
       </div>
       <div className="skill-evidence-columns">

@@ -42,7 +42,9 @@ export const homeSections: readonly SectionConfig[] = [
   { id: "projects", enabled: true },
   { id: "writing", enabled: true },
   { id: "lab", enabled: true },
-  { id: "contact", enabled: true },
+  // contact：内容与 footer 的 Connect 组 100% 重复（关于/GitHub/邮件全部已有），
+  // 且仅 70 字却占 324px。保留组件文件，仅在此关闭。
+  { id: "contact", enabled: false },
 ] as const;
 
 /** 实际参与渲染的区块，保持配置顺序。 */

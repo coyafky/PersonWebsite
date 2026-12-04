@@ -17,7 +17,6 @@ export function FeaturedWriting({ posts }: { posts: FeaturedPost[] }) {
     <section className="home-section" aria-labelledby="home-writing-title">
       <SectionHeading
         id="home-writing-title"
-        kicker="WRITING"
         title="值得深入阅读"
         action={{ href: "/blog", label: "所有写作" }}
       />

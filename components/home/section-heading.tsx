@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 type SectionHeadingProps = {
-  kicker: string;
   title: string;
   /** 可选副标题，一句话说明这一节在讲什么。 */
   note?: string;
@@ -18,7 +17,6 @@ type SectionHeadingProps = {
  * 规格第 7 节要求「仅当两处以上有真实复用需求才抽象」——首页 7 个区块都用它，成立。
  */
 export function SectionHeading({
-  kicker,
   title,
   note,
   action,
@@ -28,7 +26,6 @@ export function SectionHeading({
   return (
     <header className="home-section-heading">
       <div className="home-section-heading-main">
-        <span className="section-kicker">{kicker}</span>
         <h2 id={id}>{title}</h2>
         {note ? <p className="home-section-note">{note}</p> : null}
         {children}

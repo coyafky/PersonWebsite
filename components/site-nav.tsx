@@ -74,10 +74,7 @@ export function SiteNav() {
             priority
             className="brand-mark"
           />
-          <span>
-            COYA<span className="brand-divider"> / </span>
-            <span className="brand-descriptor">AI &amp; BUSINESS</span>
-          </span>
+          <span>COYA</span>
         </Link>
 
         <nav className="nav-links" aria-label="主导航">

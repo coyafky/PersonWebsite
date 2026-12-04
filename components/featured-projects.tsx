@@ -19,7 +19,6 @@ export function FeaturedProjects({ projects }: { projects: ProjectPost[] }) {
     <section className="content-section featured-projects" aria-label="最近的工作">
       <div className="section-heading">
         <div>
-          <span className="section-kicker">RECENT PROOF</span>
           <h2>最近的工作</h2>
         </div>
         <Link href="/projects">全部作品 →</Link>

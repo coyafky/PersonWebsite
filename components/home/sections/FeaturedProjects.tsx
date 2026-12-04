@@ -49,7 +49,6 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
     <section className="home-section" aria-labelledby="home-projects-title">
       <SectionHeading
         id="home-projects-title"
-        kicker="SELECTED PROJECTS"
         title="从学习到实践"
         action={{ href: "/projects", label: "查看全部项目" }}
       />

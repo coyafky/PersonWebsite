@@ -44,7 +44,6 @@ export function PersonalHero({
       </div>
 
       <aside className="home-status" aria-label="当前状态">
-        <p className="home-status-kicker">CURRENT STATUS</p>
         <dl className="home-status-list">
           {topTopic ? (
             <div>

@@ -50,7 +50,6 @@ export function MotionLab() {
   return (
     <div className="ml" data-reduce={reducePreview ? "true" : "false"}>
       <header className="ml-head">
-        <span className="section-kicker">LABS / MOTION</span>
         <h1>动效候选预览台</h1>
         <p>
           这一页只在本地与预览环境看，不进导航、不进 sitemap、<code>noindex</code>。每个 demo

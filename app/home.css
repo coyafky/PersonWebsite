@@ -11,14 +11,16 @@
   --home-bg: #f7f6f1;
   --home-surface: #ffffff;
   --home-text: #202521;
-  --home-muted: #606b63;
+  /* 与全局 --muted (#66736c) 原本只差 6 个色阶，肉眼不可分 → 对齐成一档 */
+  --home-muted: #66736c;
   --home-border: #dadfd6;
   --home-accent: #285b46;
   --home-accent-soft: #e7efe7;
   --home-secondary: #c8724a;
+  /* 三档 6/12/18 → 两档 6/10：相邻圆角差 6px 人眼读不出层级，只会觉得「都挺圆」 */
   --home-radius-sm: 6px;
-  --home-radius-md: 12px;
-  --home-radius-lg: 18px;
+  --home-radius-md: 10px;
+  --home-radius-lg: 10px;
   --home-container: 1120px;
   --home-reading: 720px;
 
@@ -41,7 +43,8 @@
 }
 
 .home-section {
-  padding-top: 72px;
+  /* 72px × 6 个区块 = 432px 纯空白（占全页 10%）。48px 仍能靠标题字重分层 */
+  padding-top: 48px;
 }
 
 .home > section:first-child {
@@ -72,7 +75,7 @@
 
 .home-section-heading h2 {
   margin: var(--space-2) 0 0;
-  font-size: clamp(24px, 2.6vw, 34px);
+  font-size: clamp(22px, 2.4vw, var(--text-xl));
   line-height: 1.25;
   font-weight: 600;
 }
@@ -80,7 +83,7 @@
 .home-section-note {
   margin: var(--space-2) 0 0;
   color: var(--home-muted);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.7;
 }
 
@@ -101,14 +104,14 @@
 .home-hero {
   display: grid;
   grid-template-columns: 7fr 5fr;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
-  padding-bottom: 64px;
+  padding-bottom: 40px;
 }
 
 .home-hero-main h1 {
   margin: var(--space-3) 0 0;
-  font-size: clamp(32px, 4.4vw, 56px);
+  font-size: clamp(32px, 4.4vw, var(--text-hero));
   line-height: 1.18;
   font-weight: 600;
 }
@@ -120,7 +123,7 @@
 .home-hero-lede {
   margin: var(--space-5) 0 0;
   max-width: var(--home-reading);
-  font-size: 17px;
+  font-size: var(--text-lg);
   line-height: 1.75;
   color: var(--home-muted);
 }
@@ -154,7 +157,7 @@
 
 .home-hero-meta {
   margin: var(--space-5) 0 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   letter-spacing: 0.04em;
   color: var(--home-muted);
 }
@@ -170,7 +173,7 @@
 .home-status-kicker {
   margin: 0 0 var(--space-4);
   font-family: var(--font-utility);
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.14em;
   color: var(--home-muted);
 }
@@ -190,7 +193,7 @@
 
 .home-status-list dd {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.55;
 }
 
@@ -230,10 +233,11 @@
 
 .home-activity-row {
   display: grid;
-  grid-template-columns: 104px 60px 1fr 44px;
+  /* 104px 是给「2026-12-04」留的；年份省略后只需容得下 MM-DD */
+  grid-template-columns: 92px 56px 1fr 40px;
   align-items: baseline;
-  gap: var(--space-4);
-  padding: var(--space-4) 0;
+  gap: var(--space-3);
+  padding: 10px 0;
   border-bottom: 1px solid var(--home-border);
 }
 
@@ -246,6 +250,7 @@
   font-size: 12px;
   color: var(--home-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .home-activity-kind {
@@ -289,10 +294,15 @@
 }
 
 .home-activity-flag {
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--home-muted);
   text-align: right;
   letter-spacing: 0.06em;
+}
+
+/* 只有「更新」才有字；它是真信号，不该跟普通元信息一个颜色 */
+.home-activity-flag:not(:empty) {
+  color: var(--home-secondary);
 }
 
 /* ------------------------------------------------------- H04 Learning Index */
@@ -312,7 +322,7 @@
 }
 
 .home-learning-kicker {
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.12em;
   color: var(--home-muted);
   text-transform: uppercase;
@@ -320,7 +330,7 @@
 
 .home-learning-lead h3 {
   margin: var(--space-3) 0 var(--space-3);
-  font-size: 22px;
+  font-size: var(--text-lg);
   line-height: 1.4;
   font-weight: 600;
 }
@@ -394,7 +404,7 @@
 }
 
 .home-learning-item-title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 500;
 }
 
@@ -430,7 +440,7 @@
 
 .home-project-body h3 {
   margin: var(--space-3) 0;
-  font-size: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(18px, 2vw, var(--text-lg));
   line-height: 1.35;
   font-weight: 600;
 }
@@ -442,7 +452,7 @@
 .home-project-body > p {
   margin: 0;
   max-width: var(--home-reading);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.75;
   color: var(--home-muted);
 }
@@ -459,7 +469,7 @@
   align-items: center;
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.03em;
   background: var(--home-surface);
   color: var(--home-muted);
@@ -482,7 +492,7 @@
 }
 
 .home-project-facts dt {
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.1em;
   color: var(--home-muted);
   margin-bottom: 6px;
@@ -521,7 +531,7 @@
 
 .home-project-card h3 {
   margin: var(--space-3) 0;
-  font-size: 19px;
+  font-size: var(--text-lg);
   line-height: 1.4;
   font-weight: 600;
 }
@@ -546,13 +556,13 @@
   margin-top: var(--space-4) !important;
   padding-top: var(--space-3);
   border-top: 1px dashed var(--home-border);
-  font-size: 13px !important;
+  font-size: var(--text-sm) !important;
   color: var(--home-text) !important;
 }
 
 .home-project-role span {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.1em;
   color: var(--home-muted);
   margin-bottom: 4px;
@@ -569,7 +579,7 @@
 
 .home-writing-lead h3 {
   margin: var(--space-3) 0;
-  font-size: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(18px, 2vw, var(--text-lg));
   line-height: 1.35;
   font-weight: 600;
 }
@@ -588,7 +598,7 @@
 
 .home-writing-summary {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.75;
   color: var(--home-muted);
 }
@@ -635,13 +645,13 @@
 
 .home-writing-list time {
   font-family: var(--font-utility);
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--home-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .home-writing-item-title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -675,7 +685,7 @@
 
 .home-lab-column-head h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -707,7 +717,7 @@
 
 .home-lab-tag {
   justify-self: start;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--home-accent);
   background: var(--home-accent-soft);
   border-radius: var(--home-radius-sm);
@@ -734,14 +744,16 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  /* 单行横排：作品是配角，不该用 2×2 竖版网格把区块撑到 1000px */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 .home-lab-work-grid img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  /* 4:5 竖版 → 1:1，高度从 400px 级降到 130px 级 */
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--home-radius-sm);
   border: 1px solid var(--home-border);
@@ -751,13 +763,13 @@
 .home-lab-work-title {
   display: block;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.4;
 }
 
 .home-lab-work-model {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--home-muted);
 }
 
@@ -791,11 +803,13 @@
 }
 
 .home-about-grid {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  padding-bottom: var(--space-8);
+  /* 85 个字的区块不值得双栏 + 48px 底距：收成一条紧凑横排 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding-bottom: 0;
 }
 
 .home-about-main p {
@@ -845,13 +859,13 @@
 }
 
 .home-contact-list span {
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.1em;
   color: var(--home-muted);
 }
 
 .home-contact-list a {
-  font-size: 15px;
+  font-size: var(--text-base);
   word-break: break-all;
 }
 
@@ -869,7 +883,7 @@
 
 .home-empty-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 500;
 }
 
@@ -934,13 +948,16 @@
     min-height: 44px;
   }
 
-  /* 活动行在手机压成两行：日期 + 类型一行，标题占满下一行 */
+  /* 活动行在手机压成两行：日期 + 类型 + 更新标记一行，标题占满下一行 */
   .home-activity-row {
-    grid-template-columns: auto auto 1fr;
+    /* 列宽写死：auto 会被最长那一行「2026 12-04」撑开，导致其余行留大片空白 */
+    grid-template-columns: 5.2em auto auto;
     grid-template-areas:
       "date kind flag"
       "body body body";
-    gap: var(--space-2) var(--space-3);
+    justify-content: start;
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
     padding: var(--space-3) 0;
   }
 
@@ -1007,7 +1024,7 @@
   border-radius: var(--radius);
   background: transparent;
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--text-lg);
   line-height: 1;
   cursor: pointer;
 }
@@ -1045,7 +1062,7 @@
 .nav-panel-heading {
   margin: var(--space-3) 0 var(--space-2);
   font-family: var(--font-utility);
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.14em;
   color: var(--muted);
 }
@@ -1096,7 +1113,6 @@
 
 /* 极窄屏：品牌描述语隐藏，保证不换行不溢出 */
 @media (max-width: 420px) {
-  .brand-descriptor,
   .brand-divider {
     display: none;
   }
@@ -1125,7 +1141,7 @@
 
 .home-project-art-label {
   padding-top: 2px;
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.1em;
   color: var(--home-muted);
 }
@@ -1150,7 +1166,7 @@
   padding-left: 1.1em;
   display: grid;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--home-muted);
 }
@@ -1163,7 +1179,17 @@
 @media (max-width: 640px) {
   .home-project-art-row {
     grid-template-columns: 1fr;
-    gap: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  /* 移动端 facts 面板从 413px 压到 ~250px：内边距与行距各收一档 */
+  .home-project-facts-art {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .home-project-art-impact {
+    gap: 3px;
   }
 }
 
@@ -1205,7 +1231,7 @@ body:has(.home) {
 
 .domain-index-head h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
@@ -1242,7 +1268,7 @@ body:has(.home) {
 
 .domain-chip-count {
   font-family: var(--font-utility);
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1257,7 +1283,7 @@ body:has(.home) {
 .domain-page-back {
   display: inline-block;
   margin-bottom: var(--space-4);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -1331,7 +1357,7 @@ body:has(.home) {
   flex: none;
   padding: 2px 8px;
   border-radius: var(--radius);
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
@@ -1415,7 +1441,7 @@ body:has(.home) {
 
 .research-section-head h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -1434,12 +1460,12 @@ body:has(.home) {
 
 .research-empty p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .research-empty-note {
   margin-top: var(--space-2) !important;
-  font-size: 13px !important;
+  font-size: var(--text-sm) !important;
   color: var(--muted);
 }
 
@@ -1518,7 +1544,7 @@ body:has(.home) {
 .role-back {
   display: inline-block;
   margin-bottom: var(--space-5);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -1543,7 +1569,7 @@ body:has(.home) {
 
 .role-headline {
   margin: 0 0 var(--space-3);
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--text-secondary);
 }
 
@@ -1582,7 +1608,7 @@ body:has(.home) {
 .role-section > p {
   margin: 0;
   max-width: 720px;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.75;
   color: var(--text-secondary);
 }

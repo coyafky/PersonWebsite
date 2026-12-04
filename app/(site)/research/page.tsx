@@ -21,7 +21,6 @@ export default async function ResearchPage() {
   return (
     <div className="page-shell">
       <header className="research-head">
-        <span className="section-kicker">RESEARCH / ROLES</span>
         <h1>研究</h1>
         <p className="research-lede">
           追踪公开的专业观点、作品与方法，记录它们怎么被用到真实工作里。

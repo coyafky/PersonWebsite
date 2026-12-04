@@ -33,7 +33,8 @@
   /* Shadow-as-border (replaces CSS border) */
   --shadow-border: 0 0 0 1px rgba(17, 19, 15, 0.09);
   --shadow-border-strong: 0 0 0 1px rgba(0,0,0,0.14);
-  --shadow-card: 0 0 0 1px rgba(17, 19, 15, 0.1), 0 16px 44px rgba(17, 19, 15, 0.06);
+  /* 去掉 16px 44px 浮起阴影：卡片靠 1px 描边站立，不靠投影漂浮 */
+  --shadow-card: 0 0 0 1px rgba(17, 19, 15, 0.1);
   --shadow-menu: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 1px rgba(0,0,0,0.02), 0 4px 8px -4px rgba(0,0,0,0.04), 0 16px 24px -8px rgba(0,0,0,0.06);
   --shadow-modal: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 1px rgba(0,0,0,0.02), 0 8px 16px -4px rgba(0,0,0,0.04), 0 24px 32px -8px rgba(0,0,0,0.06);
 
@@ -42,8 +43,18 @@
 
   /* Radius */
   --radius: 10px;
-  --radius-card: 18px;
+  /* 18px → 10px：圆角通胀是 slop 的典型信号，编辑型站点靠留白分层不靠大圆角 */
+  --radius-card: 10px;
   --radius-pill: 9999px;
+
+  /* Type scale — 6 档。新增字号必须先加 token，不许直接写 px。
+     meta 只给日期/来源/计数这类元信息；不要用 meta 承载可读句子。 */
+  --text-meta: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-hero: 48px;
 
   /* Layout */
   --container: 1200px;
@@ -131,7 +142,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text);
   flex-shrink: 0;
@@ -207,7 +218,7 @@ select {
   border-radius: var(--radius);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
@@ -283,7 +294,7 @@ main {
   max-width: 680px;
   margin: var(--space-4) 0 0;
   color: var(--text-secondary);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 400;
   line-height: 1.6;
 }
@@ -358,7 +369,7 @@ main {
   padding: var(--space-4);
   color: var(--text-secondary);
   font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "Menlo", "Monaco", "Consolas", monospace;
-  font-size: 13px;
+  font-size: var(--text-sm);
   border-bottom: 1px solid rgba(0,0,0,0.06);
 }
 
@@ -555,7 +566,7 @@ main {
   box-shadow: var(--shadow-border);
   border-radius: var(--radius);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -572,7 +583,7 @@ main {
 .reading-time {
   display: inline-block;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 /* ── Pagination ─────────────────────────────────────────────────────── */
@@ -628,7 +639,7 @@ main {
 .pagination-info {
   text-align: center;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   margin-top: var(--space-4);
 }
 
@@ -710,7 +721,7 @@ main {
 .search-result-excerpt {
   display: block;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
@@ -737,7 +748,7 @@ main {
   box-shadow: var(--shadow-border);
   border-radius: var(--radius);
   color: var(--text-secondary);
-  font-size: 18px;
+  font-size: var(--text-lg);
   cursor: pointer;
   transition: box-shadow var(--transition-fast), color var(--transition-fast);
 }
@@ -788,7 +799,7 @@ main {
   margin-bottom: 14px;
   color: var(--accent);
   font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "Menlo", "Monaco", "Consolas", monospace;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -1206,7 +1217,7 @@ main {
 }
 
 .post-nav__title {
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
@@ -1361,7 +1372,7 @@ main {
 }
 
 .site-footer-heading {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1390,7 +1401,7 @@ main {
 
 .site-footer-kind {
   display: inline-block;
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1588,7 +1599,7 @@ main {
   background: transparent;
   padding: 0 14px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -1801,7 +1812,7 @@ main {
   margin: 0;
   max-width: 680px;
   color: var(--text-secondary);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 400;
   line-height: 1.6;
 }
@@ -2138,7 +2149,7 @@ main {
   display: grid;
   gap: var(--space-1);
   color: var(--text);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.6;
 }
@@ -2217,7 +2228,7 @@ main {
   color: var(--accent);
   background: var(--surface-soft);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
@@ -2285,12 +2296,12 @@ main {
 .skill-io span {
   color: var(--muted);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.skill-brief strong { font-size: 15px; line-height: 1.5; }
+.skill-brief strong { font-size: var(--text-base); line-height: 1.5; }
 .skill-brief-wide { grid-column: 1 / -1; }
 .skill-source { color: var(--text-secondary); font-size: 14px; }
 .skill-source a,
@@ -2571,7 +2582,7 @@ main {
   background: var(--surface-soft);
   color: var(--muted);
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--text-meta);
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -2621,7 +2632,7 @@ main {
   gap: var(--space-2);
   padding: 10px 14px 14px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-meta);
   line-height: 1.4;
 }
 
@@ -2696,7 +2707,7 @@ main {
 .lighting-direction-carousel-eyebrow {
   margin: 0 0 8px;
   color: var(--lighting-muted);
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -2806,7 +2817,7 @@ main {
 .lighting-direction-carousel-label {
   display: inline-block;
   color: var(--lighting-ink);
-  font-size: 22px;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
@@ -2825,7 +2836,7 @@ main {
 
 .lighting-direction-carousel-prompt span {
   color: var(--lighting-muted);
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2850,7 +2861,7 @@ main {
   background: transparent;
   color: #8a9299;
   cursor: pointer;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   transition: color 160ms ease, background 160ms ease;
 }
@@ -2906,7 +2917,7 @@ main {
 
   .lighting-direction-carousel-tabs button {
     min-height: 42px;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 }
 
@@ -2965,7 +2976,7 @@ main {
 .mdx-github-card-arrow {
   margin-left: auto;
   color: var(--accent);
-  font-size: 18px;
+  font-size: var(--text-lg);
 }
 
 .mdx-github-card h3,
@@ -3146,7 +3157,7 @@ main {
 .image-caption-card-copy h3 {
   margin: 0 0 5px;
   color: var(--image-caption-ink);
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 680;
   line-height: 1.35;
   letter-spacing: -0.025em;
@@ -3303,7 +3314,7 @@ main {
 .image-text-item-keywords {
   margin: 14px 0 0;
   color: var(--image-text-muted);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 
@@ -3376,7 +3387,7 @@ main {
 }
 
 .visual-storytelling-framework-english {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.45;
   letter-spacing: 0.015em;
 }
@@ -3391,7 +3402,7 @@ main {
 }
 
 .visual-storytelling-framework-description {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.6;
 }
 
@@ -3420,7 +3431,7 @@ main {
 
 .entry-card-gallery-detail-block h3 {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -3436,7 +3447,7 @@ main {
 
 .entry-card-gallery-detail-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-meta);
 }
 
 .entry-card-gallery-references {
@@ -3628,7 +3639,7 @@ main {
 .entry-card-note-fold-post-link {
   color: var(--text);
   text-decoration: none;
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 500;
   line-height: 1.4;
   transition: color var(--transition-fast);
@@ -3752,7 +3763,7 @@ main {
 
 .tags-index-count {
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -3760,7 +3771,7 @@ main {
 }
 
 .tags-index-kinds {
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--muted);
 }
 
@@ -3905,13 +3916,13 @@ main {
 
 .blog-archive-post-date {
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .blog-archive-post-title {
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.3;
   margin: 0 0 var(--space-1) 0;
@@ -3981,7 +3992,7 @@ main {
 
 .entry-card-note-count {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   margin-left: auto;
 }
 
@@ -4000,7 +4011,7 @@ main {
 }
 
 .entry-card-note-summary {
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--text);
   margin: var(--space-1) 0 0;
 }
@@ -4040,7 +4051,7 @@ main {
 
 .about-profile .muted-block {
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .about-subsection {
@@ -4093,7 +4104,7 @@ main {
 .exp-card .exp-link {
   margin-top: 4px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   text-decoration: none;
   transition: text-decoration 0.15s ease;
@@ -4138,7 +4149,7 @@ main {
   background: var(--surface-soft);
   padding: 5px 10px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -4166,7 +4177,7 @@ main {
 
 .related-item-date {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   flex-shrink: 0;
   margin-left: var(--space-4);
 }
@@ -4297,7 +4308,7 @@ main {
   }
 
   .entry-card-blog-summary {
-    font-size: 15px;
+    font-size: var(--text-base);
   }
 
   .entry-card-project-grid {
@@ -4309,11 +4320,11 @@ main {
   }
 
   .entry-card-project-title {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
 
   .entry-card-weekly-title {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
 
   .entry-card-note-fold-topic,
@@ -4327,7 +4338,7 @@ main {
   }
 
   .blog-archive-month-label {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
 
   .markdown-table-wrap {
@@ -4432,7 +4443,7 @@ main {
 .brand {
   gap: 9px;
   font-family: "Arial Narrow", "Avenir Next Condensed", sans-serif;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -4549,7 +4560,7 @@ main {
 .about-section-label,
 .hero-panel-label {
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 700;
   letter-spacing: 0.15em;
 }
@@ -4747,7 +4758,7 @@ main {
 
 .home-proof-card-steps dd {
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   text-align: right;
 }
 
@@ -4839,7 +4850,7 @@ main {
   margin-bottom: var(--space-5);
   color: var(--accent);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -5006,7 +5017,7 @@ main {
 }
 
 .about-profile p {
-  font-size: 17px;
+  font-size: var(--text-lg);
   line-height: 1.85;
 }
 
@@ -5037,12 +5048,12 @@ main {
 }
 
 .exp-card .exp-title {
-  font-size: 18px;
+  font-size: var(--text-lg);
 }
 
 .exp-card .exp-desc {
   max-width: 700px;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.75;
 }
 
@@ -5059,7 +5070,7 @@ main {
 .tech-pills li {
   border-radius: 6px;
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
 }
 
 .about-site-note {
@@ -5200,7 +5211,7 @@ main {
   }
 
   .brand span {
-    font-size: 11px;
+    font-size: var(--text-meta);
   }
 
   .hero-section {
@@ -5217,7 +5228,7 @@ main {
   }
 
   .hero-copy p {
-    font-size: 15px;
+    font-size: var(--text-base);
     line-height: 1.65;
   }
 
@@ -5352,7 +5363,7 @@ main {
 
 .tool-index-title {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -5411,7 +5422,7 @@ main {
   margin: 0;
   /* 与 .brand 同一套窄体大写排版，保持站点语汇一致 */
   font-family: "Arial Narrow", "Avenir Next Condensed", sans-serif;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -5508,7 +5519,7 @@ main {
   background: var(--surface-soft);
   box-shadow: var(--shadow-border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--text-secondary);
 }
 
@@ -5615,7 +5626,7 @@ main {
   border-radius: var(--radius-pill);
   background: var(--surface-soft);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--text-sm);
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
@@ -5652,7 +5663,7 @@ main {
 
 .tool-note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.65;
   color: var(--muted);
 }
@@ -5703,7 +5714,7 @@ main {
 
 .tool-notes p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.75;
   color: var(--text-secondary);
 }
@@ -5798,7 +5809,7 @@ main {
 
 .about-rail-title {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -5814,7 +5825,7 @@ main {
 
 .about-rail-cta {
   margin-top: auto;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent);
 }
@@ -5918,7 +5929,7 @@ main {
 
 .about-stack-label {
   padding-top: 3px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -5932,7 +5943,7 @@ main {
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--surface-soft);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -5989,7 +6000,7 @@ main {
 }
 
 .about-fold-hint {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -6004,7 +6015,7 @@ main {
 
 .about-fold-block > h3 {
   margin: 0 0 var(--space-4);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text);
 }
@@ -6059,7 +6070,7 @@ main {
   border-radius: var(--radius);
   background: var(--surface-soft);
   box-shadow: var(--shadow-border);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--text);
 }
@@ -6137,14 +6148,14 @@ main {
 
 .music-row-size {
   flex: none;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .music-empty {
   padding: var(--space-4);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -6168,7 +6179,7 @@ main {
 
 .music-player-title {
   overflow: hidden;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text);
   text-overflow: ellipsis;
@@ -6353,7 +6364,7 @@ main {
 }
 
 .music-np-time {
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -6378,7 +6389,7 @@ main {
 
 .music-np-volume-label {
   flex: none;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--muted);
 }
 
@@ -6392,7 +6403,7 @@ main {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
@@ -6490,7 +6501,7 @@ body:has(.music-np) .site-footer {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   cursor: pointer;
 }
@@ -6504,7 +6515,7 @@ body:has(.music-np) .site-footer {
   background: var(--surface-soft);
   color: var(--text-secondary);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
 }
 .ml-cap::after { content: "view() 时间线 · 不支持 → 元素静态显示（这就是降级）"; }
 @supports (animation-timeline: view()) {
@@ -6605,7 +6616,7 @@ body:has(.music-np) .site-footer {
   transition: filter var(--transition-smooth), transform var(--transition-smooth);
 }
 
-.ml-caption { margin-top: var(--space-2); font-size: 13px; color: var(--muted); }
+.ml-caption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
 .ml-actions { margin-top: var(--space-4); }
 
 /* ── Demo 3：TOC 当前项指示器 ──────────────────────────────────────── */
@@ -6633,7 +6644,7 @@ body:has(.music-np) .site-footer {
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   text-align: left;
   cursor: pointer;
   transition: color var(--transition-fast), background var(--transition-fast);
@@ -6775,7 +6786,7 @@ body:has(.music-np) .site-footer {
 .entry-card-project-details {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -6814,7 +6825,7 @@ body:has(.music-np) .site-footer {
   padding-top: calc(var(--space-5) + 2px);
   color: var(--muted);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
@@ -6881,7 +6892,7 @@ body:has(.music-np) .site-footer {
   margin: 0 0 10px;
   color: var(--visual-dna-blue);
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -6947,7 +6958,7 @@ body:has(.music-np) .site-footer {
   display: block;
   margin-bottom: 10px;
   color: var(--visual-dna-muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 650;
 }
 
@@ -6966,7 +6977,7 @@ body:has(.music-np) .site-footer {
   border-radius: 10px;
   box-shadow: inset 0 0 0 1px var(--visual-dna-line);
   color: var(--visual-dna-ink);
-  font-size: 15px;
+  font-size: var(--text-base);
   cursor: pointer;
   transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
@@ -7024,7 +7035,7 @@ body:has(.music-np) .site-footer {
   background: var(--visual-dna-soft);
   box-shadow: inset 0 0 0 1px transparent;
   color: var(--visual-dna-ink);
-  font-size: 15px;
+  font-size: var(--text-base);
   outline: none;
   transition: background 150ms ease, box-shadow 150ms ease;
 }
@@ -7092,7 +7103,7 @@ body:has(.music-np) .site-footer {
 .visual-dna-output-count {
   color: #a1a1aa;
   font-family: "SF Mono", "Fira Code", monospace;
-  font-size: 11px;
+  font-size: var(--text-meta);
 }
 
 .visual-dna-prompt {

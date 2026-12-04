@@ -51,7 +51,6 @@ export default async function TopicDomainPage({ params }: PageProps) {
         <Link className="domain-page-back" href="/notes">
           ← 全部学习笔记
         </Link>
-        <span className="section-kicker">TOPIC / {found.labelEn.toUpperCase()}</span>
         <h1>{found.label}</h1>
         <p className="domain-page-desc">{found.description}</p>
         <p className="domain-page-meta">
