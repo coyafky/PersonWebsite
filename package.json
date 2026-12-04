@@ -26,7 +26,9 @@
     "knowledge:report": "node scripts/knowledge-field.mjs report",
     "knowledge:cron": "bash scripts/knowledge-field-cron.sh",
     "content:audit": "node scripts/audit-content.mjs",
-    "mdx:check": "node --experimental-strip-types scripts/check-mdx.ts"
+    "mdx:check": "node --experimental-strip-types scripts/check-mdx.ts",
+    "content:slop": "node scripts/audit-ai-slop.mjs",
+    "content:slop:all": "node scripts/audit-ai-slop.mjs --all"
   },
   "dependencies": {
     "@next/mdx": "16.2.7",
