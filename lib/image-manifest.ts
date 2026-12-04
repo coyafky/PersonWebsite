@@ -594,105 +594,55 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQDLLCICg5Y5xrTa4aiAAP7tVk10UA9AOtz8l6vp3y8Q4CCQkeImR6ljIdVxiur/EkWC4DCxdDAQYlSCAgAA"
   },
-  "/images/blog/2026-08-23-ai-image-generation-aspect-ratio/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYAA4APt1ep00opSOiMAgBEBuJZwAAXKOqdBp11XRDcvLwAP7x3lpvAslFG63Kp2+Dle3y4lV2Q5YR/0t/S88q7rRShFbLL/NjUBE2f1gAAA=="
+  "/images/blog/2026-08-23-ai-image-generation-methodology/close-up-neon-rain.png": {
+    "width": 1023,
+    "height": 1537,
+    "blurDataURL": "data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAACwBwCdASoYACUAPt1WpEyopCOiNVgIARAbiWYAnTMWffED+gCWclABFHBAKqaExmT9IfbrG3kQjIzDMiyh2tQTsX2f1rUAAP7pc/dqj0fOrN1wu4y1oZ2K5AShH78iKLO5ZWDfSF+JUiSSIvl9l0IPV5mcpkFdNUXUUdwvrD6fgFNA+2mflI4f3BGpb4gKtZfGo5087/Pimg8MSSuX8+gRlQMO74LUfYORXN5QZ2W074XPYTTb8wsVU5kEq+fh1oGfE1vZ/BKLmkOobrEBCEsUnQMPX2J4ot+dgo0dsu4lLfE0ef2DlutoqtVXtrkdPJgL2knywJUcWa90V8/Gnn151nKaoIuIXMUy6iEE1QROo6ZvyJYMzCR9SzD732BgBl4+GLXVy0g87o7koQlJqi5BK5fQJOnDL+7QheKcP9eLd4BCwxeR3DEv9e7Z5gi8WDkHd1H1lqR1JcOAThVooW+Xh8V+botLZjxyd2KVtztJRCPfz4NaQAAA"
   },
-  "/images/blog/2026-08-23-ai-image-generation-camera-angle/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA4APt1qqU4opqQiMAgBEBuJaQAUYAI4P2LGj0ApFgAA/sU8qcV1kPOPyECr3a5I/ST432inXxlr04zxHWDA/lA/1IP6InFIcuc1pvQAAA=="
+  "/images/blog/2026-08-23-ai-image-generation-methodology/extreme-close-up-neon-rain.png": {
+    "width": 1086,
+    "height": 1448,
+    "blurDataURL": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAwBgCdASoYACAAPt1cpkyopSOiMAgBEBuJaACdMznG+mABXwPvHKMJeBMnmlm68/rrhMfaA+re1LkYAP7qSuztnm46pI9HVgDYlA7ygBBm8x9I5FA8Au4AHH3Cowts6ZX1OnbQLp3/sHLrvjy2r/nMlQw7nnGr9tjxKKiyJlZ/cuzfVJH++aMHQLwpelZL+ohzk0jE4PUHJbN/n/FN/FjuVFSV5YdAQWJRfSffZUuNnISU8jXiHlpDRwVqVhEe6SPSU6yeVjReIMVvOQbJnM2BVAer3FooMWlsSYBsi8fU9WAp01s7ZRwHKGZIa1XkptceSJvSMswwrVEmWPTzeAAA"
   },
-  "/images/blog/2026-08-23-ai-image-generation-camera-angle/eye-level-neon-rain.png": {
+  "/images/blog/2026-08-23-ai-image-generation-methodology/extreme-wide-neon-rain.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoYAA4APt1apkyopSOiMAgBEBuJbACdMoR2WCnKEvr2O1sAsE2XMAD+3dU1JwEalzZT89UeZjU1I+kghJl0Q7/T4v97scFbfaJnBRCPKSw/QrZu5vOox5tSMZ0WWCOsc94LgFJiAwekZh27kqj8/BfzORiepyt2QshLE0Zp+57DUWFOoHwFtI17Zh5rPXgSAiGgpYIl61tq0n1ebIbkJmKREBR2D7iAAAA="
+  },
+  "/images/blog/2026-08-23-ai-image-generation-methodology/eye-level-neon-rain.png": {
     "width": 1448,
     "height": 1086,
     "blurDataURL": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoYABIAPt1kqU+opaOiKAqpEBuJYwCpD1/OIC0OzC3hEq05FHPj/GOW3Ac/RJdZWAAA/k+ntsO5ei1qa9DiGeEdBRUcE0Rw3pWpESP8NWJl4p4Mcrpn3A8zCor0xZctbYlJeZmuLQ6iVXdbnt3elFuGoCkhLzW9NcQPZnAxYZO5v/NSnmn4+BiK4Udc1KIS6b3zi8SLnUzdDpB4G05X2KPflDFlbj3duLlcGn0EEZYjTtw3BLkuEbsBPId9nbtO6IyMquk0Ee8Kd8XUidwjm5RccXrCA74jQAA="
   },
-  "/images/blog/2026-08-23-ai-image-generation-camera-angle/high-angle-neon-rain.png": {
+  "/images/blog/2026-08-23-ai-image-generation-methodology/full-shot-neon-rain.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYAA4APt1apkyopSOiMAgBEBuJZgC7LwAccAiS+doI/k8CdLTL3wAA/vRTCOVrwOCLA0AWwTnQyJ6Cb9g82KQ/ZncINPYf0J60xKDzAlQHsawsubLcU2w0zFb0U2Hj9XiufcnX3+CBZFMzLiVpt0+uRcwk/l5Hfuv4DwT7Srf/9l+/G8QT3h0J5Gn+iSHMgAA="
+  },
+  "/images/blog/2026-08-23-ai-image-generation-methodology/high-angle-neon-rain.png": {
     "width": 1023,
     "height": 1537,
     "blurDataURL": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAwBgCdASoYACUAPs1MpUynpCQiNVv8APAZiUAYmzEuhVZIKpiCh3riTud7V+XNWkoy8+TadXMkur8AAP7168DYK2cJTjwwFiONGMNVEJDCIJHECWaQzauaIXkPqDLGRmvWzpIAyo7I3dWnP6+M2jqwRlX/lUwlq1vsZXX2il2XdGgQNRT+W/gMbHFaoyA2hYTcQF/7em3rg9KNHAOEQp8g3t9zS0wC3HCqARwRAUSz9bd2W/wxI7UnJV3nPBO9jus4hT8vi/1jZ1PXZ6t2Z9i/T+gAAA=="
   },
-  "/images/blog/2026-08-23-ai-image-generation-camera-angle/low-angle-neon-rain.png": {
+  "/images/blog/2026-08-23-ai-image-generation-methodology/low-angle-neon-rain.png": {
     "width": 1448,
     "height": 1086,
     "blurDataURL": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAACQBQCdASoYABIAPt1mq1EopSOiqAgBEBuJQBOmZknMFUAmIBtpvwcaQzJjq6e5k/hoySQ+cAD+703E3Bheb6pQTHThXcqZZMuLPsYoXhVXq4Z/RvTHxnc71Yf5lpaOXla/mnbBB4APEDAD5e5D8xyq/O6EuQnbQjaFXFtOWLBEpd4dBhrA10lf0grPEV7sIOdNTNCVvSsFUWae0t1LXpFD44oify0N9IGAxcHLtkyQ5SnANP1BXS9r0HEIyC4b/xBL3phLmcSeYijRB7QyTE8KCNL/lnrrOobWKlX7Dr+zwgfCDWt9ueoSlkEtKTEAAAA="
   },
-  "/images/blog/2026-08-23-ai-image-generation-lens/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQC+SB2IpHwihokAAP7f9We2TBYUnIoxfQPvlbKlVjsnNgQyxsfg+j8jQsSxOg83523rd5tsNgAA"
+  "/images/blog/2026-08-23-ai-image-generation-methodology/medium-shot-alloy-wheel.png": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoYABgAPt1ipk6opaMiKA1REBuJZACxDQSBhIPITMSSyrjAggqjo8/yVl6sssAA/vVqiqQ4apuxnSm6PvAFwDhEjJ+dH9AF0jWBw2IMzeDAp5mVwndRMS/buy4OkhIGUR/5fRuhvLWRNh/u3OwIyYyyVVgKKxEB4LWyifvAY4uxXGFd7RXCnkCgZ5yAt7zIFmI2jZxsHshAOdz4Jg2czA0/GLiggEoPXymOOEMuuBbAAA=="
   },
-  "/images/blog/2026-08-23-ai-image-generation-lighting-variables/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYAA4APt1eqU2opSQiMAgBEBuJZwC+SCHfj8h+VtCjrbUMPWCAAP7tWCpa5Bebzue1Az6MT13zSra8jr0sUEqlPi2+Tw1eSGbhpp0xEEXVEaG8biLbo4msPjOr4N0rJTVnAAAA"
-  },
-  "/images/blog/2026-08-23-ai-image-generation-material-variables/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAA4APt1ep00opSOiMAgBEBuJZwDCgCHhFb4KujHV6WQwAP7vvoq1tWEYY/QpXWNK6oY2b84mF0vK/IzVUb98FlnArrGqDrOgMiCOFQEKDEkSGIXWdT5JGnmXOqMMjSGvW5D0DCVU0AQA"
-  },
-  "/images/blog/2026-08-23-ai-image-generation-mindset/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoYAA4APt1cpkyopSOiMAgBEBuJZwC2yBut//gGeWx26yzHvvagAOAzwoqlvJ5g9Q+qE7Ayx/6bS1i1dYkn1OJoAb9Rwxq77/wMyhB3fh+G19ObDBNMC9eQgEnADasAAAA="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-mood-variables/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAA4APt1gp00opaOiMAgBEBuJaQAAW+pgg6XHviHUQAD+774ib0vmKovRkTBY1m/tdy48R27Hg5xboUjX5P7wgY4AAA=="
+  "/images/blog/2026-08-23-ai-image-generation-methodology/medium-shot-neon-rain.png": {
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAwBgCdASoYABIAPt1kp1AopaMiqAqpEBuJQBbfXpHmOLK0YzeqZCb9GVm4s/wMWrE8jdP8Dkkqv4RgAP7yp2rbCsmC/JI+eN0TrjOLfWA0vCSnlmBnGXWe2hpp9s3ZG6SZREKZn/wWXRvMG6Q0P/zRBXApolUI3ASCPu4XwVvhxjZb7gTM2kNKax/5JsSP9ePZ4AJFkpetCcNNh0JhcUYsvJ325N597XoxMRJaKmGj+UcykGUhcdDTU0fxWpT1jsO+uN6pSmBEc4t7wenR731cgYEn1zzN2oAAAA=="
   },
   "/images/blog/2026-08-23-ai-image-generation-print-color-management/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoYAA4APt1epkyopSOiMAgBEBuJZwABHuovUsKmnECAAP77LF3C8fTT/11W/9Xn79RQyBjftEfFDo3Ntb3udPpwjJbdqLz5yTWut08uTw4dOrVgbpjZK4/xAAA="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/close-up-neon-rain.png": {
-    "width": 1023,
-    "height": 1537,
-    "blurDataURL": "data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAACwBwCdASoYACUAPt1WpEyopCOiNVgIARAbiWYAnTMWffED+gCWclABFHBAKqaExmT9IfbrG3kQjIzDMiyh2tQTsX2f1rUAAP7pc/dqj0fOrN1wu4y1oZ2K5AShH78iKLO5ZWDfSF+JUiSSIvl9l0IPV5mcpkFdNUXUUdwvrD6fgFNA+2mflI4f3BGpb4gKtZfGo5087/Pimg8MSSuX8+gRlQMO74LUfYORXN5QZ2W074XPYTTb8wsVU5kEq+fh1oGfE1vZ/BKLmkOobrEBCEsUnQMPX2J4ot+dgo0dsu4lLfE0ef2DlutoqtVXtrkdPJgL2knywJUcWa90V8/Gnn151nKaoIuIXMUy6iEE1QROo6ZvyJYMzCR9SzD732BgBl4+GLXVy0g87o7koQlJqi5BK5fQJOnDL+7QheKcP9eLd4BCwxeR3DEv9e7Z5gi8WDkHd1H1lqR1JcOAThVooW+Xh8V+botLZjxyd2KVtztJRCPfz4NaQAAA"
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAA4ALqVut1ujKKioiICkSzgF2AIcd7r92Mkqj05gAAD+9PUrN3W4yPBwZpQVIdNhFGgjv7sqXtoxX68tWn6ZHzCUmXt/MbqPcWd7paE7pnjTLVapb/3SfP2jry2AAAA="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/extreme-close-up-neon-rain.png": {
-    "width": 1086,
-    "height": 1448,
-    "blurDataURL": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAwBgCdASoYACAAPt1cpkyopSOiMAgBEBuJaACdMznG+mABXwPvHKMJeBMnmlm68/rrhMfaA+re1LkYAP7qSuztnm46pI9HVgDYlA7ygBBm8x9I5FA8Au4AHH3Cowts6ZX1OnbQLp3/sHLrvjy2r/nMlQw7nnGr9tjxKKiyJlZ/cuzfVJH++aMHQLwpelZL+ohzk0jE4PUHJbN/n/FN/FjuVFSV5YdAQWJRfSffZUuNnISU8jXiHlpDRwVqVhEe6SPSU6yeVjReIMVvOQbJnM2BVAer3FooMWlsSYBsi8fU9WAp01s7ZRwHKGZIa1XkptceSJvSMswwrVEmWPTzeAAA"
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/extreme-wide-neon-rain.png": {
-    "width": 1672,
-    "height": 941,
-    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoYAA4APt1apkyopSOiMAgBEBuJbACdMoR2WCnKEvr2O1sAsE2XMAD+3dU1JwEalzZT89UeZjU1I+kghJl0Q7/T4v97scFbfaJnBRCPKSw/QrZu5vOox5tSMZ0WWCOsc94LgFJiAwekZh27kqj8/BfzORiepyt2QshLE0Zp+57DUWFOoHwFtI17Zh5rPXgSAiGgpYIl61tq0n1ebIbkJmKREBR2D7iAAAA="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/full-shot-neon-rain.png": {
-    "width": 1672,
-    "height": 941,
-    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYAA4APt1apkyopSOiMAgBEBuJZgC7LwAccAiS+doI/k8CdLTL3wAA/vRTCOVrwOCLA0AWwTnQyJ6Cb9g82KQ/ZncINPYf0J60xKDzAlQHsawsubLcU2w0zFb0U2Hj9XiufcnX3+CBZFMzLiVpt0+uRcwk/l5Hfuv4DwT7Srf/9l+/G8QT3h0J5Gn+iSHMgAA="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/medium-shot-alloy-wheel.png": {
-    "width": 1254,
-    "height": 1254,
-    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoYABgAPt1ipk6opaMiKA1REBuJZACxDQSBhIPITMSSyrjAggqjo8/yVl6sssAA/vVqiqQ4apuxnSm6PvAFwDhEjJ+dH9AF0jWBw2IMzeDAp5mVwndRMS/buy4OkhIGUR/5fRuhvLWRNh/u3OwIyYyyVVgKKxEB4LWyifvAY4uxXGFd7RXCnkCgZ5yAt7zIFmI2jZxsHshAOdz4Jg2czA0/GLiggEoPXymOOEMuuBbAAA=="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-shot-type/medium-shot-neon-rain.png": {
-    "width": 1448,
-    "height": 1086,
-    "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAwBgCdASoYABIAPt1kp1AopaMiqAqpEBuJQBbfXpHmOLK0YzeqZCb9GVm4s/wMWrE8jdP8Dkkqv4RgAP7yp2rbCsmC/JI+eN0TrjOLfWA0vCSnlmBnGXWe2hpp9s3ZG6SZREKZn/wWXRvMG6Q0P/zRBXApolUI3ASCPu4XwVvhxjZb7gTM2kNKax/5JsSP9ePZ4AJFkpetCcNNh0JhcUYsvJ325N597XoxMRJaKmGj+UcykGUhcdDTU0fxWpT1jsO+uN6pSmBEc4t7wenR731cgYEn1zzN2oAAAA=="
-  },
-  "/images/blog/2026-08-23-ai-image-generation-style-variables/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYAA4APt1qqU4opqQiMAgBEBuJZwAWIAMRDgld3YYUejywQAD+sjRJHHWMmUJiD2Sjs9YszPHX+768muqgWDfY2Z1M4WYcUVAYDdnmG99zO/154kZIIbnaJdNjzVhUYDMkhgAA"
-  },
-  "/images/blog/2026-08-23-ai-image-generation-visual-variable-formula/cover.webp": {
-    "width": 1600,
-    "height": 900,
-    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZwAAW++XpYUAAP7vzqIXi1CY66FmvjHSnn67JV2P+ucwPKiSwTWsq1wrAAAA"
   },
   "/images/blog/2026-08-23-crm-sales-assistant-feishu/cover.webp": {
     "width": 1600,

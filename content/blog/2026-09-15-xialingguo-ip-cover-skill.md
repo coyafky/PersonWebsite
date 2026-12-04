@@ -130,4 +130,4 @@ flowchart LR
 
 > 用【🟡⚫ 黑金步骤爆款风】做一张 21:9 文章封面。标题是【万字长文｜从 0 到 1 做 Web 出海保姆级教程，教你赚到第一笔美元】。这次突出【从 0 到 1 的步骤和第一笔美元】。使用【举食指版】真人 IP，保持脸、表情和动作不变。
 
-如果你也在给内容流水线做封面，推荐连着看我这三篇：[抖音封面 Skill 的防混图设计](/blog/2026-08-23-douyin-cover-skill/)、[小红书图文管线](/blog/2026-08-23-xiaohongshu-graphic-pipeline/)、[AI 生图的视觉变量公式](/blog/2026-08-23-ai-image-generation-visual-variable-formula/)。封面这件事，最后拼的都是同一件事：**把"风格"和"这次突出什么"拆开。**
+如果你也在给内容流水线做封面，推荐连着看我这三篇：[抖音封面 Skill 的防混图设计](/blog/2026-08-23-douyin-cover-skill/)、[小红书图文管线](/blog/2026-08-23-xiaohongshu-graphic-pipeline/)、[AI 生图方法论：把「一句话」拆成可复用的视觉变量](/blog/2026-08-23-ai-image-generation-methodology/)。封面这件事，最后拼的都是同一件事：**把"风格"和"这次突出什么"拆开。**

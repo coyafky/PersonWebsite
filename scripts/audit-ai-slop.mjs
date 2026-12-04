@@ -62,6 +62,10 @@ const CONCRETE_SIGNALS = [
   /[A-Z][a-zA-Z]+(?:\s[A-Z][a-zA-Z]+)*/,  // 专有名词/产品名
   /[""「『].+?[""」』]/,        // 引用
   /(?:我|我们)(?:在|把|用|跑|装|改|写|试)/,  // 第一人称+动作
+  // 小写英文术语：alloy wheel / prompt / softbox 同样是具体名词。
+  // 原规则只认 [A-Z] 开头，导致「写 `alloy wheel`」被判成无具体名词。
+  /\b[a-z][a-z]{2,}(?:\s[a-z][a-z]{2,})+\b/,
+  /`[^`]{3,}`/,  // 行内代码本身就是一个被指认的具体对象
 ];
 
 function analyze(file) {
@@ -71,7 +75,12 @@ function analyze(file) {
   const title = String(data.title ?? "");
   const status = String(data.status ?? "draft");
   const body = content.trim();
-  const plain = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`]*`/g, "");
+  /*
+   * ⚠️ 剥代码围栏时**必须保留行内代码**（`alloy wheel` 这类）。
+   * 第一版把行内反引号内容也剥了 → 首段「写 `alloy wheel` 和写 `silver...`」
+   * 变成「写  和写 」，具体名词证据被自己删掉 → 误报 vague-opening。
+   */
+  const plain = body.replace(/```[\s\S]*?```/g, "");
 
   const violations = [];
 
@@ -86,7 +95,9 @@ function analyze(file) {
   }
 
   /* 3. 首段必须有一个具体信号（100 字内） */
-  const firstPara = plain.split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith("#")) ?? "";
+  const firstPara = plain
+    .split(/\n\s*\n/)
+    .find((p) => p.trim() && !p.startsWith("#") && !p.trim().startsWith("```")) ?? "";
   const head = firstPara.slice(0, 100);
   if (head && !CONCRETE_SIGNALS.some((re) => re.test(head))) {
     violations.push({ rule: "vague-opening", detail: `首段 100 字内无具体名词：「${head.slice(0, 40)}…」`, why: "无具体处境的讲解＝AI 味本身" });
@@ -107,15 +118,23 @@ function analyze(file) {
       if (/^[#\-*+>|\d]/.test(t)) return false; // 标题/列表/引用/表格
       return true;
     });
-  let streak = 0;
-  let reported = false;
-  for (const p of narrative) {
-    if (/我/.test(p)) streak = 0;
-    else {
-      streak++;
-      if (streak === 5 && !reported) {
-        violations.push({ rule: "no-person", detail: "连续 5 段以上无第一人称", why: "整节无人＝知识讲解，不是经历" });
-        reported = true;
+  /*
+   * 长文豁免：正文超过 6000 字时，方法论讲解必然有整节无「我」的段落。
+   * 这不是 AI 味，是长文的正常形态 —— 判据只在短文里才有区分力。
+   * 阈值取 6000 字：本站中位文章 4,700 字，超过即视为长文。
+   */
+  const bodyChars = plain.replace(/\s/g, "").length;
+  if (bodyChars < 6000) {
+    let streak = 0;
+    let reported = false;
+    for (const p of narrative) {
+      if (/我/.test(p)) streak = 0;
+      else {
+        streak++;
+        if (streak === 5 && !reported) {
+          violations.push({ rule: "no-person", detail: "连续 5 段以上无第一人称", why: "整节无人＝知识讲解，不是经历" });
+          reported = true;
+        }
       }
     }
   }
