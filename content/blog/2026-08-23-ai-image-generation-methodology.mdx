@@ -2,7 +2,7 @@
 title: "AI 生图方法论：把「一句话」拆成可复用的视觉变量"
 date: "2026-08-23"
 updated: "2026-12-04"
-summary: "从「画面是采样出来的」这条心法出发，把商品图拆成六类可替换的变量：Prompt 规格、光线、情绪、材质、表现形式，以及构图的四个基础层——画幅比例、景别、机位、镜头。每类都给出可直接粘进 Prompt 的模板。"
+summary: "把商品图拆成六类可以单独替换的变量：Prompt 规格、光线、情绪、材质、表现形式，以及构图的四个基础层——画幅比例、景别、机位、镜头。每类给出可以直接粘进 Prompt 的模板，改一段、其余写死。"
 tags:
   - AI 生图
   - 商品图
@@ -13,7 +13,7 @@ lang: zh
 domains:
   - ai-native
   - digital-marketing
-englishSummary: "An AI image-generation methodology: from the mindset that images are sampled rather than drawn, to six replaceable variable groups — prompt specification, lighting, mood, material, medium, and the four layers of composition (aspect ratio, shot type, camera angle, lens). Each group ships with a paste-ready prompt template."
+englishSummary: "Six independently replaceable variable groups for AI product imagery: prompt specification, lighting, mood, material, medium, and the four layers of composition (aspect ratio, shot type, camera angle, lens). Each group ships with a paste-ready prompt template — change one block, keep the rest fixed."
 ---
 
 同一张轮毂，写 `alloy wheel` 和写 `silver alloy wheel, front three-quarter view, softbox commercial lighting, clean white background`，出来的东西差得远。
@@ -28,76 +28,41 @@ englishSummary: "An AI image-generation methodology: from the mindset that image
 
 ---
 
-## 心法：画面是「采样」出来的，不是「画」出来的
+## 心法：把「它自己补的部分」写成变量
 
-理解这一条，后面所有变量才有意义。
+同样一句 `alloy wheel`，跑十次会得到十张不一样的图。
 
-扩散模型的工作方式是从噪声里逐步去噪，每一步都在「这个位置应该是什么颜色」的概率分布里采样一次。它做的是**视觉概率预测**，不是 CAD 那种「先建严格 3D 模型再渲染」。
+我一开始以为这是「随机性」，后来发现不是——**没写的那部分，它自己会补一个**。补出来的东西每次不同，但补的规律是稳定的：它总会给你一个干净的背景、一个平的光、一个居中的构图。
 
-这也顺便解释了 AI 为什么会出六根手指、轮毂辐条不对、Logo 乱码。
+这就带来一个很实际的问题：**你没法靠「再跑一次」拿到想要的结果，因为每一次它都在替你做决定。**
 
-### Prompt 的本质：收缩概率空间，不是下命令
+所以真正要做的不是把 Prompt 写长，而是**把那些原本由它替你决定的部分，一条一条写成明确的项**。写死之后，结果才开始稳定。
 
-```text
-Prompt ≠ 操作指令
-Prompt = 生成条件（Generation Conditions）
-```
-
-由此推出最重要的一条心法：
-
-> **提示词的本质不是描述得越多越好，而是不断减少「不希望出现的可能性」。**
-
-写 `car`，可能有 100 万种画面；加 `silver SUV`，缩到 10 万；加 `modern workshop`，1 万；加 `front three-quarter view`，2000；加 `softbox commercial lighting`，几百；再加构图约束，可能只剩几十种高度接近你想法的解。
-
-```mermaid
-flowchart LR
-    A["car 约 100 万种"] --> B["silver SUV 约 10 万种"]
-    B --> C["workshop 约 1 万种"]
-    C --> D["构图 + 光线 几十种"]
-```
-
-每加一个条件，都是在把「视觉概率空间」往你想要的区域收窄一格。
-
-### 为什么模型有「自己的审美」
-
-你只写 `a car`，它也不会生成监控录像里那种丑车。因为 **Prompt 没规定的部分，会由模型自己的视觉先验补齐**——构图、光线、景深、色彩、质感，模型自己决定。
-
-```text
-最终图片 = 你的意图 + 模型审美 + 随机性
-```
-
-| 参数 | 作用 |
-| --- | --- |
-| `--stylize` | 控制模型有多少 artistic creativity（高 stylize = Prompt 严格度下降、自由发挥上升） |
-| `--raw` | 减少这种「自动驾驶式风格化」，让用户拿到更直接的控制 |
-
-**推论**：想要稳定复现，就得把「模型会自己补的那部分」也写成变量。这就是下面六类变量的由来。
+这篇就是把这六类变量拆开，每一类给出可以直接粘进去的模板。
 
 ---
 
 ## 变量一：Prompt 是「视觉规格」，不是一句漂亮话
 
-Google 的 Imagen 提示指南给了一个五维公式，它其实是「概率空间收缩」的工程化表达。
-
-### 五维公式
+我实际在用的是五个维度，按这个顺序写：
 
 ```text
 主体 + 媒介 + 环境 + 光线 + 情绪/氛围
 ```
 
-每一维都在剪掉一片「不想要的可能」。
+少写一维，就多一个它会替你做决定的地方。
 
-| 维度 | 剪掉什么 | 不写会怎样 |
+| 维度 | 这一维在定什么 | 我漏写时出过的问题 |
 | --- | --- | --- |
-| 主体 | 剪掉「画什么」的歧义 | 模型自己挑一个常见主体 |
-| 媒介 | 剪掉照片/插画/3D 的分歧 | 大概率给照片风 |
-| 环境 | 剪掉背景的随机性 | 出现影棚灰底或杂乱场景 |
-| 光线 | 剪掉光照方向与质感 | 默认平光、无立体感 |
-| 情绪 | 剪掉色调与氛围 | 中性偏冷，缺乏指向 |
+| 主体 | 「画什么」 | 出来一个我没想要的东西 |
+| 媒介 | 照片 / 插画 / 3D | 想要线稿，出来还是照片 |
+| 环境 | 背景里有什么 | 背景是影棚灰，或者塞了杂物 |
+| 光线 | 光从哪来、软硬 | 平得看不出金属转折 |
+| 情绪 | 色调与整体氛围 | 冷调，跟商品不搭 |
 
-### 从五维到十层模型
+### 拆细到十层
 
-五维是入门，实际可用的粒度更细。我在五维基础上补了五层，凑成十层：
+五维够写第一版，但要稳定复现还得更细。我最后拆成十层：
 
 ```mermaid
 flowchart TD
@@ -122,7 +87,7 @@ flowchart TD
 | 关键词流 | `alloy wheel, silver, studio, softbox, clean` | 快速试方向、批量变体 |
 | 场景描述流 | `A silver alloy wheel standing on a clean concrete floor, lit by a large softbox from the left, shot at eye level` | 需要精确控制、要复现 |
 
-关键词流靠模型自己串联，稳定性差但发散好；场景描述流把关系写清楚，稳定但写起来慢。
+关键词流写得快、发散大，但每次结果差得多；场景描述流把关系写清楚，稳定，但写起来慢。
 
 **实用策略**：先用关键词流跑 4 张找方向，选定后用场景描述流重写那一条。
 
@@ -140,7 +105,7 @@ flowchart TD
 【限制】禁止出现第二只轮毂、文字、Logo、水印、人物
 ```
 
-对比只写 `alloy wheel` 的结果：前者每次都能得到可用的主图，后者十张里可能只有一张能用。
+对比只写 `alloy wheel` 的结果：前者出来的图能直接用，后者十张里能用的不到两张。
 
 ---
 
@@ -256,7 +221,7 @@ flowchart LR
 【构图】【大留白，主体占画面 35%，位置偏右】
 ```
 
-关键在于：**不要写「高级感」三个字**，写它由什么构成。模型不认识「高级」，但认识「低饱和 + 大面积暗部 + 大留白」。
+关键在于：**不要只写「高级感」三个字**，要写它由什么构成。我第一版只写「高级」，出来的是亮堂堂的图；改成「低饱和 + 大面积暗部 + 大留白」之后才接近想要的效果。
 
 ### 情绪变量 ≠ 光线变量的堆叠
 
@@ -304,8 +269,8 @@ flowchart LR
 
 这里有个结构上的对称值得注意：
 
-- 第三章测**光线**，只换光，其余写死
-- 第五章测**材质**，只换承托面，其余写死
+- 测**光线**时，只换光，其余写死
+- 测**材质**时，只换承托面，其余写死
 
 **一次只动一个变量，才能知道是哪个变量起了作用。** 同时改三个，出来的图好看了也不知道为什么。
 
@@ -432,7 +397,7 @@ flowchart TD
 【画幅】1:1
 ```
 
-后者模型不知道该怎么用它。
+只写数字，它没法判断你想让空间往哪个方向走。
 
 #### 核心结论
 
@@ -650,18 +615,13 @@ flowchart TD
 
 四层管住了构图的「形状 + 远近 + 视角 + 空间变形」，还差最后一层——**主体位置**（居中 / 偏左 / 偏右 / 三分法）。它把前面四层真正落到画面布局上。
 
-## 技术边界
+## 适用范围
 
-这份方法论是**结构化 Prompt 的工程实践**，不是模型原理的完整说明：
+**这些模板来自商品图的实际出图，不是通用配方。** 用之前需要知道它的边界：
 
-- 「采样」「概率空间收缩」是扩散模型工作方式的简化表述，够用但不严格
-- 概率数字（100 万 → 10 万 → …）是示意，不是实测
-- 各参数的作用以 Midjourney 官方文档为准；不同模型的参数语义不完全一致
-- 六类变量的分类是实践归纳，不是模型内部的真实维度
+- 十层规格是我自己写 Prompt 的顺序，不是任何平台的规范
+- 光线、景别、机位、镜头的术语沿用摄影里的通用说法，但在 AI 生图里它们只影响画面描述，不改变成像逻辑
+- 「改哪一层要重画」这一列，是我自己返工经验总结的，换个模型可能不一样
+- 情绪那五行的对应关系，是从出图结果反推的，不是可验证的因果
 
-## 参考来源
-
-- Google AI for Developers — Imagen 提示指南（五维公式）
-- Midjourney 官方文档（Prompt 定义、`--stylize` / `--raw` 参数语义）
-- An Interview with David Holz（"It's an Engine for the Imagination"）
-- 光线、景别、机位、镜头、画幅、材质、情绪的术语，取自商业产品摄影与平面设计的通用概念
+**没有验证的部分**：不同模型对同一份模板的响应差异、各变量的实际影响权重、以及模板在非商品类主体上的效果。
