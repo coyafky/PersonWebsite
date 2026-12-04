@@ -5,7 +5,7 @@ summary: "用 Next.js 16 App Router + MDX 搭个人网站，从本地能跑到�
 tags:
   - "zero-to-tech"
   - "Next.js"
-status: published
+status: archived
 lang: zh
 category: "技术/前端部署"
 englishSummary: "Deploying a personal site with Next.js 16 App Router + MDX from localhost to production. Seven real pitfalls documented with error messages, root causes, and fixes: TypeScript strict-mode build failures that dev mode hides, CJK filename encoding issues across platforms, MDX pageExtensions configuration, route group layout inheritance, draft/published content filtering, CSS approach decisions, and the risks of Vercel auto-deploy on main push."

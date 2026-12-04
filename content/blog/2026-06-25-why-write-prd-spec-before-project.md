@@ -4,7 +4,7 @@ date: "2026-06-25"
 summary: "design-draft 的 PRD / Spec 模板，帮助把模糊想法变成可协作、可验证、可回滚的工程对象。"
 tags:
   - "Claude Code"
-status: published
+status: archived
 lang: zh
 englishSummary: "design-draft 的 PRD / Spec 模板，帮助把模糊想法变成可协作、可验证、可回滚的工程对象。"
 cover: /images/blog/2026-06-25-why-write-prd-spec-before-project/cover.webp

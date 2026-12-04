@@ -6,7 +6,7 @@ summary: "我用了一段时间的封面生成 Skill，一直以为它的核心�
 tags:
   - "AI Skill"
   - "Prompt 工程"
-status: published
+status: archived
 lang: zh
 englishSummary: "A teardown of the xialingguo-ip cover-design Skill. Nine visual styles are just the library; what actually makes it reliable are four other things: the principle that style governs visual language while visual focus governs hierarchy, an intake form that never interrogates the user, a public boundary that refuses to hard-code anyone's real-person IP, and a self-imposed rule against delivering thumbnails as finished work."
 cover: /images/blog/2026-09-15-xialingguo-ip-cover-skill/cover.webp

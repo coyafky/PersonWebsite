@@ -6,7 +6,7 @@ summary: "前两篇拆的是 Skill 本身。这一篇拆的仓库，是给 AI ag
 tags:
   - "AI Skill"
   - "拆解"
-status: published
+status: archived
 lang: zh
 englishSummary: "A teardown of hypit-ai/hypit: an agent skill backed by a real language, compiler and runtime for video. 112 packages, 2,026 files, 2,315 stars in under seven weeks. Its single most important design decision is anchoring the timeline to words instead of seconds — the authored source contains no seconds and no frames, and time is derived from speech evidence. That decision is what makes re-timing on a line rewrite, near-free second variants, and a genuinely $0 render path possible."
 cover: /images/blog/2026-09-15-hypit-video-compiler-agent-skill/cover.webp

@@ -6,7 +6,7 @@ summary: "这是我拆的第六个技能仓库，也是唯一一个「私人工�
 tags:
   - "AI Skill"
   - "拆解"
-status: published
+status: archived
 lang: zh
 englishSummary: "A teardown of mcncarl/yichen-skills — the sixth skill repo I have taken apart, and the first 'personal workflow' one: WeChat DB decryption, headless Jianying draft generation, Volcengine ASR, X thread slicing, batch WeChat MP export. What surprised me most is its fork rate: 41.5%, four to six times higher than the previous five repos. The reason is simple — these skills must be edited before they work (your WeChat, your Obsidian path, your accounts). Its license follows from that: not open source but source-available, with commercial use requiring authorization. One detail I think the other five repos should copy: its CI runs a privacy scanner that rejects personal paths, private keys, and six credential shapes."
 cover: /images/blog/2026-09-17-yichen-skills-source-available/cover.webp

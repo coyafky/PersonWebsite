@@ -7,7 +7,7 @@ tags:
   - "zero-to-tech"
   - "HTTP"
   - "curl"
-status: published
+status: archived
 lang: zh
 englishSummary: "The first time I called the GitHub API with fetch, the console printed undefined — while the same URL pasted into the browser address bar showed the full JSON. This post rewrites HTTP in the order I actually got stuck: why Response needs two steps to read, why 404 never enters catch, the curl flags I use most, what CORS actually withholds, and why routing must match method and url together. Every curl command here is copy-pasteable."
 ---

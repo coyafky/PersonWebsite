@@ -7,7 +7,7 @@ tags:
   - "zero-to-tech"
   - "部署"
   - "GitHub"
-status: published
+status: archived
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "One evening in July 2026 I typed my server's IP into a browser and got a 403 Forbidden — the files were there, `ls` showed them, but the browser refused to serve them. This post rewrites my path from local code to a live HTTPS service in the order I actually got stuck: GitHub remotes and SSH keys, file permissions and www-data, Nginx's four-layer config structure plus three minimal configs, 502/504 debugging via logs, and the things that saved me later — certbot, GitHub Actions, and GitHub MCP. All config snippets and commands are copy-paste ready."

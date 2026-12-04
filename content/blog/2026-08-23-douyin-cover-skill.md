@@ -5,7 +5,7 @@ summary: "我给拍摄剪辑的同事做了一个『一句话生成抖音封面�
 tags:
   - "抖音"
   - "AI Skill"
-status: published
+status: archived
 lang: zh
 englishSummary: "A Douyin cover-generation Skill for video editors: draft image + prompt → image-to-image → deliver back to Feishu. The real value is two design decisions — how to keep concurrent cover requests from mixing up their drafts, and how to use an 'execution circuit' instead of a pile of prohibitions so the flow naturally goes right."
 cover: /images/blog/2026-08-23-douyin-cover-skill/cover.webp

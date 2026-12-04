@@ -7,7 +7,7 @@ tags:
   - "图片优化"
 lang: zh
 englishSummary: "Google's cwebp is a single-file encoder with no built-in batch mode — and that is fine. This post walks through five real batch patterns (find -exec, bash for, find -exec ... {}, xargs), how to pick quality vs lossless vs preset, and why composability beats a --glob flag."
-status: published
+status: archived
 cover: /images/blog/2026-09-17-cwebp-batch-image-conversion/cover.webp
 coverAlt: 两张图案相同的纸并排，一张厚重、一张轻薄
 domains: [creative-production]

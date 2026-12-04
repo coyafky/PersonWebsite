@@ -5,7 +5,7 @@ summary: "我给自己门店的销售助理接上了一个 1188 篇《车型适�
 tags:
   - "知识库"
   - "Hermes"
-status: published
+status: archived
 lang: zh
 englishSummary: "How I wired a 1,188-document product-fitment knowledge base into my sales assistant, and why the hard part of knowledge-base integration is not connecting the API but matching four things: document shape to call chain, capability access to behavioral guardrails, model weakness to a wrapped one-shot script, and the library's content to what the assistant is allowed to say. Includes the exact three-step read chain, the empty-folder trap, and end-to-end verification evidence."
 cover: /images/blog/2026-09-10-ai-knowledge-base-matching/cover.webp

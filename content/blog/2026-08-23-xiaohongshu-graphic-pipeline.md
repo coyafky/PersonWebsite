@@ -5,7 +5,7 @@ summary: "我把小红书图文的整套做法也做成了 skill：从 GEOFlow �
 tags:
   - "小红书"
   - "AI 生图"
-status: published
+status: archived
 lang: zh
 englishSummary: "Documentation for my xiaohongshu-graphic-pipeline skill: turns a GEOFlow master article into a fixed 5-image set of structured prompts for Xiaohongshu (cover → principle → comparison → decision+business → FAQ anti-pitfall), image generation via ChatGPT, then cover and title/tag metadata. Core rules: always exactly 5 images, commercial content only on image 4, and FAQ as the long-tail search asset. This post documents the full pipeline."
 cover: /images/blog/2026-08-23-xiaohongshu-graphic-pipeline/cover.webp

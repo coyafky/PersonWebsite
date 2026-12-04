@@ -8,7 +8,7 @@ tags:
   - "计算机基础"
   - "Git"
   - "HTTP"
-status: published
+status: archived
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "In my first job I lost a week of code when my hard drive died — no backup, no remote repo. I moved on to naming files `final.docx`, `final_v2.docx`, `final_actually_final.docx`; the names got longer and my confidence did not. This post covers the four things I went back to learn: where files actually live, how a URL becomes a page, what the terminal is really doing, and how to get back to a working version. Absolute and relative paths, DNS and the TCP three-way handshake, pwd and grep, and Git's three-zone model with stash — the parts you touch every day."

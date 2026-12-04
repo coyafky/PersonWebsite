@@ -8,7 +8,7 @@ tags:
   - "JavaScript"
   - "React"
   - "工具链"
-status: published
+status: archived
 lang: zh
 englishSummary: "In my first year on the job I added a variable named result to a legacy jQuery project and the page broke immediately. Three hours later I found another result in a different file. That was the start of four things I kept getting stuck on: global scope, browsers not understanding TypeScript, why React re-renders on its own, and where state should live. This piece follows the order I actually got stuck, covering module evolution from IIFE to ES Modules, npm and Vite, and React's data flow from setState to DOM update."
 ---

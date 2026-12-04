@@ -6,7 +6,7 @@ summary: "「AI 能做私人辅导」这句话大家都听腻了。真正值钱�
 tags:
   - "AI学习"
   - "AI Agent"
-status: published
+status: archived
 lang: zh
 englishSummary: "Beyond the obvious 'AI as private tutor' idea, this post extracts three genuinely valuable design principles from an AI teaching system: teach at the edge of understanding, put the struggle in the material not the logistics, and force the AI to draw its dependency graph so it can't fake reasoning."
 cover: /images/blog/2026-08-22-ai-teaching-system-design/cover.webp

@@ -6,7 +6,7 @@ summary: "上一篇拆的封面 Skill 只有 300 行提示词。这一篇拆的 
 tags:
   - "AI Skill"
   - "拆解"
-status: published
+status: archived
 lang: zh
 englishSummary: "A teardown of cathrynlavery/diagram-design (40k stars, 554 files, 11 ADRs, 58 local gate commands). The thesis: a skill's quality is not how well its prompt is written but how many of its rules are expressed as checkers. Every aesthetic claim in this repo is backed by a geometric gate — and every gate carries adversarial tests, because the author learned the hard way that a rule living only in prose ships broken examples."
 cover: /images/blog/2026-09-15-diagram-design-skill-engineering/cover.webp

@@ -5,7 +5,7 @@ summary: "我把「内容生产」从手工写、一条条发，改造成了一�
 tags:
   - "GEO"
   - "内容管线"
-status: published
+status: archived
 lang: zh
 englishSummary: "How I turned content production into an automated assembly line: 100-question topic banks as raw material, GEOFlow to generate master articles at scale, five platform-specific writer agents for rewriting, and Feishu for archiving. One person produced 700+ master drafts in a week — and then hit the real bottleneck: the company knowledge base was not built yet, so the drafts were too thin to be used as reference content. This breaks down the pipeline and argues that evidence discipline is what keeps the whole thing honest."
 cover: /images/blog/2026-08-23-geoflow-content-production-pipeline/cover.webp

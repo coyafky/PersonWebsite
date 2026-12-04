@@ -5,7 +5,7 @@ summary: "给飞书机器人搭实时流式卡片，我踩了一整天雷才跑�
 tags:
   - "飞书"
   - "Hermes"
-status: published
+status: archived
 lang: zh
 englishSummary: "How I debugged Feishu streaming cards for an AI assistant: a full-day hunt ended when I found the 'disappearing table' root cause (the agent cleaned up temp scripts after output, triggering the answer-archival mechanism). A reusable account of the HFC setup, the mechanism, and the hard-mechanism fix."
 cover: /images/blog/2026-08-23-hermes-streaming-cards-feishu/cover.webp
