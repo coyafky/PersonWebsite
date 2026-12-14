@@ -1,0 +1,84 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="终端、Shell、命令：三个常被混着说的东西" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1020" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" value="&lt;b&gt;① 终端（Terminal）&lt;/b&gt;&lt;br&gt;那个窗口。负责显示和接收键盘输入。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="75" width="380" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" value="&lt;b&gt;② Shell（zsh / bash）&lt;/b&gt;&lt;br&gt;窗口里跑的程序。读懂你打的字，转成系统调用。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="155" width="380" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="&lt;b&gt;③ 命令（ls / cd / grep）&lt;/b&gt;&lt;br&gt;Shell 调用的具体小工具。每个只干一件事。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="235" width="380" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t4" value="&lt;b&gt;④ 内核（Kernel）&lt;/b&gt;&lt;br&gt;真正干活：读磁盘、开进程、写屏幕。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#94a3b8;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="315" width="380" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;" edge="1" source="t1" target="t2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#6366f1;" edge="1" source="t2" target="t3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#8b5cf6;" edge="1" source="t3" target="t4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="analogy" value="&lt;b&gt;一个类比&lt;/b&gt;&lt;br&gt;&lt;br&gt;终端 = 电话机&lt;br&gt;Shell = 接线员&lt;br&gt;命令 = 接线员帮你拨的号码&lt;br&gt;内核 = 真正接通的那一方&lt;br&gt;&lt;br&gt;你对着电话机说话，&lt;br&gt;接线员听懂并转达，&lt;br&gt;号码对应的人去做事。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="490" y="75" width="240" height="170" as="geometry" />
+    </mxCell>
+    <mxCell id="jt" value="&lt;b&gt;打一条命令，中间发生了什么&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="490" y="265" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="j1" value="你敲：ls -la ~/Documents" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="490" y="305" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j2" value="终端把字符交给 Shell" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="490" y="347" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j3" value="Shell 解析：命令=ls，参数=-la 和 ~/Documents" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="490" y="389" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j4" value="Shell 展开 ~ → /Users/你" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#fffbeb;strokeColor=#fcd34d;" vertex="1" parent="1">
+      <mxGeometry x="490" y="431" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j5" value="找到 /bin/ls 这个可执行文件" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="490" y="473" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j6" value="内核启动 ls 进程，读目录" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="490" y="515" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j7" value="输出回终端，进程退出" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#d1fae5;strokeColor=#10b981;" vertex="1" parent="1">
+      <mxGeometry x="490" y="557" width="260" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="j1e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j1" target="j2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="j2e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j2" target="j3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="j3e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j3" target="j4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="j4e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j4" target="j5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="j5e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j5" target="j6" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="j6e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="j6" target="j7" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="tip" value="&lt;b&gt;为什么这些命令长得都很难记&lt;/b&gt;&lt;br&gt;&lt;br&gt;因为它们诞生于 1970 年代的打字机终端，&lt;br&gt;名字都是缩写：&lt;br&gt;&lt;br&gt;ls = list&lt;br&gt;cd = change directory&lt;br&gt;cp = copy&lt;br&gt;mv = move&lt;br&gt;rm = remove&lt;br&gt;grep = global regex print&lt;br&gt;&lt;br&gt;知道全称之后，好记很多。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="790" y="305" width="260" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="warn" value="⚠️ 最危险的一条：`rm -rf` 没有回收站，删了就是删了。没有任何「撤销」。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="400" width="380" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：终端是壳，Shell 是翻译，命令是工具，内核是手。你打字的那个窗口，本身什么都不干。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="460" width="1020" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

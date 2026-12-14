@@ -1,264 +1,281 @@
 ---
-title: "怎么让车辆渲染到我们合适的色卡中——ark-seedream-car-preview 技术深度解析"
+title: "让销售在飞书里给车改色：一个企业级 Skill 里到底装了什么"
 date: "2026-06-12"
-summary: "深入解析 ymyy-sales-agent profile 中 ark-seedream-car-preview skill 的核心实现：色彩资产库、多 Provider 链式轮询、宽高比严格校验、模块化 Python 包架构。记录当前遇到的已知问题和解决方向。"
+updated: "2026-12-13"
+summary: "这个需求听起来很简单：销售在飞书里发一张实车照，加一句「改成祖母绿」，回一张改好色的效果图给客户。但真正做下去会发现，难点根本不在生图。一是怎么把飞书附件变成中转站认识的参考图 A 和 B；二是更根本的——车膜在见光、亮光、背光下色值都不同，用实物色卡拍照这条路从源头就不可靠，只能换成色卡仪测数值、Python 渲染色块、按编号入库。这篇讲清一个企业级 Skill 和一个人用的 Skill，差的到底是哪几层。"
 tags:
   - "车膜"
   - "Hermes"
-status: archived
+  - "AI Skill"
+status: published
 lang: zh
-englishSummary: "Technical deep-dive into the ark-seedream-car-preview skill: color asset library, multi-provider chain failover, strict aspect ratio validation, and modular Python architecture. Documents current known issues and resolution directions."
+englishSummary: "The request sounded simple: a salesperson sends a photo of a customer's car in Feishu with one line — 'make it emerald green' — and gets back a recolored preview. The hard part turned out to be nowhere near image generation. It was turning Feishu attachments into the reference images A and B that a relay API expects, deciding who to fail over to when a relay dies, and noticing when a request hangs instead of erroring. This piece explains what separates an enterprise-grade skill from a personal one."
 cover: /images/blog/2026-06-12-color-rendering-ark-seedream/cover.webp
 coverAlt: 不同色调的空白色卡呈扇形展开，其中一张带蓝条
+domains: [ai-native]
 ---
 
-# 怎么让车辆渲染到我们合适的色卡中？
+这个需求一开始听起来很简单。
 
-> 基于 `ymyy-sales-agent` profile 中 `ark-seedream-car-preview` skill 的完整实现。这个版本比早期工作版有了本质升级——从单脚本生图演进为模块化、多 Provider、带色彩资产库的生产级系统。
+销售在飞书里发一张客户的车，说一句「这台改成祖母绿」，然后收到一张改好色的效果图，转发给客户。
 
----
+真正的原理也不复杂：在 ChatGPT 里写一段提示词，上传原车照片，再给一张色卡作为参考，它就出图。
 
-## 一、整体架构
+我当时的判断是：这不就是包一层 API 吗，一天能做完。
 
-![ark-seedream-car-preview 系统架构图](/diagrams/ark-architecture.png)
+结果做了一周多。**而且真正花时间的部分，跟「生图」几乎没关系。**
 
-> 🏗️ 上图由 Archify 生成。包含四个子系统：输入层（客户/销售→Hermes）、资产层（color_assets.json 色彩资产库）、生图核心（wrap_preview Python 包 + ProviderRouter 链式轮询）、输出校验层（dimensions.py 比例校验 + 保存回传）。Provider Chain 从左到右按优先级排列：xinghu_third → 4sapi_primary → apiyi_primary → relay_backup。
+这个项目是我负责从零搭起来的：色彩资产库是我设计的、Provider 链和适配层是我写的、超时监督那段是踩了坑之后补的。**所以下面写的每一个坑，都是我自己撞上去的**，不是从文档里抄来的。
 
----
+## 一句话总结
 
-## 二、色彩资产库：从「手写色值」到「结构化资产」
+> 个人用的 Skill 假设一切顺利；企业级 Skill 假设每一步都会出问题，并为每个问题准备一条退路。差别不在代码行数，在**有多少个失败模式被提前想到了**。
 
-### 2.1 为什么需要资产库？
+## 一、整条链路长什么样
 
-早期版本（工作 vault 里的 `ark-seedream-car-preview`）需要销售**手动传**色号、色名、HEX、材质等参数。这意味着：
+![六段业务主线：销售在飞书发实车照和色号，Hermes 识别意图调技能，从飞书附件取实车图 A 和色卡 B，发给中转站，校验比例后回传给客户](/images/blog/2026-06-12-color-rendering-ark-seedream/business-flow.png)
 
-- 每调用一次生图，销售都要手写一串参数
-- 色卡图需要手动传路径
-- HEX 可能有标注错误，颜色不准确
-- 膜面材质描述不一致
+看起来六步，其实**每一步都有一个「看起来该自动、实际全是手工」的坑**。
 
-**ymyy-sales-agent 版本的核心升级**：引入 `references/color_assets.json` 色彩资产库。
+最脏的一段在第三步和第四步之间。
 
-### 2.2 资产库结构
+## 二、最脏的一段：飞书的图，中转站不认识
 
-每条颜色资产是一个结构化的 JSON 对象：
+这是整个项目里我花时间最多的地方，而且它跟 AI 完全无关。
 
-```mermaid
-flowchart LR
-    subgraph 颜色资产条目
-        A[ID: A-001] --> B[names: 中文名 / 英文名 / 别名]
-        A --> C[images: preview 色卡图路径]
-        A --> D[color: HEX 辅助标注 + Lab 测量值]
-        A --> E[material: 材质提示]
-        A --> F[prompt: 可直接注入的结构化字段]
-    end
-```
+**三方对「图片」的定义都不一样：**
 
-**查询方式**：
+- 飞书里的附件是**消息资源**，只有一个 `image_key`
+- Hermes 拿到的是这个 key，不是文件
+- 中转站只认 **URL 或 base64**，你给它一个 `image_key`，它不知道你在说什么
 
-```bash
-# 按色号
-python3 scripts/query_color_assets.py A-001
+所以中间必须写一段代码：**下载 → 编码 → 按顺序塞进请求体**。
 
-# 按名称（支持模糊搜索）
-python3 scripts/query_color_assets.py "宝马阿布扎比蓝"
+### 顺序不能错
 
-# 按色系
-python3 scripts/query_color_assets.py 蓝色系 --limit 5
-```
+中转站的接口接受一个**有序的图片数组**，模型按位置理解「谁是底图、谁是参考」。
 
-### 2.3 资产库的数据来源
+我在提示词里必须写清楚：
+
+> 第一张是客户的车，第二张是色卡。请把第二张的颜色应用到第一张的车上。
+
+**不写这句会怎样？** 模型可能拿色卡当车身去渲染，出来一张纯色块。
+
+更麻烦的是——**它不会报错**。它会认认真真给你一张图，只是那张图完全没用。
+
+我第一次跑通的时候就是这个问题。提示词里只写了「参考色卡给车上色」，没指明哪张是哪张。结果返回的图是一整块祖母绿，没有车。我以为是模型不行，换了两家 Provider 才意识到：**问题在我的提示词，不在模型。**
+
+修法很土，就是在提示词开头加两行编号说明：
 
 ```
-MGS-PET改色膜 飞书色卡画廊 Excel
-         │
-         ├── 色卡编号、中文名、英文名
-         ├── 色系分类
-         └── 膜面材质（哑光/亮光/金属/珠光/变色龙）
-         
-Card-color 数据库
-         │
-         ├── preview_hex（人工标注的参考色值）
-         └── Lab 色卡实测值
-
-assets/previews/
-         │
-         └── A-xxx / B-xxx / C-xxx / D-xxx 色卡实物图片
+图 1：客户车辆（这是底图，保留它的形状、光影、角度）
+图 2：色卡（只取它的颜色，不要取它的形状）
 ```
 
-通过 `build_color_assets.py` 脚本自动关联三方数据生成最终的 `color_assets.json`。
+**加了这两行之后，同样的 Provider、同样的参数，输出立刻正常了。** 这件事让我记住一个判据：**输出全错但结构正确，通常是提示词的问题，不是模型的问题。**
 
----
+### 这个坑的本质
 
-## 三、核心执行流程
+它不属于「AI 能力问题」，属于**系统集成问题**。
 
-![ark-seedream-car-preview 核心执行时序图](/diagrams/ark-sequence.png)
+三方各自都合理：飞书用 `image_key` 是因为消息资源就该这么存；中转站要 URL 或 base64 是因为它要能直接读；Hermes 在中间，它必须做翻译。
 
-> ⏱️ 上图由 Archify 生成。展示了从 `--asset-id A-001` 到客户收到预览图的完整时序：资产查询（color_assets.json → swatch+HEX+Lab）→ Prompt 组装（build_prompt）→ 参考图校验（validate_reference_images）→ Provider 链式轮询生图（generate）→ 比例校验（assert_aspect_ratio）→ 返回 files + media_tokens。
+**翻译的工作量，就是这类业务集成里最耗工的部分。** 而且它做完了不会有人夸你，做错了所有人都看得见。
 
-### 3.1 `service.py` — 流程编排核心
+## 三、更麻烦的：色卡本身就不该被拍照
 
-`generate_wrap_preview()` 是主入口，一次调用完成全部流程：
+上面那个坑还是「格式」层面的。真正让我改了方案的，是下面这件事。
+
+**车膜的颜色不是固定的。**
+
+金属漆、珠光漆这类材质，在见光、亮光、背光下呈现的色值完全不一样。同一卷膜，门店灯光下看是祖母绿，拿到自然光下看偏墨绿，背光看又发灰。
+
+所以如果参考图是销售拿手机拍的实物色卡——那张照片里其实混了**四层偏差**：
+
+1. **光照** —— 门店灯光的色温和强度
+2. **白平衡** —— 手机自动校正，把色温拉偏
+3. **设备差异** —— 不同手机的传感器色彩科学不一样
+4. **压缩** —— 微信、飞书传图都会二次压缩
+
+![左侧旧路径：实物色卡经销售拍照，混入光照/白平衡/设备/压缩四层偏差；右侧新路径：色卡仪直接测亮光与暗光两套色值，Python 转成 Lab/RGB 后渲染标准色块，全程不经过拍摄](/images/blog/2026-06-12-color-rendering-ark-seedream/color-asset-library.png)
+
+结果就是：**客户看到的是「照片的颜色」，不是「膜的颜色」。**
+
+而颜色这个东西，恰恰是最难事后修正的——你没法对客户说「实物其实比图片好看一点」。他信的是眼睛。
+
+### 我的解法：把颜色变成数字
+
+当时想的方案是这样：
+
+**第一步，用色卡仪实测。** 不是拍，是测。而且**亮光下和暗光下的色值都提取出来**，两套都记。
+
+**第二步，用 Python 把数值转成颜色。** Lab、RGB、HEX 都行，本质是把一串数字渲染成一张纯色色块图。
+
+**第三步，把色块图存进色彩资产库，按编号索引。**
+
+于是整个链路变了：**销售不用再拍现场照片，只要说「A-017 祖母绿」，系统自己去库里取那张渲染好的电子色卡。**
+
+### 为什么这一步是根本性的
+
+因为它**取消了「拍摄」这个环节**。
+
+色值直接来自仪器，不经过任何镜头、白平衡、压缩。同一卷膜，谁来测、在哪测，出来的都是同一个数。
+
+**这是整条链路里唯一能根治偏差的办法。** 前面那些（格式转换、Provider 切换、比例校验）都只是让流程跑通；只有这一步，是真的把「输入」变准了。
+
+### 顺带解决的三件事
+
+**销售变轻了。** 以前要拍色卡、拍车、传两张图；现在只要报一个编号。
+
+**颜色变一致了。** 不同门店、不同销售，报同一个编号出来的颜色完全一样。这对品牌来说是好事——客户在哪家店问，看到的都是同一种绿。
+
+**可追溯了。** 每张电子色卡背后都有实测数值，出了问题能查是哪个环节偏了，而不是只能看着两张图说「好像不太一样」。
+
+## 四、一个中转站会断，所以预选了好几个
+
+![左侧四种失败模式：瞬断、尺寸约束不同、请求格式不同、配额限流不同；右侧四级 Provider 链按优先级切换，外加超时监督与适配层](/images/blog/2026-06-12-color-rendering-ark-seedream/provider-chain.png)
+
+生图 API 中转站的不稳定性是常态，不是意外。
+
+我遇到过的四种：
+
+**瞬断。** 大约 10% 的请求会返回 `Remote end closed connection without response`。不是超时，是连接直接被掐掉。
+
+**尺寸约束不同。** 有的要求输出宽高都能被 16 整除，有的允许偏差，有的输出会略小于请求。
+
+**请求格式不同。** 有的收 URL，有的只收 base64，字段名也不一样。
+
+**配额与限流不同。** 按次、按 token、按并发，各不相同。
+
+### 所以做成一条链
+
+按优先级排，失败就换下一个：`xinghu_third → 4sapi_primary → apiyi_primary → relay_backup`。
+
+但这里有个容易被忽略的点：**多 Provider 不是「多配几个 key」那么简单。**
+
+每个 Provider 的 API 都不一样，所以必须再包一层**适配器**：请求体格式转换、图片 URL / base64 二选一、尺寸参数换算、错误码归一、返回结构统一。
+
+**没有这层适配器，多 Provider 就只是多几份配置，切过去照样跑不通。**
+
+## 五、再包一层：监督时长
+
+这是我最开始完全没想到的一层。
+
+前面那套链式切换解决的是「明确失败」。但真实场景里最坑的不是失败，是**一直转圈**。
+
+API 既不返回也不报错。销售在飞书那头等，客户在门店等，而系统就卡在那里。
+
+**只有超时才能把「卡住」变成「失败」，才能触发切换。**
+
+所以又包了一段监督时长的代码，盯这几件事：
+
+- 这次请求花了多久
+- 是不是卡住了（不是失败，是不回）
+- 当前这个中转站连续失败几次
+- 要不要主动切走
+
+### 为什么这一层特别重要
+
+因为它是**唯一能保护「用户体验」的那一层**。
+
+前两层（适配器、Provider 链）保护的是「系统能跑通」；这一层保护的是「人在等的时候不会干等」。
+
+而后者，恰恰是业务方唯一能感知到的部分。
+
+## 六、还有一层：输出校验
+
+生图 API 有时会返回与实车图**比例不一致**的图片。
+
+如果把比例变形的预览图发给客户——「看起来怪怪的」——直接影响客户对膜色的判断，也影响他对这家店的信任。
+
+所以最后还有一道门：
 
 ```python
-# 简化的核心调用链
-def generate_wrap_preview(request):
-    color_asset = apply_color_asset(request)     # 1. 查资产库
-    prompt = build_prompt(request)                # 2. 组装 Prompt
-    validate_reference_images(request)            # 3. 校验参考图
-    target_dim = read_image_dimensions(ref)       # 4. 记录实车图尺寸
-    
-    configs = load_provider_configs(...)          # 5. 加载 Provider 链
-    result = ProviderRouter(configs).generate(...) # 6. 链式轮询生图
-    
-    files = save_generated_images(result)         # 7. 保存图片
-    assert_output_aspect_ratios(files, target)    # 8. 比例校验
-    return {...}                                  # 9. 返回结果
+if not aspect_ratio_matches(actual, target):  # 差值 > 0.01
+    raise RuntimeError(
+        "Generated image aspect ratio does not match customer vehicle image. "
+        "Do not send this result to the customer or Feishu."
+    )
 ```
 
----
+容差是 `|output_ratio - target_ratio| ≤ 0.01`。
 
-## 四、多 Provider 链式轮询
+**这个校验的价值不在「拦住错误」，在「不让错误流到客户面前」。**
 
-### 4.1 为什么需要多 Provider？
+### 怎么验证它真的生效
 
-单一生图 API 中转站存在不稳定性：
+校验这种「安全门」最容易变成摆设——写了但从不触发，等于没有。
 
-- **xinghu_third** 偶发瞬断（~10% 请求返回 "Remote end closed connection without response"）
-- **4sapi_primary** 要求输出尺寸宽高均能被 16 整除
-- **apiyi_primary** 输出尺寸可能与请求尺寸略有偏差
+我的验证方式是**故意喂错**：拿一张 270×148 的实车图，请求一个明显不同比例的尺寸（比如 1024×1024），看它会不会被拦下。实测结果是抛了 `RuntimeError`，图片没有落盘、没有回传。**负对照也做了**：同样的流程换成正确比例，图片正常返回。
 
-**解决方案**：`ProviderRouter` 按优先级链式回退——任一成功即返回。
+这一步花不到 5 分钟，但它证明了这个门是活的，不是装饰。
 
-### 4.2 Provider 配置
+## 七、于是它长成了这样
 
-```bash
-# 链式顺序 = 优先级
-WRAP_PROVIDER_CHAIN=xinghu_third,4sapi_primary,apiyi_primary,relay_backup
+![左右对比：个人 Skill 是一条直线（写 SKILL.md → 调 API → 拿结果），企业 Skill 每一步旁边都挂着补丁：输入适配、多 Provider 链、超时监督、输出校验、失败日志](/images/blog/2026-06-12-color-rendering-ark-seedream/enterprise-skill.png)
 
-# 每个 Provider 独立配置
-WRAP_PROVIDER_XINGHU_THIRD_BASE_URL=https://xinghuapi.com/v1
-WRAP_PROVIDER_XINGHU_THIRD_API_KEY=sk-xxx
-WRAP_PROVIDER_XINGHU_THIRD_REQUEST_STYLE=extra_body    # xinghu 专用格式
+左边是个人用的 Skill：写 SKILL.md，调一次 API，拿到结果。失败了就再跑一次，没有别人在等。
 
-WRAP_PROVIDER_4SAPI_PRIMARY_BASE_URL=https://4sapi.com/v1
-WRAP_PROVIDER_4SAPI_PRIMARY_API_KEY=sk-xxx
+右边是企业用的：**每一条主线的旁边，都挂着一块补丁。**
 
-WRAP_PROVIDER_APIYI_PRIMARY_BASE_URL=https://api.apiyi.com/v1
-WRAP_PROVIDER_APIYI_PRIMARY_API_KEY=sp-xxx
-```
+而且这些补丁不是设计时想出来的，是**被真实事故一个一个逼出来的**：
 
-### 4.3 三种请求风格
+| 事故 | 补丁 |
+|---|---|
+| 飞书附件传不过去 | 输入格式适配 |
+| 中转站瞬断 | 多 Provider 链 |
+| 请求卡住不回 | 超时监督 |
+| 比例变形 | 输出校验 |
+| 不知道谁挂的 | 失败日志 |
 
-不同 Provider 对 `image` 字段的格式要求不同：
+## 八、所以「企业真正用好的 Skill」是什么
 
-| 风格 | image 格式 | 适配 Provider |
-|------|-----------|--------------|
-| `refs_array` | `["data:...", "data:..."]` 数组 | 4sapi, apiyi |
-| `single_image` | `"data:..."` 单字符串 | 单图中转站 |
-| `extra_body` | `extra_body.image` 嵌套单字符串 | xinghu |
+我的理解是这样：
 
-### 4.4 ProviderRouter 核心逻辑（router.py）
+> **它 = 很多 Step + 安全边界 + 反复测验的机制。**
 
-```mermaid
-flowchart TD
-    Start[生成请求] --> Loop{遍历 Provider Chain}
-    Loop -->|下一个| Gen[调用 OpenAICompatibleProvider.generate]
-    Gen -->|成功| Return[✅ 返回结果 + attempts 记录]
-    Gen -->|失败| Log[记录错误到 attempts]
-    Log --> Loop
-    Loop -->|全部失败| Error[❌ AllProvidersFailed]
-```
+三者缺一个，它就只能算 demo。
 
-**关键设计**：每个失败的 Provider 都会记录尝试日志（`provider_attempts`），输出中包含完整的错误摘要，方便排查。
+**很多 Step** 是因为真实业务本来就有很多步，你没法跳过。飞书取图、格式转换、调 API、校验、回传，每一步都不能省。
 
----
+**安全边界**是因为每一步都可能出错，而且出错的代价不一样——比例错了会让客户失去信任，卡住了会让销售干等。所以每个错误都要有对应的处理方式，而不是「出错就重试」。
 
-## 五、比例校验：最终安全门
+**反复测验**是因为这些补丁本身也会坏。中转站换了接口、飞书改了字段、模型更新了行为——任何一个变化都可能让某个补丁失效。**而失效往往是静默的**，所以必须有机制能发现它。
 
-### 5.1 为什么需要严格校验？
+## 九、个人用和企业用的真正区别
 
-生图 API 有时会返回与客户实车图**比例不一致**的图片。如果把比例变形的预览图发给客户——"看起来怪怪的"——直接影响客户对膜色的判断和信任。
+不是「代码写得好不好」，是**假设不一样**。
 
-### 5.2 校验逻辑（dimensions.py）
+个人用的 Skill：**假设一切顺利**。API 会返回、格式对得上、不会卡住。这个假设在 90% 的时候是对的，所以个人用完全没问题。
 
-```python
-def assert_output_aspect_ratios(files, target):
-    dimensions = read_files_dimensions(files)
-    for path, actual in zip(files, dimensions):
-        if not aspect_ratio_matches(actual, target):  # 差值 > 0.01
-            raise RuntimeError(
-                "Generated image aspect ratio does not match customer vehicle image. "
-                "Do not send this result to the customer or Feishu."
-            )
-```
+企业用的 Skill：**假设每一步都会出问题**。然后为每个问题准备一条退路。这听起来很悲观，但它是唯一能让系统在真实环境里持续跑下去的方式。
 
-**容差**：`|output_ratio - target_ratio| ≤ 0.01`
+因为真实环境里，那 10% 一定会发生。而且往往发生在最不方便的时候——客户在店里等着，销售在旁边看着。
 
-### 5.3 尺寸匹配实战
+## 能拿走的东西
 
-以实车图 270×148（比例 ≈ 1.824:1）为例：
+**难点不在生图，在集成。** 三方对「图片」的定义不一样，翻译的工作量最大。
 
-| 请求尺寸 | 比例 | 差值 | 可被 16 整除？ |
-|---------|------|------|---------------|
-| 1824×1000 | 1.8240 | ✅ 0.0003 | 宽 1824÷16=114 ✅ 高 1000÷16=62.5 ❌ |
-| 1808×992 | 1.8226 | ✅ 0.0017 | 宽 1808÷16=113 ✅ 高 992÷16=62 ✅ |
+**车膜颜色不是固定的。** 见光、亮光、背光下色值都不同，这是拍照这条路走不通的根本原因。
 
-不同 Provider 对「宽高能被 16 整除」的约束不同，需要根据 Provider 特性选择尺寸。
+**把颜色变成数字，才能根治偏差。** 色卡仪测亮光与暗光两套值 → Python 渲染色块 → 按编号入库。
+
+**A/B 图顺序错了不报错，只给你废图。** 提示词必须明确说清哪张是底图。
+
+**多 Provider 不是多配几个 key。** 没有适配层，切过去照样跑不通。
+
+**最坑的不是失败，是卡住。** 只有超时能把「卡住」变成「失败」，才能触发切换。
+
+**企业级 Skill = 很多 Step + 安全边界 + 反复测验。** 三者缺一个，就只是 demo。
 
 ---
 
-## 六、已知问题与解决方向
+回头看，这个项目真正教会我的不是怎么调生图 API。
 
-### 6.1 🟡 xinghu_third 偶发瞬断
+有两件事。
 
-| 项目 | 说明 |
-|------|------|
-| 现象 | ~10% 请求返回 "Remote end closed connection without response" |
-| 影响 | 对终端用户无影响——链式回退自动切换到下一 Provider |
-| 处理方式 | **不降级优先级**。保持 xinghu 在首位，失败自动回退 |
-| 临时方案 | 如果必须只用 xinghu，重试 1-2 次即可 |
+一件是**怎么把「人眼一看就懂」的事，翻译成「三方都能接」的格式**——然后再为这条翻译链上每一个可能断掉的地方，准备一条备用路线。
 
-### 6.2 🟡 不同 Provider 的尺寸约束不一致
+另一件更重要：**当发现某个输入本身就是不可靠的时候，别去修补它，去换掉它。** 实物色卡拍照这条路，无论怎么优化都修不好——因为问题出在「拍摄」这个动作本身。把它换成色卡仪测数值，整条链路的精度上限才真正抬起来。
 
-| Provider | 约束 | 说明 |
-|----------|------|------|
-| 4sapi | 宽高均须被 16 整除 | 否则 API 拒绝请求 |
-| apiyi | 无约束 | 但输出尺寸可能偏差（如请求 1824×1000 → 返回 1693×929） |
-| xinghu | 可能返回固定 4:3 比例 | 导致比例校验失败 |
-
-### 6.3 🟡 色卡图与实车图的光照差异
-
-| 问题 | 影响 |
-|------|------|
-| 色卡图在室内标准光源下拍摄 | 实车图在户外自然光下拍摄 |
-| 两张图的光照/色温不一致 | AI 可能误判目标颜色 |
-
-**方向**：正在探索在 Prompt 中加强「以色卡图可见颜色为准，不要根据光照环境调整」的约束。
-
-### 6.4 🟡 复杂遮挡和局部贴膜
-
-当前模型不是精确像素级编辑器。以下场景仍建议人工复核：
-
-- 车辆被其他物体部分遮挡（柱子、其他车、行人）
-- 高反光区域（玻璃反射、金属镀铬条）
-- 局部贴膜（只贴前盖、只贴车顶）
-- 双色/多色贴膜方案
-
----
-
-## 七、与早期版本的关键差异
-
-| 维度 | 工作 vault 版 | ymyy-sales-agent 版 |
-|------|-------------|-------------------|
-| 架构 | 单脚本 `gen.py` | 模块化 Python 包 `wrap_preview/` |
-| 色彩管理 | 手动传 HEX/色名 | JSON 资产库 + 查询脚本 + 自动注入 |
-| 生图 API | 单一 Ark 端点 | 多 Provider 链式轮询 + 自动回退 |
-| 比例校验 | 无 | 严格校验（容差 0.01）+ 失败阻止发送 |
-| 回传渠道 | 飞书 Bot | 飞书 + 微信（OpenClaw） |
-| 测试 | 无 | 12 个单元测试文件 |
-| 环境变量 | 单一 API Key | Provider Chain + 命名空间前缀 + 多级加载 |
-
----
-
-> ⚠️ **当前状态**：xinghu 瞬断和不同 Provider 尺寸约束差异仍在持续观察中。色卡图与实车图光照差异导致的颜色偏差，正在通过 Prompt 优化迭代。系统整体可用——4-provider chain 已覆盖绝大多数生图场景，比例校验保证不发不合格图片给客户。
+这两件事都没有技术含量，但它们决定了东西能不能真的被用起来。

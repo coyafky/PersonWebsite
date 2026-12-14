@@ -1,0 +1,66 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="文件名拆开看：扩展名只是约定，不是物理事实" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1000" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="fn" value="report.final.v2.txt" style="text;html=1;fontSize=22;fontFamily=Courier New;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="200" y="75" width="620" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="b1" value="" style="endArrow=none;html=1;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="245" y="118" width="1" height="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" value="文件名主体（人看的）" style="text;html=1;fontSize=11;fontColor=#3b82f6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="120" y="130" width="200" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" value="扩展名（系统看的）" style="text;html=1;fontSize=11;fontColor=#10b981;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="620" y="130" width="180" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="br1" value="" style="endArrow=none;html=1;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="220" y="118" width="260" height="1" as="geometry" />
+    </mxCell>
+    <mxCell id="br2" value="" style="endArrow=none;html=1;strokeColor=#10b981;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="660" y="118" width="120" height="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1" value="report" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="220" y="165" width="90" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="p2" value=".final" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="318" y="165" width="80" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="p3" value=".v2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="406" y="165" width="60" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="p4" value=".txt" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontFamily=Courier New;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="474" y="165" width="70" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="pnote" value="中间的点也算「主体的一部分」。只有&lt;b&gt;最后一个点&lt;/b&gt;后面才是扩展名。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="200" y="210" width="500" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="kt" value="&lt;b&gt;关键认知：改扩展名不改变内容&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="265" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="c1" value="photo.jpg&lt;br&gt;&lt;br&gt;内容：JPEG 字节" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="305" width="200" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" value="photo.txt&lt;br&gt;&lt;br&gt;内容：&lt;b&gt;还是&lt;/b&gt; JPEG 字节" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontFamily=Courier New;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="290" y="305" width="200" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="c3" value="双击打开 →&lt;br&gt;系统按扩展名找程序&lt;br&gt;&lt;br&gt;→ 用文本编辑器打开&lt;br&gt;→ 一堆乱码" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="520" y="305" width="200" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="cnote" value="改名只是改「标签」，字节一个都没变。所以「把 .txt 改成 .md」不会让内容变成 Markdown —— 但会让编辑器&lt;b&gt;按 Markdown 渲染&lt;/b&gt;它。反过来也一样。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="60" y="378" width="660" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="et" value="&lt;b&gt;常见扩展名速查&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="760" y="265" width="300" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="ext" value="&lt;b&gt;文本类&lt;/b&gt;&lt;br&gt;.txt .md .json .csv .html .css .js .ts .py&lt;br&gt;&lt;br&gt;&lt;b&gt;图片类&lt;/b&gt;&lt;br&gt;.jpg .png .gif .webp .svg&lt;br&gt;&lt;br&gt;&lt;b&gt;音视频&lt;/b&gt;&lt;br&gt;.mp3 .wav .mp4 .mov&lt;br&gt;&lt;br&gt;&lt;b&gt;文档&lt;/b&gt;&lt;br&gt;.pdf .docx .xlsx .pptx&lt;br&gt;&lt;br&gt;&lt;b&gt;压缩包&lt;/b&gt;&lt;br&gt;.zip .tar .gz .7z&lt;br&gt;&lt;br&gt;&lt;b&gt;可执行&lt;/b&gt;&lt;br&gt;.app .exe .sh .dmg" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="760" y="300" width="300" height="250" as="geometry" />
+    </mxCell>
+    <mxCell id="judge" value="&lt;b&gt;判断文件真类型的办法&lt;/b&gt;&lt;br&gt;file photo.jpg　→ 读文件头几个字节，报真实类型&lt;br&gt;ls -la　→ 看大小、权限、时间&lt;br&gt;head -c 16 x.bin | xxd　→ 直接看魔数" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="440" width="660" height="90" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

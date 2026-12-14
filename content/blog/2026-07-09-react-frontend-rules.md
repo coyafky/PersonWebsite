@@ -5,7 +5,7 @@ summary: "上一篇文章讲了 npm + Vite + 构建产物。这一篇回答一�
 tags:
   - "zero-to-tech"
   - "React"
-status: archived
+status: published
 lang: zh
 category: "技术/前端基础"
 englishSummary: "The previous piece covered npm + Vite + build artifacts. This one answers a fundamental question: what is React really? Covers: why we need UI frameworks, React is essentially an npm package, browsers only understand HTML / CSS / JS, the real output after React compilation, React vs Vue are essentially the same with different philosophies, the component tree where App is the largest component, and writing a minimal viable React component."

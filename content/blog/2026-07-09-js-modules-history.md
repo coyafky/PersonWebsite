@@ -5,7 +5,7 @@ summary: "为什么 JavaScript 一开始没有模块系统？为什么一段 `<s
 tags:
   - "zero-to-tech"
   - "JavaScript"
-status: archived
+status: published
 lang: zh
 category: "技术/前端基础"
 englishSummary: "Why did JavaScript originally have no module system? Why did renaming a variable in one `<script>` break the whole site? This piece traces the evolution from IIFE, CommonJS, AMD/UMD to ES Modules (import / export) — explaining the full ES Modules syntax, the essential differences from CommonJS, why tree shaking is the biggest win ESM brings, and how module resolution actually works."

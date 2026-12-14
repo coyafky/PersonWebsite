@@ -1,0 +1,66 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="上线链路与四个签字点：橙色那几格必须你自己确认" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="20" y="16" width="1080" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="h1" value="&lt;b&gt;① 本地：先把程序跑通&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="40" y="66" width="440" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" value="&lt;b&gt;签字点 1 · 本地开发&lt;/b&gt;&lt;br&gt;应用真跑通了、Git 仓库建好了" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="96" width="440" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" value="&lt;b&gt;测试与 Git 提交&lt;/b&gt;&lt;br&gt;Agent 跑测试、提交一个可回退的版本" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="178" width="440" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="h2" value="&lt;b&gt;② 入口：域名、DNS、HTTPS 三层都要对&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="600" y="66" width="500" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="s2" value="&lt;b&gt;签字点 2 · 服务器与域名&lt;/b&gt;&lt;br&gt;买在谁的账号下、费用谁确认" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="600" y="96" width="500" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" value="&lt;b&gt;DNS 解析&lt;/b&gt;&lt;br&gt;Agent 按部署方案填记录、提交解析" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="600" y="178" width="500" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" value="&lt;b&gt;HTTPS 入口&lt;/b&gt;　你核对：访问结果对不对、跳转在不在" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="600" y="260" width="500" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="h3" value="&lt;b&gt;③ 上线与收尾：部署、验证、留退路&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="40" y="272" width="460" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" value="&lt;b&gt;签字点 3 · 部署到运行环境&lt;/b&gt;&lt;br&gt;给的是哪一层权限、密钥去了哪里" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="302" width="440" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="a4" value="&lt;b&gt;应用与数据库&lt;/b&gt;&lt;br&gt;Agent 部署服务、验证功能与访问" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="384" width="440" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" value="&lt;b&gt;签字点 4 · 监控与备份&lt;/b&gt;&lt;br&gt;这次上线对应哪个版本、失败了怎么退" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="466" width="440" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;四个橙色格子写你的名字&lt;/b&gt;&lt;br&gt;&lt;br&gt;这四件共同点：一旦选错，后面全白做，而且退不回来。&lt;br&gt;账号归属、权限层级、版本对应关系，都属于「改起来最贵」的那类决定。&lt;br&gt;&lt;br&gt;&lt;b&gt;蓝色格子整段交给 Agent 执行&lt;/b&gt;&lt;br&gt;&lt;br&gt;它们有明确的对错判据：测试过没过、解析生效没生效、页面能不能打开。&lt;br&gt;交给 Agent 反复试，成本低，出错也容易发现。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="600" y="350" width="500" height="174" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="s1" target="a1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="s2" target="a2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="a2" target="a3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="a1" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="s3" target="a4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="a4" target="s4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" value="入口通了才谈部署" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#cbd5e1;endArrow=block;endSize=5;dashed=1;fontSize=11;fontColor=#64748b;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="a3" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

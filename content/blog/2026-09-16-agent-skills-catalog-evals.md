@@ -6,7 +6,7 @@ summary: "这是我拆的第四个 Skill 仓库，也是 star 最多的一个（
 tags:
   - "AI Skill"
   - "拆解"
-status: archived
+status: published
 lang: zh
 englishSummary: "A teardown of addyosmani/agent-skills (95k stars, 25 skills). The first three repos I tore down solved 'how do I get an agent to do one thing right'; this one solves 'how do I know my 25 rules still work'. Its answer is a three-tier eval framework whose middle tier turns routing into a deterministic, free, CI-safe check via lexical approximation. Two other things worth stealing: an anti-rationalization table in every skill, and the insight that architectural rot never reaches the weights — a ratchet is the missing penalty, written down where the build can see it."
 cover: /images/blog/2026-09-16-agent-skills-catalog-evals/cover.webp
@@ -15,7 +15,7 @@ domains: [ai-native]
 ---
 这是我这两天拆的第四个 Skill 仓库。
 
-**95,125 star**，是四个里最多的（[夏林果封面 125](/blog/2026-09-15-xialingguo-ip-cover-skill/) → [diagram-design 40,045](/blog/2026-09-15-diagram-design-skill-engineering/) → [hypit 2,315](/blog/2026-09-15-hypit-video-compiler-agent-skill/) → 这个 95,125）。作者是 Addy Osmani，Google Chrome 的老工程师、《Learning JavaScript Design Patterns》的作者。
+**95,125 star**，是四个里最多的（[夏林果封面 125](/blog/2026-09-15-xialingguo-ip-cover-skill/) → [diagram-design 40,045](/blog/2026-09-15-diagram-design-skill-engineering/) → hypit 2,315 → 这个 95,125）。作者是 Addy Osmani，Google Chrome 的老工程师、《Learning JavaScript Design Patterns》的作者。
 
 它跟前三个不在同一个问题上。前三个都在回答**「怎么让 agent 把一件事做对」**：封面、图表、视频。
 
@@ -277,7 +277,7 @@ result[0] = buf[0] ^ key[0];
 |---|---|---|
 | [夏林果封面](/blog/2026-09-15-xialingguo-ip-cover-skill/) | 9 种风格的提示词 + 样图 | 稳定出一张好看的封面 |
 | [diagram-design](/blog/2026-09-15-diagram-design-skill-engineering/) | 40 种类型参考 + 58 条 CI 关卡 | 可靠地出 40 种编辑级图表 |
-| [hypit](/blog/2026-09-15-hypit-video-compiler-agent-skill/) | 一门语言 + 编译器 + 运行时 | 可重跑、可批量、成本可精确为 0 |
+| hypit | 一门语言 + 编译器 + 运行时 | 可重跑、可批量、成本可精确为 0 |
 | **agent-skills** | **25 个技能 + 三层评测 + 反合理化表** | **让 25 条规则持续被触发、被遵守、被验证** |
 
 而把它们连起来看，有一条线：**它们都在把"人的判断"变成"机器能执行的判据"，只是变成的东西不一样**：变成坐标（diagram-design 的 4px 网格）、变成语义锚点（hypit 的词级时间轴）、变成可判定的路由评测（这个仓库的 Tier 2）。

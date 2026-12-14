@@ -1,0 +1,30 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="权限按任务收敛：越往下，能做的事越少" style="text;html=1;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="18" width="1300" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" value="&lt;b&gt;第一层 · 你自己持有&lt;/b&gt;&lt;br&gt;服务器最高权限账号与密码" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="96" width="1300" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" value="&lt;b&gt;第二层 · 专门的部署账号&lt;/b&gt;&lt;br&gt;用 SSH 密钥登录，只赋予完成任务所必需的权限" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="170" y="224" width="1040" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" value="&lt;b&gt;第三层 · Agent 这一次的授权范围&lt;/b&gt;&lt;br&gt;按部署计划执行、验证功能与访问" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="330" y="352" width="720" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="e12" value="授权" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#64748b;fontSize=13;fontColor=#475569;" edge="1" parent="1" source="l1" target="l2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e23" value="再授权" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#64748b;fontSize=13;fontColor=#475569;" edge="1" parent="1" source="l2" target="l3">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="never" value="&lt;b&gt;两条硬红线，任何一层都不松&lt;/b&gt;&lt;br&gt;密钥、连接凭据、客户数据不提交进 Git；服务器最高权限账号和密码不粘进普通聊天窗口" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="496" width="1300" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="能删服务器的账号留在你手上，Agent 拿到的是执行某一次部署的能力" style="text;html=1;fontSize=14;align=center;verticalAlign=middle;fontColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="40" y="602" width="1300" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,60 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="数字员工不是「更聪明的模型」，是「装好的一套东西」" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1060" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="lt" value="&lt;b&gt;一口气写完（一次调用）&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="70" width="460" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="one" value="「帮我写一篇关于 X 的文章」&lt;br&gt;&lt;br&gt;↓&lt;br&gt;&lt;br&gt;模型从第一句直接写到最后一句&lt;br&gt;&lt;br&gt;不能停、不能回头、不能退格&lt;br&gt;&lt;br&gt;&lt;b&gt;每一段都在猜&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="105" width="220" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="rt" value="&lt;b&gt;分阶段完成（agentic）&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="320" y="70" width="460" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="multi" value="列大纲 → 判断要不要查资料&lt;br&gt;→ 搜、下载 → 写初稿&lt;br&gt;→ 回头读一遍 → 找出要改的&lt;br&gt;→ 补研究 → 修订&lt;br&gt;&lt;br&gt;&lt;b&gt;像真正的写作者&lt;/b&gt;：&lt;br&gt;先想 → 再查 → 再写 → 再改" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="320" y="105" width="260" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="hard" value="&lt;b&gt;难点不在模型，在拆解&lt;/b&gt;：怎么拆步骤、每步谁来做、步骤之间怎么衔接" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="275" width="520" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="spT" value="&lt;b&gt;自主性是一条光谱，不是越高越好&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="340" width="500" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="sp1" value="&lt;b&gt;低自主&lt;/b&gt;&lt;br&gt;步骤写死&lt;br&gt;工具固定&lt;br&gt;&lt;br&gt;⭐⭐⭐ 稳" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="375" width="150" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="sp2" value="&lt;b&gt;半自主&lt;/b&gt;&lt;br&gt;在给定工具里&lt;br&gt;自己选&lt;br&gt;&lt;br&gt;⭐⭐ 中" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="240" y="375" width="150" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="sp3" value="&lt;b&gt;高自主&lt;/b&gt;&lt;br&gt;自己拆任务&lt;br&gt;甚至写新函数&lt;br&gt;&lt;br&gt;⭐ 不稳" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="420" y="375" width="150" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="spe1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="sp1" target="sp2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="spe2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="sp2" target="sp3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="insight" value="&lt;b&gt;真正在企业里创造价值的，大多在左边&lt;/b&gt;&lt;br&gt;低自主、半自主更容易控制、更稳定、更好落地。&lt;br&gt;「像数字员工一样」的高自主系统，反而最难跑起来。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="60" y="505" width="510" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="empT" value="&lt;b&gt;把「数字员工」真的装起来，缺的往往不是模型&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="620" y="70" width="470" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="emp" value="&lt;b&gt;一台机器上 5 个「伙伴」的真实状态&lt;/b&gt;&lt;br&gt;&lt;br&gt;· SOUL.md：1 个有真实业务定义，4 个是出厂模板&lt;br&gt;· USER.md：&lt;b&gt;5 个全是 0 字节&lt;/b&gt;&lt;br&gt;· 专属技能：&lt;b&gt;5 个全是 0 个&lt;/b&gt;&lt;br&gt;· workspace：每个只有 2 个文件&lt;br&gt;&lt;br&gt;&lt;b&gt;记忆开关是开着的，但里面是空的。&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="620" y="105" width="470" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="need" value="&lt;b&gt;所以「数字员工」真正要装的是这四样&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;① 岗位&lt;/b&gt;　它能做什么、不能做什么&lt;br&gt;&lt;b&gt;② 记忆&lt;/b&gt;　关于你、关于项目的事实&lt;br&gt;&lt;b&gt;③ 技能&lt;/b&gt;　它会的具体动作&lt;br&gt;&lt;b&gt;④ 工作区&lt;/b&gt;　它的产物落在哪" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="620" y="275" width="470" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="model" value="&lt;b&gt;模型只是第五样，而且是最不缺的那样。&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="620" y="425" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：AGI 的想象是「一个什么都能干的脑子」，能落地的是「一个装好了岗位、记忆、技能和工作区的人」。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="600" width="1060" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,282 +1,128 @@
 ---
-title: "从零配置 Hermes 连接飞书 Bot — 含多 Profile 实战"
+title: "飞书机器人接入：从手抄密钥到扫码授权"
 date: "2026-06-12"
-summary: "完整记录 Hermes Agent 连接飞书 Bot 的配置过程：Gateway 连接、Bot 授权、多 Profile 隔离、流式卡片插件、踩坑与排查。结合 W15-W17 三周实战经验。"
+updated: "2026-12-13"
+summary: "六月这篇写的是怎么手动去开放平台抄 App ID 和 Secret、勾权限、等审核。十二月的做法变了：终端发起设备授权、手机扫码确认，之后 Agent 能自己查权限缺口、自己补申请，再自己去建多维表格和文档。这篇把两条路径摆在一起，说清它们的区别不在「方便」，而在谁持有凭证。"
 tags:
   - "Hermes"
-  - "Profile"
+  - "飞书"
+  - "AI Agent"
 status: archived
 lang: zh
-englishSummary: "A step-by-step guide to connecting Hermes Agent with Feishu Bot, covering Gateway connection, bot authorization, multi-profile isolation, streaming card plugins, and real troubleshooting from 3 weeks of production experience."
+englishSummary: "The June version described copying App ID and Secret from the Feishu console, ticking permissions, and waiting for review. By December the flow changed: initiate device authorization in the terminal, confirm by scanning a QR code on your phone, then let the agent check its own scope gaps, request what is missing, and create bitables and docs itself. The real difference is not convenience but who holds the credential."
 cover: /images/blog/2026-06-12-hermes-feishu-bot-config/cover.webp
 coverAlt: 两条分离的纸带被缝合成一条完整纸带
+domains: [ai-native]
 ---
 
-# 从零配置 Hermes 连接飞书 Bot — 含多 Profile 实战
+六月我写过一篇飞书机器人的配置教程。那篇的核心是：去开放平台后台抄 App ID 和 App Secret，粘进 `.env`，再手动勾权限、重新发布、等审核。
 
-> 写于 2026-W17 飞书集成落地之后。从 W14 的方案设计到 W15 的 Gateway 连接成功，再到 W16-W17 的稳定运行——这条链路跑了三周才跑通。实际问题不是配置复杂，而是**文档分散 + 配置层级容易搞混**。这篇文章把整个流程串起来。
+十二月的做法不是这样了。
 
----
+现在在终端发起授权，手机扫一下二维码就通了。更关键的是之后：Agent 能自己发现「我还缺某个权限」，自己发起补申请，拿到之后自己去建多维表格、写文档。
 
-## 前置条件
+这篇把两条路径摆在一起，讲清差别在哪。**不是「扫码比抄密钥方便」这种层面，是谁持有凭证。**
 
-| 你需要什么 | 说明 |
-|-----------|------|
-| Hermes Agent 已安装 | 版本不限，建议最新 |
-| 飞书开发者账号 | 在 [飞书开放平台](https://open.feishu.cn) 创建应用 |
-| Bot 已创建 | 应用的「添加应用能力」中开启机器人 |
-| 网络可达飞书 | 国内服务器或本地开发机均可 |
+## 两条路的样子
 
----
+![左右并排对比：旧路径手抄 App ID 与 Secret、手动勾权限、重启看日志；新路径终端发起设备授权、手机扫码确认、Agent 自查权限缺口并建表建文档](/images/blog/2026-06-12-hermes-feishu-bot-config/two-paths.png)
 
-## 整体架构
+左边是六月那套，五步全在后台点。右边是现在这套，两步之后就交给 Agent 了。
 
-```mermaid
-flowchart LR
-    A[飞书用户] -->|发消息| B[飞书服务器]
-    B -->|WebSocket 推送| C[Hermes Gateway]
-    C -->|处理请求| D[Hermes Agent]
-    D -->|调用 Skill| E[各种工具]
-    D -->|回复消息| C
-    C -->|发送| B
-    B -->|推送给用户| A
-```
+左边真正的麻烦不在步骤多，而在三处静默失败：
 
-Hermes 不是直接连飞书——中间多了一层 **Gateway**，它负责 WebSocket 长连接、消息路由和流式卡片渲染。
+- App Secret 只显示一次，丢了要重置，重置后所有在用的地方都得跟着换
+- 权限改动要重新发布应用并等审核，改一次权限就断一次节奏
+- 环境变量名拼错不会报错，只会安静地收不到消息
 
----
+第三条我踩过。六月那篇里记着：WebSocket 连上了，日志显示连接成功，但用户发消息没有任何反应。排查用时约 30 分钟，最后才发现是用户白名单没开。**这类失败的特征是「看起来一切正常」——日志全绿，链路看着是通的，只有人发消息那一刻才暴露。**
 
-## Step 1：获取飞书应用凭证
+## 扫码拿到的不是密钥
 
-在飞书开放平台「应用详情」页面找到：
+这里最容易误解。扫码之后你拿到的不是一个「更简单的 App Secret」，而是**另一类东西**。
 
-| 凭证 | 位置 | 用途 |
-|------|------|------|
-| **App ID** | 应用详情 → 凭证与基础信息 | 应用的唯一标识 |
-| **App Secret** | 同上 | 应用的密钥，用于获取 tenant_access_token |
+App Secret 代表应用自己。它是一把固定的钥匙，你把它放进配置文件，程序就用它去换 token。谁拿到这把钥匙，谁就能冒充这个应用。
 
-> ⚠️ App Secret 一旦生成只显示一次，请立即保存。如果丢失需要重置。
+扫码拿到的是 `user_access_token`，代表**你这个人**。它有过期时间，可以随时撤销，权限范围就是你授权的那几个域。
 
----
+这个区别决定了两件事能做和不能做：
 
-## Step 2：配置环境变量
+- 用应用身份发消息，群里看到的是机器人。这是 Bot 该有的样子。
+- 用你的身份建表格、写文档，文件的所有者是你，你自己能打开、能改、能分享。用应用身份建的东西，你在自己的云文档里未必找得到。
 
-这是最关键的一步。Hermes Gateway 通过 `.env` 文件自动检测飞书集成。
+所以不是新旧替代，是**两个身份各管一段**。
 
-### 单 Profile 配置（最简单）
+## 权限从哪来：三条路
 
-在 Hermes 项目根目录的 `.env` 中：
+![三条路径汇到同一张令牌：扫码时按域一次性申请、事后用 auth check 发现缺口再补、或在开放平台给应用勾权限后重新发布审核](/images/blog/2026-06-12-hermes-feishu-bot-config/scope-sources.png)
 
-```bash
-# 飞书应用凭证
-FEISHU_APP_ID=cli_xxxxxxxxxxxxxxxx
-FEISHU_APP_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+这三条路都通向同一张令牌，但适用场景不同。
 
-# 用户授权：允许哪些飞书用户使用 Bot
-FEISHU_ALLOW_ALL_USERS=true
-```
+**路 A：扫码时一次要齐。** 发起授权的时候按业务域指定范围，比如 `base`（多维表格）、`docs`（文档）、`im`（消息）。适合一次配好、长期跑的任务。代价是你会拿到一批当下用不到的权限。
 
-重启 Hermes Gateway 后，gateway 会在启动日志中打印：
-```
-[feishu] WebSocket connected
-```
+**路 B：事后补申请。** 先按最小范围授权，跑到一半发现缺什么再补。这条更符合实际——你往往是在写代码的时候才意识到「原来还需要这个权限」。缺点是每次补都要重新走一遍授权。
 
-如果没有这行 → 说明飞书平台未加载，检查 `.env` 变量的命名是否精确。
+**路 C：在开放平台给应用开。** 这条是给 Bot 自己用的，不是给 Agent 代你办事用的。改动要重新发布并等审核，这是它最不灵活的地方，但也是唯一能让机器人在群里以自己身份说话的路径。
 
----
+一个容易混的地方：**Hermes 的 gateway 要的是路 C 里的消息长连接权限，跟 Agent 调接口用的令牌不是同一套。** 我见过有人把扫码拿到的 token 塞进 gateway 配置，然后困惑为什么收不到群消息——两者根本不在一个层面上。
 
-### 多 Profile 配置（进阶）
+## 授权之后 Agent 能自己做什么
 
-**为什么需要多 Profile？**
+这是十二月和六月最大的差别，也是最值得说的部分。
 
-Hermes 支持多个 profile，每个 profile 有独立的 skills、plugins、cron 和记忆。当你有多个飞书 Bot（如「先波车膜客服」「先波门店助手」）时，多 profile 是最佳隔离方案。
+六月那套里，Agent 的能力上限取决于你事先勾了多少权限。它只能在你划好的圈里动，圈外的世界它看不见也不知道存在。
 
-```
-~/.hermes/profiles/
-├── default/                 # 主 profile
-│   ├── .env                 # FEISHU_APP_ID=xxx  FEISHU_APP_SECRET=xxx
-│   ├── skills/
-│   └── ...
-│
-└── geo-car-film-writer/     # 子 profile（GEO 内容写作专用）
-    ├── .env                 # 不同的 FEISHU_APP_ID
-    └── skills/
-```
+现在它能自己查。流程是这样的：
 
-**配置步骤**：
+1. 带着令牌调一个接口，被拒
+2. 读返回的错误，判断是缺哪个 scope
+3. 告诉你「我需要这个权限」，或者直接发起补申请
+4. 拿到之后继续做原来那件事
 
-1. 为每个 profile 创建独立的 `.env` 文件：
+具体能落到什么，取决于开了哪些域。以多维表格为例，一个完整的自动化可以是：建一张表、定义字段、批量写记录、再按字段生成视图。文档那边则是：新建文档、写入结构化内容、插入图片、设置分享范围。
 
-```bash
-# ~/.hermes/profiles/default/.env
-FEISHU_APP_ID=cli_main_bot_xxxxx
-FEISHU_APP_SECRET=main_bot_secret_xxxxx
-FEISHU_ALLOW_ALL_USERS=true
+这台机器上我查了一下当前状态：应用侧已启用 **95 个权限**，从 `base:table:create` 到 `docs:document.comment:update` 都在列表里；而用户身份那一栏显示 `missing`，也就是还没扫码授权过。这个对比正好说明前面讲的两套权限——应用侧开得再多，也不等于你本人授权过。想以自己身份建表建文档，还是得走一次扫码。
 
-# ~/.hermes/profiles/geo-car-film-writer/.env
-FEISHU_APP_ID=cli_content_bot_xxxxx
-FEISHU_APP_SECRET=content_bot_secret_xxxxx
-FEISHU_ALLOW_ALL_USERS=true
-```
+这些操作在六月的流程里也能做，但前提是你**事先**想到了会用到，并且在后台勾好了权限、发布了版本、等审核通过。现在这个顺序反过来了：先做，撞墙，再要权限。
 
-2. 启动时指定 profile：
+## 这套东西的门槛在哪
 
-```bash
-hermes gateway start --profile default
-hermes gateway start --profile geo-car-film-writer
-```
+我不想把它说得太顺。有三处仍然需要人。
 
-**多 Profile 的实际场景**：
+**第一，首次授权必须人扫码。** 这是设计如此，不是缺陷——设备授权流的意义就是让人在场确认。所以它没法做成完全无人值守的初始化。
 
-| Profile | Bot 名称 | 用途 |
-|---------|---------|------|
-| `default` | 先波企业测试 Bot | 内部测试、日常使用 |
-| `geo-car-film-writer` | 先波内容助手 | GEO 内容写作、知识库维护 |
-| （计划中） | 先波车膜客服 | 客户咨询自动回复 |
-| （计划中） | 先波门店后台助手 | 门店数据查询 |
+**第二，权限的语义要人判断。** Agent 能告诉你「缺 `drive:file:upload`」，但该不该给它这个权限、给了之后它能碰哪些文件，这是人的决定。尤其是涉及删除、分享、跨空间访问的权限，不该让 Agent 自己申请自己批准。
 
-> 💡 **最佳实践**：子 profile 隔离独立的 bot + lark-cli，不改主 profile。每个子 profile 有自己的技能和记忆，互不干扰。
+**第三，路 C 那部分绕不过审核。** 只要涉及机器人以应用身份出现在群里，就得走开放平台的发布流程。这条没有捷径。
+
+所以更准确的说法是：**日常操作的门槛降了很多，初始化和授权决策的门槛没降。**
+
+## 六月那篇里还有效的部分
+
+有些东西没过时，仍然要照做：
+
+**凭证不能进版本库。** 不管是 Secret 还是 token，都放 `.env` 或系统钥匙串，`.gitignore` 里必须有对应条目。
+
+**环境变量名要精确。** 这条六月写的，现在依然成立。变量名拼错不报错，只是安静失效。
+
+**先验证链路再谈功能。** 连不上就先解决连接，别在连接不通的情况下去调业务接口，那样错误信息会把你带到错误的方向。
+
+**多 Profile 时每个用独立应用。** 同一个飞书应用被两处同时长连接会互相抢消息——这个坑我在别的项目上真踩过，一条消息随机落到其中一台机器上，排查很久才发现是两条连接在抢。
+
+## 能拿走的东西
+
+**扫码拿到的是身份，不是密钥。** `user_access_token` 代表你，App Secret 代表应用，两者不能互换。
+
+**权限分两套：替你办事的，和让机器人说话的。** 混用是常见故障源。
+
+**Agent 能自查权限缺口，但不能自己决定该不该有。** 申请可以自动，批准必须是人。
+
+**首次扫码这一步去不掉。** 设备授权的意义就是让人在场。
+
+**审核那条路仍然存在。** 涉及应用身份的能力，还是要走开放平台发布。
 
 ---
 
-## Step 3：确保 Bot 权限配置
+六月那篇的结论是「配置最大的坑是变量名不精确」。这句话现在仍然对，但它已经不是主要矛盾了。
 
-刚创建的应用**默认没有用户权限**，Bot 收不到任何消息。需要两步：
-
-### 3.1 在飞书开放平台配置权限
-
-进入「应用详情 → 权限管理」，搜索并开启：
-
-| 权限 | 用途 |
-|------|------|
-| `im:message` | 获取用户发给 Bot 的消息 |
-| `im:message:send_as_bot` | Bot 向用户发送消息 |
-| `im:chat` | 获取群聊信息 |
-| `im:chat:readonly` | 读取群聊成员（只读） |
-
-> 添加权限后需要**重新发布应用版本**，等待审核通过。
-
-### 3.2 在 Hermes 中配置用户授权
-
-即使在飞书开放平台配置了权限，仍需在 Hermes 侧设置用户白名单。
-
-**方式一：放开所有用户（测试阶段推荐）**
-
-```bash
-FEISHU_ALLOW_ALL_USERS=true
-```
-
-**方式二：按需白名单（生产推荐，未来会支持）**
-
-```bash
-# 按 open_id 白名单（当前版本可能尚未完全支持，以最新文档为准）
-FEISHU_ALLOWED_USERS=ou_xxxx,ou_yyyy
-```
-
-> ⚠️ W15 实际踩坑：飞书 Gateway WebSocket 连接成功，但用户消息被静默拒绝——原因就是**飞书侧权限配置了但 Hermes 侧 `FEISHU_ALLOW_ALL_USERS` 没设**。排查了半小时才发现。
-
----
-
-## Step 4：验证端到端链路
-
-### 4.1 看 Gateway 启动日志
-
-```bash
-hermes gateway start --profile default
-```
-
-关键日志行：
-
-```
-✅ [feishu] platform loaded
-✅ [feishu] WebSocket connected to Feishu
-✅ Gateway listening on http://localhost:XXXX
-```
-
-### 4.2 在飞书中发消息测试
-
-在飞书中找到你的 Bot，发送一条私聊消息：「你好」
-
-在 Hermes 终端中应该看到：
-
-```
-[feishu] message received from ou_xxxx: "你好"
-[agent] processing...
-[feishu] response sent
-```
-
-### 4.3 常见故障排查
-
-| 现象 | 可能原因 | 检查 |
-|------|---------|------|
-| 没有 `[feishu] platform loaded` | `.env` 变量名错误或未生效 | `echo $FEISHU_APP_ID` 确认 |
-| 有 `platform loaded` 但无 WebSocket | App Secret 错误 | 去开放平台确认或重置 |
-| WebSocket 连接成功但消息不响应 | `FEISHU_ALLOW_ALL_USERS` 未设 | 设为 `true` |
-| 消息响应但无流式卡片 | hermes-lark-streaming 插件未安装 | 见 Step 5 |
-
----
-
-## Step 5：安装流式卡片插件
-
-流式卡片让 Bot 的回复以「逐字输出」的效果在飞书中呈现，而不是一次性等待完整回复。
-
-```bash
-# 检查插件是否安装
-hermes plugins list
-
-# 如果未安装
-hermes plugins install hermes-lark-streaming
-```
-
-安装后在 profile 的配置中确认：
-
-```yaml
-# ~/.hermes/config.yaml
-plugins:
-  hermes-lark-streaming:
-    enabled: true
-```
-
----
-
-## 多 Profile 环境下的飞书发图（进阶）
-
-W17 实战中，我们搭建了 **Ark Seedream 车膜预览生图系统**。不同 profile 的 Bot 需要发图给不同客户：
-
-```python
-# scripts/feishu_sender.py
-python3 feishu_sender.py \
-  --target ou_user_open_id \          # 发送目标（DM 私聊）
-  --chat-id oc_group_chat_id \        # 或发送到群聊
-  --media /path/to/image.jpeg \       # 图片路径
-  --message "这是您的车膜预览图" \
-  --account xianbo-enterprise-test    # Bot 账号（不同 profile 用不同 bot）
-```
-
-当前支持的 Bot 账号路由：
-
-| Bot | --account | profile |
-|-----|-----------|---------|
-| 先波企业测试 Bot | `xianbo-enterprise-test` | default |
-| 先波车膜客服 | `xianbo-support` | (待建) |
-| 先波门店后台助手 | `xianbo-ops` | (待建) |
-| 先波内容助手 | `xianbo-content` | geo-car-film-writer |
-
----
-
-## 总结：一张清单走完配置
-
-| # | 步骤 | 关键操作 |
-|---|------|---------|
-| 1 | 飞书开放平台创建应用 | 记录 App ID + App Secret |
-| 2 | `.env` 配置凭证 | `FEISHU_APP_ID` + `FEISHU_APP_SECRET` |
-| 3 | 放开用户授权 | `FEISHU_ALLOW_ALL_USERS=true` |
-| 4 | 飞书平台权限配置 | `im:message` + `im:message:send_as_bot` |
-| 5 | 重启 Gateway | 检查日志 `[feishu] WebSocket connected` |
-| 6 | 飞书发消息验证 | 发「你好」→ 确认有回复 |
-| 7 | 安装流式卡片插件 | `hermes plugins install hermes-lark-streaming` |
-| 8 | （可选）多 profile 隔离 | 每个 profile 独立 `.env` + 独立 Bot |
-
----
-
-> 💡 **记住这一句**：飞书集成最大的坑不是配置复杂，而是 **`.env` 变量名不精确 + `FEISHU_ALLOW_ALL_USERS` 忘记设**。这两个搞对了，剩下的都是顺的。
+主要矛盾变成了：**当 Agent 能自己申请权限、自己建表建文档之后，你打算给它多大的圈。** 这个问题没有技术答案。

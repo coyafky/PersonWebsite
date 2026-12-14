@@ -5,7 +5,7 @@ summary: "代码写完了，怎么让它「全世界的浏览器都能访问」�
 tags:
   - "zero-to-tech"
   - "部署"
-status: archived
+status: published
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "Code is written — how does it become accessible to browsers worldwide? This piece walks through the shortest deployment path: SSH + Git to pull code to the server, file/directory permissions (chmod 755 / chown www-data), Nginx as reverse proxy + static file server, HTTPS with Let's Encrypt one-click certificates, and finally GitHub Actions for push-to-deploy automation."

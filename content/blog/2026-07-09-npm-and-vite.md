@@ -5,7 +5,7 @@ summary: "上一篇讲了 ES Modules 和模块化。源码能 import 了，但�
 tags:
   - "zero-to-tech"
   - "工具链"
-status: archived
+status: published
 lang: zh
 category: "技术/前端基础"
 englishSummary: "The previous piece covered ES Modules and modularization. Source can now import — but browsers still can't directly run .ts / .vue / .jsx / Sass. This piece covers the frontend toolchain: why we need build tools, what npm is, the core structure of package.json, using npm install to add dependencies, the essence of npm run scripts, build tool evolution (Grunt → Gulp → webpack → Vite), getting started with Vite, source code vs dist build artifacts, and using Git to manage modern frontend projects."

@@ -1,0 +1,45 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="可换的层，和不能换的层" style="text;html=1;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="12" width="820" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="laneTop" value="随产品变动的层 · 换掉只损失磨合时间" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1d4ed8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="58" width="480" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" value="&lt;b&gt;模型与账号&lt;/b&gt;&lt;br&gt;按任务挑，换掉不影响手头资产" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="92" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" value="&lt;b&gt;Agent 产品与调工具方式&lt;/b&gt;&lt;br&gt;怎么组织上下文、怎么调工具" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="320" y="92" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="&lt;b&gt;平台侧的跨会话记忆&lt;/b&gt;&lt;br&gt;存在别人那边，要能关掉或删掉" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="600" y="92" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="dividerLabel" value="分界线 · 换产品只该动上面这一层" style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="240" y="168" width="410" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="divider" value="" style="line;html=1;strokeWidth=3;strokeColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="40" y="198" width="180" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="divider2" value="" style="line;html=1;strokeWidth=3;strokeColor=#111827;" vertex="1" parent="1">
+      <mxGeometry x="670" y="198" width="180" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="laneBot" value="能搬走的层 · 换产品时一样都不该丢" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;fontColor=#15803d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="228" width="480" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="b1" value="&lt;b&gt;Markdown 文档&lt;/b&gt;&lt;br&gt;业务知识与项目文档" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="262" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="b2" value="&lt;b&gt;结构化数据与 Git 记录&lt;/b&gt;&lt;br&gt;版本记录留在自己手里" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="320" y="262" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="b3" value="&lt;b&gt;Skills 与审核规则&lt;/b&gt;&lt;br&gt;可复用的业务方法，不是偏好" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="600" y="262" width="250" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="上面三样记在别人服务器上，下面三样记在你的文件里。选型时值得先问一句：这套配置崩了，我还剩什么。" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#374151;" vertex="1" parent="1">
+      <mxGeometry x="40" y="356" width="810" height="30" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

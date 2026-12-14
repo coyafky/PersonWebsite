@@ -5,7 +5,7 @@ summary: "上一篇讲了 Git 本地操作和 Worktree。这一篇把视线移�
 tags:
   - "zero-to-tech"
   - "AI Agent"
-status: archived
+status: published
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "The previous piece covered Git locally and Worktree. This one moves beyond Git to GitHub — the world's largest code hosting platform. Covers: what open source is, how to create a GitHub repo, how to set up SSH keys, how to push a local repo to GitHub, how to use GitHub CLI (gh) to replace the web UI in the terminal, and how the GitHub MCP service lets Claude Code read issues and create PRs directly."

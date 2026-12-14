@@ -1,0 +1,51 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="1180" height="620" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="一条询盘链上的六个角色：三个来源在 Agent 处汇合" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="70" y="36" width="900" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="task" value="&lt;b&gt;业务任务&lt;/b&gt;&lt;br&gt;一条轮毂外贸询盘" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="70" y="150" width="250" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="agent" value="&lt;b&gt;Agent&lt;/b&gt;&lt;br&gt;按任务调用知识、数据和工具" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="410" y="150" width="280" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="kb" value="&lt;b&gt;知识库&lt;/b&gt;&lt;br&gt;结构 · 工艺 · 规格解释 · 历史规则" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="790" y="90" width="320" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="db" value="&lt;b&gt;业务数据库&lt;/b&gt;&lt;br&gt;真实型号 · 可供规格 · 已核实报价" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="790" y="184" width="320" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="skill" value="&lt;b&gt;Skill&lt;/b&gt;&lt;br&gt;分析需求 · 验证资料 · 生成结果" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="790" y="278" width="320" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="mix" value="&lt;b&gt;证据与规则整合&lt;/b&gt;&lt;br&gt;Workflow 安排先后顺序" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f5f3ff;strokeColor=#8b5cf6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="410" y="382" width="280" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="out" value="&lt;b&gt;交付及人工审核&lt;/b&gt;&lt;br&gt;重大判断由人做最终确认" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="410" y="500" width="280" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="task" target="agent" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;exitX=0;exitY=0.5;entryX=1;entryY=0.25;" edge="1" source="kb" target="agent" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="db" target="agent" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" edge="1" source="skill" target="agent" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="agent" target="mix" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#8b5cf6;endArrow=block;endSize=6;" edge="1" source="mix" target="out" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

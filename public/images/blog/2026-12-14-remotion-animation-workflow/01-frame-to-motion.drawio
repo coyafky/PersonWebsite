@@ -1,0 +1,66 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="帧怎么变成动画：450 帧，每帧算一次属性值" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="14" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="label1" value="① 15 秒的视频按 30 FPS 切成 450 帧" style="text;html=1;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1d4ed8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="700" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="c1" value="第 1 帧" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="98" width="280" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" value="第 2 帧" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="380" y="98" width="280" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="c3" value="⋯⋯" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="720" y="98" width="280" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="c4" value="第 450 帧" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1060" y="98" width="280" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="g1" value="&lt;b&gt;② 每一帧单独算一次：同一个元素在不同帧号上各有一组值&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;align=left;verticalAlign=top;fillColor=#fffbeb;strokeColor=#eab308;strokeWidth=2;dashed=1;spacingLeft=12;spacingTop=8;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="40" y="220" width="1300" height="122" as="geometry" />
+    </mxCell>
+    <mxCell id="p1" value="&lt;b&gt;位置&lt;/b&gt;&lt;br&gt;随帧号变化" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="60" y="254" width="285" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="p2" value="&lt;b&gt;大小&lt;/b&gt;&lt;br&gt;随帧号变化" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="385" y="254" width="285" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="p3" value="&lt;b&gt;透明度&lt;/b&gt;&lt;br&gt;随帧号变化" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="710" y="254" width="285" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="p4" value="&lt;b&gt;旋转角度&lt;/b&gt;&lt;br&gt;随帧号变化" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="1035" y="254" width="285" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" value="&lt;b&gt;③ 450 帧连续播放，画面才平滑移动——动画没有新原理，只有更多属性和更多函数&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="386" width="1300" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" value="&lt;b&gt;④ Remotion Studio 逐帧预览，确认后渲染成视频&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="500" width="1300" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="改动画的入口也在第 ② 步：说清「第 120 帧哪里不对」，比说「整体感觉不好」有用" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;fontColor=#475569;" vertex="1" parent="1">
+      <mxGeometry x="40" y="596" width="900" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="c1" target="c2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="c2" target="c3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="c3" target="c4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="c2" target="g1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="g1" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="s3" target="s4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

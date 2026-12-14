@@ -1,0 +1,96 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="注意力：处理「他」时，回头算一遍所有 Token 的关联强度" style="text;html=1;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="880" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" value="小明" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="60" y="60" width="86" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" value="的" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="154" y="60" width="62" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="手" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="224" y="60" width="62" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t4" value="受伤" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="294" y="60" width="80" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t5" value="了" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="382" y="60" width="62" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t6" value="小华" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#fca5a5;" vertex="1" parent="1">
+      <mxGeometry x="452" y="60" width="86" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t7" value="他" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fillColor=#fef9c3;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="546" y="60" width="62" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="t8" value="包扎" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="616" y="60" width="80" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="q" value="&lt;b&gt;正在处理「他」&lt;/b&gt;&lt;br&gt;往后看，清点全场关联" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef9c3;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="736" y="52" width="180" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="wLabel" value="&lt;b&gt;关联强度&lt;/b&gt;（只标相对强弱，不给具体数值）" style="text;html=1;fontSize=12;fontStyle=1;align=left;verticalAlign=middle;fontColor=#475569;" vertex="1" parent="1">
+      <mxGeometry x="60" y="112" width="460" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" value="&lt;b&gt;最强&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="60" y="140" width="86" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" value="弱" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#e2e8f0;" vertex="1" parent="1">
+      <mxGeometry x="154" y="140" width="62" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" value="较弱" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#e2e8f0;" vertex="1" parent="1">
+      <mxGeometry x="224" y="140" width="62" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a4" value="中等" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="294" y="140" width="80" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a5" value="弱" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#e2e8f0;" vertex="1" parent="1">
+      <mxGeometry x="382" y="140" width="62" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a6" value="次要" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#fee2e2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="452" y="140" width="86" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="a8" value="弱" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#e2e8f0;" vertex="1" parent="1">
+      <mxGeometry x="616" y="140" width="80" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="sum" value="&lt;b&gt;按强度加权汇总&lt;/b&gt;　各路的强弱决定「他」的表示里谁占比大" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="60" y="250" width="636" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="res" value="&lt;b&gt;结果：「他」= 小明&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="60" y="318" width="300" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="resNote" value="小华只是次要来源，所以没有把「他」判成小华" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#15803d;" vertex="1" parent="1">
+      <mxGeometry x="376" y="318" width="340" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="key" value="&lt;b&gt;关键&lt;/b&gt;&lt;br&gt;&lt;br&gt;没有人写过&lt;br&gt;「他指小明」&lt;br&gt;这条规则。&lt;br&gt;&lt;br&gt;这些强度是训练&lt;br&gt;时调出来的数值，&lt;br&gt;和语法书无关。&lt;br&gt;&lt;br&gt;所以模型能答对，&lt;br&gt;却讲不出为什么。&lt;br&gt;也所以换个方向&lt;br&gt;问，它可能就答&lt;br&gt;不上来。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="736" y="130" width="180" height="232" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=4;strokeColor=#16a34a;endArrow=block;endSize=6;exitX=0.5;exitY=1;entryX=0.0676;entryY=0;" edge="1" source="a1" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s2" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=0.8;strokeColor=#cbd5e1;endArrow=block;endSize=4;exitX=0.5;exitY=1;entryX=0.1965;entryY=0;" edge="1" source="a2" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=0.8;strokeColor=#cbd5e1;endArrow=block;endSize=4;exitX=0.5;exitY=1;entryX=0.3066;entryY=0;" edge="1" source="a3" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=5;exitX=0.5;exitY=1;entryX=0.4308;entryY=0;" edge="1" source="a4" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s5" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=0.8;strokeColor=#cbd5e1;endArrow=block;endSize=4;exitX=0.5;exitY=1;entryX=0.555;entryY=0;" edge="1" source="a5" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s6" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=1.8;strokeColor=#f87171;dashed=1;endArrow=block;endSize=5;exitX=0.5;exitY=1;entryX=0.684;entryY=0;" edge="1" source="a6" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s8" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=0.8;strokeColor=#cbd5e1;endArrow=block;endSize=4;exitX=0.5;exitY=1;entryX=0.9371;entryY=0;" edge="1" source="a8" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="s7" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=2;strokeColor=#eab308;dashed=1;endArrow=block;endSize=5;" edge="1" source="t7" target="sum" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

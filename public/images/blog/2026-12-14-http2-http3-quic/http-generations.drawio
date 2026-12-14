@@ -1,0 +1,75 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="三代 HTTP 的排队方式：串行 → 多路复用 → 换掉底层传输" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1120" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" value="&lt;b&gt;HTTP/1.1&lt;/b&gt;　一条 TCP 上一次一个请求" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="70" width="500" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="t1a" value="请求1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;" vertex="1" parent="1">
+      <mxGeometry x="50" y="108" width="100" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="t1b" value="等待" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#cbd5e1;fontColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="158" y="108" width="100" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="t1c" value="响应1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;" vertex="1" parent="1">
+      <mxGeometry x="266" y="108" width="100" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="t1d" value="请求2" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;" vertex="1" parent="1">
+      <mxGeometry x="374" y="108" width="100" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="t1e" value="等待" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#cbd5e1;fontColor=#94a3b8;" vertex="1" parent="1">
+      <mxGeometry x="482" y="108" width="100" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="t1n" value="队头阻塞：前一个响应没回来，后一个请求不能发。浏览器只能开 6 条 TCP 绕过去。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="156" width="530" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" value="&lt;b&gt;HTTP/2&lt;/b&gt;　一条 TCP 上多路复用（流）" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="205" width="560" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="t2a" value="流1 请求" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;" vertex="1" parent="1">
+      <mxGeometry x="50" y="243" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2b" value="流2 请求" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="188" y="243" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2c" value="流3 请求" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;" vertex="1" parent="1">
+      <mxGeometry x="326" y="243" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2d" value="流1 响应" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;" vertex="1" parent="1">
+      <mxGeometry x="50" y="285" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2e" value="流3 响应" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;" vertex="1" parent="1">
+      <mxGeometry x="188" y="285" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2f" value="流2 响应" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="326" y="285" width="130" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t2n" value="乱序返回也没关系，靠「流 ID」重新拼装。但底层还是 TCP —— TCP 丢一个包，所有流一起等。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="327" width="570" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="&lt;b&gt;HTTP/3&lt;/b&gt;　换成 QUIC（基于 UDP）" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="380" width="560" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="t3a" value="流1（独立）" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;" vertex="1" parent="1">
+      <mxGeometry x="50" y="418" width="150" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t3b" value="流2（独立）" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="208" y="418" width="150" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t3c" value="流3（独立）" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;" vertex="1" parent="1">
+      <mxGeometry x="366" y="418" width="150" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="t3n" value="每条流各自重传，互不影响。TCP 的「一个包丢了全体等」被彻底拆掉。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="460" width="570" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="hs" value="&lt;b&gt;握手要几趟&lt;/b&gt;&lt;br&gt;&lt;br&gt;HTTP/1.1 + TLS 1.2&lt;br&gt;TCP 1 RTT + TLS 2 RTT = &lt;b&gt;3 RTT&lt;/b&gt;&lt;br&gt;&lt;br&gt;HTTP/2 + TLS 1.3&lt;br&gt;TCP 1 RTT + TLS 1 RTT = &lt;b&gt;2 RTT&lt;/b&gt;&lt;br&gt;&lt;br&gt;HTTP/3 + QUIC&lt;br&gt;传输与加密合并 = &lt;b&gt;1 RTT&lt;/b&gt;&lt;br&gt;访问过的站点可 &lt;b&gt;0-RTT&lt;/b&gt; 恢复&lt;br&gt;&lt;br&gt;&lt;b&gt;0-RTT 的代价&lt;/b&gt;：重放攻击面。&lt;br&gt;所以只对幂等请求开放，&lt;br&gt;POST 一般不用 0-RTT。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="660" y="70" width="460" height="250" as="geometry" />
+    </mxCell>
+    <mxCell id="why" value="&lt;b&gt;为什么 HTTP/3 要用 UDP&lt;/b&gt;&lt;br&gt;&lt;br&gt;不是因为 UDP 更快，而是因为&lt;b&gt;中间设备对 TCP 干预太多&lt;/b&gt;。&lt;br&gt;&lt;br&gt;TCP 的头部字段早被写死，想加新特性只能重做协议；而基于 UDP 的 QUIC 把可靠性、拥塞控制全放到用户态，升级不用等操作系统和路由器。&lt;br&gt;&lt;br&gt;代价：少数网络会封 UDP 443，此时自动回落 HTTP/2。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="660" y="340" width="460" height="200" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

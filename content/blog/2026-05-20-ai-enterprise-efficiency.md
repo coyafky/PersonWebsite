@@ -4,7 +4,7 @@ date: "2026-05-20"
 summary: "企业AI落地从工具层开始，但必须走向流程层、数据层和业务层才算真正落地。从4个阶段、7类工具、4层架构到3个落地关键点——拆解AI如何重构企业的知识生产方式。"
 tags:
   - "AI工具"
-status: archived
+status: published
 lang: zh
 category: "AI/行业洞察"
 englishSummary: "Enterprise AI adoption starts at the tool layer but must progress through process, data, and business layers to truly land. Breaking down 4 stages, 7 tool categories, 4-layer architecture, and 3 key landing factors."

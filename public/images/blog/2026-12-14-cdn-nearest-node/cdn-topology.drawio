@@ -1,0 +1,102 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="CDN 的全部魔法只有一个前提：把域名解析到离用户近的那台机器" style="text;html=1;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1060" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="lT" value="&lt;b&gt;没有 CDN&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="70" width="300" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="lu1" value="🇨🇳 用户（上海）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="50" y="108" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="lu2" value="🇺🇸 用户（纽约）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="50" y="168" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="lu3" value="🇩🇪 用户（法兰克福）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="50" y="228" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="origin" value="&lt;b&gt;源站&lt;/b&gt;&lt;br&gt;美国弗吉尼亚&lt;br&gt;&lt;br&gt;只有这一台" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fee2e2;strokeColor=#ef4444;" vertex="1" parent="1">
+      <mxGeometry x="340" y="130" width="180" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="le1" value="跨太平洋 200 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#ef4444;" edge="1" source="lu1" target="origin" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="le2" value="同城 20 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#ef4444;" edge="1" source="lu2" target="origin" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="le3" value="跨大西洋 90 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#ef4444;" edge="1" source="lu3" target="origin" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ln" value="每个用户都要跨洋。距离远的用户体验差，且源站要扛全部流量。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="300" width="470" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="rT" value="&lt;b&gt;有 CDN&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="590" y="70" width="300" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="ru1" value="🇨🇳 用户（上海）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="590" y="108" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="ru2" value="🇺🇸 用户（纽约）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="590" y="168" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="ru3" value="🇩🇪 用户（法兰克福）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="590" y="228" width="170" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e1n" value="边缘节点&lt;br&gt;上海" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="830" y="108" width="110" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e2n" value="边缘节点&lt;br&gt;纽约" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="830" y="168" width="110" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e3n" value="边缘节点&lt;br&gt;法兰克福" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="830" y="228" width="110" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="re1" value="5 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#10b981;" edge="1" source="ru1" target="e1n" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="re2" value="5 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#10b981;" edge="1" source="ru2" target="e2n" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="re3" value="5 ms" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#10b981;" edge="1" source="ru3" target="e3n" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ro" value="&lt;b&gt;源站&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fee2e2;strokeColor=#ef4444;" vertex="1" parent="1">
+      <mxGeometry x="830" y="300" width="110" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="reo" value="回源（未命中时才走）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1;strokeColor=#94a3b8;dashed=1;" edge="1" source="e1n" target="ro" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rn" value="用户只连最近的一跳；只有边缘没缓存时才回源。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="590" y="360" width="470" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="dnsT" value="&lt;b&gt;就近访问靠什么实现：DNS 调度&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="400" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="d1" value="① 用户查 cdn.example.com" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="438" width="300" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="d2" value="② 权威 DNS 看到请求来源 IP" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="486" width="300" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="d3" value="③ 按地理/网络拓扑挑一台边缘" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="534" width="300" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="d4" value="④ 返回那台的 IP（TTL 很短）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="582" width="300" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="de1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="d1" target="d2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="de2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="d2" target="d3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="de3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="d3" target="d4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;三个容易误解的地方&lt;/b&gt;&lt;br&gt;&lt;br&gt;① CDN 不是「把文件复制到各地」那么简单 —— 真正难的是&lt;b&gt;判断哪个节点最近&lt;/b&gt;，靠的是 DNS 或 Anycast。&lt;br&gt;&lt;br&gt;② 「就近」不等于「地理最近」。运营商互联质量、跨境链路、节点负载都会影响，所以有时隔壁城市的节点反而不如跨省的快。&lt;br&gt;&lt;br&gt;③ 缓存不是万能的。动态内容（登录态、个性化推荐）默认不缓存，需要靠「边缘计算」在那台机器上跑逻辑。&lt;br&gt;&lt;br&gt;&lt;b&gt;回源放大&lt;/b&gt;：边缘未命中 → 回源。热门内容突然失效时，几百个边缘同时回源，源站会瞬间被打穿（cache stampede）。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="400" y="400" width="700" height="250" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -5,7 +5,7 @@ summary: "AI Agent 的 12 个核心原理，自下而上逐层拆解：从最底
 tags:
   - "zero-to-tech"
   - "AI Agent"
-status: archived
+status: published
 lang: zh
 category: "技术/AI"
 englishSummary: "The 12 core principles of AI agents, organized bottom-up: from the foundational messages array (the LLM's working memory), context window (scarce resource management), and system prompt (role definition), through mid-level techniques like Chain of Thought, few-shot prompting, prefilling, stop sequences, Tool Use, RAG, and ReAct, to high-level concerns like hallucination mitigation and multi-agent orchestration. Each principle answers: what it is, why you need it, and how to use it correctly."

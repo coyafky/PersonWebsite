@@ -1,0 +1,69 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="RAG 的链条：文档先进索引，问题再从索引里取片段" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="16" width="1040" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="lh" value="&lt;b&gt;离线：把资料变成可检索的索引&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1d4ed8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="62" width="420" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="a" value="&lt;b&gt;原始文档&lt;/b&gt;&lt;br&gt;书籍 · PDF · 产品资料 · 会议记录" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="98" width="320" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="b" value="&lt;b&gt;解析与切分&lt;/b&gt;&lt;br&gt;长文档变成多个内容片段" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="400" y="98" width="320" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="c" value="&lt;b&gt;建立检索索引&lt;/b&gt;&lt;br&gt;片段生成向量表示并入库" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="760" y="98" width="320" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="lh2" value="&lt;b&gt;在线：拿问题去索引里取证据，再基于证据作答&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="40" y="238" width="600" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="p" value="&lt;b&gt;提出问题&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="276" width="168" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="e" value="&lt;b&gt;检索相关内容&lt;/b&gt;&lt;br&gt;找出最相关的几段" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="248" y="276" width="168" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="f" value="&lt;b&gt;筛选证据&lt;/b&gt;&lt;br&gt;去重、排序、截长" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="456" y="276" width="168" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="g" value="&lt;b&gt;模型生成&lt;/b&gt;&lt;br&gt;基于这几段作答" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="664" y="276" width="168" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="h" value="&lt;b&gt;回答及来源&lt;/b&gt;&lt;br&gt;能追回到片段" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="872" y="276" width="168" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="n1" value="&lt;b&gt;递过去的是片段，不是整个库&lt;/b&gt;　一次查询只取回最相关的几段，模型的判断就建立在这几段上。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#d6d3d1;strokeWidth=1;dashed=1;fontColor=#57534e;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+      <mxGeometry x="248" y="382" width="376" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="n2" value="&lt;b&gt;索引层不止向量一种&lt;/b&gt;　全文索引、关键词检索、混合检索都能建在这一步。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#d6d3d1;strokeWidth=1;dashed=1;fontColor=#57534e;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+      <mxGeometry x="664" y="382" width="376" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;这条链上最容易出错的两处&lt;/b&gt;　切分太粗，一段里塞了多个主题；检索只按相似度排，把关键规则挤出了前几段。两者都会让模型拿到不完整的证据。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=left;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#fca5a5;strokeWidth=1.5;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+      <mxGeometry x="40" y="462" width="1040" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="a" target="b" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="b" target="c" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="索引供检索使用" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;dashed=1;fontSize=12;fontColor=#1d4ed8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="c" target="e" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="p" target="e" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="e" target="f" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="f" target="g" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="g" target="h" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

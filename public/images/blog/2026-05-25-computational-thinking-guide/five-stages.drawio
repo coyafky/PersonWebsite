@@ -1,0 +1,65 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="title" value="编程思维：五个阶段的转化" style="text;html=1;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="20" width="1160" height="40" as="geometry" />
+    </mxCell>
+
+    <mxCell id="sub" value="每一步都在减少不确定性：模糊的现实 → 可计算的模型 → 可验证的方案" style="text;html=1;fontSize=13;fontColor=#666666;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="1160" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="s1" value="&lt;b&gt;① 问题建模&lt;/b&gt;&lt;br&gt;&lt;br&gt;把「我想找个东西&lt;br&gt;很慢」&lt;br&gt;&lt;br&gt;改写成&lt;br&gt;&lt;br&gt;&lt;b&gt;输入 · 输出 · 约束&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="130" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <mxCell id="s2" value="&lt;b&gt;② 数据表示&lt;/b&gt;&lt;br&gt;&lt;br&gt;选一种结构&lt;br&gt;把现实装进去&lt;br&gt;&lt;br&gt;列表 / 字典 / 集合&lt;br&gt;&lt;br&gt;&lt;b&gt;选错就要重写&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="280" y="130" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <mxCell id="s3" value="&lt;b&gt;③ 过程设计&lt;/b&gt;&lt;br&gt;&lt;br&gt;把步骤排成&lt;br&gt;确定的顺序&lt;br&gt;&lt;br&gt;顺序 / 分支 / 循环&lt;br&gt;&lt;br&gt;&lt;b&gt;机器只认确定&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="520" y="130" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <mxCell id="s4" value="&lt;b&gt;④ 抽象与验证&lt;/b&gt;&lt;br&gt;&lt;br&gt;把重复的收成函数&lt;br&gt;&lt;br&gt;再证明它对&lt;br&gt;&lt;br&gt;&lt;b&gt;跑通 ≠ 正确&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#ec4899;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="760" y="130" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <mxCell id="s5" value="&lt;b&gt;⑤ 工程化&lt;/b&gt;&lt;br&gt;&lt;br&gt;让它能被别人&lt;br&gt;读懂、改动、维护&lt;br&gt;&lt;br&gt;命名 / 版本 / 重构&lt;br&gt;&lt;br&gt;&lt;b&gt;代码会变&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1000" y="130" width="200" height="200" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s1" target="s2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s2" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s3" target="s4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s4" target="s5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="loopLabel" value="做不下去就退回上一阶段" style="text;html=1;fontSize=12;fontColor=#b91c1c;fontStyle=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="380" y="355" width="480" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="loopEdge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#b91c1c;" edge="1" source="s5" target="s1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1100" y="400" />
+          <mxPoint x="140" y="400" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="foot1" value="关键不是五个词，是这五步各自在回答一个问题：要什么、拿什么装、怎么算、算对没、以后谁改。" style="text;html=1;fontSize=12;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="430" width="1160" height="30" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

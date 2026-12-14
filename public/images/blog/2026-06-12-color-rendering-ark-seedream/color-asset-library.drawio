@@ -1,0 +1,69 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="为什么不能用销售拍的实物色卡：一张照片里有四层偏差" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1080" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="lt" value="&lt;b&gt;旧路径：实物色卡 → 销售拍照&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="65" width="480" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" value="&lt;b&gt;① 实物色卡&lt;/b&gt;&lt;br&gt;车膜是金属/珠光材质&lt;br&gt;&lt;b&gt;见光、亮光、背光&lt;br&gt;色值都不一样&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="100" width="200" height="92" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" value="&lt;b&gt;② 销售拿手机拍&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="205" width="200" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" value="&lt;b&gt;③ 照片里混进 4 层偏差&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="258" width="200" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="le1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f59e0b;" edge="1" source="l1" target="l2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="le2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;" edge="1" source="l2" target="l3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d1" value="&lt;b&gt;光照&lt;/b&gt;　门店灯光色温、强度" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fff1f2;strokeColor=#fca5a5;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="275" y="100" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="d2" value="&lt;b&gt;白平衡&lt;/b&gt;　手机自动校正把色温拉偏" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fff1f2;strokeColor=#fca5a5;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="275" y="140" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="d3" value="&lt;b&gt;设备差异&lt;/b&gt;　不同手机传感器色彩科学不同" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fff1f2;strokeColor=#fca5a5;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="275" y="180" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="d4" value="&lt;b&gt;压缩&lt;/b&gt;　微信/飞书传图会二次压缩" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;verticalAlign=middle;fillColor=#fff1f2;strokeColor=#fca5a5;fontSize=10;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="275" y="220" width="250" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="l4" value="&lt;b&gt;④ 渲染出来偏色&lt;/b&gt;&lt;br&gt;&lt;br&gt;客户看到的是「照片的颜色」&lt;br&gt;不是「膜的颜色」&lt;br&gt;&lt;br&gt;&lt;b&gt;而颜色恰恰是最难事后修正的&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="320" width="475" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="rt" value="&lt;b&gt;新路径：色卡仪测数值 → Python 渲染色块&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="570" y="65" width="560" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="r1" value="&lt;b&gt;① 色卡仪实测&lt;/b&gt;&lt;br&gt;&lt;br&gt;· 亮光下的色值&lt;br&gt;· 暗光下的色值&lt;br&gt;&lt;br&gt;两套都记下来" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="570" y="100" width="200" height="92" as="geometry" />
+    </mxCell>
+    <mxCell id="r2" value="&lt;b&gt;② Python 转色&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lab / RGB / HEX&lt;br&gt;数值 → 颜色" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="570" y="205" width="200" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="r3" value="&lt;b&gt;③ 渲染标准色块&lt;/b&gt;&lt;br&gt;&lt;br&gt;一张纯色图&lt;br&gt;颜色由数值决定" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="570" y="284" width="200" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="re1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#10b981;" edge="1" source="r1" target="r2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="re2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#10b981;" edge="1" source="r2" target="r3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="r4" value="&lt;b&gt;关键：这条路没有「拍摄」这一步&lt;/b&gt;&lt;br&gt;&lt;br&gt;色值直接来自仪器，&lt;br&gt;不经过任何镜头、白平衡、压缩。&lt;br&gt;&lt;br&gt;&lt;b&gt;同一卷膜，谁来测都是同一个数。&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="800" y="100" width="310" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="db" value="&lt;b&gt;色彩资产库（按编号索引）&lt;/b&gt;&lt;br&gt;&lt;br&gt;编号 → 亮光色值 + 暗光色值 + 渲染好的电子色卡 + 材质描述&lt;br&gt;&lt;br&gt;&lt;b&gt;销售只要说「A-017 祖母绿」，不用传任何图片&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="800" y="250" width="310" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：把「颜色」从「一张会变的照片」变成「一串不会变的数」——这是整条链路里唯一能根治偏差的办法。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="450" width="1080" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

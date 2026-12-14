@@ -1,0 +1,53 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="换工具是分支，不是开局第一步" style="text;html=1;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="10" y="8" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="start" value="&lt;b&gt;输出不达标&lt;/b&gt;&lt;br&gt;或同类问题反复出现" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="40" width="240" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="gate" value="&lt;b&gt;任务说明、资料、执行环境&lt;br&gt;都到位了吗？&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fef9c3;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="290" y="160" width="260" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="fix" value="&lt;b&gt;回头补输入&lt;/b&gt;&lt;br&gt;需求、资料、验收标准" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="30" y="190" width="210" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="run" value="&lt;b&gt;同一批代表性任务&lt;/b&gt;&lt;br&gt;同时跑几个候选方案" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="620" y="194" width="270" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="dims" value="&lt;b&gt;比 5 个维度&lt;/b&gt;&lt;br&gt;· 输出准确性和完整性&lt;br&gt;· 人工返工成本&lt;br&gt;· 执行时间与费用&lt;br&gt;· 工具兼容性&lt;br&gt;· 结果稳定性" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=18;spacingTop=8;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="620" y="286" width="270" height="145" as="geometry" />
+    </mxCell>
+    <mxCell id="decide" value="&lt;b&gt;这时候才决定换什么&lt;/b&gt;&lt;br&gt;换模型、换 Agent，或补权限" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="620" y="465" width="270" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;顺序反了会白干很多轮&lt;/b&gt;&lt;br&gt;发布会上的效果，和单次惊艳的截图，撑不起一个业务系统的技术选型。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;fillColor=#f8fafc;strokeColor=#cbd5e1;dashed=1;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="30" y="300" width="240" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="start" target="gate" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;fontSize=12;fontColor=#1d4ed8;" edge="1" source="gate" target="fix" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" value="补齐后重跑" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;dashed=1;fontSize=12;fontColor=#1d4ed8;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="fix" target="start" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="135" y="120" />
+          <mxPoint x="420" y="120" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e4" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;fontSize=12;fontColor=#15803d;" edge="1" source="gate" target="run" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="run" target="dims" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="dims" target="decide" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

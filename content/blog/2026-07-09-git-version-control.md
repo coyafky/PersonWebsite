@@ -5,7 +5,7 @@ summary: "为什么每个项目都有一个 .git 文件夹？为什么 Git 成�
 tags:
   - "zero-to-tech"
   - "Claude Code"
-status: archived
+status: published
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "Why does every project have a .git folder? Why did Git become the standard? This piece explains Git's core concepts (repo, staging area, commit, branch), daily commands, .gitignore, version time travel, and workspace switching — and finishes with a real-world scenario linking Git Worktree with Claude Code Subagents: multiple AI Agents working in parallel on the same repo without stepping on each other."

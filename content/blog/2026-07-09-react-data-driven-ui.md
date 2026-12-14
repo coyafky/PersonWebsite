@@ -5,7 +5,7 @@ summary: "上一篇讲了 React 是什么。这一篇深入讲 React 的「数�
 tags:
   - "zero-to-tech"
   - "React"
-status: archived
+status: published
 lang: zh
 category: "技术/前端基础"
 englishSummary: "The previous piece covered what React is. This one dives deep into React's 'data-driven' nature: what State is, what data should live in state, unidirectional data flow, what happens internally after setState (reconciliation + commit), parent-child component communication (props + callbacks), cross-component communication (Context API), and a complete practical TodoList example."

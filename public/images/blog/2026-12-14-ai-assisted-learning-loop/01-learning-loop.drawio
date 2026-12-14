@@ -1,0 +1,95 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="学习闭环：定制教程 → 主动回忆 → 输出式学习" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="12" width="1200" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="h1" value="第一步 · 定制教程" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;fontColor=#1d4ed8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="h2" value="第二步 · 主动回忆" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;fontColor=#a16207;" vertex="1" parent="1">
+      <mxGeometry x="480" y="60" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="h3" value="第三步 · 输出式学习" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;fontColor=#15803d;" vertex="1" parent="1">
+      <mxGeometry x="920" y="60" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="a" value="&lt;b&gt;① 定学习目标&lt;/b&gt;&lt;br&gt;领域 · 现有水平 · 学习目的" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="96" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="b" value="&lt;b&gt;② AI 定制课程与教程&lt;/b&gt;&lt;br&gt;课程大纲 · 先修知识 · 章节验收标准" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="186" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="c" value="&lt;b&gt;③ 学习与实践&lt;/b&gt;&lt;br&gt;读教程、做实践任务" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="276" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="d" value="&lt;b&gt;④ 主动回忆测试&lt;/b&gt;&lt;br&gt;AI 停讲，一次只问一道，不提前给答案" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="480" y="276" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="gate" value="&lt;b&gt;理解够充分吗？&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fef9c3;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="560" y="376" width="200" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="fix" value="&lt;b&gt;补学薄弱知识&lt;/b&gt;&lt;br&gt;补完再回到实践" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="480" y="496" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="e" value="&lt;b&gt;⑤ 独立写作或讲解&lt;/b&gt;&lt;br&gt;用自己的话重讲一遍" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="920" y="391" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="f" value="&lt;b&gt;⑥ AI 评审与追问&lt;/b&gt;&lt;br&gt;逐项指错，不替你重写" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="920" y="485" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="g" value="&lt;b&gt;⑦ 修正理解、积累笔记&lt;/b&gt;&lt;br&gt;存进 lessons 与 mistakes" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="920" y="579" width="360" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="lbl_loop" value="隔一段时间再测一次" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;fontColor=#a16207;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="960" y="226" width="260" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="lbl_back" value="补完再学" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;fontColor=#b91c1c;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="150" y="492" width="180" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="legend" value="&lt;font color=&quot;#3b82f6&quot;&gt;■&lt;/font&gt; 输入阶段　&lt;font color=&quot;#eab308&quot;&gt;■&lt;/font&gt; 检验阶段　&lt;font color=&quot;#16a34a&quot;&gt;■&lt;/font&gt; 输出阶段　&lt;font color=&quot;#f87171&quot;&gt;---&lt;/font&gt; 回退路径" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="390" y="666" width="540" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="a" target="b" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="b" target="c" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="c" target="d" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="d" target="gate" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t5" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;endArrow=block;endSize=6;fontSize=13;fontStyle=1;fontColor=#b91c1c;labelBackgroundColor=#ffffff;" edge="1" source="gate" target="fix" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;endArrow=block;endSize=6;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="fix" target="c" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="20" y="525" />
+          <mxPoint x="20" y="305" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="t7" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;fontSize=13;fontStyle=1;fontColor=#15803d;labelBackgroundColor=#ffffff;" edge="1" source="gate" target="e" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="e" target="f" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="f" target="g" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="t10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;dashed=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" source="g" target="d" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1310" y="608" />
+          <mxPoint x="1310" y="262" />
+          <mxPoint x="660" y="262" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

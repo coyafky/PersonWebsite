@@ -1,0 +1,54 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="Project / Session / Task 是三层包含关系" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="12" width="1120" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="proj" value="&lt;b&gt;Project · 轮毂独立站&lt;/b&gt;&lt;br&gt;长期业务目标、文件、规则与工作成果" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=top;spacingTop=10;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="70" width="760" height="520" as="geometry" />
+    </mxCell>
+    <mxCell id="sa" value="&lt;b&gt;Session A&lt;/b&gt;　需求确认" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=top;spacingTop=8;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="80" y="140" width="320" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="ta" value="&lt;b&gt;Task&lt;/b&gt;&lt;br&gt;确认产品分类页的需求" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="110" y="196" width="260" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="sb" value="&lt;b&gt;Session B&lt;/b&gt;　功能实现" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=top;spacingTop=8;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="440" y="140" width="320" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="tb" value="&lt;b&gt;Task&lt;/b&gt;&lt;br&gt;实现分类筛选功能" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="470" y="196" width="260" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="sc" value="&lt;b&gt;Session C&lt;/b&gt;　交互审查" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=top;spacingTop=8;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="80" y="360" width="320" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="tc" value="&lt;b&gt;Task&lt;/b&gt;&lt;br&gt;审查移动端交互效果" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="110" y="416" width="260" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="sd" value="&lt;b&gt;Session D&lt;/b&gt;　SEO 处理" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=top;spacingTop=8;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="440" y="360" width="320" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="td" value="&lt;b&gt;Task&lt;/b&gt;&lt;br&gt;处理产品页面的 SEO 问题" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#a16207;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="470" y="416" width="260" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="docs" value="&lt;b&gt;Project documentation&lt;/b&gt;&lt;br&gt;跨会话保留的重要事实和决策&lt;br&gt;&lt;br&gt;AGENTS.md · requirements.md&lt;br&gt;architecture.md · decisions.md&lt;br&gt;plan.md · progress.md" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="880" y="140" width="280" height="180" as="geometry" />
+    </mxCell>
+    <mxCell id="git" value="&lt;b&gt;Git&lt;/b&gt;&lt;br&gt;保存项目文件及文档的版本历史" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="880" y="380" width="280" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" value="任务结束 · 写回" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;fontSize=13;fontColor=#15803d;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" edge="1" source="proj" target="docs" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" value="新会话开始 · 先读" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;fontSize=13;fontColor=#1d4ed8;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" source="docs" target="proj" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="docs" target="git" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="legend" value="外圈 Project 装多个 Session，每个 Session 只装当前 Task；文档与 Git 在三层之外，跨会话保留" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;fontColor=#475569;" vertex="1" parent="1">
+      <mxGeometry x="40" y="620" width="1120" height="26" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

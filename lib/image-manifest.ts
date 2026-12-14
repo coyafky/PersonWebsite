@@ -449,35 +449,85 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAwCdASoYAA4APt1epkyopSOiMAgBEBuJZwAAetDvp7oAAP7vaCurEUMBe4/rD+9p7snKhXVw7fNzGnViuOsYXPxjG5yY39SdWHzuEco2xQAA"
   },
+  "/images/blog/2026-05-10-agentic-workflow/agentic-vs-digital-employee.png": {
+    "width": 2203,
+    "height": 1308,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAwCdASoYAA8APt1apkyopSOiMAgBEBuJZycAAAwuJhxoAP7wqR9Fm8E8N9EHWd6SBZkenxB1fPvCkE5ncqB+2wlgAPkOFf2XIaz+5xh+GpEFGG8n/h9QAAA="
+  },
   "/images/blog/2026-05-10-agentic-workflow/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZwAAW+z4OAxTrp0UAAD+0xo1Etwxr2gzjfC/vDSbOp80/jr4kfPixuxpLTDepRUdP3ANCvcBN3QBTIF7PZBEfYSDt3HAAAA="
+  },
+  "/images/blog/2026-05-10-agentic-workflow/four-parts.png": {
+    "width": 2223,
+    "height": 1138,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJZwAAetHB1igAAP7w0ItSv4CuE5+iRCH4stIkMGuX2LN/eL79dP/AAAA="
   },
   "/images/blog/2026-05-20-ai-enterprise-efficiency/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAW9u/zIZ+XjEMAAD+5yfKtjf3KXJlQZ0aKtfJ7OmarOJH4zZshrL6J+ydQgAAAA=="
   },
+  "/images/blog/2026-05-25-computational-thinking-guide/abstraction-layers.png": {
+    "width": 2425,
+    "height": 958,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAwCdASoYAAoAPt1cpkyopSOiMAgBEBuJZQAAg8e2EVIAAP7wwG8p24rdb2WP6yMwIeUV0K+4880JV8xq7vhxkmJ22hmdLP/28lAAAAA="
+  },
   "/images/blog/2026-05-25-computational-thinking-guide/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAW/BUBdR/t3AA/u1YCq4IzETYRITCK+zTMCZJUW9c6zPsg6jGfZaqbHOzDvFwAA=="
+  },
+  "/images/blog/2026-05-25-computational-thinking-guide/five-stages.png": {
+    "width": 2405,
+    "height": 962,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAgCdASoYAAoAPt1cpkyopSOiMAgBEBuJZRwAAAi+wAD+8NN6CsBdCsNEbP7bCCF7tYM13t1JAdGdBF1x+qfYtV510SfklK+/7yRwPzsAAA=="
   },
   "/images/blog/2026-06-08-first-note/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJZwCo9CB0JP8pFq19wPB4AAD8xl/Qvj4QAjwk9ekpBsksQKPaNsI2Pqh6H5Wfa6JaCZ6EfgooUBv4+xaOgAAA"
   },
+  "/images/blog/2026-06-12-color-rendering-ark-seedream/business-flow.png": {
+    "width": 2253,
+    "height": 1288,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwBTAAecl9NnphSS0AD+8fgAwq2ADe4xCj8CEtEQr1ta/tNNjiS0NkJVWpAcgwVi5EmrixRE+xEBG7nEQWQAAAA="
+  },
+  "/images/blog/2026-06-12-color-rendering-ark-seedream/color-asset-library.png": {
+    "width": 2282,
+    "height": 1008,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZ2DrADcurCr/9ZgA/vC9jETLUYwtaa6rnvbabTXdEHiAHIWJPIQB55t1TqRbDjtP/zTuM5elcZAAAAA="
+  },
   "/images/blog/2026-06-12-color-rendering-ark-seedream/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYAA4APt1cp0yopSOiMAgBEBuJZQC7ACHiGCKadzNXNZKgsAAA/tMqeJg1jUmW8fEj4ulW9dR+qe+MpNLyIDrromdXkx34SdxkbnC6SPpMC4kUg5vIzRmga9Vi1Wb4brQs7H2O7AA="
   },
+  "/images/blog/2026-06-12-color-rendering-ark-seedream/enterprise-skill.png": {
+    "width": 2202,
+    "height": 1168,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoYAA0APt1cp0yopSOiMAgBEBuJZwAAVGPqLdUH6BxAAP7yMz6J+/qF4OnnvfiirwWDDd1wmIs2AI7UJ/EeoXvAHSE1uKwm7zl0AAAA"
+  },
+  "/images/blog/2026-06-12-color-rendering-ark-seedream/provider-chain.png": {
+    "width": 2282,
+    "height": 1388,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoYAA8APt1cpkyopSOiMAgBEBuJZwAAXjDS8UaCLigyAu+AAAD+8jMdFf0yHV5gWXANosOFezfJxJLcZXlsXMlltAtPbgf0YPRM51mSoJTpRJNgCn4cAAAA"
+  },
   "/images/blog/2026-06-12-hermes-feishu-bot-config/cover.webp": {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQC+SCHcf5PJj7X+ye5AAP7vu/FZm/t0ZNJ4vzQh9KlHe4xlc1OF/lKBdKWaIFQM/e+EbLcOqGaAAAA="
+  },
+  "/images/blog/2026-06-12-hermes-feishu-bot-config/scope-sources.png": {
+    "width": 2162,
+    "height": 1058,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZwAAW++936YMgAAA/vOZoCHvZ+8j7oWwYAXnQqfGE09It1T8h/OAgAA="
+  },
+  "/images/blog/2026-06-12-hermes-feishu-bot-config/two-paths.png": {
+    "width": 2285,
+    "height": 998,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJZwAAXE71s5ZEfQOM91wAAP70286oLYEhOLgUMiQj4maRwenxpAVfX/5ewAAA"
   },
   "/images/blog/2026-06-25-why-write-prd-spec-before-project/cover.webp": {
     "width": 1600,
@@ -504,6 +554,16 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwC+SCHes4dN9oRj3AAA/uqBtefoxKolXqRDrFENtCRL7rMBRw4KXblrKsOVLG2Ji7V1JpjXZBTCBRMuufits2n2+FoD8AA="
   },
+  "/images/blog/2026-07-09-how-network-work/http-vs-https.png": {
+    "width": 1882,
+    "height": 1253,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZwC/OCK55zRa2N3xjAAA/vN1tNj1YCucrK3LgiEcGkw9EauOvOjWUS5xCR3kFwukI6YSKWv8BAAVdcJMAA=="
+  },
+  "/images/blog/2026-07-09-how-network-work/six-stages.png": {
+    "width": 2203,
+    "height": 1133,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYAA0APt1cpkyopSOiMAgBEBuJZwDImCIGzjIez5y3uAAA/vOTmJe7mMteFgnyGFdIlcvrZPSjYPRDgm6zXsdhmpJZkhs2ZRVQVWAA"
+  },
   "/images/blog/2026-07-09-js-modules-history/cover.webp": {
     "width": 1600,
     "height": 900,
@@ -513,6 +573,16 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA4APt1cpkyopSOiMAgBEBuJZwDG9CHetpQNGQv+BnszkAAA/u/SrrX4YtX4OzPaVNbeviJETgThharedC6Kp0lVPz/DpEGIIfQwhv0YUEQdDduzt50cg9L/JErny/BAasLa32M02qHKT3A1ggAA"
+  },
+  "/images/blog/2026-07-09-know-your-computer/extension-myth.png": {
+    "width": 2143,
+    "height": 1153,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJZwDMHCHht9Iyin9s1LMAAP7021V21c0BDHtSE7lvhWhtbexk7qyx0aISjV1M9AAAAA=="
+  },
+  "/images/blog/2026-07-09-know-your-computer/file-tree.png": {
+    "width": 2103,
+    "height": 1114,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYAA0APt1cpkyopSOiMAgBEBuJaQAAVMHOQnfBly5UAAD+84MpKHz/5Z8KCOpkNGmqy1Lga9xItJTVVIhAAA=="
   },
   "/images/blog/2026-07-09-npm-and-vite/cover.webp": {
     "width": 1600,
@@ -848,6 +918,186 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 2736,
     "height": 772,
     "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAAcAPt1cp0yopSOiMAgBEBuJZwAu/8CAvLfibqmcl0gAAP7v+/d6LxIEn1nKL0piVJNAYIkFGStI2FoQO/vRs0jYY6TqnQ5ge30o84VONgAA"
+  },
+  "/images/blog/2026-12-13-cindy-agent-platform/01-architecture.png": {
+    "width": 1990,
+    "height": 1345,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoYABEAPt1orVEopaQiqAgBEBuJaQAAPPV70mscgAD+8QW7yX1EpqLOfzTpdzOF5YSVyZwFAEN2hCCt0mZYAA=="
+  },
+  "/images/blog/2026-12-13-uiux-eleven-concepts/btnstates.webp": {
+    "width": 1920,
+    "height": 1080,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoYAA4APt1gp00opaOiMAgBEBuJaQAAXAXhZHUH6Yty0AD+8dtliM0PQwHCFvRHy4p8mILaoqiX2ZkEAgA="
+  },
+  "/images/blog/2026-12-13-uiux-eleven-concepts/colorscale.webp": {
+    "width": 1920,
+    "height": 1080,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoYAA4APt1kqU2opaQiMAgBEBuJQAALfWOnuBg7WGlhAAD+82vT//QmCQgZKiQtGqOLNMpmJP3u3POGqstigh3ikWtls9A1w+ajPwUxAylO/aYKxUAAAA=="
+  },
+  "/images/blog/2026-12-13-uiux-eleven-concepts/cover.webp": {
+    "width": 1920,
+    "height": 1080,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoYAA4APt1kqU2opaQiMAgBEBuJQAALfWOnuBg7WGlhAAD+82vT//QmCQgZKiQtGqOLNMpmJP3u3POGqstigh3ikWtls9A1w+ajPwUxAylO/aYKxUAAAA=="
+  },
+  "/images/blog/2026-12-13-uiux-eleven-concepts/grid-tokens.webp": {
+    "width": 1920,
+    "height": 1080,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAA4APt1cqUyopSQiMAgBEBuJZQAAW+sjbPLO2eo/gAD+9Bt1MBFKH5T9DxVW4CeZEH5QaSMsjMWZ68tsymLa1YAX1MzOwMhBMyHrccoDO4U9n9YHum6B+2EZgMsbb3M3bg8AAAA="
+  },
+  "/images/blog/2026-12-14-agent-context-project-memory/01-three-layer-containment.png": {
+    "width": 2736,
+    "height": 1272,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAgCdASoYAAwAPt1apkyopSOiMAgBEBuJZwAAe/QAAP7w0F/+EKf5MQh9CUM84SXe7H94m5c6+5LpuYAAAA=="
+  },
+  "/images/blog/2026-12-14-agent-skill-structure/evaluation-feedback-cycle.jpg": {
+    "width": 1024,
+    "height": 713,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABEAPt1iqE4opaOiMBgIARAbiUAY/IId383UbwyeX30F38EgAP7r7Yu7Mxkz2cemqJ6oKBCCRFk0gfyK9xsOcKtY9UowCVA0lTNjTWz/HedK8mNe27xhQ0nfC6PPC160aBoXQH/T2JMBnUw7EwhE8YVU4AAA"
+  },
+  "/images/blog/2026-12-14-agent-skill-structure/progressive-disclosure.png": {
+    "width": 1800,
+    "height": 1013,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZz0nABR420P0THKAAAD+8JGsW7ZAG5a7suicsQtnOdrCMOBy0pJ48hU6EZ/1dnCTPgLlNSRgxVANmF7gDgAA"
+  },
+  "/images/blog/2026-12-14-agent-skill-structure/skill-anatomy.jpg": {
+    "width": 1024,
+    "height": 682,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoYABAAPt1cp0yopSOiMAgBEBuJaQAAUqA9ud1LqThwoAD+9N++5Gm6umLuQqCVEKHkx2M+hvLhGSZxZb2yQB8BprBlUqy0z4ngwQKHg6D08jG0LvOEAA=="
+  },
+  "/images/blog/2026-12-14-ai-agent-selection-guide/01-selection-loop.png": {
+    "width": 1736,
+    "height": 1470,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYABUAPt1irE8opaSiKAqpEBuJZwAAL6qKOkWeWp1EegAA/vTeBmK7dmrdrI2p+bnW0fb7Auytpxb+s7po5c2VFqQYnyx1GQCP0jAA"
+  },
+  "/images/blog/2026-12-14-ai-agent-selection-guide/02-migration-boundary.png": {
+    "width": 1736,
+    "height": 752,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZ0wAV5kVASlpRmAAAP7wk2cRlxS/SSkDqaQvi4mOaJD0ZP5wSjWP2aQGurOda22zdWNjtg11H0WdFikw5sPd2zwWobQAAAA="
+  },
+  "/images/blog/2026-12-14-ai-as-a-tool-engineering-mindset/01-when-to-switch-tool.png": {
+    "width": 1788,
+    "height": 1048,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAA8APt1apkyopSOiMAgBEBuJZwAAW+mJg2RJjHvQAAD+9NPWLZDrZngGk3EjPQXwjx2sSKn3VpY+u0qdPmOB3Velrb3mIG0EIyrQNvWzJUHdJGm8T+VAAAA="
+  },
+  "/images/blog/2026-12-14-ai-as-a-tool-engineering-mindset/02-diagnose-loop.png": {
+    "width": 2308,
+    "height": 870,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAAoAPt1eqU2opSQiMAgBEBuJZwDLLCID+as+VeAAAP7zid4J4EdEhYb+NAqUaOeXES9edILoo0uX/JzulxnsgED8uOAAAAA="
+  },
+  "/images/blog/2026-12-14-ai-assisted-learning-loop/01-learning-loop.png": {
+    "width": 2736,
+    "height": 1364,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZwAAXE67Qhwi59ad+S4AAP7yMvC1268wP1/Rd3a6YrzWahM7ty4lJEAQAA=="
+  },
+  "/images/blog/2026-12-14-ai-assisted-web-deployment/01-deploy-checkpoints.png": {
+    "width": 2736,
+    "height": 1022,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYAAkAPt1cpkyopSOiMAgBEBuJZQAAW4Viu0seAAD+8jJFnbSkE6nNBhGaL4QS8tP8ZeSZcb44b5x/gmLs4gAA"
+  },
+  "/images/blog/2026-12-14-ai-assisted-web-deployment/02-permission-tiers.png": {
+    "width": 2836,
+    "height": 1228,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZwAAXAXK+V06aAAA/vN1AuZHBJP7lRkFwV2N9+Jd8wb+WcOAAA=="
+  },
+  "/images/blog/2026-12-14-ai-production-two-pitfalls/01-roles-without-owner.png": {
+    "width": 2736,
+    "height": 782,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoYAAcAPt1cp0yopSOiMAgBEBuJZwAAYc179h2u6AAA/vHpdCLayOP4Ok3GwLSlf/XdelEh34YAAA=="
+  },
+  "/images/blog/2026-12-14-cdn-nearest-node/cdn-topology.png": {
+    "width": 2223,
+    "height": 1353,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoYAA8APt1cpkyopSOiMAgBEBuJZzyFABMThKJiX4IAAP7w0gGT1fabStuYbCJNVC0ONHENtiNoBWf+iKQIY/7ivaX/17QgLCC+AB0JsAA="
+  },
+  "/images/blog/2026-12-14-how-llms-work/01-lossy-vs-lossless.png": {
+    "width": 2736,
+    "height": 1072,
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAgCdASoYAAoAPt1apkyopSOiMAgBEBuJZwAAeyAA/vDRVyhQPz5IUrWIpjYNcyyir3/8jZggAA=="
+  },
+  "/images/blog/2026-12-14-how-llms-work/02-attention.png": {
+    "width": 2736,
+    "height": 710,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoYAAcAPt1cpkyopSOiMAgBEBuJZQAAXfAejC9CAAD+8emWk/ds/RahEIRkwgPv7ZOAAAAA"
+  },
+  "/images/blog/2026-12-14-how-llms-work/03-agent-loop.png": {
+    "width": 2736,
+    "height": 1054,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoYAAoAPt1cpkyopSOiMAgBEBuJaQAAYf9/kBAA/vIqUgGjILT7soBepta8FDtMAAA="
+  },
+  "/images/blog/2026-12-14-http2-http3-quic/http-generations.png": {
+    "width": 2322,
+    "height": 1133,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZ2DrADdBQxnlgAD+8OMODFaXwz9OzBacte5F/U9GgjtjGf7sbPkSfkl12RHj28hwAA=="
+  },
+  "/images/blog/2026-12-14-https-certificate-chain/cert-chain.png": {
+    "width": 2143,
+    "height": 1345,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ACKbbAxls6ieQw+AAP7zyIz26z3tEWExVmghApAUu+FtQwW+11f6RkqAADbJRVmyNVznxy3/acoSNSum2w/00tXq1X1X7Si9LEhE9C8rANYAAA=="
+  },
+  "/images/blog/2026-12-14-knowledge-base-and-rag/01-rag-pipeline.png": {
+    "width": 2736,
+    "height": 990,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAgCdASoYAAkAPt1apkyopSOiMAgBEBuJZQDG9DCIQAD+8GQ+WE4Eznh2w9q+IdPsPrW8Pvem+RQUp3s9bHeV0VFpqaosUR6bAAAA"
+  },
+  "/images/blog/2026-12-14-knowledge-base-and-rag/02-three-sources.png": {
+    "width": 2736,
+    "height": 1244,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAgCdASoYAAsAPt1apkyopSOiMAgBEBuJZwAAe/QAAP7xBjYg/kvu6BJywQ502h5JM8Y+oGPq2UiDrUKAAA=="
+  },
+  "/images/blog/2026-12-14-process-thread-memory/process-thread-memory.png": {
+    "width": 2122,
+    "height": 1288,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoYAA8APt1cpkyopSOiMAgBEBuJZwAAW+ylHs27bQ2AAP7zkRTKK9oH3/r8EEyJ5KPa31Df5jgpTEZsRXHEgw5vsh6ttCRL5QHfpbXQAAA="
+  },
+  "/images/blog/2026-12-14-remotion-animation-workflow/01-frame-to-motion.png": {
+    "width": 2736,
+    "height": 1220,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAgCdASoYAAsAPt1apkyopSOiMAgBEBuJZwDE2DBsAAD+8NNha0JumxnqX94q9qse1g5BeP67hxt/PZ8+czr4gT/CqzAA"
+  },
+  "/images/blog/2026-12-14-six-skill-failure-modes/01-process-vs-output.png": {
+    "width": 2736,
+    "height": 822,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoYAAgAPt1cpkyopSOiMAgBEBuJZQAAXK+mRBDLgAD+87hPLW4cEEFefTwqRRz4lfSP3+gKoYGAAA=="
+  },
+  "/images/blog/2026-12-14-six-skill-failure-modes/02-audit-loop.png": {
+    "width": 2736,
+    "height": 1134,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAwCdASoYAAoAPt1cpkyopSOiMAgBEBuJZwAAQsvZym4AAP7yLtQPvHaDZdbpZv8EBjHV0ynCoHvuI23kB5iqtRQAAA=="
+  },
+  "/images/blog/2026-12-14-software-dev-lifecycle/01-lifecycle-loop.png": {
+    "width": 1406,
+    "height": 1908,
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBQCdASoYACEAPtVWokyoJKMiNVv4AQAaiWUAAFxbPL9fE64Ovhm8GpzGRJmZqzIcwfwAAP72CbJqdbt5PdWVV0bNqB02rhkCO4fEk3xlyEgCQvZJSXB/2ySgNbQYwVNFzH09XTz8LzbQ4vRJoqauNbUV6SJ4903knNVYEk53quGFXeOiW4WT/TPKAAAA"
+  },
+  "/images/blog/2026-12-14-what-is-command-line/terminal-shell-layers.png": {
+    "width": 2123,
+    "height": 1235,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZUwAADdX/fpHCTgA/vC9lgchX56xJiTOT1nMzxuCT/uBI6uiQr0FABvG8It5WA7rWLrK3iHJv9AA"
+  },
+  "/images/blog/2026-12-14-what-is-git/git-mental-model.png": {
+    "width": 2163,
+    "height": 1248,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAUqtr+eDNF/RrQgAA/vIzPgdjG906pMgbXKhrFnvflwEBTMHLgjfgc6MyoYe51XImL/74FMlQ4AA="
+  },
+  "/images/blog/2026-12-14-writing-for-agents-meta-skill/cover.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoYAA4APt1apkyopSOiMAgBEBuJYwDCgywBrhSrD9CyGi3pr1itAAD+6yUFxGPvwh9peBP10f9Zu6pbI3RtgPhVEg6v2+kvtNqFSGxWPwp904Cr1YtWxqjB64SWBKZshlZkbB6RjV8OTnAp0xaF6cigCeqBBgAA"
+  },
+  "/images/blog/2026-12-14-writing-for-agents-meta-skill/draft-to-v2.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJQAALUeuWT08fZYZSYgAA/tYT73L5sh+kDGORsD23uiCY0W2+NoQMRM9t9DjzNen7nOFL4ZomifSSbdovPsTdnIVSuoIKuKNfpSQ35yqQD3L4LGmIK9s4GVGgVu0W7KfRLxgQAAA="
+  },
+  "/images/blog/2026-12-14-writing-for-agents-meta-skill/information-hierarchy.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYAA4APt1apkyopSOiMAgBEBuJYwAIEAPaHzj3t1AMuenTxJYAAP7riPRcUYE22RvEyufIP+DaxExNcvmt6UxXMx/Nc8C9xoSWrDklk9nYbuYnTQffWGm4/zUAHn5xKCsQhFigtbSojIIxWtAgAA=="
+  },
+  "/images/blog/2026-12-14-writing-for-agents-meta-skill/skill-anatomy.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBfnBBmbROsz24O9O3gAAP7gx/wrqth8XjxUa9WxRtya829X8I76ToqOrspfE8x34ggUe6d84rhk7Iaig5aX6VzY96NkecnXWZfaFcWun30oBkpeGEZHuhphqMlVAAA="
   },
   "/images/blog/图片提示词/01-比例.png": {
     "width": 1448,

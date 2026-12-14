@@ -1,0 +1,77 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="title" value="两条接入路径：手抄凭证 vs 扫码授权" style="text;html=1;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1100" height="36" as="geometry" />
+    </mxCell>
+
+    <mxCell id="oldT" value="旧路径 · 手抄凭证（2026 年 3-6 月）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#cbd5e1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="60" width="530" height="34" as="geometry" />
+    </mxCell>
+
+    <mxCell id="o1" value="① 打开开放平台后台" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="30" y="110" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="o2" value="② 复制 App ID + App Secret" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="30" y="168" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="o3" value="③ 手动粘进 .env" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="30" y="226" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="o4" value="④ 后台逐个勾权限 → 重新发布 → 等审核" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="30" y="284" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="o5" value="⑤ 重启 gateway，看日志碰运气" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="30" y="342" width="530" height="42" as="geometry" />
+    </mxCell>
+
+    <mxCell id="eo1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cbd5e1;" edge="1" source="o1" target="o2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eo2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cbd5e1;" edge="1" source="o2" target="o3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eo3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cbd5e1;" edge="1" source="o3" target="o4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="eo4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#cbd5e1;" edge="1" source="o4" target="o5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="oldNote" value="卡点：Secret 只显示一次；权限改动要重新发布审核；变量名拼错只会静默失败" style="text;html=1;fontSize=11;fontColor=#b91c1c;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="396" width="530" height="34" as="geometry" />
+    </mxCell>
+
+    <mxCell id="newT" value="新路径 · 扫码授权（2026 年 12 月）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#34d399;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="600" y="60" width="530" height="34" as="geometry" />
+    </mxCell>
+
+    <mxCell id="n1" value="① 终端发起设备授权" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#34d399;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="110" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="n2" value="② 手机扫二维码 → 确认" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="168" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="n3" value="③ 拿到的不是凭证，是「以你身份办事」的令牌" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#34d399;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="226" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="n4" value="④ Agent 自己查权限缺口 → 申请 → 建表建文档" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#34d399;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="284" width="530" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="n5" value="⑤ 直接产出：多维表格 / 文档 / 群消息" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#10b981;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="342" width="530" height="42" as="geometry" />
+    </mxCell>
+
+    <mxCell id="en1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34d399;" edge="1" source="n1" target="n2" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="en2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34d399;" edge="1" source="n2" target="n3" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="en3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34d399;" edge="1" source="n3" target="n4" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="en4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#34d399;" edge="1" source="n4" target="n5" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="newNote" value="变化：没有 Secret 要保管；没有「申请完等审核」这一段；权限按需追加" style="text;html=1;fontSize=11;fontColor=#047857;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="600" y="396" width="530" height="34" as="geometry" />
+    </mxCell>
+
+    <mxCell id="divider" style="edgeStyle=none;html=1;dashed=1;strokeColor=#cbd5e1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="60" as="sourcePoint" /><mxPoint x="580" y="430" as="targetPoint" /></mxGeometry>
+    </mxCell>
+
+    <mxCell id="foot" value="关键区别不是「方便」，是谁持有凭证。旧路径你保管一把钥匙；新路径你授权一个代理人，随时可撤。" style="text;html=1;fontSize=12;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="445" width="1100" height="28" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

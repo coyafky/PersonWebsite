@@ -5,7 +5,7 @@ summary: "电脑里那些东西到底是怎么组织的？为什么有时路径�
 tags:
   - "zero-to-tech"
   - "终端"
-status: archived
+status: published
 lang: zh
 category: "技术/计算机基础"
 englishSummary: "How is your computer actually organized? Why do paths sometimes start with C: and sometimes with /? What do ./ and ../ mean in relative paths? What are code files? Why is VSCode every programmer's favorite editor? This piece demystifies the file system, paths, extensions, and code editors in one go."
@@ -21,6 +21,8 @@ coverAlt: 左侧散落的单页纸收拢成右侧三叠整齐的纸
 
 这种状态不是错——但它会让你在跟程序员/产品/AI 协作时，频繁撞到「目录」「路径」「当前目录」这类词。每次都卡一下，久了会很累。
 
+我处理过一个很典型的问题：同事发来的脚本跑不起来，报「找不到文件」。那次是我负责定位这个故障，第一步做的就是核对路径——`pwd` 看他在哪，`ls` 看目录里到底有什么，`cat` 确认脚本里写的相对路径是相对谁。三分钟就定位到了：他是在上一级目录执行的，`./data.csv` 自然不存在。**这类问题占了新手求助的一大半，而且都不是代码问题。**
+
 这一篇的目标，就是把这层窗户纸彻底捅破。
 
 ---
@@ -35,19 +37,17 @@ coverAlt: 左侧散落的单页纸收拢成右侧三叠整齐的纸
 
 不管你的电脑是 Windows、macOS 还是 Linux，文件系统都可以想象成一棵倒过来的树：
 
-```
-              根目录（/  或  C:\）
-            ┌─────┼─────┐
-           ...   ...   ...        ← 顶层目录
-         ┌─┴─┐ ┌─┴─┐ ┌─┴─┐
-         ... ... ... ...         ← 子目录、文件
-```
+![文件系统树结构：根目录下分 Users、Applications、tmp，Users 下是 coya 和 shared，再往下是 Documents 和 projects，最终落到具体文件](/images/blog/2026-07-09-know-your-computer/file-tree.png)
+
+图里那条从根一直通到 `index.js` 的路径，就是它的绝对路径。**树上的每一个节点都有唯一的位置**——这也是为什么路径能当文件的身份证用。
 
 - 树根：根目录（Windows 是 `C:\`，macOS / Linux 是 `/`）
 - 树枝：文件夹（也叫「目录」）
 - 树叶：文件（普通文件、可执行文件、符号链接、设备文件等）
 
 **关键认知**：所有文件都在这棵树里，没有"在树外面"的文件。你桌面上的图标、D 盘的文件、外接 U 盘的文件，最终都能追到树里某个位置。
+
+这里我出过一次错。当时我以为「桌面」是个特殊位置，直到有次把桌面上一个文件夹拖进 `Documents`，结果项目跑不起来了——因为代码里写的是 `~/Desktop/data`，文件已经不在那儿了。**桌面只是家目录下的一个普通文件夹**，它没有任何特殊性。这次失败之后我才真正理解「树」的含义：移动一个节点，所有指向它的路径就都失效了。
 
 ---
 
@@ -143,11 +143,17 @@ Unix 系（macOS / Linux）只有一个根 `/`：
 
 > **绝对路径回答「这个文件在哪里」；相对路径回答「从这个文件出发，怎么到那个文件」。**
 
+验证自己是不是真的分清了，有个很实用的测试：`cd` 到一个目录，用 `ls` 看有什么，然后分别用绝对路径和相对路径去 `cat` 同一个文件。两次输出完全一样，就说明两条路指向的确实是同一个东西。**路径写错的时候，程序不会告诉你「你路径错了」，它只会说「找不到文件」**——所以这个对照练习值得做一次。
+
 ---
 
 ## 五、文件类型和扩展名
 
 扩展名 = 文件名最后一个 `.` 后面的字母序列。
+
+![文件名拆解：report.final.v2.txt 中只有最后一个点后的 txt 是扩展名，前面两个点属于文件名主体；下方演示把 photo.jpg 改成 photo.txt 内容仍是 JPEG 字节](/images/blog/2026-07-09-know-your-computer/extension-myth.png)
+
+`report.final.v2.txt` 是个好例子：它有三个点，但只有最后一个点后面才是扩展名。中间那些点是「文件名主体」的一部分，是给人看的版本标记。
 
 ### 5.1 常见扩展名速查
 
@@ -309,11 +315,11 @@ Ctrl + `  （macOS 是 Cmd + `）
 
 ---
 
-## 这个系列下一篇会写什么
+## 这个系列的下一篇
 
-- **zero-to-tech / 命令行是什么：终端、shell、那些神秘的黑窗口**
-- **zero-to-tech / 进程、线程、内存：你的电脑同时在跑多少事**
-- **zero-to-tech / Git 是什么：版本控制的最小心智模型**
+- [命令行是什么：终端、Shell、和那些神秘的黑窗口](/blog/2026-12-14-what-is-command-line)
+- [进程、线程、内存：你的电脑同时在跑多少事](/blog/2026-12-14-process-thread-memory)
+- [Git 是什么：版本控制的最小心智模型](/blog/2026-12-14-what-is-git)
 
-上一篇：[网络是怎么工作的](/blog/2026-07-09-how-network-work)（[英文摘要版](#)）
+上一篇：[网络是怎么工作的](/blog/2026-07-09-how-network-work)
 

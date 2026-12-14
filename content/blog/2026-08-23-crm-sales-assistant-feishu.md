@@ -5,7 +5,7 @@ summary: "我把自己给门店搭的 CRM 体系打包成成果记录下来：�
 tags:
   - "飞书"
   - "CRM"
-status: archived
+status: published
 lang: zh
 englishSummary: "A work-output writeup of the CRM sales assistant I built: Feishu multi-dimensional tables as the backend, the lark-cli as the data interface, and a Hermes AI assistant as a natural-language frontend — letting salespeople log customers, record follow-ups, and check conversion rates by chatting instead of opening a spreadsheet."
 cover: /images/blog/2026-08-23-crm-sales-assistant-feishu/cover.webp

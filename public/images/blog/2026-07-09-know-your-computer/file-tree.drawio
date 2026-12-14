@@ -1,0 +1,93 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="文件系统是一棵倒过来的树：所有文件都在树里，没有例外" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1000" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="root" value="&lt;b&gt;根目录&lt;/b&gt;&lt;br&gt;/　或　C:\" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="75" width="150" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="d1" value="Users" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="260" y="75" width="110" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="d2" value="Applications" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="260" y="130" width="110" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="d3" value="tmp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="260" y="185" width="110" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="u1" value="coya" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="430" y="75" width="100" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="u2" value="shared" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="430" y="122" width="100" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="p1" value="Documents" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="590" y="60" width="110" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="p2" value="projects" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="590" y="102" width="110" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="f1" value="notes.md" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="760" y="50" width="110" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="f2" value="website/" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="760" y="92" width="110" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="f3" value="index.js" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="760" y="134" width="110" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="root" target="d1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="root" target="d2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="root" target="d3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="d1" target="u1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="d1" target="u2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="u1" target="p1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="u1" target="p2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="p1" target="f1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="p2" target="f2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#cbd5e1;" edge="1" source="f2" target="f3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="legend" value="🟡 根　🔵 目录　🟢 文件" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="60" y="240" width="400" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="pt" value="&lt;b&gt;三种写法，指向同一个文件&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="285" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="pa" value="绝对路径&lt;br&gt;/Users/coya/projects/website/src/index.js" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#ecfdf5;strokeColor=#10b981;" vertex="1" parent="1">
+      <mxGeometry x="60" y="325" width="470" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="pb" value="相对路径（当前在 website/）&lt;br&gt;./src/index.js" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#eff6ff;strokeColor=#3b82f6;" vertex="1" parent="1">
+      <mxGeometry x="60" y="383" width="470" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="pc" value="从家目录出发&lt;br&gt;~/projects/website/src/index.js" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#fffbeb;strokeColor=#f59e0b;" vertex="1" parent="1">
+      <mxGeometry x="60" y="441" width="470" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="pn" value="&lt;b&gt;区别只在一个问题&lt;/b&gt;&lt;br&gt;&lt;br&gt;绝对路径回答：这个文件&lt;b&gt;在哪里&lt;/b&gt;。&lt;br&gt;相对路径回答：从这里出发&lt;b&gt;怎么走到它&lt;/b&gt;。&lt;br&gt;&lt;br&gt;所以绝对路径搬家就失效，&lt;br&gt;相对路径搬整个项目还能用。&lt;br&gt;&lt;br&gt;&lt;b&gt;.&lt;/b&gt; = 我脚下　　&lt;b&gt;..&lt;/b&gt; = 退一步　　&lt;b&gt;~&lt;/b&gt; = 家" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="285" width="460" height="204" as="geometry" />
+    </mxCell>
+    <mxCell id="warn" value="⚠️ 大小写：macOS 默认不区分（但能区分），Linux 严格区分。`Report.txt` 和 `report.txt` 在 Linux 上是两个文件。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="60" y="505" width="980" height="26" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

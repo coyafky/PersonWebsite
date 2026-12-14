@@ -1,0 +1,60 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="证书链：浏览器只认识几个根，其余靠一层层签名往上追" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="980" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="root" value="&lt;b&gt;根证书（Root CA）&lt;/b&gt;&lt;br&gt;预装在系统 / 浏览器里&lt;br&gt;自签名，自己签自己" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="300" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="inter" value="&lt;b&gt;中间证书（Intermediate）&lt;/b&gt;&lt;br&gt;由根证书签发&lt;br&gt;用来签服务器证书" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="175" width="300" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="leaf" value="&lt;b&gt;服务器证书（Leaf）&lt;/b&gt;&lt;br&gt;由中间证书签发&lt;br&gt;绑定了你的域名" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="270" width="300" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" value="签名" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="inter" target="root" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" value="签名" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="leaf" target="inter" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ver" value="&lt;b&gt;浏览器验证顺序（反过来走）&lt;/b&gt;&lt;br&gt;&lt;br&gt;① 拿到服务器证书&lt;br&gt;② 找它上面的中间证书&lt;br&gt;③ 一路追到某个根证书&lt;br&gt;④ 这个根在不在本地信任库？&lt;br&gt;⑤ 域名对得上吗？&lt;br&gt;⑥ 有效期覆盖今天吗？&lt;br&gt;⑦ 有没有被吊销？&lt;br&gt;&lt;br&gt;全过 → 绿锁；任一不过 → 警告页" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="430" y="80" width="300" height="260" as="geometry" />
+    </mxCell>
+    <mxCell id="chainfail" value="&lt;b&gt;最常见的坑：链不全&lt;/b&gt;&lt;br&gt;&lt;br&gt;服务器只发了 leaf，没发中间证书。&lt;br&gt;&lt;br&gt;桌面浏览器能自动补（它会去下载），所以本地测试一切正常；但很多移动端 App、命令行工具、老设备不会补，直接报「证书不受信任」。&lt;br&gt;&lt;br&gt;诊断：&lt;br&gt;openssl s_client -connect example.com:443 -showcerts&lt;br&gt;看输出里有几个 -----BEGIN CERTIFICATE-----" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="760" y="80" width="300" height="260" as="geometry" />
+    </mxCell>
+    <mxCell id="csrT" value="&lt;b&gt;从零签发一张证书的流程&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="370" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" value="① 生成私钥 + CSR&lt;br&gt;openssl req -new -newkey rsa:2048 -nodes -keyout key.pem -out req.csr" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;fontFamily=Courier New;align=left;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="60" y="410" width="480" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="s2" value="② 把 CSR 交给 CA（或自签）&lt;br&gt;CSR 里含公钥 + 域名，不含私钥" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="476" width="480" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" value="③ CA 用它的私钥对你的 CSR 签名&lt;br&gt;产出证书（含公钥、域名、有效期、签发者）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="536" width="480" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" value="④ 把证书（+中间证书）部署到服务器&lt;br&gt;私钥永远不离开你的机器" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="596" width="480" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="cs1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s1" target="s2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="cs2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s2" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="cs3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="s3" target="s4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="priv" value="&lt;b&gt;一句话记住&lt;/b&gt;&lt;br&gt;&lt;br&gt;私钥不外传，公钥装进 CSR，&lt;br&gt;CA 用它的私钥给你背书，&lt;br&gt;浏览器靠「根证书」这个信任起点往下验证。&lt;br&gt;&lt;br&gt;证书本身不含秘密 —— 它只是&lt;br&gt;「某人认证了这个公钥属于这个域名」的声明。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="410" width="480" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="selfs" value="&lt;b&gt;自签名证书什么时候能用&lt;/b&gt;：内部服务、本地开发、机器间 mTLS。特点是「自己签自己」，浏览器默认不认（不在信任库里），要么手动导入，要么给客户端配上这个 CA。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="580" width="480" height="66" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

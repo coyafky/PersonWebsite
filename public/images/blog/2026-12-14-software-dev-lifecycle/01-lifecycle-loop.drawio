@@ -1,0 +1,84 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="软件开发生命周期：八个环节，两条回退线" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="70" y="14" width="760" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="a" value="&lt;b&gt;需求分析&lt;/b&gt;&lt;br&gt;谁用 · 什么问题 · 怎么算解决" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="70" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="b" value="&lt;b&gt;原型设计&lt;/b&gt;&lt;br&gt;页面 · 操作 · 各种状态" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="160" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="c" value="&lt;b&gt;架构与技术选型&lt;/b&gt;&lt;br&gt;技术结构服从业务需求" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="250" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="d" value="&lt;b&gt;模块化开发&lt;/b&gt;&lt;br&gt;一次推一格 · 验过再提交" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="340" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="e" value="&lt;b&gt;自动化测试&lt;/b&gt;&lt;br&gt;单元 · 集成 · 端到端" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="430" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="f" value="&lt;b&gt;人工验收&lt;/b&gt;&lt;br&gt;亲自走一遍真实业务" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="520" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="gate" value="&lt;b&gt;符合验收标准？&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fefce8;strokeColor=#eab308;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="335" y="610" width="230" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="fix" value="&lt;b&gt;修复或调整需求&lt;/b&gt;&lt;br&gt;记下原因 · 更新文档" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="20" y="620" width="230" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="g" value="&lt;b&gt;部署上线&lt;/b&gt;&lt;br&gt;依赖 · 变量 · 备份 · 权限 · 日志 · 回滚" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="760" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="h" value="&lt;b&gt;运营反馈与维护&lt;/b&gt;&lt;br&gt;收反馈 · 修问题 · 发新版本" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="300" y="850" width="300" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="a" target="b" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="b" target="c" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="c" target="d" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="d" target="e" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endSize=6;" edge="1" source="e" target="f" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#eab308;endArrow=block;endSize=6;" edge="1" source="f" target="gate" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;endArrow=block;endSize=6;fontSize=14;fontStyle=1;fontColor=#b91c1c;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="gate" target="fix" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;endArrow=block;endSize=6;dashed=1;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" source="fix" target="d" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="135" y="370" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e9" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;fontSize=14;fontStyle=1;fontColor=#15803d;labelBackgroundColor=#ffffff;" edge="1" source="gate" target="g" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="g" target="h" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endSize=6;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="h" target="a" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="700" y="880" />
+          <mxPoint x="700" y="100" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="legend" value="&lt;font color=&quot;#3b82f6&quot;&gt;■&lt;/font&gt; 设计与开发　&lt;font color=&quot;#16a34a&quot;&gt;■&lt;/font&gt; 上线与维护　&lt;font color=&quot;#eab308&quot;&gt;■&lt;/font&gt; 验收判断　&lt;font color=&quot;#f87171&quot;&gt;---&lt;/font&gt; 回退路径" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="140" y="940" width="600" height="26" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

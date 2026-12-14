@@ -1,380 +1,224 @@
 ---
-title: "我用 OpenClaw 做了一个 YouTube 阅读理解生成器"
+title: "我把 YouTube 转博客的流程重做了一遍，现在它不靠任何单个软件"
 date: "2026-03-21"
-updated: "2026-03-21"
-summary: "朋友是初中英语老师，每周花 2-3 小时出阅读理解题，最痛苦的是出题环节——一个合理的干扰项能卡半小时。本文记录一个 OpenClaw 技能从需求分析（500-600 词 / CEFR A2-B1 / 5 道中国考试风格题）→ 技术选型（OpenClaw Skill vs Python vs Web）→ 7 张 Mermaid 流程图架构 → 3 个难点（词数控制、题目质量、难度控制）→ 小红书发布计划的完整开发故事。效率提升 24 倍。"
+updated: "2026-12-13"
+summary: "三月那篇写的是用 OpenClaw 一个技能把 YouTube 视频转成阅读理解题，工具链全押在一个软件上。十二月重做时我换了思路：取字幕、转写、抽帧、成文、配图，五段各自独立，任何一段坏了可以单独换掉。这篇记下新流程，以及为什么分成五段比做成一个技能更耐用。"
 tags:
-  - "OpenClaw"
-status: archived
+  - "AI 工作流"
+  - "内容生产"
+  - "视频笔记"
+status: draft
 lang: zh
-englishSummary: "Full development story of a YouTube-to-reading-comprehension OpenClaw skill: from a middle school English teacher's weekly pain (2-3 hours to design questions), through architecture (7 Mermaid diagrams), three hard problems (word count control, question quality, difficulty calibration), to a 24x efficiency win and Xiaohongshu launch plan."
-cover: /images/blog/2026-03-21-openclaw-youtube-reading-comprehension/cover.webp
-coverAlt: 左侧一卷竖立的纸卷，右侧同一张纸摊平铺开
+englishSummary: "The March post described a single OpenClaw skill that turned YouTube videos into reading comprehension exercises. In December I rebuilt it as five independent stages: subtitles, transcription, frame extraction, writing, and illustration. Each stage can fail or be replaced on its own, which turned out to matter more than having one convenient command."
+domains: [ai-native]
 ---
-> 来源：Obsidian 笔记 · 2026-03-21
 
-## 缘起：一个实际的需求
+三月二十一日，我写过一篇《我用 OpenClaw 做了一个 YouTube 阅读理解生成器》。
 
-我朋友是初中英语老师，每周都要出阅读理解题。她的流程是这样的：
+那篇的主角是一个技能：输入视频链接，输出五百到六百词的阅读文章加五道选择题，全程一个命令。当时觉得很漂亮——把六个手工步骤压成一次对话。
 
-1. 找一个合适的 YouTube 视频（通常是 TED-Ed）
-2. 手动听写，把视频内容转成文字
-3. 编辑整理成 500-600 词的文章
-4. 绞尽脑汁想 5 道选择题
-5. 写答案解析
-6. 排版成打印格式
+九个月后我回头看，那篇里的工具链已经大半不在用了。OpenClaw 的 `youtube-transcript` 技能、`youtube-to-article` 技能、写死 qwen3.5-plus 的那条链路，都不再是我现在的做法。
 
-**全程耗时：2-3 小时**
+不是因为它错了，是因为**它把五件不同的事绑成了一个**。字幕取不到，整个流程就停；想换个转写模型，得改技能；想给文章配张图，技能里根本没有这一步。
 
-她说最痛苦的是出题环节：要确保每道题都有依据，选项要有干扰性但不能有歧义，答案要均匀分布（不能全是 C）。有时候为了想一个合理的干扰项，能卡住半小时。
+十二月十三日这天我重做了一遍，结论是：**别做成一个技能，做成五段管线。**
 
-我就想：这个过程，能不能自动化？
+## 先说清楚这次要做什么
 
-## 需求分析
+目标没变，还是「YouTube 视频 → 一篇能读的博客」。
 
-先拆解她的核心需求：
+变的是验收标准。三月那版的标准是「能出稿」；这次的标准是**任何一段坏掉，其余四段还能继续跑，而且坏掉的那段可以单独替换**。
 
-| 需求 | 具体要求 |
-|------|---------|
-| **文章长度** | 500-600 词（严格控制，方便课堂使用） |
-| **难度等级** | 初中水平（CEFR A2-B1，2500-3500 词汇量） |
-| **题目数量** | 5 道题（可配置 3-10 道） |
-| **题型分布** | 主旨题 1-2 道 + 细节题 2-3 道 + 词汇题 1 道 + 推理题 1 道 |
-| **输出格式** | 中国考试风格（A/B/C/D 选项，带解析） |
-| **保存位置** | Obsidian 知识库，方便后续整理 |
+这个差别听起来像洁癖，实际很实用：字幕接口会改版，转写模型会更新，生图服务会限流。绑成一坨的东西，一处故障就是全线停摆。
 
-## 技术选型：为什么是 OpenClaw？
-
-我调研了几个方案：
-
-| 方案 | 优点 | 缺点 |
-|------|------|------|
-| **Python 脚本** | 灵活，可定制 | 需要单独部署，用户门槛高 |
-| **Web 应用** | 界面友好 | 需要服务器，维护成本高 |
-| **OpenClaw Skill** | 零部署，直接对话触发，自动保存 Obsidian | 依赖 OpenClaw 环境 |
-
-最终选 OpenClaw，因为：
-- 用户已经在使用 OpenClaw
-- 可以直接调用现有的 `youtube-transcript` 技能
-- 输出自动保存到 Obsidian，符合用户工作流
-- 技能可以发布到 ClawHub，其他人也能用
-
-## 系统架构
-
-整个技能的技术架构如下：
+## 五段管线
 
 ```mermaid
-graph TB
-    A[用户输入 YouTube URL] --> B[OpenClaw 主会话]
-    B --> C{技能匹配}
-    C -->|description 匹配 | D[youtube-reading-comprehension Skill]
-    D --> E[调用 youtube-transcript]
-    E --> F[获取英文字幕]
-    F --> G[LLM 处理]
-    G --> H[生成 500-600 词文章]
-    G --> I[生成 5 道选择题]
-    G --> J[生成答案解析]
-    H --> K[Markdown 格式化]
-    I --> K
-    J --> K
-    K --> L[保存到 Obsidian Inbox]
-    L --> M[完成！]
-
-    style A fill:#e1f5ff
-    style D fill:#fff4e1
-    style G fill:#e8f5e9
-    style L fill:#f3e5f5
-    style M fill:#c8e6c9
-```
-
-## 核心工作流程
-
-### 整体流程（6 步）
-
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant OC as OpenClaw
-    participant YT as YouTube
-    participant LLM as LLM
-    participant OB as Obsidian
-
-    U->>OC: "用这个视频生成阅读题<br/>https://youtube.com/watch?v=..."
-    OC->>YT: 提取 transcript
-    YT-->>OC: 返回英文字幕
-    OC->>LLM: 整理成 500-600 词文章<br/>(初中难度，CEFR A2-B1)
-    LLM-->>OC: 返回整理后的文章
-    OC->>LLM: 生成 5 道选择题<br/>(主旨/细节/词汇/推理)
-    LLM-->>OC: 返回题目 + 选项
-    OC->>LLM: 生成答案解析
-    LLM-->>OC: 返回解析
-    OC->>OB: 保存 Markdown 文件
-    OB-->>U: ✅ 完成！
-```
-
-### Transcript 提取流程
-
-```mermaid
-flowchart LR
-    A[收到 YouTube URL] --> B{检查视频可访问性}
-    B -->|可访问 | C[调用 youtube-transcript 技能]
-    B -->|不可访问 | D[❌ 提示用户检查链接]
-    C --> E{是否有英文字幕？}
-    E -->|有 | F[提取英文 transcript]
-    E -->|无 | G[⚠️ 提示视频无字幕]
-    F --> H[清理口语填充词<br/>um, uh, you know, like]
-    H --> I[返回纯文本]
+flowchart TB
+    A["YouTube 链接"] --> B{"有字幕吗"}
+    B -->|有| C["取官方字幕"]
+    B -->|没有| D["下载视频"]
+    D --> E["Whisper 本地转写"]
+    C --> F["逐字稿"]
+    E --> F
+    D --> G["FFmpeg 逐帧抽图"]
+    G --> H["关键帧"]
+    F --> I["组织成博客语言"]
+    H --> I
+    I --> J{"这段需要图吗"}
+    J -->|结构关系| K["Mermaid 或 draw.io"]
+    J -->|氛围意象| L["AI 生图"]
+    K --> M["成稿"]
+    L --> M
 
     style A fill:#e1f5ff
     style F fill:#e8f5e9
-    style I fill:#c8e6c9
-    style D fill:#ffebee
-    style G fill:#fff4e1
+    style I fill:#fff4e1
+    style M fill:#c8e6c9
 ```
 
-### 文章生成流程
+这五段是：取字幕、转写、抽帧、成文、配图。下面逐段说。
 
-```mermaid
-flowchart TD
-    A[原始 transcript] --> B[词汇难度检查]
-    B --> C{是否超纲？}
-    C -->|是 | D[替换为初中词汇]
-    C -->|否 | E[保留]
-    D --> F[句长检查]
-    E --> F
-    F --> G{平均句长>20 词？}
-    G -->|是 | H[拆分长句]
-    G -->|否 | I[保留]
-    H --> J[段落组织]
-    I --> J
-    J --> K[词数统计]
-    K --> L{500-600 词？}
-    L -->|不足 | M[补充细节]
-    L -->|超出 | N[删减冗余]
-    L -->|符合 | O[✅ 完成]
-    M --> K
-    N --> K
+## 第一段：字幕能拿就别下载
 
-    style A fill:#e1f5ff
-    style O fill:#c8e6c9
-    style M fill:#fff4e1
-    style N fill:#fff4e1
+字幕是成本最低的入口。视频本身带字幕时，直接取字幕，不要下载视频。
+
+两条路：
+
+**官方字幕接口。** 带 Cookie 请求，拿到的是平台自己生成或上传者上传的字幕轨，时间轴准确，不需要校对。
+
+**`yt-dlp` 直接列字幕。** 下载器本身就能列出可用字幕轨：
+
+```bash
+yt-dlp --list-subs "https://www.youtube.com/watch?v=xxxxx"
 ```
 
-### 题目生成流程
+有英文字幕就取英文，有中文就取中文。**不要在没有字幕的时候硬用自动识别凑**——自动识别的字幕轨质量参差，用它当底稿，后面每一段都要返工。
 
-```mermaid
-flowchart TD
-    A[文章] --> B[确定题目数量<br/>默认 5 题]
-    B --> C[分配题型]
-    C --> D[主旨题 1-2 道]
-    C --> E[细节题 2-3 道]
-    C --> F[词汇题 1 道]
-    C --> G[推理题 1 道]
-    D --> H[生成题干和选项]
-    E --> H
-    F --> H
-    G --> H
-    H --> I[质量检查]
-    I --> J{是否有唯一答案？}
-    J -->|否 | K[修改干扰项]
-    J -->|是 | L[答案分布检查]
-    K --> I
-    L --> M{A/B/C/D 均匀？}
-    M -->|否 | N[调整答案位置]
-    M -->|是 | O[✅ 完成]
-    N --> L
+判断顺序很重要：**先确认有没有字幕，再决定要不要下载。** 反过来的话，你会为了一个字幕本来就能解决的问题，白白下载几百兆视频。
 
-    style A fill:#e1f5ff
-    style O fill:#c8e6c9
-    style K fill:#fff4e1
-    style N fill:#fff4e1
+## 第二段：没字幕才转写
+
+没有字幕轨，或者字幕质量不能用，才走下载加转写。
+
+下载和转写我都用 Captae 里带的工具链。它不是 CLI，是一个 macOS 应用，但它内置的 `yt-dlp`、`ffmpeg` 和装了 faster-whisper 的 Python 环境是独立的，可以直接调用：
+
+| 用途 | 路径 |
+|---|---|
+| `yt-dlp` | `/Applications/Captae.app/Contents/Resources/yt-dlp/yt-dlp_macos` |
+| `ffmpeg` | `/Applications/Captae.app/Contents/MacOS/ffmpeg` |
+| Python（含 faster-whisper） | `~/Library/Application Support/app.Captae.Captae/venv/bin/python3` |
+| Whisper 模型 | `~/Library/Application Support/app.Captae.Captae/models` |
+
+先提音频。Whisper 只要十六千赫兹单声道，视频轨完全不需要：
+
+```bash
+FF="/Applications/Captae.app/Contents/MacOS/ffmpeg"
+"$FF" -y -loglevel error -i v.mp4 -vn -ac 1 -ar 16000 audio.wav
 ```
 
-## 输出格式设计
+然后本地转写。**用 MPS 不用 CPU**。本机实测两个配置的实时倍率分别是 3.6 倍和 31 倍（`--device cpu --compute-type int8` 对 `--device mps --compute-type float16`），五十七分钟音频在 MPS 下大约一百一十秒。
 
-### 中国考试风格
+```bash
+PYC="$HOME/Library/Application Support/app.Captae.Captae/venv/bin/python3"
+"$PYC" -u ~/.config/alma/skills/video-to-notes/scripts/fast_whisper.py audio.wav \
+  --model small --device mps \
+  --models-dir "$HOME/Library/Application Support/app.Captae.Captae/models" \
+  --compute-type float16 > asr.jsonl 2> asr.log
+```
 
-一开始我用的是西式博客风格：
+两个坑值得记下来。
 
-```markdown
-# 📖 Reading Passage
+**系统自带的 `python3` 没有 faster-whisper。** 必须用上面那个 venv 的解释器，否则报模块不存在。
 
-## How to Sleep Less and Feel Amazing
+**`yt-dlp` 要显式传 `--proxy ""`。** 不传的话它会去读系统代理设置，在开着代理的机器上经常卡在握手阶段，表现为「下载一直没进度」而不是报错。
 
-Have you ever had that moment...
+## 第三段：抽帧是给文章找证据
+
+这一段三月那版完全没有。当时的输出是纯文字，读者看不到视频里到底长什么样。
+
+抽帧不是为了做缩略图，是**给文章里的说法找证据**。视频里出现过后台界面、数据表、流程图、参数页，这些东西用文字描述三行不如放一张图。
+
+分三步，不要只做第一步：
+
+**均匀采样**，保证覆盖全片：
+
+```bash
+"$FF" -y -loglevel error -i v.mp4 -vf "fps=1/90,scale=1280:-1" -q:v 3 frames/f%04d.jpg
+```
+
+**联系表扫图**，快速找出所有不同的画面。每张十二格拼在一起，一眼能扫完：
+
+```bash
+"$FF" -y -loglevel error -i v.mp4 \
+  -vf "fps=1/30,scale=440:-1,tile=4x3:padding=3:color=0xcccccc" -q:v 3 contact/s%02d.jpg
+```
+
+**按时间精确抓取**，从联系表算出准确秒数再单抓：
+
+```bash
+"$FF" -y -loglevel error -ss <秒> -i v.mp4 -frames:v 1 -q:v 2 picks/01-xxx.jpg
+```
+
+选图有一条硬标准：**要界面、数据表、流程图、对比图；不要人像、片头片尾、满屏字幕、过渡帧。** 图的数量跟画面信息量走，不跟字数走——全程人像说话的访谈，一张不截也是对的。
+
+抓完必须看一眼。渐进式动画的幻灯片会抓到「正在构建」的半成品，那种图放进去比不放更糟。
+
+## 第四段：从逐字稿到博客语言
+
+这是唯一一段必须由人主导的。转写稿是原料，不是成品。
+
+判断标准只有一条：**一个没看过视频的人，读完能不能照着做？** 不能就返工。
+
+逐字稿里有两类地方最容易卡住读者，也是插图的候选位置：
+
+**结构关系。** 三个以上并列项、有先后阶段、有层级包含、有分支条件、有数值对比、有因果链。这类内容用文字读一遍记不住，就该出图。
+
+**晦涩的概念。** 用自然语言解释三遍还是绕的地方，往往是因为它本身是个图——流程、状态机、层级树。这种时候画出来比写出来省力。
+
+插图的工具按表达需求选，不按个人偏好选：
+
+| 场景 | 用什么 | 为什么 |
+|---|---|---|
+| 流程、时序、状态机、层级、分支 | Mermaid 围栏代码块 | 站内原生渲染，可版本控制，能被搜索引擎读到 |
+| 需要精确排版、嵌套包含、矩阵象限 | draw.io 或手写 SVG 转 PNG | Mermaid 画不了精确坐标，节点超过十五个会糊 |
+| 封面、氛围、概念隐喻 | AI 生图 | **不承载事实** |
+
+最后一行是纪律，不是偏好。**AI 生图一旦在提示词里出现具体数字或专有名称，就是选错档了。** 我踩过这个坑：封面图里出现过数据源里根本不存在的列名，模型自己编的。承载事实的图必须来自真实素材或确定性绘制。
+
+## 第五段：配图分两类，别混
+
+这一段是三月那版完全没有的，也是这次重做最想强调的。
+
+**证据图**来自第三段抽的关键帧。它的价值在于「这是视频里真实出现的画面」，所以不能重绘、不能美化、不能补全。看到什么就是什么。
+
+**意象图**来自 AI 生图。它的价值在于氛围和隐喻，所以**必须不承载任何事实**。一张封面图的任务是让人想点进来，不是让人相信什么。
+
+这两类图混用会出事。用 AI 图当证据，读者信了一个不存在的东西；用截图当封面，通常又丑又不抓人。
+
+配图的量也要克制。单篇三到五张是上限，正文用表格已经说清的关系不必再画一遍。八百字以内的短文，零到一张就够。
+
+## 和三月那版比，变了什么
+
+| | 三月版 | 现在 |
+|---|---|---|
+| 形态 | 一个 OpenClaw 技能 | 五段独立管线 |
+| 字幕 | 依赖 `youtube-transcript` 技能 | 官方字幕或 `yt-dlp` 直取 |
+| 无字幕时 | 流程中断 | 下载 + Whisper 本地转写 |
+| 画面 | 无 | FFmpeg 三段抽帧 |
+| 配图 | 无 | Mermaid / draw.io / AI 生图分档 |
+| 换模型的成本 | 改技能 | 换一段的命令 |
+
+最关键的一行是最后一行。三月那版想换转写模型，得进技能里改代码；现在换一段的命令就行，其余四段完全不受影响。
+
+## 失败与改进
+
+这套流程不是一次写成的，中间返工过几轮，有三处值得记下来。
+
+**第一版没分阶段，全塞进一个脚本。** 取字幕、转写、抽帧写在一起，结果字幕取不到就整个脚本退出，连抽帧都不执行。后来才拆成五段，每段只依赖上一段的产出文件，中间结果都落盘。
+
+**一开始没加 `--proxy ""`。** `yt-dlp` 读系统代理，在开着代理的机器上表现为「一直没进度」而不是报错，我以为是网络慢，等了十几分钟才发现卡在握手。这个坑的特征是**没有错误信息**，只能靠显式传参规避。
+
+**抓帧只做了均匀采样。** 第一版每九十秒抓一张，抓出来的图一半是过渡帧，关键的界面和数据表反而漏了。加联系表这一步之后才找得准——先粗扫全片看有什么，再按秒精确抓。
+
+还有一个不算坑但值得说的：**我最初想让 AI 直接从逐字稿生成配图**，省掉抽帧这一步。试了两篇就放弃了，生成的图里出现了视频里根本不存在的界面元素。视频笔记的图必须来自视频本身，这条后来写进了纪律。
+
+## 能拿走的东西
+
+**先问有没有字幕，再决定下不下载。** 字幕能拿到的时候，下载视频是纯浪费。
+
+**转写用 MPS，别用 CPU。** 本机实测 3.6 倍实时对 31 倍实时，五十分钟的音频差十几分钟。
+
+**抽帧分三步：均匀采样、联系表、精确抓取。** 只做第一步会漏掉关键画面，只做第三步会不知道该抓哪一帧。
+
+**插图按表达需求选档，不按喜好选。** 结构关系走 Mermaid，精确排版走 draw.io，氛围意象才用 AI 生图。
+
+**AI 生图不承载事实。** 提示词里出现具体数字或名称，就是选错档了。
+
+**五段分开，比合成一个技能耐用。** 字幕接口会改版，转写模型会更新，生图服务会限流——分开的东西坏一段修一段。
 
 ---
 
-# ❓ Comprehension Questions
+三月那篇的结语写的是「好的 AI 工具是用来解决真实问题的」。这句话现在我还是同意。
 
-**1. What is the main idea?**
-- A. ...
-- B. ...
-```
-
-但用户反馈说，这不符合中国学生的使用习惯。她想要的是**考试卷子**的感觉，不是博客文章。
-
-所以我改成了中国考试风格：
-
-```markdown
-阅读下列短文，从每题所给的 A、B、C 和 D 项中，选出最佳选项。
-
-1. According to the passage, what is the main factor?
-A. How many hours you sleep
-B. How efficiently your brain moves through sleep cycles
-C. How early you go to bed
-D. How comfortable your bed is
-
----
-
-### 参考答案与解析
-
-1. B
-[解析：主旨大意题。由第三段"it's not about how long you sleep..."可知]
-```
-
-这个改动很关键。格式对了，用户用起来才顺手。
-
-## 效率对比
-
-```mermaid
-xychart-beta
-    title "传统出题 vs AI 出题：时间对比（分钟）"
-    x-axis ["找文章", "听写", "出题", "排版", "总计"]
-    y-axis "时间（分钟）" 0 --> 180
-    bar [30, 60, 60, 20, 170]
-    bar [2, 0, 2, 3, 7]
-```
-
-**效率提升：24 倍**
-
-最明显的优化是听写环节：AI 直接提取 transcript，这个 60 分钟的环节直接归零。
-
-## 难点与解决
-
-### 难点 1：词数控制
-
-LLM 天生不擅长数数。一开始生成的文章要么 300 词（太短），要么 800 词（太长）。
-
-**解决方案：**
-- 在 prompt 里明确要求"严格控制在 500-600 词"
-- 生成后用代码统计词数
-- 如果超出范围，让 LLM 重新生成
-
-### 难点 2：题目质量
-
-早期生成的题目有问题：
-- 干扰项太明显（一眼看出答案）
-- 题干有歧义
-- 答案全是 C
-
-**解决方案：**
-- 增加质量检查环节
-- 要求每题必须有明确的文章依据
-- 检查答案分布，强制均匀分布
-
-### 难点 3：难度控制
-
-第一版生成的文章用了太多高级词汇（metacognition, neuroplasticity），初中生看不懂。
-
-**解决方案：**
-- 在 SKILL.md 里明确词汇范围（CEFR A2-B1，2500-3500 词）
-- 要求平均句长 15-20 词
-- 禁止使用复杂从句和虚拟语气
-
-## 发布计划
-
-技能开发完成后，我计划发布到小红书。这是内容规划：
-
-### 文案生成流程
-
-```mermaid
-flowchart LR
-    A[技能开发完成] --> B[准备素材]
-    B --> C[截图输出示例]
-    B --> D[制作流程图]
-    B --> E[录屏演示]
-    C --> F[撰写文案]
-    D --> F
-    E --> F
-    F --> G{选择发布形式}
-    G -->|图文 | H[6 张配图 + 文案]
-    G -->|视频 | I[1 分钟演示视频]
-    H --> J[发布小红书]
-    I --> J
-    J --> K[收集反馈]
-    K --> L[迭代优化]
-
-    style A fill:#e1f5ff
-    style J fill:#e8f5e9
-    style L fill:#c8e6c9
-```
-
-### 小红书笔记结构
-
-| 图序 | 内容 | 说明 |
-|------|------|------|
-| P1 | 封面 | "AI 自动生成英语阅读题！初中教师必备神器🔥" |
-| P2 | 整体流程图 | 彩色简化版 Mermaid 图 |
-| P3 | 效率对比图 | 170min vs 7min 柱状图 |
-| P4 | 输出示例 1 | 完整文章截图 |
-| P5 | 输出示例 2 | 题目 + 答案截图 |
-| P6 | 获取方式 | GitHub 二维码 |
-
-### 文案核心
-
-```
-作为英语老师，你是不是也经常：
-❌ 想找合适的阅读材料，翻遍全网
-❌ 出题出到怀疑人生，选项想破头
-❌ 想因材施教，但没时间定制
-
-现在，一个 AI 工具全搞定！✨
-
-📌 功能亮点：
-✅ YouTube 视频 → 500-600 词阅读文章
-✅ 自动生成 5-10 道选择题（可配置）
-✅ 难度适配初中/高中（CEFR A2-B1）
-✅ 输出格式专业，直接打印可用
-✅ 免费！开源！
-
-全程 2 分钟，自动化完成！⚡
-```
-
-## 技术栈
-
-| 组件 | 技术 |
-|------|------|
-| **框架** | OpenClaw |
-| **技能类型** | Pure LLM Skill（无代码） |
-| **Transcript 提取** | youtube-transcript 技能 |
-| **文章生成** | LLM（qwen3.5-plus） |
-| **保存位置** | Obsidian（~/Documents/LucasSecondBrain/Resources/Inbox/） |
-| **文件格式** | Markdown + YAML Front Matter |
-
-## 后续迭代方向
-
-1. **多语言支持** - 目前只支持英文视频，后续可以支持其他语言
-2. **难度分级** - 增加小学/高中/大学等级别
-3. **听力材料** - 同视频生成听力题（填空、听写）
-4. **批量处理** - 一次处理多个视频，生成整套试卷
-5. **Web 界面** - 给非 OpenClaw 用户提供一个简单的网页版
-
-## 结语
-
-这个项目从需求分析到技能发布，全程用了不到一周。最核心的经验是：
-
-**好的 AI 工具是用来解决真实问题的。**
-
-我朋友现在每周用这个技能出阅读题，她说省下来的时间可以用来研究教学方法和关注学生个体。这才是技术该有的价值。
-
----
-
-**项目地址：** （待发布到 ClawHub）
-**使用文档：** （待补充）
-
-**相关技能：**
-- `youtube-transcript` - 提取 YouTube 字幕
-- `youtube-to-article` - YouTube 视频转文章
-- `edge-tts` - 文字转语音（发音示范）
+但我想补一句：**好用的流程不该只有一条路。** 一个技能跑通很漂亮，五段管线跑不垮才是能一直用的东西。

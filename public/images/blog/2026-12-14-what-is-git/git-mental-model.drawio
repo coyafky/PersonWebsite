@@ -1,0 +1,87 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="Git 的核心只有一句话：每个版本都是一张完整的快照" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1040" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="mt" value="&lt;b&gt;常见误解：Git 存的是「差异」&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="70" width="460" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="mis" value="v1: A&lt;br&gt;v2: A + 改了两行&lt;br&gt;v3: A + 又改了一行&lt;br&gt;&lt;br&gt;像录音带，要听第 3 段&lt;br&gt;得从头快进" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#94a3b8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="105" width="220" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="rt" value="&lt;b&gt;真相：每次提交都是完整快照&lt;/b&gt;" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="320" y="70" width="460" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="tru" value="v1: [A]&lt;br&gt;v2: [A']&lt;br&gt;v3: [A'']&lt;br&gt;&lt;br&gt;像相册，直接翻到第 3 张&lt;br&gt;不用管前两张长什么样" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="320" y="105" width="220" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="opt" value="&lt;b&gt;为什么不占空间&lt;/b&gt;&lt;br&gt;&lt;br&gt;没变的文件不重复存，&lt;br&gt;只存一个指针。&lt;br&gt;&lt;br&gt;内容相同的文件在 Git 里&lt;br&gt;只有一个副本（内容寻址）。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#eff6ff;strokeColor=#93c5fd;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="105" width="200" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="at" value="&lt;b&gt;三个区域：文件从改完到入库的三步&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="250" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" value="&lt;b&gt;① 工作区&lt;br&gt;Working Directory&lt;/b&gt;&lt;br&gt;&lt;br&gt;你正在编辑的文件&lt;br&gt;随便改，Git 不管" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="292" width="200" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" value="&lt;b&gt;② 暂存区&lt;br&gt;Staging Area&lt;/b&gt;&lt;br&gt;&lt;br&gt;git add 之后到这里&lt;br&gt;「这次要提交哪些改动」" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="300" y="292" width="200" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" value="&lt;b&gt;③ 仓库&lt;br&gt;Repository&lt;/b&gt;&lt;br&gt;&lt;br&gt;git commit 之后到这里&lt;br&gt;有历史，可回退" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="540" y="292" width="200" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="ae1" value="git add" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f59e0b;" edge="1" source="a1" target="a2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ae2" value="git commit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;" edge="1" source="a2" target="a3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="why" value="&lt;b&gt;为什么要有暂存区这个中间层&lt;/b&gt;&lt;br&gt;&lt;br&gt;因为一次改动常常混着两件事：&lt;br&gt;修了个 bug，顺手改了格式。&lt;br&gt;&lt;br&gt;暂存区让你&lt;b&gt;只挑其中一部分&lt;/b&gt;提交，&lt;br&gt;让每个提交只讲一件事。&lt;br&gt;&lt;br&gt;这就是「干净的提交历史」的来源。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="780" y="250" width="290" height="145" as="geometry" />
+    </mxCell>
+    <mxCell id="bt" value="&lt;b&gt;分支：一条提交链上的一个指针&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="420" width="500" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="c1" value="C1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e2e8f0;strokeColor=#94a3b8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="60" y="462" width="70" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" value="C2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e2e8f0;strokeColor=#94a3b8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="160" y="462" width="70" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="c3" value="C3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e2e8f0;strokeColor=#94a3b8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="260" y="462" width="70" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="c4" value="C4" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;fontFamily=Courier New;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="360" y="462" width="70" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="br1l" value="main" style="text;html=1;fontSize=10;fontColor=#10b981;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="360" y="510" width="70" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="br2l" value="feature" style="text;html=1;fontSize=10;fontColor=#8b5cf6;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="360" y="430" width="70" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="c5" value="C5" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="460" y="462" width="70" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="ce1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="c1" target="c2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ce2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="c2" target="c3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ce3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#10b981;" edge="1" source="c3" target="c4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ce4" value="新分支" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#8b5cf6;" edge="1" source="c4" target="c5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="bn" value="&lt;b&gt;分支不是「复制一份代码」&lt;/b&gt;&lt;br&gt;&lt;br&gt;它只是一个 41 字节的文件，&lt;br&gt;里面写着某个提交的哈希。&lt;br&gt;&lt;br&gt;所以创建分支是&lt;b&gt;瞬间完成&lt;/b&gt;的，&lt;br&gt;不占额外空间。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="580" y="420" width="240" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：Git 不是「存改动」，是「存快照 + 给每个快照起个名字」。分支就是贴在某个快照上的便利贴。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="570" width="1040" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,72 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="销售在飞书里发两张图，客户看到一张改好色的车" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1080" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="u1" value="&lt;b&gt;① 销售&lt;/b&gt;&lt;br&gt;飞书里发：&lt;br&gt;「这台车改&lt;br&gt;祖母绿」&lt;br&gt;+ 实车照片" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="80" width="165" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="u2" value="&lt;b&gt;② Hermes&lt;/b&gt;&lt;br&gt;识别意图&lt;br&gt;调技能&lt;br&gt;&lt;br&gt;&lt;b&gt;这里最容易出事&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="225" y="80" width="165" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="u3" value="&lt;b&gt;③ 取两张图&lt;/b&gt;&lt;br&gt;A：客户实车&lt;br&gt;B：色卡&lt;br&gt;&lt;br&gt;从飞书附件里取" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="410" y="80" width="165" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="u4" value="&lt;b&gt;④ 中转站&lt;/b&gt;&lt;br&gt;把 A、B + 提示词&lt;br&gt;一起发过去&lt;br&gt;&lt;br&gt;它出图" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="595" y="80" width="165" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="u5" value="&lt;b&gt;⑤ 校验&lt;/b&gt;&lt;br&gt;比例对不对？&lt;br&gt;对 → 回传&lt;br&gt;不对 → 拒发" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#f59e0b;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="780" y="80" width="165" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="u6" value="&lt;b&gt;⑥ 客户&lt;/b&gt;&lt;br&gt;看到&lt;br&gt;改好色的车" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="965" y="80" width="150" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;" edge="1" source="u1" target="u2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#6366f1;" edge="1" source="u2" target="u3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#8b5cf6;" edge="1" source="u3" target="u4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#ec4899;" edge="1" source="u4" target="u5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#10b981;" edge="1" source="u5" target="u6" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="abT" value="&lt;b&gt;整件事最脏的一段：怎么把飞书里的图，变成中转站认识的「参考图 A 和 B」&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="215" width="700" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="ab1" value="飞书里的附件是&lt;br&gt;&lt;b&gt;消息资源&lt;/b&gt;（image_key）" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="255" width="210" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ab2" value="必须先下载&lt;br&gt;变成&lt;b&gt;本地文件&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="275" y="255" width="190" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="ab3" value="中转站只认&lt;br&gt;&lt;b&gt;URL 或 base64&lt;/b&gt;&lt;br&gt;不认 image_key" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="490" y="255" width="210" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="abe1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#94a3b8;" edge="1" source="ab1" target="ab2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="abe2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#f87171;" edge="1" source="ab2" target="ab3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ab4" value="所以中间必须写一段代码：&lt;br&gt;下载 → 编码 → 按顺序塞进请求体&lt;br&gt;&lt;br&gt;提示词里还得&lt;b&gt;明确告诉模型&lt;/b&gt;：&lt;br&gt;「第一张是车，第二张是色卡」&lt;br&gt;&lt;br&gt;不写这句，它会拿色卡当车身" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#fffbeb;strokeColor=#fcd34d;" vertex="1" parent="1">
+      <mxGeometry x="730" y="255" width="385" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="abn" value="⚠️ 这一步是「看起来该自动、其实全是手工」的典型：飞书、Hermes、中转站三方对「图片」的定义都不一样。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="400" width="700" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="order" value="&lt;b&gt;顺序为什么不能错&lt;/b&gt;&lt;br&gt;&lt;br&gt;A 和 B 在请求体里是有序数组，&lt;br&gt;模型按位置理解「谁是底图」。&lt;br&gt;&lt;br&gt;顺序反了 → 拿色卡当车身渲染 → 出来一张纯色块。&lt;br&gt;这不会报错，只会给你一张废图。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f8fafc;strokeColor=#cbd5e1;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="40" y="435" width="480" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：把「人眼一看就懂」的事翻译成「三方都能接的格式」，就是这类业务集成里最耗工的部分。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="590" width="1080" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

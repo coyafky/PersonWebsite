@@ -5,7 +5,7 @@ summary: "打开浏览器、输入网址、回车，页面就出现了——但�
 tags:
   - "zero-to-tech"
   - "HTTP"
-status: archived
+status: published
 lang: zh
 category: "技术/网络基础"
 englishSummary: "You type a URL and a page appears. But what actually happens? This piece breaks down the 6 key stages of a web request — DNS resolution, TCP three-way handshake, TLS handshake, HTTP request/response, browser rendering — into a complete mental model for beginners."
@@ -32,6 +32,10 @@ coverAlt: 一排小纸块像珠子一样串在一条细线上
 ---
 
 ## 一、整体流程：从 URL 到页面，6 个关键阶段
+
+![六阶段竖排链路：DNS 解析、TCP 三次握手、TLS 握手、HTTP 请求、服务器处理、浏览器渲染，每段右侧标出对应的失败提示](/images/blog/2026-07-09-how-network-work/six-stages.png)
+
+这张图想说明的不是「有六步」，而是**每一步都有自己专属的失败方式**。页面打不开的时候，先看浏览器报的是哪一种错，就能直接定位到哪一段——这比逐个猜测快得多。
 
 ```
 浏览器输入 URL
@@ -104,6 +108,12 @@ coverAlt: 一排小纸块像珠子一样串在一条细线上
 ## 四、③ TLS 握手：HTTPS 才有的加密通道
 
 **为什么需要这一步**：TCP 是明文传输，中间任何一个路由器都能看到你发的内容（密码、cookie、信用卡号）。TLS（Transport Layer Security）在 TCP 之上建立一个加密通道，让中间人看不到内容、也篡改不了。
+
+![左右对比协议栈：HTTP 明文是报文/TCP/IP/链路四层，HTTPS 在 HTTP 与 TCP 之间多插一层 TLS，报文本身完全一样](/images/blog/2026-07-09-how-network-work/http-vs-https.png)
+
+左边是 HTTP，右边是 HTTPS。**报文层一模一样，差别只在 HTTP 和 TCP 之间多插了一层 TLS。** 所以 HTTPS 不是「另一种协议」，它就是 HTTP 跑在加密通道里。
+
+理解这一点很有用：它解释了为什么很多 HTTPS 问题其实是证书问题——HTTP 那部分根本没变，出问题的永远是中间那层。
 
 **现代 TLS 1.3 的握手**（简化）：
 
@@ -245,9 +255,7 @@ DOM + CSSOM → 渲染树（Render Tree）
 
 > 一个 HTTP 请求的完整链路：**浏览器 → DNS → TCP → TLS → HTTP → 服务器 → 浏览器渲染**。每一步都有明确的协议、明确的耗时区间、明确的失败模式。理解这条链路，「页面打不开」就不再是玄学，而是可以一段一段定位的具体问题。
 
----
 
-## 这个系列下一篇会写什么
 
 - **zero-to-tech / HTTPS 证书是怎么签出来的**：CA、CSR、证书链
 - **zero-to-tech / HTTP/2 和 HTTP/3 到底优化了什么**：多路复用、QUIC、0-RTT

@@ -1,0 +1,75 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="无损压缩 vs 有损压缩：差别在能不能还原" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="12" width="980" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="lh" value="&lt;b&gt;无损压缩（ZIP）&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#94a3b8;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="470" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="rh" value="&lt;b&gt;有损压缩（预训练）&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#94a3b8;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="530" y="60" width="470" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" value="&lt;b&gt;原始数据&lt;/b&gt;&lt;br&gt;一份文档、一张照片" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="40" y="126" width="470" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" value="ZIP 压缩" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="40" y="212" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" value="&lt;b&gt;压缩包&lt;/b&gt;　体积变小" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="40" y="284" width="470" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="l4" value="解压" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="40" y="364" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="l5" value="&lt;b&gt;逐字节还原&lt;/b&gt;&lt;br&gt;标点、错字、空格一个不少" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="436" width="470" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="lnote" value="可逆：拿到压缩包，原始内容能完整取回" style="text;html=1;fontSize=12;fontStyle=2;align=center;verticalAlign=middle;fontColor=#15803d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="516" width="470" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="r1" value="&lt;b&gt;10 TB 语料&lt;/b&gt;&lt;br&gt;网页、书籍、维基百科、代码" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="530" y="126" width="470" height="58" as="geometry" />
+    </mxCell>
+    <mxCell id="r2" value="预训练：反复预测下一个 Token" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="530" y="212" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="r3" value="&lt;b&gt;140 GB 参数文件&lt;/b&gt;　体积远小于语料" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="530" y="284" width="470" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="r4" value="推理：直接拿参数算，没有「解压」这一步" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#64748b;" vertex="1" parent="1">
+      <mxGeometry x="530" y="364" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="r5" value="&lt;b&gt;只能还原模式与关联&lt;/b&gt;&lt;br&gt;细节丢失，且不可逆" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="530" y="436" width="470" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="rnote" value="不可逆：拿参数文件，原始语料挖不回来" style="text;html=1;fontSize=12;fontStyle=2;align=center;verticalAlign=middle;fontColor=#b91c1c;" vertex="1" parent="1">
+      <mxGeometry x="530" y="516" width="470" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="l1" target="l2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="l2" target="l3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="l3" target="l4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="l4" target="l5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="r1" target="r2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="r2" target="r3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="r3" target="r4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#94a3b8;endArrow=block;endSize=6;" edge="1" source="r4" target="r5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

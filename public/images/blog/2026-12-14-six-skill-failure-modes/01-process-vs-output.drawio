@@ -1,0 +1,72 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="可预测的是过程，不是输出" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="20" y="12" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="lh" value="&lt;b&gt;常见误区：追求相同的输出&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="58" width="420" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="rh" value="&lt;b&gt;正确目标：追求可预测的过程&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="500" y="58" width="420" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" value="给 Agent 写死一套标准答案" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="118" width="420" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" value="每次输出的点子必须一样" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#cbd5e1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="164" width="420" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" value="&lt;b&gt;结果：这个工具就废了&lt;/b&gt;&lt;br&gt;头脑风暴的价值本来就在于每次不同" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;" vertex="1" parent="1">
+      <mxGeometry x="40" y="210" width="420" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="r1" value="&lt;b&gt;① 先确认目标与约束&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#86efac;" vertex="1" parent="1">
+      <mxGeometry x="500" y="118" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="r2" value="&lt;b&gt;② 从多个角度发散&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#86efac;" vertex="1" parent="1">
+      <mxGeometry x="500" y="154" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="r3" value="&lt;b&gt;③ 对想法进行分类&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#86efac;" vertex="1" parent="1">
+      <mxGeometry x="500" y="190" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="r4" value="&lt;b&gt;④ 评估可行性与差异&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#86efac;" vertex="1" parent="1">
+      <mxGeometry x="500" y="226" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="r5" value="&lt;b&gt;⑤ 整理出可选方案&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#86efac;" vertex="1" parent="1">
+      <mxGeometry x="500" y="262" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="lq" value="&lt;b&gt;问法&lt;/b&gt;：这次给出的东西&lt;br&gt;和上次一样吗？" style="text;html=1;fontSize=12;align=center;verticalAlign=middle;fontColor=#b91c1c;" vertex="1" parent="1">
+      <mxGeometry x="40" y="286" width="420" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="rq" value="&lt;b&gt;问法&lt;/b&gt;：该走的步骤都走到了吗？" style="text;html=1;fontSize=12;align=center;verticalAlign=middle;fontColor=#15803d;" vertex="1" parent="1">
+      <mxGeometry x="500" y="310" width="420" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="out" value="&lt;b&gt;输出可以每次都不同&lt;/b&gt;&lt;br&gt;这是它的价值，不是缺陷" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="500" y="364" width="420" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;六种失效模式，破坏的都是右边这一列&lt;/b&gt; —— 步骤、判断条件、完成标准。左侧那个误区与它们无关，因为左侧压根没打算定义过程。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=middle;spacingLeft=14;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="364" width="420" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#f87171;endArrow=block;endSize=6;dashed=1;" edge="1" source="l1" target="l2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#f87171;endArrow=block;endSize=6;dashed=1;" edge="1" source="l2" target="l3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="r1" target="r2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="r2" target="r3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="r3" target="r4" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="r4" target="r5" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#16a34a;endArrow=block;endSize=6;" edge="1" source="r5" target="out" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

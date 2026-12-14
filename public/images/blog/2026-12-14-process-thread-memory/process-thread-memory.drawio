@@ -1,0 +1,63 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="title" value="进程是「一个正在跑的程序」，线程是「进程里的执行线」" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="15" width="1020" height="36" as="geometry" />
+    </mxCell>
+    <mxCell id="lt" value="&lt;b&gt;程序 ≠ 进程&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="70" width="400" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="prog" value="&lt;b&gt;程序&lt;/b&gt;&lt;br&gt;硬盘上的一个文件&lt;br&gt;&lt;br&gt;/Applications/Chrome.app&lt;br&gt;&lt;br&gt;静态的，不占 CPU" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#f1f5f9;strokeColor=#94a3b8;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="110" width="200" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="proc" value="&lt;b&gt;进程&lt;/b&gt;&lt;br&gt;程序跑起来之后&lt;br&gt;&lt;br&gt;有 PID、占内存、&lt;br&gt;抢 CPU 时间片&lt;br&gt;&lt;br&gt;动态的" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="290" y="110" width="200" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="pe" value="双击" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#3b82f6;" edge="1" source="prog" target="proc" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="same" value="&lt;b&gt;同一个程序可以有很多进程&lt;/b&gt;&lt;br&gt;&lt;br&gt;Chrome 开三个窗口 → 3+ 个进程&lt;br&gt;每个标签页基本是独立进程&lt;br&gt;&lt;br&gt;&lt;b&gt;好处&lt;/b&gt;：一个崩了不拖垮全部&lt;br&gt;&lt;b&gt;代价&lt;/b&gt;：内存占用高" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fffbeb;strokeColor=#fcd34d;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="255" width="430" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="rt" value="&lt;b&gt;一个进程里面有什么&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="540" y="70" width="400" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="540" y="110" width="490" height="255" as="geometry" />
+    </mxCell>
+    <mxCell id="bt" value="进程（PID 4821）" style="text;html=1;fontSize=11;fontColor=#64748b;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="552" y="118" width="200" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="m1" value="&lt;b&gt;代码段&lt;/b&gt;&lt;br&gt;可执行的指令&lt;br&gt;只读，多个进程可共享" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#3b82f6;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="556" y="145" width="145" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="m2" value="&lt;b&gt;数据段&lt;/b&gt;&lt;br&gt;全局变量&lt;br&gt;静态分配" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#e0e7ff;strokeColor=#6366f1;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="711" y="145" width="145" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="m3" value="&lt;b&gt;堆（Heap）&lt;/b&gt;&lt;br&gt;动态申请的内存&lt;br&gt;往上长" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ede9fe;strokeColor=#8b5cf6;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="866" y="145" width="150" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="m4" value="&lt;b&gt;栈（Stack）&lt;/b&gt;&lt;br&gt;函数调用、局部变量&lt;br&gt;往下长，用完就释放" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fce7f3;strokeColor=#ec4899;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="556" y="221" width="145" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="m5" value="&lt;b&gt;线程 1&lt;/b&gt;&lt;br&gt;自己的栈&lt;br&gt;共享代码/数据/堆" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="711" y="221" width="145" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="m6" value="&lt;b&gt;线程 2&lt;/b&gt;&lt;br&gt;自己的栈&lt;br&gt;共享代码/数据/堆" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#d1fae5;strokeColor=#10b981;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="866" y="221" width="150" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="tn" value="&lt;b&gt;线程和进程的区别，一句话&lt;/b&gt;：&lt;br&gt;进程有&lt;b&gt;自己独立的内存&lt;/b&gt;，线程&lt;b&gt;共享&lt;/b&gt;进程的内存。&lt;br&gt;&lt;br&gt;所以线程切换便宜（不用换内存空间），&lt;br&gt;但也意味着一个线程写坏了，&lt;br&gt;整个进程都可能崩。" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#ecfdf5;strokeColor=#10b981;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="540" y="380" width="490" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="mt" value="&lt;b&gt;内存：程序运行时的工作台&lt;/b&gt;" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="60" y="385" width="440" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="mem" value="&lt;b&gt;内存不够时会发生什么&lt;/b&gt;&lt;br&gt;&lt;br&gt;① 系统把不用的内存页换到硬盘（swap）&lt;br&gt;   → 变慢，但还能跑&lt;br&gt;&lt;br&gt;② 实在不够 → 触发 OOM Killer&lt;br&gt;   → 挑一个进程&lt;b&gt;直接杀掉&lt;/b&gt;&lt;br&gt;   → 通常挑占内存最多的&lt;br&gt;&lt;br&gt;&lt;b&gt;这就是「程序突然消失」的常见原因&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;fillColor=#fef2f2;strokeColor=#f87171;fontSize=11;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+      <mxGeometry x="60" y="425" width="440" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="一句话：程序是菜谱，进程是正在做菜的那个厨师，线程是厨师的两只手。内存是他的操作台。" style="text;html=1;fontSize=11;fontColor=#475569;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="30" y="590" width="1020" height="28" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
