@@ -34,8 +34,8 @@ export function PersonalHero({
           这里是我的知识花园与实践档案。
         </p>
         <div className="home-hero-actions">
-          <Link className="button primary" href="/notes">
-            探索我的学习路线 <span aria-hidden="true">→</span>
+          <Link className="button primary" href="/columns">
+            按专栏读我的文章 <span aria-hidden="true">→</span>
           </Link>
           <Link className="button secondary" href="/projects">
             查看项目案例

@@ -2,7 +2,7 @@
 title: "个人档案"
 date: "2026-06-08"
 summary: "冯科雅 (Coya)——AI 部成员，负责「用 AI 为企业提效」。计算机科学本科，有跨境电商运营和 AI 工具部署经验。"
-status: published
+status: archived
 lang: zh
 englishSummary: "Coya Fung — AI Department member focused on 'using AI to improve enterprise efficiency'. CS graduate with cross-border e-commerce and AI tool deployment experience."
 ---

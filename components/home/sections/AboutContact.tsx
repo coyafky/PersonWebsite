@@ -22,8 +22,8 @@ export function AboutContact() {
       <div className="home-about-grid">
         <div className="home-about-main">
           <p className="home-about-links">
-            <Link href="/about">关于与经历 →</Link>
             <Link href="/projects">项目案例 →</Link>
+            <Link href="/columns">专栏 →</Link>
             <Link href="/timeline">时间线 →</Link>
           </p>
         </div>

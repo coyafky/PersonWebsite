@@ -38,7 +38,10 @@ export type SectionConfig = {
 export const homeSections: readonly SectionConfig[] = [
   { id: "hero", enabled: true },
   { id: "activity", enabled: true },
-  { id: "learning", enabled: true },
+  // learning：笔记模块 2026-12-13 收敛为「专栏」，笔记内容整体归档，
+  // 该区块的数据源（学习集合）已无公开内容 → 关闭。
+  // 若要恢复笔记模块，先恢复 content/notes 的 published 状态再打开这里。
+  { id: "learning", enabled: false },
   { id: "projects", enabled: true },
   { id: "writing", enabled: true },
   { id: "lab", enabled: true },

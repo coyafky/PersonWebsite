@@ -1,28 +1,14 @@
-import type { Metadata } from "next";
-import { CollectionList } from "@/components/collection-list";
-import { SkillCard } from "@/components/skill-card";
-import { getSkillPosts } from "@/lib/content";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "AI 工作流实践",
-  description: "把 AI 能力做成可复用工作流的原创开发、业务改造与解析实测记录。",
-};
-
-export default async function SkillsPage() {
-  const skills = await getSkillPosts();
-
-  return (
-    <div className="page-shell skills-index">
-      <CollectionList
-        title="AI 工作流实践"
-        eyebrow="SKILLS / WORKFLOW PRACTICE"
-        description="把 AI 能力做成可复用工作流。这里区分原创开发、基于第三方的业务改造，以及对开源 Skill 的解析与实测。"
-        emptyLabel="暂无已发布的工作流实践。"
-      >
-        <div className="skill-card-grid">
-          {skills.map((skill) => <SkillCard key={skill.slug} skill={skill} />)}
-        </div>
-      </CollectionList>
-    </div>
-  );
+/**
+ * /skills 已并入 /projects（2026-12-13）。
+ *
+ * 实验室（AI 工作流实践）与项目合并为一个入口，但**不合并集合**：
+ * content/skills 的 schema 带 contribution / origin / license 等第三方归属字段，
+ * 强行改写成 project schema 会丢掉归属声明。所以只合入口。
+ *
+ * 详情页 /skills/[slug] 仍然是真实页面（内容不搬迁，避免旧链接失效）。
+ */
+export default function SkillsRedirect() {
+  permanentRedirect("/projects");
 }

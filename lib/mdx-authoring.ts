@@ -15,7 +15,33 @@ const treeItem: z.ZodType<TreeItem> = z.lazy(() =>
     })
     .strict(),
 );
+// 视频预览：src 必须是仓库内根相对路径，poster 同理。
+// 只接受本地资产，因为检查器无法判断外链视频是否长期可达。
+const localPath = z
+  .string()
+  .regex(/^\/(?!\/)/, "视频与封面须为 public 内的根相对路径");
+
 const propSchemas: Record<string, z.ZodType> = {
+  // 无需属性的交互演示，但仍然要在注册表里，否则检查器会拒。
+  HierarchyDemo: z.object({}).strict(),
+  VideoPreview: z
+    .object({
+      // src 可选：不给就退化成「封面 + 外链」，视频不进仓库。
+      // 这是默认推荐形态——几十 MB 的视频留在 git 历史里代价太大。
+      src: localPath.optional(),
+      // alt 必填：站点检查器对任何带 src 的组件强制，且封面本身也需要它。
+      alt: text,
+      poster: localPath.optional(),
+      title: text,
+      duration: text.optional(),
+      // 没有本地视频时的跳转地址，必须是 https。
+      href: z.string().url().regex(/^https:\/\//).optional(),
+      source: text.optional(),
+    })
+    .strict()
+    .refine((v) => Boolean(v.src || v.href), {
+      message: "VideoPreview 至少要有 src（本地视频）或 href（原视频链接）之一。",
+    }),
   Callout: z
     .object({
       type: z.enum(["info", "warning", "danger", "tip", "success"]).optional(),
@@ -90,6 +116,8 @@ const allowed = new Set([
   "ImageTextItem",
   "Tweet",
   "YouTube",
+  "VideoPreview",
+  "HierarchyDemo",
   "VisualDnaBuilder",
   "VisualStorytellingFramework",
   "LightingDirectionCarousel",

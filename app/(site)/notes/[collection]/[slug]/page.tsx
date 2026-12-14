@@ -1,138 +1,26 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ArticleLayout } from "@/components/article-layout";
-import { MdxContent } from "@/components/mdx-content";
-import { BlogPostingJsonLd } from "@/components/json-ld";
-import { ShareButtons } from "@/components/share-buttons";
-import { ArticleKeyboardNav } from "@/components/article-keyboard-nav";
-import { SeriesNav } from "@/components/series-nav";
-import { RelatedPosts, getRelatedPosts } from "@/components/related-posts";
-import {
-  findNoteCollection,
-  getNoteBySlug,
-  getNoteCollectionNotes,
-  getNoteCollections,
-} from "@/lib/content";
-import { extractHeadings } from "@/lib/content/headings";
-import { articleMetadata, buildUrl } from "@/lib/metadata";
-import { readingTimeLabel } from "@/lib/reading-time";
+import { permanentRedirect } from "next/navigation";
+import { getContentBySlug } from "@/lib/content";
 
-type NotePageProps = {
+type NoteDetailPageProps = {
   params: Promise<{ collection: string; slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const collections = await getNoteCollections();
-  const noteLists = await Promise.all(
-    collections.map(async (collection) => {
-      const notes = await getNoteCollectionNotes(collection.kind, collection.collection);
-      return notes.map((note) => ({
-        collection: collection.collection,
-        slug: note.slug,
-      }));
-    }),
-  );
-  return noteLists.flat();
-}
+/**
+ * /notes/[collection]/[slug] 已收敛（2026-12-13）。
+ *
+ * 笔记内容整体归档，但旧链接不该一律死掉：如果 slug 恰好对应一篇
+ * 已发布的博客（历史上有过笔记与博客同名的迁移），就 308 到那篇博客；
+ * 否则退回专栏索引。
+ *
+ * 刻意不 404：这条路径每天都有旧链接进来，404 会让权重白丢。
+ */
+export default async function NoteDetailRedirect({ params }: NoteDetailPageProps) {
+  const { slug } = await params;
+  const post = await getContentBySlug("blog", slug);
 
-export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
-  const { collection, slug } = await params;
-  const summary = await findNoteCollection(collection);
-
-  if (!summary) {
-    return {};
+  if (post) {
+    permanentRedirect(`/blog/${post.slug}`);
   }
 
-  const post = await getNoteBySlug(summary.kind, collection, slug);
-
-  if (!post) {
-    return {};
-  }
-
-  return articleMetadata({ ...post, path: `notes/${collection}` });
-}
-
-export default async function NotePage({ params }: NotePageProps) {
-  const { collection, slug } = await params;
-  const summary = await findNoteCollection(collection);
-
-  if (!summary) {
-    notFound();
-  }
-
-  const [post, allNotes] = await Promise.all([
-    getNoteBySlug(summary.kind, collection, slug),
-    getNoteCollectionNotes(summary.kind, collection),
-  ]);
-
-  if (!post) {
-    notFound();
-  }
-
-  const headings = extractHeadings(post.body);
-  const url = buildUrl(`/notes/${collection}/${slug}`);
-  const path = `notes/${collection}`;
-
-  const related = getRelatedPosts(
-    { slug: post.slug, tags: post.tags, path },
-    allNotes.map((note) => ({
-      title: note.title,
-      slug: note.slug,
-      tags: note.tags,
-      date: note.date,
-      path,
-    })),
-  );
-
-  let seriesPrev = null;
-  let seriesNext = null;
-  if (post.series) {
-    const seriesNotes = allNotes
-      .filter((note) => note.series === post.series)
-      .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
-    const idx = seriesNotes.findIndex((note) => note.slug === post.slug);
-    if (idx > 0) {
-      seriesPrev = {
-        title: seriesNotes[idx - 1].title,
-        slug: `/notes/${collection}/${seriesNotes[idx - 1].slug}`,
-        date: seriesNotes[idx - 1].date,
-      };
-    }
-    if (idx < seriesNotes.length - 1) {
-      seriesNext = {
-        title: seriesNotes[idx + 1].title,
-        slug: `/notes/${collection}/${seriesNotes[idx + 1].slug}`,
-        date: seriesNotes[idx + 1].date,
-      };
-    }
-  }
-
-  const postIdx = allNotes.findIndex((note) => note.slug === post.slug);
-  const prevNote = postIdx > 0 ? allNotes[postIdx - 1] : undefined;
-  const nextNote = postIdx < allNotes.length - 1 ? allNotes[postIdx + 1] : undefined;
-
-  return (
-    <ArticleLayout headings={headings}>
-      <BlogPostingJsonLd post={post} path={path} />
-      <ArticleKeyboardNav
-        prevUrl={prevNote ? `/notes/${collection}/${prevNote.slug}` : undefined}
-        nextUrl={nextNote ? `/notes/${collection}/${nextNote.slug}` : undefined}
-      />
-      <article className="article-shell">
-        <header className="article-header">
-          <span>
-            {post.date} ·{" "}
-            <span className="reading-time">{readingTimeLabel(post.body)}</span>
-          </span>
-          <h1>{post.title}</h1>
-          <p>{post.summary}</p>
-          {post.englishSummary ? <p className="english-summary">{post.englishSummary}</p> : null}
-        </header>
-        <MdxContent source={post.body} />
-        <SeriesNav series={post.series ?? ""} prev={seriesPrev} next={seriesNext} />
-        <ShareButtons title={post.title} url={url} />
-      </article>
-      <RelatedPosts posts={related} />
-    </ArticleLayout>
-  );
+  permanentRedirect("/columns");
 }

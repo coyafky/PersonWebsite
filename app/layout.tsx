@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_NAME, buildUrl } from "@/lib/metadata";
+import "./fonts.css";
 import "./globals.css";
 import "./portfolio.css";
 import "./mdx.css";
 import "./home.css";
 import "./gallery.css";
+// 拼贴艺术风覆盖层：必须最后引入，才能压住上面各表的圆角/渐变/柔光阴影
+import "./collage.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(buildUrl("/")),

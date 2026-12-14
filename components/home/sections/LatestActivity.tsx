@@ -23,7 +23,7 @@ export function LatestActivity({ items }: { items: ActivityItem[] }) {
         <EmptyState
           title="暂时没有公开记录"
           links={[
-            { href: "/notes", label: "去看学习笔记" },
+            { href: "/columns", label: "去看专栏" },
             { href: "/projects", label: "去看项目案例" },
           ]}
         >

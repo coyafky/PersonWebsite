@@ -2,7 +2,7 @@
 title: "STAR 故事"
 date: "2026-06-08"
 summary: "基于真实经历的结构化 STAR 故事，用于面试和申请材料。"
-status: published
+status: archived
 lang: zh
 englishSummary: "Structured STAR stories based on real experiences for interviews and applications."
 ---

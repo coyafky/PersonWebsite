@@ -2,7 +2,7 @@
 title: "简历子弹"
 date: "2026-06-08"
 summary: "基于真实项目和周记提炼的英文简历子弹。每条可追溯到具体项目或经历。"
-status: draft
+status: archived
 lang: en
 englishSummary: "Resume bullets extracted from real projects and weekly logs. Each bullet traces back to a concrete project or experience."
 ---

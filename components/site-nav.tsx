@@ -9,28 +9,26 @@ import { triggerSearch } from "@/lib/search-events";
 /**
  * H01 — Header / Navigation
  *
- * 规格要求：主位 5 项（Writing / Learn / Projects / Lab / About），
- * Gallery、Tools、Timeline 退到次级导航但保持可达；不造 404；
- * 手机端折叠菜单含完整导航、搜索、Esc 与焦点管理，360px 不横向溢出。
+ * 2026-12-13 结构调整：个人页退场、实验室并入项目、笔记收敛为专栏。
+ * 主位 4 项（写作 / 专栏 / 项目 / 工具）；研究、视觉作品、时间线、标签
+ * 退到次级导航但保持可达；不造 404。
  *
  * 路由映射（全部指向真实存在的路由）：
- *   Writing → /blog   Learn → /notes   Projects → /projects
- *   Lab → /skills     About → /about
+ *   Writing → /blog   Columns → /columns   Projects → /projects   Tools → /tools
  */
 const primaryNav = [
   { href: "/blog", label: "写作" },
-  { href: "/notes", label: "笔记" },
+  { href: "/columns", label: "专栏" },
   { href: "/projects", label: "项目" },
-  { href: "/skills", label: "实验室" },
-  { href: "/about", label: "关于" },
+  { href: "/tools", label: "工具" },
 ];
 
 /** 次级入口：主位放不下，但在菜单/页脚必须可达。 */
 const secondaryNav = [
   { href: "/research", label: "研究" },
   { href: "/gallery", label: "视觉作品" },
-  { href: "/tools", label: "工具" },
   { href: "/timeline", label: "时间线" },
+  { href: "/tags", label: "标签索引" },
 ];
 
 export function SiteNav() {

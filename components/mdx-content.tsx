@@ -18,6 +18,8 @@ import { Tab, Tabs } from "@/components/tabs";
 import { CopyButton } from "@/components/copy-button";
 import { Tweet } from "@/components/tweet-embed";
 import { YouTube } from "@/components/youtube-embed";
+import { VideoPreview } from "@/components/video-preview";
+import { HierarchyDemo } from "@/components/hierarchy-demo";
 import { getImageMeta } from "@/lib/image-manifest";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { VisualDnaBuilder } from "@/components/visual-dna-builder";
@@ -166,6 +168,8 @@ const components = {
   Mermaid: withStaticProps(Mermaid),
   Tweet,
   YouTube,
+  VideoPreview,
+  HierarchyDemo,
   VisualDnaBuilder,
   VisualStorytellingFramework,
   ImageCaptionGrid,
