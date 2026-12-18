@@ -1,0 +1,655 @@
+---
+title: "数据库系统原理一小时速通：从关系模型、SQL 到事务、恢复与并发控制"
+date: "2026-12-18"
+summary: "依据 23 个课程章节整理的数据库系统长篇教程，覆盖数据模型、E-R 图、关系代数、SQL、完整性、安全、函数依赖、范式、模式分解、数据库设计、存储过程、查询优化、事务、日志恢复、锁、可串行化与两阶段锁协议，并以 PostgreSQL 和外贸业务数据为实践案例。"
+tags:
+  - "数据库系统"
+  - "PostgreSQL"
+  - "SQL"
+  - "关系模型"
+  - "事务"
+  - "索引"
+status: published
+lang: zh
+domains: [ai-native]
+format: tutorial
+cover: /images/blog/2026-12-18-database-systems-one-hour-guide/cover.webp
+coverAlt: 旧纸拼贴封面：三张打格子的纸页由虚线箭头连接，橙色纸筒表示归档，站点人物指向纸页上的关联列
+englishSummary: "A long-form database systems tutorial based on 23 course chapters. It covers data models, E-R diagrams, relational algebra, SQL, integrity constraints, security, functional dependencies, normalization, schema decomposition, database design, stored procedures, query optimization, transactions, log recovery, locking, serializability and two-phase locking, with PostgreSQL and foreign-trade business data as the practice case."
+---
+
+数据库系统的核心任务，是以可靠、可查询、可共享、可恢复的方式组织数据。SQL 负责描述数据与查询，DBMS 负责存储、执行、优化、保护和恢复。
+
+你正在建设的独立站、外贸客户管理系统、产品目录、询盘工作台、企业知识库和 AI Agent 工作流，都离不开数据库。假设一个业务系统需要保存海外客户、采购联系人和企业资料，轮毂、饰品、规格、图片和供应商信息，询盘、报价、订单、付款和物流记录，以及社媒活动、客户跟进、任务执行和 Agent 运行日志。
+
+如果这些内容只放在 Excel、Markdown 或 JSON 文件中，规模变大后就会遇到数据重复、关联困难、并发写入冲突、权限难管理、查询效率低和数据恢复困难等问题。数据库系统正是为解决这些问题而设计的。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自一份依据 23 个视频章节扩展的数据库系统课程讲义，以 PostgreSQL 语法为主，外贸 CRM、轮毂规格与询盘为贯穿案例。示例 SQL 用于说明思路，生产环境请结合具体版本、权限与数据分布验证。
+</Callout>
+
+本课程的六条主线：
+
+1. **数据建模（Data Modeling）**：现实业务如何抽象成实体、属性、关系和表。
+2. **关系理论（Relational Theory）**：关系模型、关系代数、函数依赖和范式。
+3. **SQL 与数据库编程（SQL & Database Programming）**：定义、查询、更新、视图、函数和触发器。
+4. **数据库设计（Database Design）**：如何从需求推导出结构合理、可维护的数据模型。
+5. **查询处理与优化（Query Processing & Optimization）**：数据库如何执行 SQL，索引为什么能加速查询。
+6. **事务与并发控制（Transactions & Concurrency Control）**：多个用户同时操作数据时，如何保证正确性和可恢复性。
+
+学完以后，应该能够：画出业务系统的 E-R 图并转换为关系表；理解主键、外键和完整性约束；使用 SQL 完成单表查询、多表连接、分组、子查询和数据更新；解释关系代数的基本操作；根据函数依赖求属性闭包、候选码和最小依赖集；判断 1NF、2NF、3NF 和 BCNF；为真实业务设计表、索引、约束和权限；使用 `EXPLAIN` 分析查询计划；理解 ACID、日志恢复、检查点、锁、MVCC 和两阶段锁协议；并在 PostgreSQL 中完成一个可运行的外贸客户与询盘数据库小项目。
+
+## 一、从文件管理到数据库系统
+
+### 1.1 为什么不能只用文件保存业务数据
+
+用文件保存业务数据会遇到几类典型问题：数据重复、不同文件之间难以建立可靠关联、多人同时写入可能冲突、权限难细分、查询效率随数据量下降、备份与恢复依赖人工。数据库管理系统（DBMS）提供统一的数据定义、查询、事务、并发控制、权限和安全机制。
+
+要区分三个概念：**Database** 是组织化的数据集合；**DBMS** 是管理数据的软件系统；**Database System** 是数据库、DBMS、应用程序、人员与相关基础设施的整体。
+
+### 1.2 数据库系统概述
+
+数据管理技术经历了人工管理、文件系统、数据库系统等阶段。数据库系统主要由数据库、数据库管理系统、应用程序、数据库管理员（DBA）和用户组成。数据库语言通常包括 DDL（数据定义）、DML（数据操作）、DQL（数据查询）、DCL（数据控制）和 TCL（事务控制）。DBA 负责结构设计、权限、备份恢复、性能监控与安全管理。
+
+数据库系统的优势包括减少冗余、共享数据、统一约束、并发控制与恢复能力；代价是系统复杂度更高、需要专门运维、性能调优需要理解执行计划。常见数据库类型有关系型、文档型、键值型、图数据库和列式数据库等。本教程以关系型数据库 PostgreSQL 为主。
+
+### 1.3 数据模型与 E-R 图
+
+数据模型是描述数据结构、数据关系、约束和操作规则的抽象工具，分为三个层次：概念数据模型描述业务世界中的实体与关系；逻辑数据模型描述关系表、属性、主键和外键；物理数据模型描述索引、分区、存储参数和具体实现。
+
+E-R（Entity-Relationship）模型通过实体、属性和联系描述现实业务。实体是现实中被区分的对象，例如客户、产品、订单、供应商；属性是实体的特征；联系是实体之间的业务关系。属性又分为简单属性、复合属性、单值属性、多值属性和派生属性。
+
+联系基数有一对一（1:1）、一对多（1:N）和多对多（M:N）。例如一个客户可以提交多个询盘（1:N）；一个订单包含多个产品，一个产品也可以出现在多个订单中（M:N），关系数据库通常需要把 M:N 联系转换为中间关联表。
+
+外贸 CRM 的核心实体可以有 Customer、Contact、Product、Inquiry、InquiryItem、Quotation、Supplier。供应商与产品的多对多关系需要中间表，例如 `supplier_products`，记录供应商报价、交期和认证能力。
+
+从 E-R 图转换为关系表的常见规则：
+
+1. 实体通常转换为表。
+2. 简单属性转换为列，复合属性拆分为多个列。
+3. 多值属性通常转换为独立表，并通过外键关联。
+4. 1:N 联系通常在 N 端加入外键。
+5. M:N 联系转换为关联表，包含双方外键。
+6. 1:1 联系可根据参与约束、可选性和访问模式决定外键放置位置，或合并实体。
+
+E-R 设计常见错误包括：把联系人姓名、邮箱直接塞进客户表；把多个产品 ID 存成逗号分隔字符串；把产品规格、询盘需求和订单明细混在一张表；没有区分企业客户与联系人个人；没有明确实体的唯一标识；只画实体而不定义关系基数和参与约束。
+
+### 1.4 三级模式与两级映像
+
+不同角色关心的数据视角不同：销售人员关心客户、询盘和报价；财务人员关心金额、付款和发票；DBA 关心表、索引、磁盘和备份；应用程序关心稳定的数据访问接口。
+
+数据库提供三级模式：
+
+- **外模式（External Schema）**：用户或应用看到的数据视图，一个数据库可以有多个外模式。
+- **概念模式（Conceptual Schema）**：整个数据库的逻辑结构，包括实体、关系、属性和约束。
+- **内模式（Internal Schema）**：数据在存储设备上的组织方式，例如文件组织、索引和存储布局。
+
+两级映像是外模式/概念模式映像与概念模式/内模式映像，分别带来逻辑数据独立性与物理数据独立性：概念模式变化时尽量不影响外模式和应用程序；内模式变化时尽量不影响概念模式和应用程序。
+
+![三级模式与两级映像图：外模式经外模式/概念模式映像对应概念模式，概念模式经概念模式/内模式映像对应内模式，最终落到物理存储；分别对应逻辑数据独立性与物理数据独立性](/images/blog/2026-12-18-database-systems-one-hour-guide/02-three-schema.webp)
+
+图：外模式关心用户看到什么，概念模式关心整体逻辑，内模式关心数据如何落盘。现实工程中，外模式可以类比为视图、API DTO 或应用查询接口，概念模式对应逻辑 Schema 与约束，内模式对应索引、表空间和存储参数。
+
+## 二、关系模型、关系代数与 SQL
+
+### 2.1 关系模型与完整性
+
+关系模型使用关系（Relation）组织数据，通常以二维表呈现。术语对应关系是：Relation 对应 Table，Tuple 对应 Row，Attribute 对应 Column，Domain 对应数据类型与取值约束，Degree 是列数，Cardinality 是行数。严格的关系理论以集合为基础；SQL 表默认允许重复行，除非使用 `DISTINCT` 或约束排除重复。
+
+**超码（Superkey）** 能唯一标识关系中一个元组；**候选码（Candidate Key）** 是最小超码；**主码（Primary Key）** 是从候选码中选定的主要标识；**备用码** 是其他候选码；**外码（Foreign Key）** 引用另一个表的主键或唯一约束。
+
+三类完整性约束：
+
+- **实体完整性**：主键不能为 NULL，且必须唯一。
+- **参照完整性**：外键值必须引用被参照表中存在的键值，或在允许时为 NULL。
+- **用户定义完整性**：按业务规则定义，例如价格大于等于零、订单数量为正数。
+
+常见 SQL 约束有 `PRIMARY KEY`、`FOREIGN KEY`、`UNIQUE`、`NOT NULL`、`CHECK`、`DEFAULT`。例如：
+
+```sql
+CREATE TABLE customers (
+    customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    company_name TEXT NOT NULL,
+    email TEXT UNIQUE,
+    country_code CHAR(2),
+    credit_limit NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT chk_credit_limit
+        CHECK (credit_limit >= 0)
+);
+```
+
+外键删除与更新行为常见有 `RESTRICT` / `NO ACTION`、`CASCADE`、`SET NULL`、`SET DEFAULT`。选择级联策略要特别谨慎：删除一个客户不应在没有业务规则确认的情况下，把所有历史询盘、报价和订单一并删除。
+
+NULL 不是数字 0，不是空字符串，也不等于“没有发生”。它可能表示未知、暂未提供或不适用。SQL 对 NULL 使用三值逻辑：TRUE、FALSE、UNKNOWN。判断空值必须使用 `IS NULL`，不能用 `= NULL`。大量 NULL 可能说明表结构混合了多个实体，或某些属性只属于部分业务类型。
+
+### 2.2 关系代数
+
+关系代数是一种形式化查询语言，用于描述从关系中获取结果的操作，是理解查询处理和优化的重要基础。
+
+- **选择（Selection，σ）**：筛选满足条件的行，对应 SQL 的 `WHERE`。
+- **投影（Projection，π）**：选择指定列。经典关系代数会去重，SQL 默认不去重，需要显式 `DISTINCT`。
+- **并（Union，∪）**：两个关系需要具有兼容的属性结构。`UNION` 默认去重，`UNION ALL` 保留重复行。
+- **差（Difference，−）**：从一个关系中去掉另一个关系中出现的元组，对应 SQL 的 `EXCEPT`。
+- **笛卡尔积（Cartesian Product，×）**：把两个关系的每个元组两两组合。客户 100 条、产品 500 条会产生 50,000 条组合，没有明确目的时不要随意执行大规模笛卡尔积。
+- **连接（Join，⋈）**：包括 θ-Join、等值连接 Equi-Join 和自然连接 Natural Join。自然连接按同名属性自动连接，工程中要谨慎，因为字段命名变化可能改变连接行为。
+- **除法（Division，÷）**：表达“满足某集合中的全部条件”，例如找出购买过指定全部产品的客户，实际 SQL 中常用双重 `NOT EXISTS` 或聚合计数表达。
+
+SQL 是声明式语言，开发者描述需要什么结果，而不是逐步指定数据库如何扫描磁盘。优化器可以利用关系代数规则做选择下推、投影下推、连接顺序调整、常量表达式化简和子查询改写。不过最终选择仍取决于统计信息、索引、数据分布和成本估算。
+
+### 2.3 SQL 概述与数据定义
+
+SQL（Structured Query Language）是关系数据库最主要的声明式数据语言。SQL 标准定义语言基础，不同产品会提供扩展和实现差异。本教程以 PostgreSQL 为主。
+
+```sql
+CREATE DATABASE trade_crm;
+```
+
+核心业务表通常围绕客户、联系人、产品、询盘和询盘明细组织。常见操作还包括 `INSERT` 插入示例数据，以及用 `ALTER`、`DROP` 与 `TRUNCATE` 修改或清空结构。注意 `DROP` 和 `TRUNCATE` 的破坏性，生产环境要先确认备份与权限。
+
+### 2.4 单表查询与分组
+
+`SELECT` 基本结构由 `SELECT`、`FROM`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`LIMIT` 组成。`WHERE` 在分组前过滤行，`HAVING` 在分组后过滤组；聚合函数包括 `COUNT`、`SUM`、`AVG`、`MIN`、`MAX`；`CASE` 表达式可以在查询中做条件分支。
+
+常见 SQL 错误包括：把 `WHERE` 和 `HAVING` 用混、聚合函数与普通列混用却没有正确分组、在 `WHERE` 里用 `= NULL`、忽略 `ORDER BY` 的排序稳定性、在字符串比较里忽略大小写和排序规则。
+
+### 2.5 连接查询与嵌套查询
+
+- `INNER JOIN` 只返回两边匹配的行。
+- `LEFT JOIN` 保留左表全部行，右表没有匹配时补 NULL。
+- `FULL OUTER JOIN` 保留两边全部行。
+- `CROSS JOIN` 产生笛卡尔积。
+- `SELF JOIN` 用于同一张表内部关联，例如员工与上级。
+
+子查询可以出现在 `WHERE`、`FROM`、`SELECT` 中；相关子查询依赖外层查询的当前行。`EXISTS`、`IN` 与 `JOIN` 在语义和性能上可能不同，需要结合数据量、NULL 语义和执行计划判断。CTE（`WITH` 子句）能把复杂查询拆成更易读的步骤，但要注意它是否会被物化或内联，具体取决于数据库版本与优化器。
+
+### 2.6 数据更新、空值与视图
+
+- `INSERT` 插入数据，`UPDATE` 更新数据，`DELETE` 删除数据，`UPSERT` 在冲突时插入或更新。
+- `NULL` 与 `COALESCE`：`COALESCE` 返回第一个非 NULL 值。
+- **视图（View）** 是基于查询定义的虚拟表，用于简化查询、隔离结构变化和控制访问；**物化视图（Materialized View）** 会保存查询结果，适合报表等场景，但需要刷新机制并占用存储。
+- 分页查询要考虑稳定排序和深分页性能问题，`OFFSET` 很大时可能扫描并丢弃大量行。
+
+## 三、安全、完整性与范式
+
+### 3.1 数据库安全性
+
+数据库安全不仅是设置登录密码，还包括身份认证、权限授权、最小权限、数据隔离、审计追踪、传输和存储保护、备份恢复和敏感数据治理。
+
+PostgreSQL 使用 Role 机制统一管理用户和角色：
+
+```sql
+CREATE ROLE sales_readonly;
+CREATE ROLE sales_operator;
+
+GRANT CONNECT ON DATABASE trade_crm TO sales_readonly;
+GRANT USAGE ON SCHEMA public TO sales_readonly;
+GRANT SELECT ON customers, contacts, inquiries TO sales_readonly;
+GRANT INSERT, UPDATE ON inquiries TO sales_operator;
+```
+
+**最小权限原则**：不要让应用程序使用数据库超级用户连接。管理员账号只用于管理操作；应用账号只拥有必要的表和操作权限；只读报表账号不应拥有写入权限；迁移账号与运行时账号分离；定期审计不再使用的角色和授权。
+
+**SQL Injection**：危险写法是把用户输入拼接进 SQL 字符串；安全做法是参数化查询，把 SQL 结构与用户输入分离。
+
+```javascript
+// 不安全：把用户输入拼接进 SQL
+const sql = `SELECT * FROM customers WHERE email = '${email}'`;
+
+// 参数化查询（伪代码，具体 API 取决于 PostgreSQL 客户端）
+const result = await db.query(
+  "SELECT * FROM customers WHERE email = $1",
+  [email]
+);
+```
+
+**行级安全（RLS）** 可以让不同用户只能访问不同的客户数据，但生产环境必须正确设置可信的会话身份上下文、角色权限、连接池复用规则，并测试绕过路径。不能把客户端任意传入的 user_id 当作可信身份。
+
+数据库审计应记录谁在何时访问或修改了什么数据、权限变更、关键业务状态变更、导出和删除操作、登录失败和异常访问。审计日志本身也需要访问控制、保留周期和防篡改设计。
+
+### 3.2 数据库完整性与触发器
+
+完整性约束将业务规则固化在数据库层，防止不同应用通过不同代码路径写入不一致的数据。前端校验提升用户体验，后端校验处理业务规则和权限，数据库约束提供最后一道数据一致性保护。三者不是替代关系。
+
+触发器是在特定数据库事件（INSERT、UPDATE、DELETE，某些数据库还支持 DDL 事件）发生时自动执行的逻辑。例如自动维护 `updated_at`：
+
+```sql
+CREATE OR REPLACE FUNCTION set_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.updated_at = now();
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_customers_updated_at
+BEFORE UPDATE ON customers
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_at();
+```
+
+触发器的优点是自动执行统一逻辑、可用于审计和维护派生数据；风险是隐式副作用、触发器调用链复杂、写入延迟和锁竞争、错误触发器可能造成递归或数据异常。原则是优先使用声明式约束，确实需要事件驱动逻辑时再用触发器，并做好测试与文档。
+
+### 3.3 函数依赖与范式
+
+函数依赖（Functional Dependency，FD）记作 `X → Y`，表示如果两个元组在属性集合 X 上取值相同，那么它们在 Y 上也必须取值相同。例如 `customer_id → company_name` 表示一个 customer_id 唯一决定一个 company_name。函数依赖由业务语义决定，不能仅靠观察少量样例数据证明。
+
+如果 X → Y 成立且 X 的任何真子集都不能决定 Y，称 Y 完全函数依赖于 X；如果 X 的某个真子集已经可以决定 Y，则存在部分函数依赖。若 X → Y 且 Y → Z，则可推出 X → Z，这可能形成需要规范化处理的传递依赖。
+
+把订单、客户和销售人员信息放在一张大表会出现更新异常、插入异常和删除异常：客户名称修改时必须更新多行；尚未产生订单的客户无法自然记录；删除客户最后一笔订单时客户资料也可能丢失。规范化的目标之一，就是通过合理分解减少这类异常。
+
+| 范式 | 核心要求 | 主要解决的问题 |
+| --- | --- | --- |
+| 1NF | 属性值满足原子性要求 | 多值字段和重复组 |
+| 2NF | 非主属性完全依赖候选码 | 部分函数依赖 |
+| 3NF | 每个非平凡 FD 的左侧为超码，或右侧为主属性 | 某些传递依赖与冗余 |
+| BCNF | 每个非平凡 FD 的左侧都是超码 | 更严格地消除决定因素异常 |
+
+需要注意，“原子性”依赖业务和模型语境，不意味着 JSON 等复杂类型在所有系统中都不合理。3NF 的正式定义用到主属性：属于某个候选码的属性是主属性，否则是非主属性。BCNF 比 3NF 更严格，但某些 BCNF 分解可能不保持全部函数依赖。
+
+### 3.4 Armstrong 公理、闭包与候选码
+
+Armstrong 公理有三条基本规则：自反律（若 Y 是 X 的子集，则 X → Y）、增广律（若 X → Y，则 XZ → YZ）、传递律（若 X → Y 且 Y → Z，则 X → Z）。常见派生规则有合并律、分解律和伪传递律。
+
+属性闭包 X⁺ 是在函数依赖集合 F 下能够由 X 推导出的全部属性，用于判断 X 是否为超码或候选码，以及某个函数依赖是否可由 F 推出。计算步骤：
+
+1. 初始化 X⁺ = X。
+2. 遍历每个函数依赖 A → B。
+3. 如果 A 包含在当前 X⁺ 中，则把 B 加入 X⁺。
+4. 重复直到不再增加属性。
+
+例如 `R(A,B,C,D,E)`，`F = {A → BC, C → D, BD → E}`，求 A⁺：初始 `{A}`；由 A → BC 加入 B、C；由 C → D 加入 D；由 BD → E 加入 E。所以 `A⁺ = {A,B,C,D,E}`，A 是超码；由于 A 是单属性且没有更小的非空属性集合，A 也是候选码。
+
+候选码需要同时满足：能决定关系中的所有属性；不存在真子集也能决定所有属性。不能只找到一个能决定全部属性的集合就停止，还必须检查最小性。
+
+### 3.5 最小依赖集与模式分解
+
+最小依赖集（Canonical Cover）通常要求：每个函数依赖右侧只有一个属性；左侧不存在多余属性；不存在可删除的冗余函数依赖。
+
+求最小依赖集的步骤：先拆分右侧，例如 `A → BC` 拆成 `A → B` 与 `A → C`；再检查左侧多余属性；最后检查冗余依赖。模式分解是把一个大关系分解为多个关系，以减少冗余和更新异常。例如把 Orders（order_id, customer_id, customer_name, product_id, product_name, quantity）拆成 Customers、Products、Orders、OrderItems。
+
+**无损连接**要求分解后通过自然连接重新组合能准确恢复原关系，不产生伪元组，也不丢失原始信息；**依赖保持**要求分解后的各个关系尽可能在不执行跨表连接的情况下检查原有函数依赖。两者是不同性质。
+
+经典 3NF 综合算法：求函数依赖的最小覆盖；对每个左侧相同的依赖组构造关系模式；如果生成的关系中没有包含原关系的候选码，补充一个包含候选码的关系；删除被其他关系模式包含的冗余关系模式。该方法可以构造满足 3NF、无损连接且依赖保持的分解。
+
+BCNF 分解：当存在违反 BCNF 的函数依赖 X → Y 时，把关系分解为 `R1 = X ∪ Y` 和 `R2 = R − (Y − X)`，继续递归处理不满足 BCNF 的子关系。BCNF 分解通常保证无损连接，但不一定保持全部函数依赖。
+
+## 四、数据库设计与数据库编程
+
+### 4.1 数据库设计
+
+合理的数据库设计从业务需求开始，而不是从 `CREATE TABLE` 开始。流程是：业务需求 → 需求分析 → 概念设计（E-R）→ 逻辑设计（关系表）→ 规范化与约束 → 物理设计（索引、分区、存储）→ 实施与测试 → 运行、监控与演进。
+
+![数据库设计流程图：需求分析明确业务对象与约束，概念设计画 E-R 图，逻辑设计转换为关系模式，规范化与约束，物理设计索引与分区，实施与演进通过版本化迁移持续迭代](/images/blog/2026-12-18-database-systems-one-hour-guide/01-db-design-pipeline.webp)
+
+图：数据库设计从需求出发，经过概念、逻辑、规范化和物理设计，最后落到版本化迁移与长期演进。反规范化可以有意识地使用，但要明确冗余字段的权威来源、更新机制和一致性责任。
+
+外贸 CRM 数据库可以包含这些模块：客户管理（customers、contacts）、产品目录（products、product_specs、product_media）、供应商管理（suppliers、supplier_products）、询盘管理（inquiries、inquiry_items）、报价管理（quotations、quotation_items）、订单管理（sales_orders、order_items）、跟进管理（activities、tasks）和文件管理（attachments）。
+
+轮毂产品规格不要全部拼成一段描述文字，可以拆成结构化字段：
+
+```sql
+CREATE TABLE wheel_specs (
+    product_id BIGINT PRIMARY KEY
+        REFERENCES products(product_id),
+    diameter_in NUMERIC(5, 2) NOT NULL,
+    width_in NUMERIC(5, 2) NOT NULL,
+    offset_et_mm NUMERIC(6, 2),
+    pcd TEXT,
+    center_bore_mm NUMERIC(6, 2),
+    load_rating_kg INTEGER,
+    weight_kg NUMERIC(6, 2),
+    CHECK (diameter_in > 0),
+    CHECK (width_in > 0),
+    CHECK (load_rating_kg IS NULL OR load_rating_kg > 0)
+);
+```
+
+对于 PCD、螺栓孔数、螺纹、中心孔、车型适配等需要筛选和校验的字段，应逐步建立结构化数据模型，而不是只存一段自由文本。
+
+什么时候需要拆表？当一个字段存多个值、某些字段只适用于部分产品类型、同一信息在多条记录中重复、数据具有独立生命周期、需要独立权限/索引/更新频率、或需要表达一对多与多对多关系时，就应考虑拆分。
+
+反规范化：规范化并不意味着所有数据都必须拆到极致。为了查询性能或报表便利，有时会有意识地冗余数据，例如在订单明细中保存成交时的产品名称和单价快照、为高频仪表盘维护汇总表、在搜索场景维护专门的检索结构。关键是明确冗余字段的权威来源、更新机制和一致性责任。
+
+Schema Migration：数据库结构会随业务发展变化，不要只在生产数据库手工改表。建议采用版本化迁移，每条迁移包含变更目的、影响范围、执行顺序、是否锁表或重写数据、回滚策略、兼容性策略和测试结果。对于大表，可以考虑 Expand-and-Contract：先增加兼容结构，再逐步迁移应用读写，最后移除旧结构。
+
+### 4.2 数据库编程
+
+应用程序访问数据库的层次包括原生数据库驱动（Driver）、ORM、Query Builder、Stored Procedure、Function 和 Trigger。典型结构是 Next.js Server / API 通过数据库驱动或 ORM、连接池连接到 PostgreSQL。连接池用于复用数据库连接，避免每个请求都建立和销毁连接。
+
+参数化查询通过驱动传值，而不是字符串拼接：
+
+```sql
+SELECT *
+FROM inquiries
+WHERE customer_id = $1
+  AND status = $2;
+```
+
+PostgreSQL 支持 PL/pgSQL 函数：
+
+```sql
+CREATE OR REPLACE FUNCTION count_customer_inquiries(
+    p_customer_id BIGINT
+)
+RETURNS BIGINT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    inquiry_total BIGINT;
+BEGIN
+    SELECT COUNT(*)
+    INTO inquiry_total
+    FROM inquiries
+    WHERE customer_id = p_customer_id;
+
+    RETURN inquiry_total;
+END;
+$$;
+
+SELECT count_customer_inquiries(1);
+```
+
+Function 返回值，可在 SQL 表达式中使用；Procedure 通过 `CALL` 调用；Trigger 由数据库事件自动触发。不应把复杂业务工作流全部塞进触发器或存储过程，要考虑可测试性、版本管理和应用层职责边界。
+
+ORM 可以提供类型映射、迁移管理、常见 CRUD、关联加载和查询构造，但不能自动替代数据建模能力、索引设计、SQL 性能分析、事务边界设计以及对锁和隔离级别的理解。对复杂查询，开发者仍需要理解生成的 SQL 和数据库执行计划。
+
+Next.js + PostgreSQL 实践原则：数据库连接只在服务端使用；不把数据库密码放进浏览器代码；使用环境变量和密钥管理；使用连接池，避免 Serverless 环境连接数暴涨；使用参数化查询；关键业务操作使用事务；使用迁移工具管理 Schema；对分页、搜索和报表查询设计索引；对用户权限进行服务端验证，不能只靠前端隐藏按钮。
+
+## 五、查询处理与优化
+
+数据库收到 SQL 后，通常经过 Parser（语法分析）→ Parse Tree → Semantic Analysis / Rewrite（语义检查、视图展开等）→ Query Optimizer（比较候选执行计划估算成本）→ Execution Plan → Execution Engine（执行扫描、连接、排序、聚合等算子）→ Result。
+
+**全表扫描（Sequential Scan）** 逐页或逐行扫描表判断哪些记录满足条件。它并不总是坏事：如果要返回表中很大比例的数据，顺序扫描可能比大量随机索引访问更便宜。
+
+**索引** 是为加速数据定位而维护的辅助结构。常见类型有 B-Tree、Hash、GIN、GiST、BRIN、部分索引、表达式索引和多列索引。PostgreSQL 的索引类型与适用运算符不同，不能认为所有索引都适合所有查询。
+
+- **B-Tree** 适合大量等值和范围查询。多列索引的列顺序非常重要，应结合过滤条件、排序条件和实际查询频率设计。
+
+```sql
+CREATE INDEX idx_inquiries_customer_created
+ON inquiries (customer_id, created_at DESC);
+```
+
+- **Hash 索引** 主要面向等值比较，不适合范围排序查询。
+- **GIN** 适合数组、JSONB、全文检索等包含成员或多值结构的查询。
+- **GiST** 是通用索引框架，可支持范围、空间和相似性等特定运算。
+- **BRIN** 适合与物理存储顺序相关、规模很大的数据，例如按时间顺序追加的数据。
+
+索引并非越多越好：会带来额外磁盘占用、INSERT/UPDATE/DELETE 维护成本、VACUUM 和统计信息管理负担、缓存压力与写入放大。索引应围绕真实查询模式设计，而不是给每一列都创建索引。
+
+使用 `EXPLAIN` 查看计划，使用 `EXPLAIN (ANALYZE, BUFFERS)` 查看实际执行情况：
+
+```sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM inquiries
+WHERE customer_id = 1;
+```
+
+常见执行节点有 Seq Scan、Index Scan、Index Only Scan、Bitmap Index Scan、Nested Loop、Hash Join、Merge Join、Sort 和 Aggregate。注意 `EXPLAIN ANALYZE` 会实际执行查询，对 UPDATE、DELETE 等语句要格外谨慎，可在测试环境或可回滚事务中分析。
+
+执行计划中的 `rows` 是估算输出行数，`actual rows` 是实际输出行数，`cost` 是优化器估算成本而不是毫秒，`actual time` 是实际耗时，`Buffers` 反映缓存命中和读取情况。如果估算行数与实际行数差异很大，可能需要检查统计信息、数据分布和查询条件。PostgreSQL 使用统计信息帮助优化器估算选择率和执行成本，数据大量变化后需要及时更新，例如执行 `ANALYZE inquiries;`。
+
+查询优化实践清单：先确认查询结果正确；查看实际 SQL 而不是只看 ORM 代码；使用 `EXPLAIN (ANALYZE, BUFFERS)`；检查是否扫描了过多行；检查 JOIN 条件；检查索引是否匹配过滤和排序；检查统计信息是否过期；避免不必要的 `SELECT *`；避免在大表上无约束扫描；用真实数据量测试，而不是只用几行样例。
+
+## 六、事务、恢复与并发控制
+
+### 6.1 事务与 ACID
+
+事务（Transaction）是数据库中一个逻辑工作单元，由一个或多个读写操作组成。例如客户支付一笔订单涉及创建付款记录、更新订单付款状态、更新应收金额和写入审计记录，如果一部分成功一部分失败，就可能造成业务状态不一致，因此需要事务边界。
+
+ACID 四大特性：
+
+- **Atomicity（原子性）**：事务中的操作要么全部成功提交，要么整体回滚。
+- **Consistency（一致性）**：事务执行前后，数据库都应满足定义好的完整性约束和业务不变量；一致性规则由 Schema、约束和应用逻辑共同定义。
+- **Isolation（隔离性）**：并发事务之间的执行效果应满足数据库所提供的隔离级别语义。
+- **Durability（持久性）**：事务成功提交后，数据库应按其持久性保证保存结果，即使发生规定范围内的故障也能够恢复。
+
+```sql
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 100
+WHERE account_id = 1
+  AND balance >= 100;
+
+UPDATE accounts
+SET balance = balance + 100
+WHERE account_id = 2;
+
+COMMIT;
+```
+
+这个示例还不完整：实际应用必须检查第一条 UPDATE 是否确实影响一行，并处理第二条 UPDATE 的目标是否存在。只有满足全部业务条件才应提交，否则回滚。
+
+```sql
+BEGIN;
+
+UPDATE inquiries
+SET status = 'qualified'
+WHERE inquiry_id = 10;
+
+SAVEPOINT before_quote;
+
+INSERT INTO quotations (inquiry_id, currency, total_amount)
+VALUES (10, 'USD', 2500);
+
+-- 如果报价录入步骤需要撤销
+ROLLBACK TO SAVEPOINT before_quote;
+
+COMMIT;
+```
+
+故障类型包括事务故障（约束违反、业务错误、主动回滚）、系统故障（进程崩溃、操作系统崩溃、断电）、存储介质故障（磁盘损坏、文件系统损坏）和通信故障（网络中断、客户端超时）。
+
+一个非常重要的工程问题是客户端超时与“结果未知”：客户端发送 COMMIT 后网络断开，客户端可能不知道事务到底提交成功还是失败。不能简单因为客户端超时就认为数据库一定回滚了。解决方向包括使用业务幂等键（Idempotency Key）、让客户端可查询操作结果、对关键操作建立唯一约束、避免盲目重复执行付款和下单等操作。
+
+### 6.2 日志恢复与检查点
+
+数据库数据页可能先在内存缓冲区中修改，再异步写入磁盘。如果数据库崩溃，内存中的状态会丢失，数据库需要日志或其他恢复机制来判断哪些事务已经提交、哪些操作需要重做或撤销。
+
+**Write-Ahead Logging（WAL）** 的核心原则：在包含某次修改的数据页写入持久化存储之前，必须先确保对应的 WAL 记录已经持久化到日志中。WAL 使数据库能够在崩溃后依据日志恢复一致状态。
+
+Redo 重新应用已提交事务需要保留的修改；Undo 移除未提交事务造成的修改。不同数据库的恢复算法、日志格式和恢复阶段不同，PostgreSQL 的 WAL/崩溃恢复机制不能简单等同于所有教材中的通用 Undo/Redo 日志模型。
+
+检查点（Checkpoint）用于建立恢复过程中的一个一致性进度点，减少恢复时需要扫描和处理的日志范围。检查点不是“把所有数据瞬间全部写入磁盘”的简单按钮，数据库可能采用模糊检查点（Fuzzy Checkpoint），在正常事务继续执行时推进检查点工作。
+
+PostgreSQL 使用 WAL 支持崩溃恢复，并可结合基础备份与 WAL 归档实现时间点恢复（Point-in-Time Recovery，PITR）：基础备份 Base Backup 加上归档的 WAL 段，可以恢复到选定的时间点。
+
+备份与恢复策略至少要考虑：逻辑备份（例如 `pg_dump`）、物理基础备份（例如 `pg_basebackup`）、WAL 归档、时间点恢复、备份加密和异地保存、恢复演练、RPO（可接受的数据丢失时间范围）和 RTO（可接受的恢复时间）。**有备份不等于可恢复，只有定期验证恢复流程，备份才有实际价值。**
+
+```bash
+# 逻辑备份
+pg_dump -Fc -d trade_crm -f trade_crm.dump
+
+# 恢复到一个新数据库（示意）
+createdb trade_crm_restore
+pg_restore -d trade_crm_restore trade_crm.dump
+```
+
+实际操作应先确认 PostgreSQL 版本、权限、扩展、角色、外部对象和目标环境。生产恢复前应验证备份完整性，并避免覆盖现有数据。
+
+### 6.3 并发控制与封锁
+
+多个用户可能同时修改同一客户资料、更新同一订单状态、抢占同一库存、修改同一报价版本或读取并更新相同账户余额。没有并发控制就可能发生四类异常：
+
+- **Lost Update（丢失更新）**：两个事务读取相同旧值，各自计算并写回，后写入者覆盖先写入者。
+- **Dirty Read（脏读）**：一个事务读取另一个尚未提交事务写入的数据。
+- **Non-repeatable Read（不可重复读）**：同一事务两次读取同一行结果不同，因为另一事务提交了更新。
+- **Phantom Read（幻读）**：同一事务两次执行满足条件的查询，返回的行集合发生变化。
+
+**锁的基本类型**：共享锁（S）允许多个事务同时读取某对象，与冲突写锁互斥；排他锁（X）允许持有者执行受保护的写操作，通常与其他冲突锁不兼容。数据库还可能提供意向锁、行锁、表锁、谓词锁等。锁粒度从数据库级、表级、页级、行级到键或范围级，粒度越细通常并发潜力越大，但锁管理开销也可能更高。
+
+**悲观并发控制**假设冲突可能发生，提前加锁阻止冲突操作，适用于冲突概率较高的场景；**乐观并发控制**假设冲突较少，事务先执行，提交时验证是否发生冲突，若冲突则重试或回滚，适用于读多写少的工作负载。
+
+**MVCC（Multi-Version Concurrency Control）** 通过维护数据的多个版本，让读写操作在一定条件下减少相互阻塞。PostgreSQL 使用 MVCC：普通读取通常基于事务快照读取可见版本；写入仍然需要处理行级冲突和锁等待。MVCC 不等于“完全没有锁”，也不意味着所有事务都不会互相阻塞。
+
+PostgreSQL 的隔离级别需要特别注意：
+
+| 隔离级别 | PostgreSQL 中的行为概览 |
+| --- | --- |
+| Read Uncommitted | 实际按 Read Committed 处理 |
+| Read Committed | 每条语句通常获得新的快照 |
+| Repeatable Read | 基于事务级快照；可防止标准意义上的幻读，但仍可能出现序列化异常 |
+| Serializable | 通过 Serializable Snapshot Isolation 等机制检测可能破坏可串行化的执行，并可能中止事务 |
+
+应用程序必须能够处理序列化失败并安全重试。
+
+`SELECT FOR UPDATE` 可以锁定被选中的行，阻止其他事务对这些行执行冲突更新或锁定操作，直到当前事务结束：
+
+```sql
+BEGIN;
+
+SELECT *
+FROM inquiries
+WHERE inquiry_id = 10
+FOR UPDATE;
+
+UPDATE inquiries
+SET status = 'quoted'
+WHERE inquiry_id = 10;
+
+COMMIT;
+```
+
+应尽量缩短持锁时间，避免在持锁期间等待用户输入或调用外部 API。
+
+### 6.4 可串行化与两段锁
+
+多个事务交错执行，最终效果如果等价于某一种串行执行顺序，就称为可串行化（Serializable）。并发交错是否正确，不能只凭“每条 SQL 都成功”判断，而需要分析冲突关系和最终效果。
+
+**冲突操作**：两个操作属于不同事务、访问同一数据对象、至少一个操作是写操作，就可能构成冲突（Read-Write、Write-Read、Write-Write；Read-Read 通常不构成冲突）。
+
+**优先图（Precedence Graph）** 用于判断冲突可串行化：每个事务对应一个节点；如果 Ti 的某个操作与 Tj 的操作冲突且 Ti 先发生，则添加边 Ti → Tj；如果图无环，则该调度是冲突可串行化的；如果存在环，则不是。
+
+**两段锁协议（Two-Phase Locking，2PL）** 将事务加锁过程分为两个阶段：Growing Phase（扩展阶段）可以获得锁但不能释放锁；Shrinking Phase（收缩阶段）可以释放锁但不能再获得新的锁。基本思想是通过限制加锁和解锁顺序，保证冲突可串行化。
+
+**Strict 2PL** 通常要求事务持有的排他锁直到提交或回滚后才释放，减少其他事务读取未提交写入结果的风险并简化恢复。Rigorous 2PL 通常要求共享锁和排他锁都持有到事务结束。
+
+2PL 的代价是可能发生死锁、锁管理有额外开销、长事务造成锁等待、事务回滚可能影响其他等待事务。
+
+![事务与并发控制图：事务的 ACID 四特性之下分两条线，左边是故障与恢复，包括 WAL、Redo/Undo、Checkpoint、备份与 PITR；右边是并发控制，包括并发异常、2PL、Strict 2PL、MVCC 与隔离级别](/images/blog/2026-12-18-database-systems-one-hour-guide/03-transaction-concurrency.webp)
+
+图：事务既要经得起故障（靠 WAL、检查点和经过验证的备份），也要经得起并发（靠锁、MVCC、隔离级别和可串行化保证）。工程上还要让事务尽量短、固定加锁顺序、使用幂等键，并对死锁与序列化失败做有限次安全重试。
+
+事务设计的工程建议：事务尽量短；固定多个资源的加锁顺序，降低死锁风险；不要在事务内等待用户输入；不要在持锁期间调用慢速外部 API；对死锁和序列化失败建立有限次数的安全重试；为关键写入设置唯一约束和业务幂等键；监控长事务、锁等待和连接池耗尽。
+
+## 七、综合实践：构建一个外贸 CRM 数据库
+
+毕业实践目标是建立一个最小可用的外贸 CRM 数据库，至少包含：客户企业、联系人、产品目录、供应商与产品供应关系、客户询盘、询盘产品明细、报价与报价明细、跟进活动、用户和角色，以及数据库备份与恢复说明。
+
+建议的项目目录：
+
+```text
+trade-crm-database/
+├── README.md
+├── docs/
+│   ├── requirements.md
+│   ├── er-diagram.md
+│   ├── data-dictionary.md
+│   ├── database-security.md
+│   ├── backup-recovery.md
+│   └── query-performance.md
+├── migrations/
+│   ├── 001_create_customers.sql
+│   ├── 002_create_contacts.sql
+│   ├── 003_create_products.sql
+│   ├── 004_create_inquiries.sql
+│   ├── 005_create_quotations.sql
+│   └── 006_add_indexes.sql
+├── seeds/
+│   └── demo_data.sql
+├── queries/
+│   ├── customer_search.sql
+│   ├── inquiry_pipeline.sql
+│   ├── quotation_report.sql
+│   └── supplier_capability.sql
+├── tests/
+│   ├── constraints.sql
+│   ├── transactions.sql
+│   └── concurrency.md
+└── operations/
+    ├── backup.sh
+    └── restore.md
+```
+
+必须完成的 SQL 练习包括：查询美国客户并按创建时间倒序排列；列出每个客户的询盘数量（包括没有询盘的客户）；统计每个产品在询盘明细中出现的次数和总需求数量；找出超过 7 天没有更新且状态仍为 new 或 qualified 的询盘；插入不存在的 customer_id 观察外键约束；更新询盘状态后执行 ROLLBACK 确认回滚；在创建索引前后分别运行 `EXPLAIN (ANALYZE, BUFFERS)` 比较执行计划（小表上优化器可能仍选顺序扫描，并不代表索引无效）；打开两个数据库会话分别更新同一行，观察锁等待和提交顺序。
+
+## 八、课后自测：30 道核心题
+
+1. Database、DBMS 和 Database System 有什么区别？
+2. 文件系统管理数据有哪些典型局限？
+3. 数据模型的概念、逻辑和物理层次分别解决什么问题？
+4. E-R 模型中的实体、属性和联系是什么？
+5. 1:1、1:N、M:N 关系如何转换成关系表？
+6. 数据库三级模式是什么？两级映像解决什么问题？
+7. 逻辑数据独立性和物理数据独立性有什么区别？
+8. 关系、元组、属性和域分别是什么？
+9. 超码、候选码、主码和外码有什么区别？
+10. 实体完整性、参照完整性和用户定义完整性是什么？
+11. 关系代数中的选择、投影、并、差、笛卡尔积和连接分别是什么？
+12. SQL 的 DDL、DML、DCL 和 TCL 有什么区别？
+13. WHERE 与 HAVING 的区别是什么？
+14. INNER JOIN、LEFT JOIN、FULL JOIN 有什么区别？
+15. EXISTS、IN 和 JOIN 在语义与性能上如何比较？
+16. SQL 中 NULL 为什么不能用 `= NULL` 判断？
+17. View 与 Materialized View 有什么区别？
+18. 数据库安全中的最小权限原则是什么？
+19. SQL Injection 如何发生？参数化查询为什么有效？
+20. 函数依赖 X → Y 表示什么？
+21. 1NF、2NF、3NF 和 BCNF 的核心区别是什么？
+22. 如何利用属性闭包判断候选码？
+23. 最小依赖集需要满足哪些条件？
+24. 无损连接与依赖保持有什么区别？
+25. 数据库设计为什么要从需求分析和 E-R 建模开始？
+26. 查询优化器如何选择执行计划？
+27. B-Tree、Hash、GIN、GiST 和 BRIN 索引适用于什么类型的查询？
+28. ACID 四个特性分别是什么？
+29. WAL、Redo、Undo 和 Checkpoint 分别解决什么问题？
+30. MVCC、可串行化和两阶段锁协议如何帮助数据库实现并发正确性？
+
+## 术语速查表
+
+| English | 中文 | 核心含义 |
+| --- | --- | --- |
+| Database | 数据库 | 组织化的数据集合 |
+| DBMS | 数据库管理系统 | 管理数据的软件系统 |
+| RDBMS | 关系数据库管理系统 | 基于关系模型的数据库系统 |
+| Schema | 模式 | 数据库结构定义 |
+| Instance | 实例 | 某一时刻数据库中的实际数据 |
+| Entity | 实体 | 现实业务中的对象 |
+| Attribute | 属性 | 实体的特征 |
+| Relationship | 联系 | 实体之间的关联 |
+| E-R Diagram | E-R 图 | 实体—联系模型图 |
+| Relation | 关系 | 关系模型中的数据结构 |
+| Tuple | 元组 | 关系中的一行 |
+| Candidate Key | 候选码 | 最小超码 |
+| Primary Key | 主键 | 选定的主要标识 |
+| Foreign Key | 外键 | 引用其他关系的键 |
+| Functional Dependency | 函数依赖 | 属性之间的决定关系 |
+| Normalization | 规范化 | 通过分解减少冗余与异常 |
+| Index | 索引 | 加速数据定位的辅助结构 |
+| Transaction | 事务 | 一个逻辑工作单元 |
+| ACID | 事务四特性 | 原子性、一致性、隔离性、持久性 |
+| WAL | 预写日志 | 先写日志再写数据页 |
+| MVCC | 多版本并发控制 | 用多版本减少读写阻塞 |
+| 2PL | 两段锁协议 | 通过加锁/解锁阶段保证可串行化 |
+| View | 视图 | 基于查询的虚拟表 |
+| Trigger | 触发器 | 事件发生时自动执行的逻辑 |
+| SQL Injection | SQL 注入 | 把用户输入当 SQL 执行的安全漏洞 |
+
+## 结语
+
+数据库不是存储文件，而是管理业务状态。SQL 让你能描述数据与查询，约束和范式让数据长期保持一致，索引和执行计划让查询在规模增长时仍然可用，事务、日志与并发控制让系统在故障和并发下仍然正确。
+
+## 参考资料
+
+- [PostgreSQL 官方文档](https://www.postgresql.org/docs/)
+- [PostgreSQL 官方教程](https://www.postgresql.org/docs/current/tutorial.html)
+- [PostgreSQL 索引类型](https://www.postgresql.org/docs/current/indexes-types.html)
+- [PostgreSQL 事务隔离](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [PostgreSQL 预写日志与备份](https://www.postgresql.org/docs/current/continuous-archiving.html)
+- [CMU 15-445/645 Database Systems](https://15445.courses.cs.cmu.edu/)

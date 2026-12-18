@@ -1,0 +1,14 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="960" height="540" as="geometry" /></mxCell>
+    <mxCell id="title" value="排序选型四象限：稳定性 × 最坏时间" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1"><mxGeometry x="30" y="16" width="900" height="34" as="geometry" /></mxCell>
+    <mxCell id="q1" value="稳定 · O(n log n)&lt;br&gt;归并排序：最好/平均/最坏都是 O(n log n)&lt;br&gt;数组版需 O(n) 辅助空间，适合链表与外部排序" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1"><mxGeometry x="40" y="70" width="430" height="146" as="geometry" /></mxCell>
+    <mxCell id="q2" value="不稳定 · O(n log n)&lt;br&gt;堆排序：O(n log n)，辅助空间 O(1)&lt;br&gt;快速排序：平均 O(n log n)，最坏 O(n²)，递归栈 O(log n)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1"><mxGeometry x="490" y="70" width="430" height="146" as="geometry" /></mxCell>
+    <mxCell id="q3" value="稳定 · O(n²)&lt;br&gt;插入排序：最好 O(n)，近乎有序时表现好，小分区常用&lt;br&gt;冒泡排序：加提前结束优化后最好 O(n)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1"><mxGeometry x="40" y="232" width="430" height="146" as="geometry" /></mxCell>
+    <mxCell id="q4" value="不稳定 · O(n²)&lt;br&gt;选择排序：交换次数少，比较次数仍很多&lt;br&gt;希尔排序：按间隔分组插入，复杂度依赖间隔序列" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;" vertex="1" parent="1"><mxGeometry x="490" y="232" width="430" height="146" as="geometry" /></mxCell>
+    <mxCell id="foot" value="非比较排序：计数 O(n+k) · 基数 O(d(n+k)) · 桶排序依赖输入分布 · 工程中优先用标准库排序" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="396" width="880" height="50" as="geometry" /></mxCell>
+    <mxCell id="foot2" value="链式存储：节点不连续，已知位置插入删除 O(1)，按下标访问 O(n)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=13;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="462" width="880" height="50" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

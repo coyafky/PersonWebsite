@@ -1249,6 +1249,66 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 512,
     "blurDataURL": "data:image/webp;base64,UklGRj4CAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSAgBAAABkLpt2/HJ8t+x7TbRnklq1tqott1sK3k32Y67ybbtNHivu/3e93f8JiImwAx83cpVNaFIuagLraPTQrBKN4fMGxIXghn8QvrYZkxYcMv7QJL6V8TtKw1morzQw6kgoj9JAiHgbIwvrQsJkADuxCZ6dj6VH9Cjas+CP0hIAgEnjDtq0yEJOQJPVbsSJnxBWDzv9he4zIjDBEoKmDnZeNNrbgEKhJuTtjd5TFb5ZxfYPm7Pq/A0HvjOSxCw7Snqa3FNWPi/vweLVz+Pu9rfPD7+BgHCgs5+TnPRBxaLlQV4vN84Y6+8kvDa+0f2hrtMXO0TIUBwumBTngkyJr9h0fr16+dV10SZgQZWUDggEAEAALAFAJ0BKhgAGAA+3WSoT6ilI6IoCqkQG4liDqgSXGuZWO0aCEA1ZwwKRUjfORX/oaqGEbmKAAD9z2BElWHfONanTRTXy2AgCXwKUtqhux2sBw0byNUi2ufFX4bHPeClvlRIFerzM89GZ544r+dcVlKpoNbC1M42odTdC8sf//6Z0j78bOIfGMYT8WuPqPfWmxFu40mr6Z9wZkjq5wt4C8AYVKicm66X6wCuDRJUXdu8/KtTJrss8ehrHdviZ3G0xBRDnHVSFK/RAvHuW609+lKZ68bW7gIxxr2t2tbk11vNYfEzF+pMJqznFZN3W+OCUlxM5ds3/Y/1tZxigHygfpBBsoRVxd/OhULWgBa8/gAA"
   }
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/01-dsa-landscape.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJagCdMoR3Ff/gNojrARPm1gAA/urnxG6a3BBuRjpFJq5n0gUC82N02IGt5MFAiakpA/w8nGgIUC/6YrXMZIKzJRMvkX5unBssyhkv3gN5ybKu3ZKCauCJOZxLW3CVcAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/02-graph-algorithm-decision.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7Ef/gUIQGMWAA/u7xHzl/Gr/QeHKMvQ34bLlzRTf9W0lnJL+I+Axe76+7KHznzTIM5DuZEHBZCKglXalXCatseXsthJ9WmZINoAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/03-sorting-quadrant.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBdioQc/+A7twADmO/cGaeGQAP7q58sXKswo5QRhNWsBEg+Yf4SbPixFwEX/LKQYrCh5PXUhOXTWKA13iwi+0RVUEps75maFDMZBitPHuvmybpFQ42VpUAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBQCdASoYABgAPt1orFEopaQiqAgBEBuJQBOgAif9eVU8KAVLAEXrP15qihqs+XVIAAD+1hX0fGN7dHHb8rkb0qkZssGJBOVgBLUVUyUmS44a4TuNagABTw2suH1yBNcm17Llkwi+JRWjdhrdK4dHqwt+dN6AXr2FEtK0mTOoT1bsosj77vuPsUV059++niFl8ELVjni3evbWpB/aKi1I/4NuHDAQ6zR3HqrrA4CZGlh4NglbTeK03Xu6pHMYLCqK8iI5nncxvyvtm/5x6Cl2ZjH8AAAA"
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/01-db-design-pipeline.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdEf/gPN48zSAA/uCJfX3ADh1jdOVUM0/W3vBWwYGPz+9jWVPtoEoI/TtCOTupnHheGPY+mxLGBNS3cRefjtGvsAAA"
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/02-three-schema.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdnKAAeJarJXslTosAA/ufuQoewKkn0ogTkmx2YQDBuBEi6FERnCAjAMYeDyN7P5uMUAAA="
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/03-transaction-concurrency.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBadBFFL6R0RKBzbsgAA/urc8Q0u2l5VPSTYzlvdW8L47t3Po+cur5Ekq+w4J4AORkwNV3B/B7YHZJADCd6cN9VqFiM/VIwBbyyijAygAA=="
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASoYABgAPt1kp1AopSMiqAqpEBuJQBWGZfyzYXgLX2+gBC6dTWV5GdySuUBUJgvymcAA/t+CUZOX8WnYbxpuq8AVcfayiWD8a59x8ZVIrNtKl96ozHIp9MZtVCNR/6OSte7NamPKHStqxPeRj0+GNqDUjHJvxjg8lQ35yNI0+tLRB5FiD0SY4zBzcKXTYT2BSfYtaPkFazMVpI7uKPn94I6eAF35UnAm9f914SKtVTEnnre6XJDRnzJIKQDQyLQpESESh63cYeEnDluQbzfi6YcYuu9EW2vFoPlAGygAAAA="
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/01-rag-overview.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJZACdIDZDA30i5rUPCCsE01gA/uDE5sTWRXNX/MMBKViALcxF6J7UHwRSIUOZWgsxWiulCSTL+owBWQSOJEBv2rZc9IwQKjdHOAAA"
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/02-query-rewrite-context.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBOgBCuR9ESKIQDpMqD4oAD+4MTSFlWB0j3GmJZAFEjmVfhOM35Q9vnQSYEZRF9M7c9cn/f0/5xCScP9883FEq7RJ1nQIBmlwYAA"
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/03-rag-phases.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJYwC0+f/gWl7t9HeAAP7vcc1kH7Utucxv3saswW0iwTJV6rsX5AKYunQclo5HAeRsQl91nwfyOP1hphDlOzgAAAA="
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAQBgCdASoYABgAPt1ipk6opaMiKA1REBuJZACsL9TK6jKxtRI2zTRewk91awrzCwVJhJ7NgYX7cgAA/uqY4DmRyUKapJy9wIJFqxOsv0hPfzJSqHW3flWhOY5Q5eHclPyUAfE9CmMvuy/FWbmUTaS8JGRuEy+dFp47GvxqKvNM2zm101fWtdGodSZGOh9wCKqQTIAt5w3Es1AF667yyY2oNARYpgfkVnHg2AaoJMum69SStFtt10neItpH59ovyoB3d0N/UOEQaOuJXkJTeEu2qYagmQ1LWMpLdMmok0zeYx8+TT5mbP/h7qP3t5pt0PxZlxX++8Z3OhbP+zhOkxTVTcEp/FxYNXP6dV/PRlUGy6i4kkAAAA=="
+  },
 };
 
 /** 拿不到元数据时返回 undefined —— 调用方据此退回无占位行为。 */
