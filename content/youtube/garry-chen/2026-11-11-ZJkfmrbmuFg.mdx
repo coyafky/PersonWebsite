@@ -1,0 +1,130 @@
+---
+title: Agent 记忆怎样分层与更新
+date: '2026-11-11'
+summary: 让 AI“做梦”整理记忆听起来很玄，拆开看是一套文件分层整理术：原始对话、零散笔记、主题文件、薄入口各司其职。本文讲清四层结构、和 CLAUDE.md 的区别、什么值得记，以及一条经验什么时候该升格成规则或直接删掉。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=ZJkfmrbmuFg'
+videoId: ZJkfmrbmuFg
+duration: '14:21'
+sourceFile: 2026-11-11 AI 做梦：四层记忆，和一个会腐蚀的机制.md
+tags:
+  - Claude-Memory
+  - context
+  - 记忆管理
+  - Agent 记忆
+originalTitle: AI 做梦：四层记忆，和一个会腐蚀的机制
+updated: '2026-12-20'
+editorialVersion: 2026-12-20-rewrite
+---
+
+Anthropic 发了一篇讲“让 Claude 做梦”的文章，视频作者说两天不到就有近两百万浏览。拆开看并不玄：它的本质是一套管理 AI 记忆的文件整理术，和 context 管理是同一件事。
+
+如果记忆只是把一切记下来，它会迅速腐化：过期文件、错误经验、无关进度都会长期留在入口里，越记越碍事。真正要回答的是：什么该记、放在哪一层、什么时候该升格或删掉。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)、[Claude Code：Memory](https://code.claude.com/docs/en/memory) 和 [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 重组。文中“200 行额度”“自动做梦”“只读本轮记录”等属于视频描述的产品形态与经验，具体行为会随工具版本变化。
+</Callout>
+
+## 为什么要把记忆分层
+
+记忆要同时解决 context 的两个矛盾：要它懂你，就得给背景；给太多，它反而分心。
+
+视频里的四层结构给出的答案是：**入口薄，细节按需展开。** 每次开新对话只加载一份很薄的目录，里面每一行是一句摘要加链接；需要某个主题时，再顺着链接读对应文件。
+
+![Agent 记忆的四层结构：原始对话记录、零散记忆笔记、主题笔记和 MEMORY.md 入口，以及右侧的 CLAUDE.md 与升格路径](/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/01-memory-four-layers.webp)
+
+图注：从原始记录到入口自下而上收敛。入口只放摘要与链接，主题细节按需读取；和 CLAUDE.md、Skill 的关系是“草稿本”与“正式规则”的关系。
+
+| 层级 | 存什么 | 谁维护 | 何时读取 |
+| --- | --- | --- | --- |
+| 原始对话 | `projects` 目录下的 `.jsonl` 会话记录 | 工具自动落盘 | 需要回查细节时 |
+| 零散记忆笔记 | 工作时顺手记的观察、进度、踩过的坑 | AI 随手记 | 整理或做梦时 |
+| 主题笔记 | 客户、报价规范等各成一篇，彼此用链接串联 | AI 整理，人可改 | 任务命中主题时按需展开 |
+| `MEMORY.md` 入口 | 一句摘要加链接，只留前 200 行 | AI 维护、人复核 | 每次新对话自动加载 |
+
+主题笔记之间的链接，本质上就是渐进披露（progressive disclosure）：读客户文件时，能顺着链接摸到报价规定，而不是一开始把全部资料塞进入口。
+
+## 它和 CLAUDE.md 不是一回事
+
+| 文件 | 类比 | 写什么 | 谁写 |
+| --- | --- | --- | --- |
+| `CLAUDE.md` / Skill | 员工手册 | 不太会变的规则、固定流程 | 人写，人负责 |
+| `MEMORY.md` / 记忆笔记 | 随手笔记 | AI 观察到的习惯、进度、踩过的坑 | AI 写，是草稿本 |
+
+所以“做梦”有两个刻意限制：只读这一轮会话的记录——工作当下没注意到的，做梦也想不起来；不碰 CLAUDE.md 和 Skill，发现冲突只标出来，不自己改。哪些经验成熟到能变成规则，应该由人决定。
+
+## 什么值得记
+
+视频给了条很硬的尺子：**Memory 存在的唯一目的，是让以后的 AI 不用踩同一个坑、不用再被你纠正第二次。**
+
+按这把尺子，很多内容该删：
+
+- **该删**：文件夹列表、刚改了哪个文件、旧进度——下次开工扫一眼就知道；写进笔记后文件一改，旧笔记反而变成误导；
+- **该留**：文件里看不到的东西——你纠正过它的习惯、来回试错才找到的经验、为什么选 A 不选 B；
+- **该升格**：积累并验证过的经验——固定流程写成 Skill，所有工作都要遵守的死规矩写进 CLAUDE.md。
+
+每条记忆最好记上来源、日期、有效期和更新条件（什么时候该重新读取或删除），否则过期经验会被长期当真。
+
+![记忆怎么整理：删、留与升格三类去向，以及检验尺子、每条记录的四个字段和本周十分钟整理法](/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/02-memory-judge.webp)
+
+图注：判断一条记忆该不该留，只看它能否让下一次工作少踩一次坑；更成熟的经验应升格到 CLAUDE.md 或 Skill，而不是一直堆在记忆里。
+
+## 记忆不是越多越好，而是要能晋升和退出
+
+一条经验如果只发生过一次，先放在任务笔记里；它在多个任务中重复出现，才有资格进入主题记忆；只有经过多次验证、且所有相关任务都适用，才考虑写进规则或 Skill。反过来，文件本身能查到的内容、已经过期的进度和没有来源的猜测，都应该退出入口。
+
+![记忆晋升路径：观察进入短期记忆，重复验证后成为主题记忆，经过人工确认才升格为规则或 Skill](/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/03-memory-promotion.webp)
+
+图注：记忆向上晋升需要重复验证，向下退出同样重要。越高层的规则影响范围越大，越不能只凭一次对话自动生成。
+
+## 升格：从草稿本到规则
+
+记忆的定位是草稿本。某条经验被反复验证后要升格：某个任务每次都要跑的固定流程，写成 Skill；所有工作都得遵守的死规矩，写进 CLAUDE.md。
+
+视频作者平时的做法是让 AI 把记忆逐条列出来，标上“哪天、在哪个对话记的、建议删还是留”，然后自己过一遍。几分钟的事。
+
+## 假设案例：给博客配图流程建立记忆
+
+假设你长期用 Agent 给博客配图，几轮协作下来出现了这些信息：
+
+- 你三次纠正：“图必须带中文文字说明，不是简单插画”；
+- 你两次纠正：“首页封面要 1:1 单独生成，不能直接裁正文 16:9 的图”；
+- 你纠正过一次：“参考图只用 `logo-mark-512.png`，别用带字标的 `logo.png`”；
+- 还有一些瞬态信息：“本周在改 HTTPS 那篇”“刚才换了配图目录”。
+
+按删 / 留 / 升格处理：
+
+1. **删**：“本周在改 HTTPS”“刚换了目录”——下次开工读文章和 `git status` 就知道；
+2. **留**：这次为什么用旧纸拼贴风、哪句提示词导致重复出错、哪次返工的原因——属于文件里看不到的判断；
+3. **升格**：三条反复出现的纠正已经稳定，应该写进 CLAUDE.md 或 `coya-blog-images` Skill 成为硬规则，不必每次靠记忆提醒；
+4. **复核**：让 Agent 列一张表，标注每条记忆来源与日期，由人确认哪些升格、哪些删除。
+
+这样下次写配图任务时，入口里只留“配图规范见 Skill / 记忆索引见链接”，不会把一条条历史纠正都塞进上下文。
+
+## 两个不太放心的地方
+
+一是自动做梦的定位。它读的是“工作当下被注意到”的内容，判断力仍在你这边；指望它自动整理出一个干净的脑子，不现实。
+
+二是 200 行的硬约束。条目一多，`MEMORY.md` 先爆，要么合并同类项，要么继续往下拆——这跟整理任何文档一样，没有一劳永逸。
+
+## 如果只做一件事
+
+这周花十分钟，把记忆按“删 / 留 / 升格”标一遍。删掉它自己就能查到的东西，把反复出现的纠正写进 CLAUDE.md 或 Skill。下次对话会明显更听话。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从“让 Claude 做梦”说起，介绍四层记忆结构：底层是 `projects` 目录下的 `.jsonl` 原始对话，往上是零散 memory notes、按主题分文件并用链接串联的笔记，顶层是每次新对话自动加载、只留前 200 行的 `MEMORY.md`。视频强调这与 CLAUDE.md 不同：后者是人写的员工手册，MEMORY.md 是 AI 写的草稿本；做梦只读本轮会话记录，不碰 CLAUDE.md 与 Skill，发现冲突只标注。值得记的判断标准是“让以后的 AI 不用踩同一个坑、不用再被纠正第二次”，真正该做的是把反复验证的经验升格为 Skill 或 CLAUDE.md，作者还提出了自动做梦定位与 200 行硬约束两个保留意见。
+
+文中“两天不到两百万浏览”、200 行额度、自动做梦的具体行为属于视频描述的产品形态与经验，会随工具版本变化。博客配图记忆的删/留/升格示例是本文补充的假设案例，用于演示整理方法。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：AI 做梦：四层记忆，和一个会腐蚀的机制](https://www.youtube.com/watch?v=ZJkfmrbmuFg)
+- [Anthropic：Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+- [Claude Code：Memory](https://code.claude.com/docs/en/memory)
+- [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
