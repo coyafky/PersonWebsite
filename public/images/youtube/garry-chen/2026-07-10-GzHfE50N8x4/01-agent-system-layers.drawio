@@ -1,0 +1,26 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+<root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1200" height="760" as="geometry" /></mxCell>
+<mxCell id="title" value="Agent：模型只是系统中的一个组件" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="28" width="1120" height="42" as="geometry" /></mxCell>
+<mxCell id="sub" value="Agent 的能力来自模型和运行环境共同作用，Context、Tools、Harness 与 Feedback 决定它能否稳定交付。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=13;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="72" width="1120" height="30" as="geometry" /></mxCell>
+<mxCell id="a" value="目标与约束
+用户要完成什么？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e7eef7;strokeColor=#476b99;strokeWidth=1.5;fontSize=14;fontColor=#294d75;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="55" y="160" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="b" value="模型
+理解、计划、决策" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="310" y="160" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="c" value="Context
+知识、状态、示例" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="565" y="160" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="d" value="Tools
+检索、执行、外部系统" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="820" y="160" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="e" value="Harness
+权限、编排、Hooks、观测" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="270" y="380" width="270" height="100" as="geometry" /></mxCell>
+<mxCell id="f" value="Feedback
+Tests / Evals / 日志" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="620" y="380" width="270" height="100" as="geometry" /></mxCell>
+<mxCell id="g" value="交付结果
+可验证、可回滚" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="935" y="380" width="200" height="100" as="geometry" /></mxCell>
+<mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="f" target="g"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root></mxGraphModel>

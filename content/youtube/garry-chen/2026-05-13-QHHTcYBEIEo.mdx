@@ -1,0 +1,96 @@
+---
+title: 多工具协作先整理任务与资料
+date: '2026-05-13'
+summary: 还在问“哪个 AI 工具最强”，可能就问错了。作者用公司派活的比喻说明：拉开差距的是任务该交给哪种工具。本文整理五类任务的分工、用错工具的两个坑，以及选工具前要先回答的三个问题，并附一份整理客户续约风险的假设案例。
+status: published
+topic: practice
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=QHHTcYBEIEo'
+videoId: QHHTcYBEIEo
+duration: '15:40'
+sourceFile: 2026-05-13 多工具工作流：先问资料在哪，再问用哪个 AI.md
+tags:
+  - 多工具
+  - 分工
+  - context
+  - 上下文工程
+originalTitle: 多工具工作流：先问资料在哪，再问用哪个 AI
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+作者的判断很直接：如果你还在问“哪个 AI 工具最强”，就问错了。拉开差距的不是押对工具，是判断这个任务该交给哪种工具。
+
+他的比喻是公司：你不会问公司里哪个员工最强，你会问这件事该派谁做。工具也一样——有些强在搜索，有些强在推理，有些强在写代码；把所有 AI 当成同一种东西，结果一定差强人意。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Model Context Protocol：Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)、[Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 和 [OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents) 重组。视频中提到的具体产品、模型名称与用法属于当时观察，能力与产品形态会变化，本文未独立核验。
+</Callout>
+
+## 用错工具的两个坑
+
+![按任务与资料位置选工具：五类任务和两个坑，包括查资料、深度思考、内部文件、代码自动化与 CRM 客服流程](/images/youtube/garry-chen/2026-05-13-QHHTcYBEIEo/01-tool-matrix.webp)
+
+图注：拉开差距的不是工具排行榜，而是资料在哪、模型能不能碰到它、以及它能不能真正操作。
+
+- **context 不齐**：让它分析公司文件，它没权限看 Drive、SharePoint、CRM，只能靠你贴的片段猜。看得到完整客户记录的普通 AI，常常比什么都看不见的顶级模型更有用；
+- **只有脑没有手**：需要读文件、改代码、跑测试、串 API 的任务，塞进聊天框只会得到“看起来有回答、其实没完成”。
+
+## 五类任务与对应工具
+
+| 任务类型 | 更适合的工具 | 注意 |
+| --- | --- | --- |
+| 查资料、比较信息 | Perplexity 这类 RAG 工具，先检索再生成、来源清楚 | 适合快速摸清陌生主题，不适合深度观点推演 |
+| 深度思考、写作、策略 | 推理强的模型 | 典型搭配：RAG 找料 → 推理模型判断与表达 |
+| 内部文件、邮件、会议 | 能碰到内部数据的工具（如 Copilot 类） | 而不是把文件一份份贴进聊天框 |
+| 代码、自动化、Agent | Cursor、Claude Code、Codex | 优势不是模型更聪明，而是有工作环境：读项目、改文件、跑测试 |
+| CRM、客服、业务流程 | 原系统内置 AI 或深度串接方案 | 没接退货政策、订单状态的客服 bot 只是个会说话的玩具 |
+
+## 选工具的三个问题
+
+视频最后的总结比前面的分类更耐用：
+
+1. **这个任务需要什么资料？** 公开网络、内部文件、客户数据、代码、历史订单？
+2. **资料在哪？** Drive、Notion、Slack、Salesforce、GitHub、本机文件夹？位置直接决定工具——能直接碰到资料的，比需要你手动搬的更适合；
+3. **这个 AI 能不能操作？** 不只是读，还要能更新 CRM、发通知、查订单、按权限回答。价值正在从“回答问题”转向“完成任务”。
+
+![选工具的三个问题：需要什么资料、资料在哪、能不能操作；包含整理客户续约风险的假设案例与隐含前提](/images/youtube/garry-chen/2026-05-13-QHHTcYBEIEo/02-three-questions.webp)
+
+图注：三个答案拼起来就是分工：这份资料用谁找、拿回来给谁推理、语气让谁打磨、自动化交给谁、内部流程回到原系统。
+
+### 假设案例：整理客户续约风险
+
+假设销售负责人要一份“下季度高流失风险客户”清单：
+
+1. **资料是什么**：CRM 里的合同到期日与工单记录、Drive 里的客户邮件、历史订单；
+2. **资料在哪**：合同和工单在 CRM，邮件在 Drive，订单在内部系统——优先选能直接读 CRM 与 Drive 的工具，而不是靠人导出再贴；
+3. **能不能操作**：工具可以读取并生成风险摘要；若要写入 CRM 的“续约风险”字段，必须有人工确认，不能让模型自行改客户记录。
+
+分工可以是：内部数据工具取数与汇总 → 推理模型整理风险原因与建议动作 → 人工确认后更新 CRM。
+
+## 保留意见
+
+这个框架把选择依据从“模型强弱”换成“资料与操作权限”，很实用，但有一个隐含前提：你清楚自己的数据在哪、有哪些权限。很多公司连这个都答不上来，于是任何分工都落不了地。
+
+另外五类划分对个人够用，对团队偏粗——同一类任务里，合规要求不同会直接换工具。作者强调“资料在哪 AI 就在哪”，但跨系统整合往往才是最贵的一步，视频对此着墨不多。
+
+## 一个练习
+
+拿你最近一次对 AI 输出不满意的任务，按三个问题重走一遍：需要什么资料？资料在哪？它能不能操作？多数时候你会发现，问题不在模型，而在它一开始就没看到该看的东西。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频提出“别问哪个 AI 工具最强，要问这件事该交给哪种工具”，用公司派活作比喻；指出用错工具的两个坑（context 不齐、只有脑没有手）；给出五类任务分工（查资料比较、深度思考写作策略、内部文件邮件会议、代码自动化 Agent、CRM 客服业务流程）与对应工具形态；最后总结选工具的三个问题（需要什么资料、资料在哪里、能不能操作），并指出价值正从回答问题转向完成任务。作者保留意见提醒选择框架依赖对数据与权限的清楚认知，团队场景还要考虑合规与跨系统整合成本。
+
+视频中提到的产品名称与模型属于当时观察，未在本文独立核验。“整理客户续约风险”案例是本文补充的假设示例，用于演示如何按资料位置、分工与人工确认组织多工具流程。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：多工具工作流：先问资料在哪，再问用哪个 AI](https://www.youtube.com/watch?v=QHHTcYBEIEo)
+- [Model Context Protocol：Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents)

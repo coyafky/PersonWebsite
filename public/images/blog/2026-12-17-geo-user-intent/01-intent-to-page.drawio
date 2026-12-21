@@ -1,0 +1,35 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="476" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="搜索意图到页面类型：一句话对应一个落点" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="h1" value="意图" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6b5b4a;" vertex="1" parent="1"><mxGeometry x="30" y="56" width="150" height="22" as="geometry" /></mxCell>
+    <mxCell id="h2" value="用户可能这样问" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6b5b4a;" vertex="1" parent="1"><mxGeometry x="200" y="56" width="230" height="22" as="geometry" /></mxCell>
+    <mxCell id="h3" value="该落到的页面" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6b5b4a;" vertex="1" parent="1"><mxGeometry x="450" y="56" width="230" height="22" as="geometry" /></mxCell>
+    <mxCell id="h4" value="下一步动作" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6b5b4a;" vertex="1" parent="1"><mxGeometry x="700" y="56" width="230" height="22" as="geometry" /></mxCell>
+    <mxCell id="i1" value="&lt;b&gt;信息型&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="84" width="150" height="56" as="geometry" /></mxCell>
+    <mxCell id="q1" value="PCD 是什么？怎么量？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="200" y="84" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="p1" value="技术指南 / 术语页" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="450" y="84" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="c1" value="继续阅读 → 内链产品" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="700" y="84" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="i2" value="&lt;b&gt;导航型&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="152" width="150" height="56" as="geometry" /></mxCell>
+    <mxCell id="q2" value="Example Wheels 官网" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="200" y="152" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="p2" value="品牌首页 / 联系我们" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="450" y="152" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="c2" value="找到入口" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="700" y="152" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="i3" value="&lt;b&gt;商业调研&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="220" width="150" height="56" as="geometry" /></mxCell>
+    <mxCell id="q3" value="OEM 轮毂厂怎么选？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="200" y="220" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="p3" value="对比页 / 选型指南 / 案例" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="450" y="220" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="c3" value="对比 → 索取报价" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="700" y="220" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="i4" value="&lt;b&gt;交易型&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="288" width="150" height="56" as="geometry" /></mxCell>
+    <mxCell id="q4" value="定制锻造轮毂报价" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="200" y="288" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="p4" value="产品 / 服务落地页" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="450" y="288" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="c4" value="提交 RFQ" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="700" y="288" width="230" height="56" as="geometry" /></mxCell>
+    <mxCell id="note" value="同一个需求会换很多说法；一个页面只该接住其中一步，而不是什么都想答" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="376" width="900" height="50" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

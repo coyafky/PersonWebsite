@@ -1,11 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CollectionList } from "@/components/collection-list";
 import { getGalleryPosts } from "@/lib/content";
 import { toGalleryListItem } from "@/lib/gallery-view-model";
+import { buildUrl } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "视觉作品",
   description: "AI 生图作品集 — 每张图附完整提示词",
+  alternates: { canonical: buildUrl("/gallery") },
 };
 
 /**

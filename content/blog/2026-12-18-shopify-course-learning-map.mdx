@@ -1,0 +1,83 @@
+---
+title: "学 Shopify 开发，先分清三条路径"
+date: "2026-12-18"
+summary: "Shopify 开发涉及主题、应用和独立前端。课程还引入 Claude Code 与 MCP，学习时容易把平台知识、开发工具和商店操作混在一起。这份导读以所提供的 Tenten 课程资料为依据，先明确三条开发路径，再连接环境、API、工具、测试和部署。41 份导出材料中有 16 份缺少正文，目录会保留缺口。命令和版本仍需结合官方资料核对。"
+tags: ["Shopify", "MCP", "开发工作流"]
+status: draft
+lang: zh
+domains: [ecommerce, ai-native]
+format: tutorial
+englishSummary: "Choose between theme work, apps and a headless storefront before connecting AI tools. This reading guide maps the supplied Shopify course materials to platform concepts, tools, testing and deployment, while recording missing lessons and unverified exported code."
+series: "Shopify 电商工程与运营"
+seriesOrder: 3
+cover: /images/blog/2026-12-18-shopify-course-learning-map/cover.webp
+coverAlt: "纸拼贴人物指向购物袋、页面和工具模块，表达 Shopify 开发学习主题"
+---
+
+<Callout type="info" title="资料依据与整理范围">
+这篇导读依据所提供的 Tenten 课程导出文件。课程名称为 Shopify Dev MasterClass。资料未附 YouTube 视频链接，专题按网页课程标注。41 份材料中，25 份包含正文，16 份仅保留页面外壳。
+</Callout>
+
+Shopify 开发课程同时谈 Liquid、应用扩展和 Hydrogen。它们解决的任务不同。我整理这组课程时，先按交付目标分路，再确定工具和学习顺序。
+
+## 一句话总结
+
+> 先确定要修改主题、扩展业务还是独立构建前端，再选择接口和工具。开发完成后，还要检查授权、测试和部署结果。
+
+## 一、从交付目标选择学习路径
+
+**主题开发关注店面表达。** Liquid 模板、主题设置和页面组件共同组织商品展示。学习时先读懂现有主题结构，再修改局部内容。
+
+**应用开发关注业务能力。** 应用要处理认证、API、页面、事件和运行环境。开发者需要确认数据从哪里来，动作由谁授权。
+
+**无头前端关注独立的店面体验。** 课程以 Hydrogen 和 Storefront API 讲解这条路径。选择前要评估前端维护、缓存、部署与数据连接。
+
+三条路径有交集。起步任务仍应足够具体，例如修改一个商品模块，或完成一个只读数据页面。
+
+## 二、课程按什么顺序读
+
+先准备环境与开发店，再完成第一个应用。之后补平台、API 和主题知识，再进入 Claude Code 工作流与 MCP。应用模式、扩展和进阶章节则连接到测试与部署。
+
+![Shopify 课程先学习环境、平台和工具，再进入应用、测试与部署](/images/blog/2026-12-18-shopify-course-learning-map/01-learning-path.webp)
+
+学习路线从左列向下，再接到右列。先建立可验证的小任务，再扩展到完整交付。
+
+课程目录另有 MCP 参考资源，适合在实践中按需查询。缺少正文的章节会显示“待补充”，不计为已完成课程。
+
+## 三、开发资料和商店操作分开核对
+
+开发工具需要查阅文档、检查 API Schema 和验证代码。商店操作还涉及登录身份、权限范围与执行确认。这两类任务需要分别核对。
+
+[Shopify AI Toolkit](https://shopify.dev/docs/api/ai-toolkit) 当前将文档、校验和商店管理列为不同能力。原课程中的安装包名与工具清单需要逐项复核，不能直接沿用为最新接口。
+
+![开发文档与 API Schema 进入编程工作区，商店操作另行核对认证和执行权限](/images/blog/2026-12-18-shopify-course-learning-map/02-tool-boundaries.webp)
+
+工具能提供开发资料，并不代表当前会话已经获得商店写入权限。每次执行仍需检查实际连接与授权。
+
+## 四、代码生成之后检查什么
+
+局部验证先检查代码、查询和主题。集成测试再检查测试店、依赖与关键业务流程。预览确认后，分别处理应用服务部署和扩展发布，最后检查运行结果。
+
+![代码变更依次经过局部验证、集成测试预览和部署运行检查](/images/blog/2026-12-18-shopify-course-learning-map/03-delivery-gates.webp)
+
+三个阶段分别保留检查结果。这样出现问题时，才能定位是代码、连接、发布还是运行环境。
+
+## 五、怎样使用这批导出材料
+
+源文包含章节、练习和代码示例，适合作为学习索引。不过，部分代码在导出时连在同一行，命令空格也有丢失。因此，专题保留资料时会显著标明校验状态。
+
+每次只选择一个明确任务。先阅读对应章节，再查官方接口，最后在开发环境验证结果。没有实际运行证据的示例，继续标为待验证。
+
+## 能拿走的东西
+
+- **先写交付目标。** 说明这次修改的是主题、应用还是前端。
+- **先做一个小任务。** 用结果确认开发与验证链路。
+- **工具权限单独核对。** 查文档和操作商店分别确认。
+- **导出命令需要复核。** 格式损坏的片段不直接执行。
+- **课程缺口保留记录。** 缺正文的章节不补写成原课内容。
+- **部署后检查结果。** 保留测试、预览和运行证据。
+
+## 参考资料
+
+- [Tenten 课程介绍](https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/introduction)。已读取网页内容，命令行 HTTP 检查返回 403，未标记为 200 验证通过。
+- [Shopify AI Toolkit](https://shopify.dev/docs/api/ai-toolkit)。用于核对当前开发工具能力，具体安装和接口以该页为准。

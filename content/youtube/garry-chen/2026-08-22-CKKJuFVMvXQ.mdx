@@ -1,0 +1,110 @@
+---
+title: 长工作流怎样表示分支与依赖
+date: '2026-08-22'
+summary: 当一件事长到十个步骤，AI 每走一步都回头问你，你就变成了人肉路由系统。本文用 Graph Engineering 讲清 node、edge、state 三个零件，以及图结构如何解决上下文污染、局部重跑与“做完不等于做对”，并附旅行规划与博客发布流水线两个案例。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=CKKJuFVMvXQ'
+videoId: CKKJuFVMvXQ
+duration: '16:32'
+sourceFile: 2026-08-22 Graph Engineering：当一件事长到十个步骤.md
+tags:
+  - Graph-Engineering
+  - agent-编排
+  - 状态管理
+  - 上下文工程
+originalTitle: Graph Engineering：当一件事长到十个步骤
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+Peter Steinberger 又发了一条：“我们还在聊 loop，还是已经转向 graph 了？”作者的反应很冷静：这不是全新东西，n8n 里早就有条件分支和并行，但它确实是一种值得学的思考方式。
+
+因为大家都有过这种体验：本来想把工作交给 AI，最后自己变成了人肉 routing system——Agent 每走一步就回头问：现在做到哪了、下一步做什么、这结果能不能用、错了要全部重来吗。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents)、[LangGraph：Overview](https://docs.langchain.com/oss/python/langgraph/overview) 和 [n8n：Flow logic](https://docs.n8n.io/flow-logic/) 重组。视频中的观点、产品观察与旅行案例属于作者当时分享，未在本文独立核验；具体框架与产品能力请以当前文档为准。
+</Callout>
+
+## 为什么需要 Graph
+
+根本原因是 LLM 不可靠：同一个 prompt 两次结果不同，而且它说错话不会举手。任务只有一步还好，拉到十步，前面一个看似合理的小错就会滚雪球。
+
+Graph 要做的，是把分工、数据交接、检查点、退回路径、人工介入点，画成一张能自动跑的地图。
+
+## 五个名词不是替代关系
+
+![五个名词不是替代关系：Prompt、Context、Harness、Loop、Graph，以及 Node、Edge、State 与确定性任务的提醒](/images/youtube/garry-chen/2026-08-22-CKKJuFVMvXQ/01-graph-layers.webp)
+
+图注：一张 graph 里有好几个 loop，每个 node 又有自己的 prompt、context、harness。不是新词淘汰旧词，而是每层补上一层盲点。
+
+| 概念 | 解决什么 |
+| --- | --- |
+| Prompt | 交代什么 |
+| Context | 这一步需要什么资料 |
+| Harness | 环境、工具、权限 |
+| Loop | 一个 Agent 怎么反复做直到通过 |
+| Graph | 多个执行者、工具、程序和人类怎么协作 |
+
+## 三个零件：node、edge、state
+
+- **Node 不等于 Agent**：可以是一次模型调用、一段脚本、一次数据库查询，也可以是带 loop 的小 agent，甚至“等人确认”本身就是一个 node。确定性的活——加预算、查日期冲突——不该硬塞给 AI；
+- **Edge**：决定下一步去哪、什么条件才走；
+- **State**：共享的数据与进度，也是可恢复、可回看的关键。
+
+## 它到底解决了什么
+
+1. **Context 污染与工具失焦**：所有任务塞进一个长对话，前面是聊天需求、中间是航班、后面是酒店，模型分不清哪些是废案；一个 Agent 配十几个工具，每步都在犹豫。Graph 的解法是隔离——住宿 node 不读景点介绍，也不需要知道群组里吵了什么；
+2. **可观测与局部重跑**：单 Agent 蛮干到底，选错饭店位置就全盘崩，还不知道该改哪里。Graph 里每个 node 的输入输出和路由都留在 state，verifier 发现移动时间过长，可以倒回去只看住宿分支；
+3. **把“做完”当“做对”**：模型擅长完成表面任务，能生成一张以假乱真的机票班表。Graph 在关键节点放 verifier 和人工审核，把验收标准写成规则。
+
+![旅行规划案例：拆需求、并行 research、汇总行程、Verifier 核对，以及有 bug 局部退回、真人确认与手动版搭建方法](/images/youtube/garry-chen/2026-08-22-CKKJuFVMvXQ/02-travel-graph-case.webp)
+
+图注：真正的难点不是并发，是状态、边界和验收；没有 state 和 verifier 的 graph，只是把混乱分散到更多窗口。
+
+## 旅行规划案例与手动版
+
+视频的案例是：拆需求 → 交通/住宿/景点三个 agent 并行 research → 汇总成行程 → 严格核对时间、预算、来源 → 有 bug 局部退回 → 真人确认。
+
+在自动化之前，作者给了一个很实用的手动版：开四个对话窗口，一个查交通、一个查住宿、一个排景点、一个负责合并与审核。每个窗口只做自己的事，不合格就把问题丢回那一个。你负责搬数据、做路由，state 就是一张表。
+
+### 另一个假设案例：博客发布流水线
+
+假设你有一个博客发布流程，也可以这样拆：
+
+1. **资料 node**：读取文章草稿与参考链接，整理事实清单；
+2. **配图 node**：根据正文结论生成或选择配图，产出 `.drawio` 与 `.webp`；
+3. **Verifier node**：跑 `mdx:check`、`images:check`，逐条核对图上标签与正文是否一致；
+4. **局部退回**：如果只有配图缺字或比例不对，退回配图 node 重做，不重跑写作与资料 node；
+5. **人工确认 node**：发布到 production 或修改 published 内容前停下来，由人决定；
+6. **State**：记录草稿路径、已生成图片、检查结果与未决问题，随时可恢复查看。
+
+Anthropic 在 Building effective agents 里也区分了 workflow（预先编排的代码路径）与 agent（模型自行决定流程）；LangGraph 等工作流框架把节点、边与共享状态显式建模，正是为了这种可观测、可恢复的编排。
+
+## 保留意见
+
+作者承认旅行这种案例现在的前沿模型一个 prompt 也能做，graph 的收益要在长周期、多来源、需要反复修正的任务里才明显。
+
+另外 node 拆得越细，维护成本越高——这跟微服务的老问题一模一样。而且不是每个任务都要 graph：一次性的简单任务一个 prompt 就够，硬拆七个 node 是自找麻烦。
+
+## 可以试的
+
+挑一个你最近做砸过的多步骤任务，把失败点写下来：是资料混了、工具选错、还是没人验收？如果想不清，说明你缺的不是 graph，是先把这个流程讲清楚。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从 Peter Steinberger “还在聊 loop 还是转向 graph”的发言说起，指出 n8n 早已有条件分支与并行，graph 是一种值得学的思考方式；解释 LLM 不可靠、人变成人肉 routing system 的体验；把 Prompt、Context、Harness、Loop、Graph 排成互补的层；介绍 node（不等于 agent，可以是脚本/查询/带 loop 的小 agent/等人确认）、edge（条件路由）与 state（共享进度、可恢复）；说明 graph 解决 context 污染与工具失焦、可观测与局部重跑、以及把“做完”当“做对”；用旅行规划拆需求→并行 research→汇总→核对→局部退回→真人确认举例，并给出四个对话窗口加一张 state 表的手动版；最后提醒不是每个任务都要 graph，node 拆太细维护成本高。
+
+“博客发布流水线”是本文补充的假设案例，用于演示如何用 node、edge、state 与 verifier 组织长流程；旅行案例来自视频转述，未在本文独立核验。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Graph Engineering：当一件事长到十个步骤](https://www.youtube.com/watch?v=CKKJuFVMvXQ)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents)
+- [LangGraph：Overview](https://docs.langchain.com/oss/python/langgraph/overview)
+- [n8n：Flow logic](https://docs.n8n.io/flow-logic/)

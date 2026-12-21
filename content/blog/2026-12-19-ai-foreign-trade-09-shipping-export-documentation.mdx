@@ -1,0 +1,326 @@
+---
+title: "出口单证怎么核对，从一张装箱单查到提单"
+date: "2026-12-19"
+summary: "用体积重、发票合计和箱数差异演练跨单据检查，标出必须回到仓库、货代或签发方核实的字段。"
+tags: ["外贸 + AI", "出口单证", "物流航运", "提单"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 9
+englishSummary: "Reconcile invoices, packing lists and transport records against verified shipment data."
+---
+
+## 同一票货，先建一份运输记录
+
+把订单版本、收发货方、运输方式和实际包装批次放在一起。样品走快递，大货走海运，交接凭证和费用会不同。找货代询价时，写清起讫点、尺寸、重量和时限，再逐项比较附加费。
+
+一个纸箱长宽高分别为 60、50、40 厘米。若承运人采用每千克 6,000 立方厘米的换算系数，体积重就是 20 千克。先核对线路和服务规则，再比较实重和体积重。
+
+## 发票看金额，装箱单看实物
+
+课件里两行货物分别为 500 件乘 12 美元、200 件乘 8.50 美元。货值共 7,700 美元。若约定另收包装费 150 美元，发票合计为 7,850 美元。
+
+装箱单要能从每箱数量加回本次发运的 700 件。分批发货时，用本批分配数量核对。再将箱数、毛重、净重与仓库交接和称重记录比对。发现差异，先复称或重数，保留原记录。
+
+## 把最容易出错的字段圈给签发人
+
+核对订舱信息和托运指示（SI）后，按需准备集装箱核实总重（VGM）资料。收到提单草稿，逐字核对收发货方、港口、件数和唛头。对照 [美国国际贸易署的常用出口单证说明](https://www.trade.gov/common-export-documents) 确认每种文件在本次交易中的用途。
+
+商品编码、原产地和申报价值需要各自的依据。让 AI 列出冲突字段、文件版本和待核实人。提交申报或签发文件前，由相应负责人确认。
+
+## 实操练习
+
+造一组测试数据，发票写 700 件，装箱单明细只有 698 件。要求 AI 指出差额和原始行号，保留两份原值。请仓库核查漏装、漏记还是分批安排，确认后再出新版。
+
+**自测**　货代提供的 Booking Confirmation 已经确认船名和航次。以下哪项判断正确？
+
+- A. 已经证明货物装船并离港
+- B. 已确认运输预订，但仍需后续交货、装船和离港证据
+- C. 可以直接生成最终提单并视为已签发
+
+<Accordion title="查看答案与理由">
+
+选 B。Booking Confirmation 证明运输预订已确认，不代表货物已经交给承运人、装船或离港。后续仍需核对实际交货、装船事件和承运人运输记录。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 09 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="运输参与方">
+
+| 参与方 | 角色 | 典型职责 |
+| --- | --- | --- |
+| Exporter / Seller | 出口商 / 卖方 | 备货、商业资料、出口配合和合同义务。 |
+| Freight Forwarder | 货运代理 | 运输方案、订舱、协调运输和单证服务。 |
+| Carrier | 实际承运人 | 实际提供海运、空运或其他运输服务。 |
+| Customs Broker | 报关 / 清关代理 | 协助准备申报资料并办理相关海关手续。 |
+| Importer / Buyer | 进口商 / 买方 | 进口清关、缴纳适用税费并按约定收货。 |
+| Warehouse / 3PL | 仓库 / 第三方物流 | 仓储、装卸、分拨和末端配送。 |
+
+</Accordion>
+
+<Accordion title="货代选择">
+
+| 维度 | 要核实的问题 |
+| --- | --- |
+| Route &amp; Carrier | 是否有适合的航线、船公司或航空公司？ |
+| Schedule | 截关、预计开船、预计到港和中转安排是什么？ |
+| Cost | 报价包含哪些费用？哪些费用可能在目的港另收？ |
+| Service Scope | 是否包含提货、报关协调、保险、目的港服务或派送？ |
+| Reliability | 异常响应、信息透明度和历史履约表现如何？ |
+| Liability | 其服务身份、责任范围、赔偿限制和保险安排是什么？ |
+
+</Accordion>
+
+<Accordion title="运输方式">
+
+| 比较维度 | 海运 Ocean | 空运 Air | 国际快递 Express |
+| --- | --- | --- | --- |
+| 常见场景 | 大批量、整柜或拼箱。 | 较急或高价值货物。 | 样品、小包裹、文件。 |
+| 时效 | 通常较长，受港口和船期影响。 | 通常较快，受航班和清关影响。 | 通常较快，视服务等级和目的地而定。 |
+| 计费因素 | 箱型、体积、重量、路线及附加费。 | 计费重量、路线、货物属性及附加费。 | 计费重量、尺寸、服务区域和附加费。 |
+| 典型限制 | 船期、港口拥堵、装箱和目的港费用。 | 货物尺寸、危险品和航空限制。 | 尺寸重量、禁限运品和派送范围。 |
+| 文件关注 | SI、VGM（适用时）、B/L、装箱单等。 | AWB、发票、装箱资料等。 | 运单、商业发票及清关资料。 |
+
+</Accordion>
+
+<Accordion title="发票字段">
+
+| 字段 | 含义 | 审核重点 |
+| --- | --- | --- |
+| Invoice Number / Date | 发票编号和日期。 | 唯一、连续且与订单关联。 |
+| Exporter / Seller | 出口商 / 卖方信息。 | 法定名称、地址和主体一致。 |
+| Importer / Buyer | 进口商 / 买方信息。 | 与合同和进口要求相符。 |
+| Description | 商品描述。 | 准确、具体，不使用模糊描述。 |
+| Quantity / Unit | 数量和计量单位。 | 与订单和实际装运一致。 |
+| Unit Price / Amount | 单价和金额。 | 计算正确，币种明确。 |
+| Incoterms / Named Place | 贸易术语及指定地点。 | 写明规则版本和准确地点。 |
+| Origin | 原产地信息。 | 根据真实原产地和适用规则填写。 |
+| Payment Terms | 付款条件。 | 与已确认交易条件一致。 |
+
+</Accordion>
+
+<Accordion title="装箱单字段">
+
+| 字段 | 示例 | 注意事项 |
+| --- | --- | --- |
+| Package No. | Carton 1–20 | 包装编号应可追溯。 |
+| Description | Alloy Wheels / Earrings | 与实际货物和发票描述匹配。 |
+| Quantity | 4 pcs per carton | 每箱数量与总数量核对。 |
+| Net Weight | 净重 kg | 不包含外包装重量。 |
+| Gross Weight | 毛重 kg | 包含包装重量，按实际称重记录。 |
+| Dimensions | 长 × 宽 × 高 cm | 按包装外尺寸测量。 |
+| Total Packages | 20 cartons | 与实际交货和运输记录一致。 |
+
+</Accordion>
+
+<Accordion title="提单类型">
+
+| 类型 | 基本含义 | 业务注意点 |
+| --- | --- | --- |
+| Original B/L | 正本提单。 | 可能涉及正本流转和凭正本提货安排，须管理份数和交付。 |
+| Sea Waybill | 海运单。 | 通常不是可转让物权凭证，适用非凭正本提货安排。 |
+| Telex Release | 电放安排。 | 通常是承运人确认无需提交正本即可放货的操作安排，不等同于一种独立提单类型。 |
+| Negotiable / Order B/L | 可转让 / 指示提单。 | 可通过背书等方式转让，须关注抬头、背书和交单要求。 |
+| Non-negotiable B/L | 不可转让提单。 | 提单抬头和放货方式应与交易安排一致。 |
+| House B/L | 货代提单。 | 通常由货代或 NVOCC 签发，与 Master B/L 对应。 |
+| Master B/L | 船公司主提单。 | 通常由实际承运人或其代理签发给货代/NVOCC 等。 |
+
+</Accordion>
+
+<Accordion title="归类与申报">
+
+| 信息 | 为什么重要 | 例子 |
+| --- | --- | --- |
+| Product Composition | 材质和成分可能影响归类。 | 铝合金轮毂、铜基饰品、钢制零件。 |
+| Function / Use | 功能和用途可能影响税目判断。 | 车辆专用部件、装饰性首饰。 |
+| Construction | 结构、组成和加工方式提供归类线索。 | 是否带有特定部件、是否成套。 |
+| Country / Tariff Schedule | 各国税则扩展位和监管要求不同。 | 出口国与进口国编码位数可能不同。 |
+| Origin | 原产地可能影响优惠税率和贸易措施。 | 协定优惠、反倾销或其他措施。 |
+
+</Accordion>
+
+<Accordion title="单证交叉检查">
+
+| 核对字段 | 涉及文件 | 检查逻辑 |
+| --- | --- | --- |
+| Seller / Shipper | Invoice、SI、B/L、COO | 主体名称、地址和角色是否符合交易安排。 |
+| Buyer / Consignee | Invoice、SI、B/L、COO | 买方、收货人和进口主体是否正确。 |
+| Product Description | Invoice、Packing List、SI、COO | 描述应准确且不存在实质冲突。 |
+| Quantity | SO、Invoice、Packing List、SI | 数量和单位一致，差异有解释和依据。 |
+| Packages | Packing List、SI、B/L | 件数和包装类型一致。 |
+| Gross Weight | Packing List、SI、B/L | 与实际称重和运输申报数据核对。 |
+| Value / Currency | Invoice、Customs Data | 金额、币种和申报口径正确。 |
+| Origin / HS Code | Invoice、COO、Customs Data | 有正式归类和原产地依据，不凭 AI 猜测。 |
+| Route / Dates | Booking、SI、B/L、Tracking | 港口、航次和日期逻辑一致。 |
+
+</Accordion>
+
+<Accordion title="计费重量、发票验算与运输记录">
+
+```text
+Volumetric Weight = Length × Width × Height ÷ Carrier Divisor
+
+Chargeable Weight = max(Actual Weight, Volumetric Weight)
+
+Example only:
+Carton: 60 × 50 × 40 cm
+Volume: 120,000 cm³
+If divisor = 6,000 cm³/kg:
+Volumetric weight = 20 kg
+
+The applicable divisor is carrier/service-specific.
+```
+
+```text
+Product A: 500 pcs × USD 12.00 = USD 6,000.00
+Product B: 200 pcs × USD 8.50  = USD 1,700.00
+
+Subtotal:                         USD 7,700.00
+Packing / Other Charge (if applicable): USD 150.00
+Invoice Total:                    USD 7,850.00
+
+Currency: USD
+Incoterm: FCA [Named Place], Incoterms® 2020
+```
+
+```text
+Total Quantity = Sum of quantity in all packages
+Total Net Weight = Sum of package net weights
+Total Gross Weight = Sum of package gross weights
+Total Volume = Sum of (L × W × H) for each package
+
+Cross-check:
+- Packing List quantity vs. Sales Order quantity
+- Packing List quantity vs. Commercial Invoice quantity
+- Package count vs. warehouse handover record
+- Gross weight / dimensions vs. carrier booking data
+- Container VGM vs. verified container mass record
+```
+
+```text
+ShipmentRecord
+  shipment_id
+  order_id
+  exporter
+  importer
+  shipper
+  consignee
+  notify_party
+  origin_country
+  destination_country
+  port_of_loading
+  port_of_discharge
+  incoterm
+  named_place
+  transport_mode
+  carrier_or_forwarder
+  booking_number
+  vessel_voyage_or_flight
+  etd
+  eta
+
+CargoLine
+  sku
+  product_description
+  hs_code_candidate
+  hs_code_approved
+  country_of_origin
+  quantity
+  unit
+  unit_price
+  currency
+
+Package
+  package_id
+  package_type
+  quantity
+  net_weight
+  gross_weight
+  length
+  width
+  height
+  measurement_unit
+
+Document
+  document_type
+  document_number
+  version
+  source_data_version
+  status
+  created_by
+  approved_by
+  issued_at
+  file_reference
+
+ShipmentEvent
+  event_type
+  event_time
+  source
+  source_updated_at
+  location
+  evidence_reference
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: International Shipping & Export Documentation Agent
+
+OBJECTIVE:
+Prepare a traceable shipment data record, draft document
+checks and logistics monitoring brief for an export shipment.
+
+INPUTS:
+- confirmed Sales Order, customer PO and PI
+- commercial invoice draft
+- actual packing list and warehouse weighing records
+- freight forwarder quotation and booking confirmation
+- Shipping Instructions and B/L or AWB draft
+- HS Code and country-of-origin supporting evidence
+- applicable destination and carrier document requirements
+
+PROCESS:
+1. Identify shipment ID, order ID, parties and transport mode.
+2. Extract shipment, cargo, package, weight and route data.
+3. Normalize units, dates, currencies and party names.
+4. Compare invoice and packing list against confirmed order.
+5. Compare SI and B/L or AWB draft against approved source data.
+6. Check package count, quantity, gross weight and dimensions.
+7. Flag missing or conflicting HS Code and origin evidence.
+8. Identify VGM requirement and submission status where applicable.
+9. Check booking milestones, cut-off dates, ETD and ETA.
+10. Produce a field-by-field discrepancy report with evidence.
+11. Draft corrected documents only from verified source data.
+12. Create human approval tasks for classification, origin,
+    customs declaration, document issuance and release instructions.
+13. Track carrier/forwarder events with source and update time.
+14. Preserve document versions and approval history.
+
+GUARDRAILS:
+- Never invent HS Codes, origin, weights, package counts or shipment events.
+- Never treat a booking confirmation as proof of shipment.
+- Never submit customs declarations or issue official documents
+  without authorized human review.
+- Never alter source records to force document consistency.
+- Distinguish verified facts, assumptions and unresolved issues.
+- Cite the source file or message for every extracted critical field.
+
+OUTPUT:
+Shipment master record, document checklist, cross-document
+consistency report, exception list, approval queue,
+milestone tracker and next actions.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 09 课，Shipping & Export Documentation。
+- [美国国际贸易署的常用出口单证说明](https://www.trade.gov/common-export-documents)

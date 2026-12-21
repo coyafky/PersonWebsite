@@ -1,0 +1,124 @@
+---
+title: 自动审批怎样影响 Agent 的权限边界
+date: '2026-09-12'
+summary: 当 Claude Code 把“人类确认”交给分类器，权限模型会发生什么变化？本文用官方对照数据和外部验证说明人类确认为何会疲劳、Auto mode 拦下了多少危险指令，也强调分类器与人的能力并不重叠，团队需要重新确认自己的审批边界。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=dwGn39M5oX8'
+videoId: dwGn39M5oX8
+duration: '8:23'
+sourceFile: 2026-09-12 Claude Code 这波更新：把「人类确认」交给了分类器.md
+tags:
+  - Claude-Code
+  - Auto-mode
+  - 安全
+  - 权限边界
+originalTitle: Claude Code 这波更新：把「人类确认」交给了分类器
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+Claude Code 曾在每周更新日志里塞进一批功能，其中最值得讨论的不是新按钮，而是 **Auto mode**：Claude 自己判断指令要不要执行，不再每跑一行都弹窗问你。
+
+这件事之所以重要，是因为它把“human in the loop”从口号变成了可测量的东西——人类确认到底有多可靠？
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Claude Code：Permissions](https://code.claude.com/docs/en/permissions)、[Claude Code：Security](https://code.claude.com/docs/en/security)、[Claude Code：Authentication](https://code.claude.com/docs/en/authentication) 和 [OWASP：LLM06 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) 重组。文中的 Auto mode 名称、对照组数字、产品更新与界面行为均来自视频转述与当时版本，未在本文独立核验；默认值和审批策略以当前官方文档与团队配置为准。
+</Callout>
+
+## 那批更新里还有哪些功能
+
+视频顺带整理了同期更新，这些功能大多属于当时版本行为，了解即可：
+
+| 功能 | 当时描述 |
+| --- | --- |
+| session 间通讯 | `/list agents` 查看在线 session，用内部 SendMessage 传精简摘要，不搬整段对话 |
+| 额度调整 | 五月的加码在 9 月 14 日变成永久 +25%，周上限不适用 |
+| 内置浏览器 | 在沙盒与独立 profile 里读文档、看后台，不碰个人浏览器账号，可关闭 |
+| iOS 模拟器 | Mac 上让 Claude build、启动模拟器并点击验证，Beta，需 Xcode |
+| Concise 模式 | Output style 切换，回答直给结果，新 session 生效 |
+| `/design` | 给需求生成可交互编辑的 UI 画板，版本 2.1.234 以上 |
+
+具体命令与版本要求已经会变化，使用前查当前文档。
+
+## Auto mode 的核心数据
+
+以前每一步都问人类“要不要执行这条命令”。Auto mode 则由分类器判断，且分类器的 API 调用不计入用量。视频引用官方的一组对照实验：
+
+| 指标 | 人类手动确认 | Auto mode |
+| --- | --- | --- |
+| 拦下危险指令比例 | 13.6% | 89% |
+| 生产环境有害动作 session 比例 | 6.3% | 2.4% |
+| Apollo Research 漏抓率 | — | 从 12% 压到 7% |
+| Trajectory Labs prompt injection | — | 720 次攻击全部被挡 |
+| 开发效率（另一面） | — | 发 PR 数量平均多 25% |
+
+![把人类确认交给分类器：人类确认疲劳、Auto mode 定义、官方对照实验、生产环境有害动作率、外部验证与发 PR 数量增加](/images/youtube/garry-chen/2026-09-12-dwGn39M5oX8/01-auto-mode-data.webp)
+
+图注：数据来自视频转述的官方测试与外部验证，具体比例会随版本和任务变化，不代表所有系统都安全。
+
+作者补了一句很好懂的归因：不是人不负责，是会累。坐两三个小时之后，弹窗一跳出来就无脑按同意。打断少了，效率也上来了——PR 数量平均多 25%。
+
+## 为什么不是“交给人不如交给机器”
+
+这组数字把人类确认从“可靠闸门”变成了“会疲劳的橡皮章”，但作者并不认为结论是机器替代人：
+
+- **分类器擅长**：识别它见过的危险模式，做高频、重复的确认判断；
+- **人擅长**：判断“这次改动会毁掉我下周的发布”这种上下文与不可逆后果。
+
+两种能力不重叠。更合理的配置是把确认留给真正不可逆、且分类器标了高风险的少数动作，其余放行，并保留日志与恢复办法。
+
+![权限边界怎么配：分类器与人的长处、更合理的配置、团队要注意默认值变化与上线检查](/images/youtube/garry-chen/2026-09-12-dwGn39M5oX8/02-permission-boundary.webp)
+
+图注：默认值变化会改变团队的真实权限模型；不是所有人都注意到了，管理员需要显式确认策略。
+
+## 假设案例：给写作发布 Agent 配审批边界
+
+假设一个博客团队让 Agent 负责写草稿、检查图片与发布，可以按动作影响分级：
+
+| 动作 | 影响 | 建议策略 |
+| --- | --- | --- |
+| 读文章、查资料、跑 `mdx:check` / `images:check` | 低，可恢复 | 自动执行 |
+| 新建或修改 `draft` 草稿 | 中，有版本记录 | 自动执行，保留 diff |
+| 修改 `published` 文章、删除文件、`git push main` | 高，对外可见 | 人工确认 |
+| 改部署配置、发送邮件、使用凭证或付款 | 高，不可逆或涉密 | 人工确认，必要时二次验证 |
+| 批量重命名、迁移数据 | 中高，范围大 | 先出计划再确认 |
+
+团队每两周抽查一次审批日志：看自动放行了哪些本应确认的动作（漏放），以及哪些确认其实没人认真看（橡皮章）。若发现分类器漏放了高风险动作，就把该类动作从自动审批移回人工；若某些确认连续几十次都无害，再考虑降级。
+
+## 团队要注意：默认值变了，权限模型也变了
+
+如果团队里没人注意更新，权限模型可能已经悄悄放宽。管理员应该确认：
+
+- 公司策略是否允许默认 Auto mode，哪些项目要固定回人工确认；
+- 分类器漏抓的失败案例如何上报与复盘；
+- 高影响动作是否有明确授权、日志和恢复办法；
+- 新加入的 session 或工具权限是否被默认放行。
+
+OWASP 的 Excessive Agency 风险也把“工具权限过大、缺少人工审批、高风险动作无限制”列为主要成因；自动审批降低的是确认次数，不是责任本身。
+
+## 顺带说工作流
+
+视频作者分享自己当前约 70% 用 Codex、30% 用 Claude，理由是 Codex 的产品细节更顺，而这波 Claude 更新在补 Codex 的强项。选哪个不用讲信仰，看任务：长任务、需要持续跑、要内置浏览器验证的，看谁当天更稳；要 UI 草案的，`/design` 够用。
+
+## 保留意见
+
+数据只覆盖官方选定的测试与当时的模型版本。分类器拦的是见过的模式，没见过的新型危险动作仍可能漏掉；人在上下文里的判断也不可替代。自动审批的前提是保留日志、可恢复和明确的人工升级通道。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频整理了 Claude Code 当时的一批更新：session 间通讯（`/list agents` 与 SendMessage）、额度调整、沙盒内置浏览器、iOS 模拟器、Concise 输出风格、`/design` UI 画板；重点讨论 Auto mode：8 月 14 日起默认运行，分类器判断指令是否执行且 API 调用不计用量。视频引用官方对照数据（1000+ 付费开发者：人类手动拦下 13.6% 危险指令，Auto mode 拦下 89%；生产环境有害动作 session 6.3% 对 2.4%；外部 Apollo 漏抓率 12%→7%、Trajectory 720 次 prompt injection 全部被挡；发 PR 数量多 25%），并解释人类疲劳导致的确认退化、分类器与人的能力互补、以及团队应重新确认权限策略；作者还分享了自己的工具比例（约 70% Codex / 30% Claude）。
+
+具体数字、产品名称、默认行为与界面功能均来自视频转述与当时版本，未在本文独立核验且会随版本变化。“写作发布 Agent 审批边界”表格与抽查方法是本文补充的假设案例，用于说明怎样按动作影响分级并检查漏放与橡皮章。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Claude Code 这波更新：把「人类确认」交给了分类器](https://www.youtube.com/watch?v=dwGn39M5oX8)
+- [Claude Code：Permissions](https://code.claude.com/docs/en/permissions)
+- [Claude Code：Security](https://code.claude.com/docs/en/security)
+- [Claude Code：Authentication](https://code.claude.com/docs/en/authentication)
+- [OWASP：LLM06 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)

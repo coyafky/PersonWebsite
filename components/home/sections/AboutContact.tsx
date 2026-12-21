@@ -7,17 +7,17 @@ const CONTACTS = [
 ] as const;
 
 /**
- * H08 — About & Contact
+ * H08 — Next step CTA
  *
- * 规格要求：紧凑收束，不做企业销售 CTA；只列已核实的联系渠道，
- * 不添加尚未确认的社交账号。
+ * 只列已核实的联系渠道，并把访客带到项目、外贸专栏或邮件。
  */
 export function AboutContact() {
   return (
     <section className="home-section home-about" aria-labelledby="home-about-title">
       <SectionHeading
         id="home-about-title"
-        title="联系方式"
+        title="继续下一步"
+        note="想看完整过程，从项目案例开始。想按业务问题阅读，进入外贸专栏。"
       />
       <div className="home-about-grid">
         <div className="home-about-main">

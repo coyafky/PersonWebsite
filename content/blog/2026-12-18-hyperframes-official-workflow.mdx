@@ -1,0 +1,44 @@
+---
+title: "HyperFrames 官方工作流：先查文档，再做本地验证"
+date: "2026-12-18"
+summary: "梳理 Quickstart、Agent Skills、Catalog、Media、Studio、Timeline、Check 和 Render 的关系，把官方资料转成一套可复现的本地实践流程。"
+tags:
+  - "HyperFrames"
+  - "工作流"
+  - "Agent Skills"
+  - "视频工程"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 4
+domains: [creative-production]
+format: playbook
+englishSummary: "A documentation-first HyperFrames workflow covering Skills, Catalog, Media, Timeline, Check, Preview and Render with local verification."
+---
+<Callout type="info" title="官方资料优先">页面名称、命令和 Skill 清单以访问时的官方文档、仓库和本地安装版本为准。旧教程中的路径不能直接当作当前接口。</Callout>
+
+## 先建立资料地图
+
+Quickstart 负责入门，Agent Skills 说明生产循环，CLI 负责初始化、检查、预览和渲染，Catalog 用来查找可复用组件，Media 处理素材、声音和字幕，Timeline 与 Studio 负责时间和预览，Render QA 负责交付检查。
+
+## 推荐的学习顺序
+
+```mermaid
+flowchart LR
+  A[README / Quickstart] --> B[Agent Skills]
+  B --> C[CLI 与项目检查]
+  C --> D[Catalog 与组件]
+  D --> E[Media 与时间轴]
+  E --> F[Preview]
+  F --> G[Check 与 Render QA]
+```
+
+图：先理解官方工作流，再进入组件和渲染细节。
+
+## 两条使用路径
+
+Coding Agent 加 CLI 适合本地开发工作流。HyperFrames 桌面应用适合边看预览边编辑。两者相关，但入口和能力可能不同。不要把浏览器预览、桌面应用和 CLI 当成完全相同的产品界面。
+
+## 每次实践都记录版本
+
+记录核查日期、安装版本、仓库 commit 或 release tag、运行命令和检查结果。这样未来回看文章时，能分清官方规则、实机验证和教学模拟。

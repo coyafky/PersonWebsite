@@ -1,0 +1,41 @@
+---
+title: "Agent 评估：从 Pass@k 到业务可靠性"
+date: "2026-12-21"
+summary: "用任务定义、运行轨迹、评估环境、验证器、LLM-as-Judge 和失败归因，建立衡量 Agent 是否真正完成任务的评估框架。"
+tags:
+  - "AI Agent"
+  - "Agent评估"
+  - "Pass@k"
+  - "质量工程"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 7
+domains: [ai-native]
+format: playbook
+englishSummary: "用任务定义、运行轨迹、评估环境、验证器、LLM-as-Judge 和失败归因，建立衡量 Agent 是否真正完成任务的评估框架。"
+---
+<Callout type="warning" title="流畅回答不等于任务成功">Agent 评估要检查最终外部状态、过程轨迹、成本和安全边界，而不是只让模型给自己打分。</Callout>
+
+## 先定义任务和成功状态
+
+一个评估任务应包含初始环境、用户目标、可用工具、约束、成功条件和失败条件。验证器要检查外部状态是否真的改变。
+
+```mermaid
+flowchart LR
+  A[任务定义] --> B[评估环境]
+  B --> C[Agent 运行轨迹]
+  C --> D[验证器]
+  D --> E[成功 / 失败归因]
+  E --> F[改进与回归集]
+```
+
+图：评估从任务定义开始，最终要能解释失败原因。
+
+## Pass@k 与 Pass^k
+
+Pass@k 关注多次尝试中至少成功一次，适合观察“能不能做出来”。Pass^k 更关注每次都成功的可靠性，适合生产任务。指标选择取决于业务风险。
+
+## 环境和数据集
+
+评估环境要包含状态、工具、观测、动作和验证器。数据集应覆盖正常、边界、信息不足和权限受限的情况。LLM-as-Judge 可以辅助，但不能替代可执行验证。

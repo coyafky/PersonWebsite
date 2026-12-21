@@ -1,0 +1,42 @@
+---
+title: "HyperFrames 动画组件工程：从 GSAP 到可复用 Motion Library"
+date: "2026-12-18"
+summary: "从动画架构、GSAP、CSS、SVG、Shader 和 3D 组件出发，学习如何读源码、控制时间、保持 seek 安全，并沉淀可复用的动效组件。"
+tags:
+  - "HyperFrames"
+  - "动画工程"
+  - "GSAP"
+  - "组件库"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 5
+domains: [creative-production]
+format: tutorial
+englishSummary: "Engineer reusable HyperFrames motion components with GSAP, CSS, SVG, shaders, 3D and seek-safe timelines."
+---
+<Callout type="warning" title="能在浏览器运行不等于已被 HyperFrames 支持">GSAP、CSS、SVG、WebGL 和 Three.js 是 Web 技术。使用前要核对 HyperFrames 当前版本的依赖、示例和 Skill。</Callout>
+
+## 动画组件要分清职责
+
+HTML 组织元素，CSS 负责静态布局，动画逻辑负责属性随时间变化，HyperFrames 负责把 composition 与视频时间关联。组件库的价值在于把经过验证的结构、参数和验收方式重复使用。
+
+```mermaid
+flowchart TD
+  A[源码与官方规则] --> B[动画组件]
+  B --> C[时间轴与 seek]
+  C --> D[场景组合]
+  D --> E[预览与渲染]
+  E --> F[组件沉淀]
+  F --> B
+```
+
+图：组件工程是从规则、实现、时间控制到验证，再回到复用的循环。
+
+## Seek 安全比播放时更重要
+
+渲染器会在不同时间点取样。动画状态必须是当前时间的确定函数，不能依赖 Date.now、未设种子的随机数、网络请求或无法复现的副作用。这样逐帧预览和最终输出才可比较。
+
+## 组件进入库之前要验证
+
+至少检查默认参数、边界时长、暂停定位、多个组件同时存在、窄屏或不同画布尺寸，以及渲染后的实际结果。教学示例可以帮助理解原理，但不能直接当成官方实现。

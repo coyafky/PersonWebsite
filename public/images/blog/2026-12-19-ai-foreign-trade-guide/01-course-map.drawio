@@ -1,0 +1,40 @@
+<mxfile host="localhost">
+  <diagram id="a7qugazx-r0gy" name="Page-1">
+    <mxGraphModel dx="1516" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#ebe4d6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="430" width="730" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;fontSize=25;fontStyle=1;fontColor=#2d2d2d;whiteSpace=wrap;html=1;" value="从选市场到复购，每一步留下什么？" vertex="1">
+          <mxGeometry height="48" width="680" x="24" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="01—03　客户开发" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="市场假设、企业名单、开发信草稿" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="04—07　询盘报价" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="规格缺口、可比成本、报价和订单条件" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="08 · 09 · 11　履约" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="生产进度、出口单证、复购提醒" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="15—16　评估治理" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#e6f0e4;strokeColor=#3f7d5a;whiteSpace=wrap;html=1;" value="运行记录、质量评估、人工审批" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="326" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

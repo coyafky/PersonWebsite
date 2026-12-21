@@ -1,0 +1,30 @@
+---
+title: "什么是智能商务？"
+date: "2026-12-18"
+summary: "智能商务代表着消费者发现、评估和购买产品方式的根本性转变。消费者不再浏览网站、点击菜单和填写结账表单，而是将购买决策委托给代表他们行事的 AI 代理。Shopify 将自己定位在这场变革的中心，构建基础设施让世界上任何 AI 代理都能销售任"
+status: "draft"
+topic: "agentic-patterns"
+order: 19
+sourceUrl: "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/agentic-commerce"
+sourceFile: "什么是智能商务？ Shopify Dev MasterClass 4258de6ee7d2819c8ad4c8f800d75b0e.md"
+completeness: "available"
+tags: ["Shopify","agentic-patterns"]
+---
+
+<Callout type="warning" title="原始课程资料待校验">以下内容保留所提供课程导出的章节、代码与练习。导出代码存在空格丢失等问题，命令和示例尚未逐段实机验证，请结合当前官方文档核对后使用。课程中的工具、套餐和版本描述属于原资料。</Callout>
+
+智能商务代表着消费者发现、评估和购买产品方式的根本性转变。消费者不再浏览网站、点击菜单和填写结账表单，而是将购买决策委托给代表他们行事的 AI 代理。Shopify 将自己定位在这场变革的中心，构建基础设施让世界上任何 AI 代理都能销售任何 Shopify 商家的任何产品。
+
+与传统的 Storefront API（仅限于单个商店）不同，Catalog API 在**平台级别**运作。AI 代理不需要知道哪个商家销售跑鞋——它只需带着客户的意图查询 Catalog API，即可从整个 Shopify 生态系统中接收相关产品。
+
+```
+import{ CheckoutKit}from'@shopify/checkout-kit-js';// Initialize Checkout Kit with agent credentialsconst checkout=newCheckoutKit({  storefrontAccessToken: process.env.SHOPIFY_STOREFRONT_TOKEN,  domain:'merchant-store.myshopify.com',});// Create a cart from agent-selected productsconst cart=await checkout.createCart({  lines:[{      merchandiseId:'gid://shopify/ProductVariant/12345',      quantity:1,},],  buyerIdentity:{    email:'customer@example.com',    countryCode:'US',},});// Generate a checkout URL or embed checkout inlineconst checkoutUrl= cart.checkoutUrl;
+```
+
+**ChatGPT Shopping**：OpenAI 的 ChatGPT 可以浏览 Shopify 的产品目录、显示带有图片和定价的产品卡片，并直接链接到结账。一旦商家的产品被索引，他们就会自动出现在 ChatGPT 购物结果中。
+
+**Microsoft Copilot**：通过 Copilot Commerce 集成，Shopify 产品出现在 Copilot 搜索结果和对话式回复中。该集成支持带有购买按钮的富产品卡片。
+
+## 课程来源
+
+[什么是智能商务？](https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/agentic-commerce)

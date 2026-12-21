@@ -1,0 +1,23 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+<root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1200" height="760" as="geometry" /></mxCell>
+<mxCell id="title" value="MCP：把 AI 连接到外部能力" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="28" width="1120" height="42" as="geometry" /></mxCell>
+<mxCell id="sub" value="MCP 统一连接方式，但不替代底层 API，也不自动解决权限和业务流程。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=13;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="72" width="1120" height="30" as="geometry" /></mxCell>
+<mxCell id="a" value="AI Host
+Claude / ChatGPT / IDE" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e7eef7;strokeColor=#476b99;strokeWidth=1.5;fontSize=14;fontColor=#294d75;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="55" y="170" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="b" value="MCP Client
+主机内的连接器" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="310" y="170" width="220" height="100" as="geometry" /></mxCell>
+<mxCell id="c" value="MCP Server
+工具 · Resources · Prompts" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="565" y="170" width="260" height="100" as="geometry" /></mxCell>
+<mxCell id="d" value="外部系统
+邮件 · 数据库 · 文件" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="865" y="170" width="270" height="100" as="geometry" /></mxCell>
+<mxCell id="e" value="权限边界
+认证、最小权限、审计" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=14;fontColor=#8f2418;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="270" y="375" width="300" height="95" as="geometry" /></mxCell>
+<mxCell id="f" value="结果回传
+结构化输出 + 错误信息" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="650" y="375" width="330" height="95" as="geometry" /></mxCell>
+<mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" value="JSON-RPC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" value="调用受控能力" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="e"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root></mxGraphModel>

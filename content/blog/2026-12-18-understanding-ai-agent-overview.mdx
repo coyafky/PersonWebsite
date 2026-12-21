@@ -1,0 +1,44 @@
+---
+title: "《深入理解 AI Agent》阅读地图：从 LLM、上下文到工具与多 Agent"
+date: "2026-12-29"
+summary: "以“Agent = LLM + 上下文 + 工具”和“Model + Harness”两套模型，梳理 AI Agent 从概念、工程、评估到持续进化和多 Agent 协作的完整路线。"
+tags:
+  - "AI Agent"
+  - "Agent工程"
+  - "上下文工程"
+  - "工具调用"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 1
+domains: [ai-native]
+format: playbook
+englishSummary: "以“Agent = LLM + 上下文 + 工具”和“Model + Harness”两套模型，梳理 AI Agent 从概念、工程、评估到持续进化和多 Agent 协作的完整路线。"
+---
+<Callout type="info" title="阅读范围">本文整理自《深入理解 AI Agent：设计原理与工程实践》的阅读笔记。书中观点、实验和案例与本站实际项目需要分开，落地时仍需用真实任务验证。</Callout>
+
+## Agent 的最小模型
+
+可以把现代 Agent 理解为 LLM、上下文和工具的组合。LLM 负责理解与生成，上下文决定当前看见什么，工具让系统能够观察和改变外部世界。
+
+更完整的工程视角是 Model + Harness。模型提供推理能力，Harness 提供循环、状态、工具、权限、验证和恢复。生产可靠性往往来自两者的组合。
+
+```mermaid
+flowchart LR
+  A[任务] --> B[上下文]
+  B --> C[LLM]
+  C --> D[工具与动作]
+  D --> E[外部环境结果]
+  E --> B
+  C --> F[Harness 约束与验证]
+```
+
+图：Agent 不是一次生成，而是围绕环境结果持续决策的循环。
+
+## 全书的学习顺序
+
+先理解 Agent 入门，再学习上下文、记忆、工具和 Coding Agent，之后进入交互、评估、后训练、持续进化和多 Agent 协作。
+
+## 最重要的判断
+
+一个 Agent 是否成功，要看它是否让外部任务产生了正确结果，而不是只看回答是否流畅。这个判断会贯穿评估、工具设计和协作流程。

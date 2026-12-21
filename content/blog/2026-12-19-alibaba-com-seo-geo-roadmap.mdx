@@ -1,0 +1,2183 @@
+---
+title: "阿里巴巴国际站 SEO 与 GEO：站内、独立站和 AI 搜索的增长架构"
+date: "2026-12-19"
+summary: "阿里巴巴国际站的站内 SEO、Google / Bing 外部 SEO 和 AI 搜索 GEO 是三套控制边界不同的系统。这篇把站内搜索基础、关键词研究、Listing 与店铺优化、独立站技术 SEO、内容与专题集群、外链、多语言、实体一致性和 AI 引用监测拆成 14 个模块，并给出轮毂与饰品的行业实战和 90 天实施路线。"
+tags:
+  - "Alibaba.com"
+  - "SEO"
+  - "GEO"
+  - "AI 搜索"
+  - "B2B 获客"
+  - "关键词研究"
+status: draft
+lang: zh
+series: "阿里巴巴国际站 B2B 获客与运营"
+seriesOrder: 7
+domains: [international-trade, digital-marketing]
+format: tutorial
+cover: /images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/cover.webp
+coverAlt: 旧纸拼贴封面：站内店铺、网页搜索和 AI 对话三张纸片由虚线箭头汇向一个询盘信封，站点人物指向汇合处
+englishSummary: "Alibaba.com SEO, external Google/Bing SEO and GEO are three systems with different boundaries of control. This guide organizes Alibaba internal search, keyword research, listing and storefront optimization, technical SEO, content clusters, backlinks, multilingual structure, entity consistency and AI citation measurement into 14 modules, with alloy wheel and jewelry cases plus a 90-day roadmap."
+---
+
+
+
+> **从 Alibaba.com 站内搜索，到 Google / Bing 外部搜索，再到 ChatGPT、Perplexity、Google AI 搜索等生成式引擎：建立一套可验证、可持续、以 B2B 询盘为目标的搜索增长系统。**
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 Alibaba.com SEO & GEO Roadmap 学习笔记。站内规则与后台指标以 Alibaba.com 官方卖家资料为准，Google / Bing 的操作规则以各自 Search Central 文档为准；文中的轮毂与饰品案例为演示业务。
+</Callout>
+
+### 摘要
+
+阿里巴巴国际站运营中的 SEO，不能只理解为在产品标题里重复关键词；GEO 也不能理解为批量生成 AI 文章或在网页中加入某个神奇的 AI 标签。
+
+对于 B2B 外贸企业，搜索增长至少包含三个相互关联、但控制边界不同的系统：
+
+1. **Alibaba Internal Search Optimization：** 优化 Alibaba.com 站内产品、类目、属性、关键词、店铺内容和买家体验，让采购商更容易发现相关产品。
+2. **External Search Engine Optimization：** 优化企业可控的独立站、产品页、技术文章、图片、视频和外部链接，让 Google、Bing 等搜索引擎发现并理解企业。
+3. **Generative Engine Optimization：** 建立准确、清晰、可验证、具有第三方证据支持的企业与产品信息，让 AI 搜索系统有机会检索、理解、引用和推荐相关内容。
+
+这三者不是同一套排名算法。尤其需要明确：**Alibaba.com 是平台型市场。卖家能够优化自己提交的 Listing 和店铺内容，但通常不能像管理 Next.js 独立站那样控制平台域名的 robots.txt、XML Sitemap、canonical、HTML Schema、服务器日志或爬虫访问策略。** 因此，站内优化与自有网站技术 SEO 必须分开管理。
+
+本文将知识体系拆成十四个模块：
+
+- Search Fundamentals：搜索基础与 B2B 搜索意图；
+- Alibaba Internal SEO：阿里巴巴站内搜索优化；
+- Keyword Research：关键词研究与关键词映射；
+- Listing SEO：产品标题、属性、描述和图片；
+- Storefront SEO：店铺内容与转化；
+- External Technical SEO：独立站技术 SEO；
+- On-page & Content SEO：页面优化与内容集群；
+- Image / Video SEO：图片与视频搜索；
+- Backlinks & Digital PR：外链与数字公关；
+- International SEO：多语言与目标市场；
+- GEO Fundamentals：生成式引擎检索与引用；
+- Entity & Knowledge Architecture：企业实体与知识一致性；
+- GEO Content Engineering：可检索、可引用的专业内容；
+- Measurement & Governance：监测、实验与运营治理。
+
+适用业务：
+
+- **Alloy Wheels：** 铝合金轮毂、锻造轮毂、旋压轮毂、车型适配、PCD / ET / CB、OEM / ODM。
+- **Jewelry：** 时尚饰品、不锈钢饰品、黄铜饰品、电镀、镶嵌、Private Label、OEM / ODM。
+
+最终目标不是单纯追求排名或 AI 提及次数，而是让更多符合条件的采购商能够找到企业、理解产品、核验供应能力，并发起有效询盘。
+
+---
+
+## 1. SEO 与 GEO 的整体知识地图
+
+### 1.1 三种搜索环境
+
+| 搜索环境 | 买家行为 | 优化对象 | 企业可控程度 |
+|---|---|---|---|
+| Alibaba.com 站内搜索 | 在平台内搜索产品、供应商和采购方案 | 产品 Listing、属性、类目、店铺、平台数据 | 中：可编辑卖家内容，但平台控制索引和排序系统 |
+| Google / Bing | 搜索产品、制造商、规格、解决方案和行业知识 | 自有网站、内容、技术结构、外链、媒体资料 | 高：对自有网站有较强控制权 |
+| AI Search / GEO | 用自然语言询问、比较、筛选和寻找供应商 | 可检索内容、企业实体、产品事实、第三方证据 | 部分：可改善公开信息，但无法控制模型检索与引用结果 |
+
+![Alibaba SEO 与 GEO 全景架构图：Alibaba.com 站内搜索、Google / Bing 外部搜索和 AI 搜索三种环境，各自对应不同的买家行为、优化对象和可控程度；下方是站内 SEO、外部 SEO、GEO、行业实战与执行四大部分](/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/01-alibaba-seo-geo-map.webp)
+
+图：三种搜索环境不是同一套排名算法。卖家能编辑 Alibaba.com 上的 Listing 和店铺内容，却无法控制平台的索引与排序；自有独立站可控程度更高；AI 搜索只能通过公开信息、企业实体和第三方证据间接改善。
+
+### 1.2 SEO 与 GEO 的关系
+
+**SEO（Search Engine Optimization）** 的核心是帮助搜索引擎发现、抓取、索引、理解和呈现网页，同时帮助用户判断网页是否值得访问。
+
+**GEO（Generative Engine Optimization）** 是围绕生成式搜索体验开展的可见性优化工作，关注内容是否可能被 AI 系统检索、理解、综合和引用。
+
+Google Search Central 对生成式搜索的官方说明强调：Google AI 搜索体验仍然建立在核心搜索与质量系统之上；传统 SEO 基础依然重要。Google 也明确表示，没有专门的 GEO Schema 或特殊的 `llms.txt` 文件要求，不能把这些文件当作进入 AI 搜索结果的捷径。
+
+参考：
+- [Google: Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+### 1.3 搜索增长闭环
+
+![搜索增长闭环图：采购商问题经搜索意图、关键词与实体地图、内容资产，进入搜索发现与索引、搜索结果与 AI 引用，再经买家评估、询盘 RFQ、商机判断和业务反馈回流到下一轮](/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/02-growth-loop.webp)
+
+图：搜索优化的终点不是排名或流量，而是有效询盘、合格采购商、报价机会和订单；业务反馈再回流到下一轮的问题与内容。
+
+
+**核心原则：** 搜索流量不是最终目标。有效询盘、合格采购商、报价机会和订单才是业务结果。
+
+---
+
+## Part I — Alibaba Internal SEO 阿里巴巴国际站站内 SEO
+
+### 2. Module 01 — Alibaba Search Fundamentals：站内搜索基础
+
+#### 2.1 买家如何搜索 B2B 产品？
+
+B2B 买家搜索通常比普通消费者搜索更具体。除了产品名称，还可能包含：
+
+- Product Type：产品类型；
+- Material：材料；
+- Size / Dimensions：尺寸；
+- Specification：规格；
+- Application：应用；
+- Industry：行业；
+- Manufacturing Process：制造工艺；
+- Supplier Type：供应商类型；
+- Customization：定制需求；
+- Certification：认证或合规要求；
+- Destination Market：目标市场。
+
+例如，轮毂采购商可能搜索：
+
+- `alloy wheels manufacturer`
+- `17 inch aluminum alloy wheels`
+- `forged wheels OEM supplier`
+- `custom PCD alloy wheels`
+- `SUV aftermarket wheels wholesale`
+
+饰品采购商可能搜索：
+
+- `stainless steel jewelry manufacturer`
+- `gold plated hoop earrings wholesale`
+- `custom logo jewelry supplier`
+- `brass fashion jewelry OEM`
+- `private label jewelry manufacturer`
+
+#### 2.2 B2B 搜索意图分类
+
+| Intent | 中文 | 关键词示例 | 典型页面 |
+|---|---|---|---|
+| Informational | 信息型 | what is wheel offset | 技术文章 |
+| Product | 产品型 | 18 inch alloy wheels | 产品 Listing |
+| Specification | 规格型 | 17x7.5 5x114.3 wheels | 精确产品页 |
+| Supplier | 供应商型 | alloy wheel supplier | 店铺 / 企业页 |
+| Manufacturer | 制造商型 | forged wheel manufacturer | 制造能力页 |
+| Wholesale | 批发型 | wholesale stainless steel earrings | 产品分类页 |
+| Customization | 定制型 | custom logo jewelry OEM | OEM / ODM 页面 |
+| Comparison | 比较型 | cast vs forged wheels | 对比文章 |
+| Transactional | 交易型 | buy custom alloy wheels bulk | 产品 / 询盘入口 |
+
+#### 2.3 Alibaba.com 站内 SEO 的可控范围
+
+| 可以由卖家直接优化 | 通常由平台控制 |
+|---|---|
+| Product Title | 平台搜索算法 |
+| Product Category | 平台爬虫和索引机制 |
+| Product Attributes | 平台搜索结果布局 |
+| Product Keywords / Tags（按后台功能） | 平台域名的 robots.txt |
+| Product Description | 平台 XML Sitemap |
+| Product Images / Videos | 平台页面 canonical |
+| Storefront Content | 平台 HTML / JSON-LD 实现 |
+| 产品与店铺数据表现 | 平台推荐和个性化机制 |
+
+不要把自有网站的技术 SEO 操作误写成卖家可以在 Alibaba.com 后台直接设置的功能。
+
+#### 2.4 平台官方工具
+
+- [Alibaba.com Keyword Trends](https://seller.alibaba.com/keywords-trends?locale=en)
+- [Alibaba.com Product Listing Optimization](https://activity.alibaba.com/ggs/optimizing_product_listings_video.html)
+- [Alibaba.com Analytics Tools](https://seller.alibaba.com/learningcenter/content/detail/PXN258V8.htm)
+- [Alibaba.com Product Optimization](https://seller.alibaba.com/pages/dlx5yf9p5/index.html)
+
+Alibaba.com Keyword Trends 官方介绍的功能包括近期关键词趋势、相关搜索词、同义词、国家 / 地区分布、历史趋势，以及买家搜索目标词之前和之后使用的相关查询。它适合用于产品标题、店铺描述和关键词广告研究，但不能替代真实买家需求验证。
+
+#### 2.5 站内搜索学习目标
+
+完成本模块后，应能够：
+
+1. 区分产品词、规格词、供应商词和采购意图词；
+2. 根据产品属性建立关键词集合；
+3. 选择正确产品类目；
+4. 通过 Keyword Trends 研究目标市场；
+5. 使用产品表现数据判断 Listing 是否需要优化；
+6. 不把广告排名误认为自然搜索排名。
+
+**[图片模块 A-01：Alibaba.com 搜索结果页面拆解]**
+
+建议标注：搜索词、类目筛选、产品卡片、主图、标题、供应商信息、价格 / MOQ 展示、广告标识和点击入口。必须使用当前真实后台或公开页面截图，并注明采集日期。
+
+---
+
+### 3. Module 02 — Keyword Research：关键词研究与搜索意图
+
+#### 3.1 关键词研究的目标
+
+不是找到尽可能多的词，而是找到：
+
+- 有真实采购需求的词；
+- 与企业供应能力匹配的词；
+- 能对应到具体产品或页面的词；
+- 具有目标市场价值的词；
+- 能够带来合格询盘的词。
+
+#### 3.2 关键词五层结构
+
+```mermaid
+flowchart TD
+    A["Core Product Keyword<br/>核心产品词"]
+    B["Product Attribute<br/>产品属性词"]
+    C["Specification Keyword<br/>规格参数词"]
+    D["Buyer Intent Keyword<br/>采购意图词"]
+    E["Application / Problem<br/>应用与问题词"]
+
+    A --> B --> C
+    A --> D
+    A --> E
+```
+
+**轮毂示例：**
+
+| 层级 | 示例 |
+|---|---|
+| Core | alloy wheels |
+| Attribute | aluminum alloy wheels |
+| Specification | 17x7.5 5x114.3 wheels |
+| Buyer Intent | alloy wheels wholesale supplier |
+| Application | SUV aftermarket wheels |
+
+**饰品示例：**
+
+| 层级 | 示例 |
+|---|---|
+| Core | fashion jewelry |
+| Attribute | stainless steel gold plated earrings |
+| Specification | 20mm gold plated hoop earrings |
+| Buyer Intent | wholesale jewelry manufacturer |
+| Application | private label jewelry collection |
+
+#### 3.3 关键词研究数据源
+
+**Alibaba.com 内部：**
+
+- Keyword Trends；
+- 搜索词及相关词；
+- Product Analytics；
+- Buyer Search Terms（如当前账号提供）；
+- 买家询盘内容；
+- RFQ 需求；
+- 竞争产品标题与属性。
+
+**外部：**
+
+- Google Search；
+- Google Search Console；
+- Google Trends；
+- Bing Webmaster Tools；
+- 行业协会和标准组织；
+- 竞争对手网站；
+- YouTube 搜索；
+- 展会目录；
+- 客户邮件和采购文件。
+
+#### 3.4 关键词研究流程
+
+```mermaid
+flowchart TD
+    A["Select Product<br/>选择产品"]
+    B["Define Buyer<br/>定义买家"]
+    C["Collect Keywords<br/>收集关键词"]
+    D["Classify Intent<br/>判断搜索意图"]
+    E["Check Market<br/>检查国家与市场"]
+    F["Validate Supply<br/>核实供应能力"]
+    G["Map to Page / SKU<br/>映射页面或 SKU"]
+    H["Publish & Measure<br/>发布与测量"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### 3.5 Keyword-to-Page Mapping
+
+每一个重要关键词都应该有明确的页面归属，避免全站多个页面无差别地争抢同一个词。
+
+```yaml
+keyword:
+  keyword_id: "KW-WHEEL-001"
+  query: "forged alloy wheels manufacturer"
+  language: "en"
+  market: "US"
+  search_intent: "supplier"
+
+  product:
+    category: "Forged Alloy Wheels"
+    product_ids:
+      - "WHEEL-FORGED-001"
+
+  destination:
+    page_type: "manufacturing-capability"
+    page_url: "/forged-wheel-manufacturing"
+
+  sources:
+    - "Alibaba Keyword Trends"
+    - "Google Search Console"
+    - "Buyer Inquiry"
+
+  validation:
+    buyer_relevance: "high"
+    supply_verified: true
+    last_checked: null
+```
+
+#### 3.6 关键词筛选维度
+
+- Relevance：相关性；
+- Search Demand：搜索需求；
+- Competition：竞争程度；
+- Buyer Intent：采购意图；
+- Market Fit：市场匹配；
+- Supply Fit：供应能力匹配；
+- Conversion Evidence：询盘 / 成交证据。
+
+不要在没有数据时编造搜索量、关键词难度或转化率。所有指标应记录数据来源、国家、时间范围和工具口径。
+
+#### 3.7 关键词与 Listing 的关系
+
+- 核心产品词：用于表达产品主体；
+- 重要属性词：用于描述材质、尺寸、工艺或款式；
+- 规格词：用于准确区分产品；
+- 采购意图词：用于表达批发、定制、OEM 或供应商需求；
+- 应用词：用于描述产品的适用场景。
+
+不要将不相关的关键词硬塞进标题，也不要为了覆盖搜索词而创建大量几乎相同的重复产品。
+
+**[图片模块 K-01：关键词五层结构图]**
+
+**[图片模块 K-02：Keyword-to-Page / SKU Mapping]**
+
+---
+
+### 4. Module 03 — Alibaba Listing SEO：产品标题、属性与描述优化
+
+#### 4.1 Listing 的搜索信息结构
+
+一个 Listing 不只是标题和图片。买家需要通过多个信息字段判断产品是否匹配。
+
+- Product Category；
+- Product Title；
+- Product Attributes；
+- Product Keywords（如当前后台提供）；
+- Main Image；
+- Detail Images；
+- Product Video；
+- Description；
+- MOQ；
+- Price / Price Range；
+- Lead Time；
+- Customization Options；
+- Packaging；
+- Certifications / Compliance Claims。
+
+#### 4.2 产品标题写作框架
+
+推荐结构：
+
+```text
+[Primary Product Term]
++ [Material / Main Attribute]
++ [Size / Style / Application]
++ [Buyer-Relevant Differentiator]
+```
+
+轮毂标题示例：
+
+```text
+17 Inch Aluminum Alloy Wheels
+for SUV Aftermarket Applications
+```
+
+饰品标题示例：
+
+```text
+Gold Plated Stainless Steel Hoop Earrings
+for Wholesale Fashion Jewelry
+```
+
+这是标题规划框架，不是平台官方排名公式。标题长度、字段限制和允许内容应以当前产品发布界面为准。
+
+#### 4.3 产品属性完整性
+
+**轮毂产品属性：**
+
+- Wheel Diameter；
+- Wheel Width；
+- PCD；
+- Offset / ET；
+- Center Bore；
+- Bolt Pattern；
+- Load Rating；
+- Material；
+- Manufacturing Process；
+- Finish；
+- Application。
+
+**饰品产品属性：**
+
+- Jewelry Type；
+- Base Material；
+- Plating；
+- Stone；
+- Dimensions；
+- Weight；
+- Color；
+- Closure；
+- Logo Options；
+- Packaging；
+- MOQ；
+- Compliance / Test Evidence。
+
+产品属性必须来自已确认的产品资料，不能由 AI 根据图片猜测。
+
+#### 4.4 Product Information Score（PIS）
+
+Alibaba.com 官方卖家学习资料将 PIS 作为产品信息质量相关指标，并提供产品优化建议。平台的具体评分定义、等级、权重和后台呈现可能随产品类别、账号和版本变化。
+
+正确做法：
+
+1. 以当前 My Alibaba 后台显示的 PIS 和建议为准；
+2. 补全真实且与产品相关的信息；
+3. 优先修复错误类目、缺失属性和不清晰的产品内容；
+4. 确保图片、视频、描述和规格一致；
+5. 不要把旧版评分阈值直接当作所有账号的当前规则。
+
+PIS 是产品信息质量的运营信号，不应被当作完整、公开的搜索排名公式。
+
+#### 4.5 产品描述的内容结构
+
+```markdown
+## Product Overview
+产品概述
+
+## Key Specifications
+关键参数
+
+## Material & Manufacturing Process
+材料与制造工艺
+
+## Available Options
+可选规格、颜色和表面处理
+
+## Customization
+定制范围
+
+## MOQ & Lead Time
+最小起订量与交期
+
+## Quality Control
+质量控制
+
+## Packaging
+包装
+
+## Frequently Asked Questions
+采购常见问题
+
+## Request a Quote
+询价入口
+```
+
+#### 4.6 Listing 审核清单
+
+```yaml
+listing_seo_audit:
+  identity:
+    correct_category: false
+    accurate_product_title: false
+    product_sku_verified: false
+
+  relevance:
+    primary_keyword_relevant: false
+    attributes_match_search_intent: false
+    no_keyword_stuffing: false
+
+  completeness:
+    specifications_complete: false
+    moq_clear: false
+    lead_time_verified: false
+    customization_scope_clear: false
+
+  media:
+    main_image_clear: false
+    images_match_product: false
+    video_relevant: false
+
+  trust:
+    claims_verified: false
+    certificates_valid: false
+    supplier_capability_confirmed: false
+
+  conversion:
+    buyer_questions_answered: false
+    inquiry_path_clear: false
+```
+
+**[图片模块 L-01：高质量 Listing Anatomy]**
+
+**[图片模块 L-02：低质量与高质量 Listing 对比]**
+
+---
+
+### 5. Module 04 — Alibaba Storefront SEO：店铺内容与供应商发现
+
+#### 5.1 店铺内容的搜索与转化作用
+
+店铺需要让买家理解：
+
+- What do you supply?
+- Who do you serve?
+- Are you a manufacturer, exporter, trader, or sourcing partner?
+- What can you customize?
+- What evidence supports your capabilities?
+- How can buyers contact you?
+
+#### 5.2 店铺内容结构
+
+```mermaid
+flowchart TD
+    A["Company Positioning"]
+    B["Product Categories"]
+    C["Featured Products"]
+    D["Manufacturing / Sourcing Capabilities"]
+    E["Quality & Compliance Evidence"]
+    F["Applications & Case Studies"]
+    G["FAQ"]
+    H["Inquiry CTA"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### 5.3 企业信息一致性
+
+店铺、独立站、产品目录、LinkedIn 和公开企业资料中的以下信息应保持一致：
+
+- 企业名称；
+- 品牌名称；
+- 企业角色；
+- 产品类别；
+- 主要市场；
+- 业务联系方式；
+- OEM / ODM 能力；
+- 合作工厂关系；
+- 认证与质量声明。
+
+如果企业是多工厂采购与制造协同伙伴，就应清楚描述其业务角色，不能为了搜索关键词把自己包装成并不拥有的工厂。
+
+#### 5.4 Storefront 内容审计
+
+- 首页是否明确产品与服务；
+- 产品分类是否清楚；
+- 重点产品是否突出；
+- 图片是否真实；
+- 工厂和合作伙伴关系是否准确；
+- 认证是否可核验；
+- 是否存在过期内容；
+- 是否有明确的询盘入口；
+- 手机端是否容易浏览。
+
+---
+
+## Part II — External SEO 企业独立站外部搜索优化
+
+### 6. Module 05 — Technical SEO：技术 SEO 与可索引性
+
+> 本模块主要适用于企业自己控制的独立站，例如 Next.js + Payload CMS 网站，而不是 Alibaba.com 平台域名。
+
+#### 6.1 Technical SEO 的任务
+
+技术 SEO 需要确保搜索引擎可以：
+
+1. Discover：发现 URL；
+2. Crawl：抓取页面；
+3. Render：渲染页面；
+4. Index：建立索引；
+5. Understand：理解页面；
+6. Canonicalize：识别规范 URL；
+7. Serve：在合适查询中展示页面。
+
+#### 6.2 核心技术概念
+
+| 术语 | 含义 | 用途 |
+|---|---|---|
+| Crawlability | 可抓取性 | 搜索引擎能否访问内容 |
+| Indexability | 可索引性 | 页面是否允许进入索引 |
+| robots.txt | 爬虫访问规则文件 | 管理爬虫可访问路径，不等于页面删除工具 |
+| XML Sitemap | XML 站点地图 | 提交重要规范 URL |
+| Canonical URL | 规范 URL | 处理重复或近似页面 |
+| HTTP Status Code | HTTP 状态码 | 200、301、404、410、5xx 等 |
+| Meta Robots | 页面爬虫指令 | 控制索引和链接跟随行为 |
+| Internal Linking | 内部链接 | 帮助发现页面和理解站点结构 |
+| Core Web Vitals | 核心网页指标 | 评估加载、交互和视觉稳定性 |
+| SSR / SSG | 服务端渲染 / 静态生成 | 改善内容交付和渲染可靠性 |
+| Hreflang | 语言 / 地区版本标注 | 帮助搜索引擎理解多语言页面关系 |
+| Structured Data | 结构化数据 | 提供机器可读的页面实体信息 |
+
+#### 6.3 技术 SEO 流程
+
+```mermaid
+flowchart TD
+    A["URL Architecture"]
+    B["Robots & Sitemap"]
+    C["HTTP Status"]
+    D["Canonical & Duplicate"]
+    E["Rendering & Internal Links"]
+    F["Structured Data"]
+    G["Mobile & Performance"]
+    H["Search Console Validation"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### 6.4 Next.js 网站检查项
+
+- 重要内容是否可通过 HTML 和正常链接访问；
+- 页面是否输出正确的 title 和 meta description；
+- 是否有唯一且合理的 canonical；
+- Sitemap 是否只包含规范且希望被索引的 URL；
+- robots.txt 是否误封重要资源；
+- 产品页是否有可抓取的规格文本；
+- 图片是否有描述性文件名和 alt；
+- 多语言 URL 是否有清晰结构；
+- 404 和重定向是否正确；
+- 移动端是否可正常浏览；
+- 页面是否存在大量无意义参数 URL；
+- Search Console 是否显示抓取或索引异常。
+
+#### 6.5 重要提醒
+
+Sitemap 是帮助搜索引擎发现 URL 的提示，不保证页面一定被抓取或索引。robots.txt 也不是访问控制机制，不能用于保护敏感资料。
+
+参考：
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
+
+**[图片模块 T-01：Technical SEO Crawl / Index Pipeline]**
+
+**[图片模块 T-02：Next.js SEO 技术检查架构]**
+
+---
+
+### 7. Module 06 — On-page SEO：页面内容与主题集群
+
+#### 7.1 On-page SEO 的组成
+
+- Search Intent；
+- Title Tag；
+- H1 / H2 / H3；
+- Meta Description；
+- URL Slug；
+- Main Content；
+- Product Attributes；
+- Image Alt；
+- Internal Links；
+- Contextual Anchor Text；
+- CTA；
+- Trust Evidence。
+
+#### 7.2 页面类型与关键词映射
+
+| 页面类型 | 目标意图 | 示例 |
+|---|---|---|
+| Homepage | 品牌与供应能力 | alloy wheel sourcing partner |
+| Category Page | 产品分类 | forged alloy wheels |
+| Product Page | 产品和规格 | 18 inch forged wheel |
+| Manufacturing Page | 工艺能力 | flow forming wheel manufacturing |
+| Solution Page | 定制与采购方案 | OEM alloy wheel solutions |
+| Technical Article | 信息型搜索 | what is wheel offset |
+| Comparison Article | 比较型搜索 | cast vs forged wheels |
+| Case Study | 证据与案例 | custom wheel development case |
+
+#### 7.3 Topic Cluster：主题集群
+
+不要让博客成为互相孤立的文章。应围绕一个核心主题建立：
+
+- Pillar Page：支柱页面；
+- Cluster Pages：主题文章；
+- Product Pages：产品页面；
+- Solution Pages：解决方案；
+- Case Studies：案例；
+- FAQ：常见采购问题。
+
+```mermaid
+flowchart TD
+    A["Pillar Page<br/>Alloy Wheel Manufacturing"]
+    B["Casting Process"]
+    C["Flow Forming"]
+    D["Forging Process"]
+    E["Wheel Specifications"]
+    F["Quality Testing"]
+    G["OEM / ODM"]
+    H["Product Pages"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+    B --> H
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+```
+
+#### 7.4 B2B 内容应该回答什么？
+
+- What is the product?
+- Which specifications are available?
+- What applications does it serve?
+- What manufacturing process is used?
+- What customization is possible?
+- What is the MOQ?
+- What is the lead time?
+- What quality checks are performed?
+- What documentation is available?
+- What information is needed for a quotation?
+
+#### 7.5 E-E-A-T 与企业专业可信度
+
+E-E-A-T 指 Experience、Expertise、Authoritativeness、Trustworthiness，是 Google 搜索质量评估体系中的重要概念，不是可以直接填入后台的单一排名分数。
+
+企业可以通过以下内容提供可信证据：
+
+- 作者和审核人身份；
+- 实际项目经验；
+- 真实制造流程；
+- 测试方法和报告；
+- 产品规格来源；
+- 标准与法规引用；
+- 案例和客户授权；
+- 内容更新时间；
+- 清楚的企业联系信息。
+
+#### 7.6 内容 Brief 模板
+
+```yaml
+content_brief:
+  title: ""
+  target_market: "US"
+  language: "en"
+  primary_keyword: ""
+  secondary_keywords: []
+  search_intent: "informational"
+  target_buyer: "Importer / Distributor / Brand"
+
+  page:
+    type: "technical-article"
+    parent_topic: ""
+    related_products: []
+    internal_links: []
+
+  evidence:
+    first_hand_experience: []
+    technical_sources: []
+    images: []
+    expert_reviewer: ""
+
+  conversion:
+    cta: "Request a Quote"
+    next_step: ""
+
+  review:
+    fact_checked: false
+    technical_reviewed: false
+    published_at: null
+    updated_at: null
+```
+
+**[图片模块 O-01：Topic Cluster 内容集群图]**
+
+**[图片模块 O-02：产品页与知识文章之间的内链图]**
+
+---
+
+### 8. Module 07 — Image & Video SEO：图片与视频搜索
+
+#### 8.1 为什么图片搜索对外贸重要？
+
+采购商经常通过视觉判断产品款式、工艺、材质、表面处理和应用场景。
+
+图片不仅是页面装饰，也可以成为搜索发现入口和产品证据。
+
+#### 8.2 图片优化规范
+
+- Descriptive Filename：描述性文件名；
+- Alt Text：替代文本；
+- Image Caption：图片说明；
+- Nearby Context：周围相关正文；
+- Image Sitemap：图片站点地图（适用时）；
+- Responsive Image：响应式图片；
+- Compression：压缩；
+- Modern Formats：WebP / AVIF（兼容性和质量验证）；
+- Original Image Rights：图片使用权；
+- Consistent Product Identity：产品图片与 SKU 一致。
+
+文件名示例：
+
+```text
+17-inch-flow-formed-alloy-wheel-front-view.webp
+forged-wheel-cnc-machining-process.webp
+gold-plated-stainless-steel-hoop-earrings.webp
+jewelry-electroplating-quality-inspection.webp
+```
+
+Alt 示例：
+
+```html
+<img
+  src="/images/17-inch-flow-formed-alloy-wheel.webp"
+  alt="17-inch flow-formed aluminum alloy wheel in satin black finish"
+/>
+```
+
+Alt 应描述图像实际内容，不应把一串关键词堆入 alt。
+
+#### 8.3 视频 SEO
+
+- 使用准确的视频标题；
+- 提供文字简介；
+- 视频附近放置相关正文；
+- 为重要视频提供字幕或文字稿；
+- 视频内容应真实反映产品或工艺；
+- 重要视频可建立独立介绍页面；
+- 保留视频封面和授权信息。
+
+参考：
+- [Google Images SEO Best Practices](https://developers.google.com/search/docs/appearance/google-images)
+- [Google Video SEO Documentation](https://developers.google.com/search/docs/appearance/video)
+
+**[图片模块 I-01：产品图片 SEO 九宫格]**
+
+**[图片模块 I-02：视频内容与产品页面关联图]**
+
+---
+
+### 9. Module 08 — Backlinks & Digital PR：外链与数字公关
+
+#### 9.1 Backlink 是什么？
+
+Backlink 是其他网站指向自己网站的链接。
+
+外链可以帮助搜索引擎发现页面，也可能成为外部网站对内容价值和相关性的引用信号。但外链不是简单的数量竞赛。
+
+#### 9.2 外链类型
+
+| 类型 | 示例 | 价值判断 |
+|---|---|---|
+| Editorial Link | 行业媒体文章引用 | 相关性和编辑独立性较强 |
+| Industry Association | 行业协会会员目录 | 行业身份和可信度 |
+| Trade Publication | 专业贸易媒体 | 目标买家相关性 |
+| Supplier / Partner | 合作伙伴资源页 | 真实业务关系 |
+| Case Study Mention | 项目案例被引用 | 可验证的项目证据 |
+| Event / Exhibition | 展会参展商页面 | 行业曝光 |
+| Educational Resource | 技术资料引用 | 专业知识价值 |
+| Paid / Sponsored Link | 付费赞助内容 | 必须遵守搜索引擎链接政策并适当标记 |
+
+#### 9.3 外链建设流程
+
+```mermaid
+flowchart TD
+    A["Create Useful Asset"]
+    B["Identify Relevant Publishers"]
+    C["Verify Site Quality"]
+    D["Build Genuine Relationship"]
+    E["Pitch Relevant Evidence"]
+    F["Editorial Review"]
+    G["Earned Mention / Link"]
+    H["Monitor Referral & Search Impact"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### 9.4 高质量外链机会
+
+**轮毂行业：**
+
+- 汽车售后市场行业媒体；
+- 轮毂与改装行业刊物；
+- 汽车零部件展会目录；
+- 工程技术和材料研究资源；
+- 真实合作伙伴案例；
+- 轮毂规格和测试知识引用。
+
+**饰品行业：**
+
+- 珠宝与时尚行业媒体；
+- 材料和电镀技术文章；
+- 贸易展会目录；
+- 产品设计与制造资源；
+- 可持续材料和合规主题；
+- 真实品牌合作案例。
+
+#### 9.5 外链质量评估
+
+检查：
+
+- Topical Relevance：主题相关性；
+- Editorial Independence：编辑独立性；
+- Real Audience：真实受众；
+- Traffic Quality：访问质量；
+- Page Context：链接所在内容；
+- Link Placement：链接位置；
+- Anchor Text：锚文本自然度；
+- Indexability：页面是否可索引；
+- Spam Signals：垃圾站点信号。
+
+不要使用 PBN、批量购买低质量链接、自动化评论外链、隐藏链接、关键词锚文本操纵或虚假媒体报道。
+
+#### 9.6 外链与 GEO 的关系
+
+第三方行业媒体、专业评测、协会和真实客户案例可能同时支持传统 SEO 的发现能力和 GEO 的外部可信度建设。
+
+但不能把“买到外链”理解成“获得 AI 推荐”。外链、媒体提及和 AI 引用之间没有保证关系。
+
+#### 9.7 Backlink CRM
+
+```yaml
+backlink_opportunity:
+  domain: ""
+  publisher: ""
+  country: ""
+  topic: ""
+  opportunity_type: "trade-publication"
+  target_url: ""
+  target_asset: ""
+  contact_status: "not_contacted"
+
+  quality_review:
+    topical_relevance: "pending"
+    real_audience: "pending"
+    editorial_independence: "pending"
+    spam_risk: "pending"
+
+  outreach:
+    contact_person: ""
+    contacted_at: null
+    response: ""
+    next_action: ""
+
+  result:
+    link_url: ""
+    link_type: ""
+    published_at: null
+```
+
+**[图片模块 B-01：Backlink Opportunity Map]**
+
+**[图片模块 B-02：白帽外链与垃圾外链对比]**
+
+---
+
+## Part III — GEO Generative Engine Optimization 生成式引擎优化
+
+### 10. Module 09 — GEO Fundamentals：生成式搜索如何工作
+
+#### 10.1 传统搜索与 AI 搜索的差别
+
+传统搜索常以网页列表为主要呈现形式；生成式搜索则可能把多个来源的信息检索出来，综合成一段回答，并在部分体验中显示引用来源。
+
+```mermaid
+flowchart TD
+    A["User Question"]
+    B["Query Understanding"]
+    C["Search / Retrieval"]
+    D["Source Selection"]
+    E["Evidence Extraction"]
+    F["Answer Synthesis"]
+    G["Citations / Links"]
+
+    A --> B --> C --> D --> E --> F --> G
+```
+
+实际流程会因产品和模型不同而异。不要把上图误解为所有 AI 搜索产品公开确认的统一内部架构。
+
+#### 10.2 GEO 核心术语
+
+| 术语 | 中文 | 解释 |
+|---|---|---|
+| GEO | 生成式引擎优化 | 提升内容在生成式搜索体验中的可发现性与可引用性 |
+| AEO | 答案引擎优化 | 让内容更适合回答问题 |
+| RAG | 检索增强生成 | 先检索外部资料，再生成回答 |
+| Grounding | 基于来源的回答 | 用外部信息支撑模型输出 |
+| Citation | 引用 | AI 回答中展示的来源 |
+| Query Fan-out | 查询扩展 | 将一个复杂问题拆成多个相关检索问题 |
+| Entity | 实体 | 企业、品牌、产品、人物、标准等可识别对象 |
+| Knowledge Graph | 知识图谱 | 实体及其关系构成的结构 |
+| Earned Media | 赢得的媒体曝光 | 独立第三方媒体或专业机构的自然报道 |
+| Source Authority | 来源权威性 | 来源在特定主题中的可信程度 |
+| Entity Consistency | 实体一致性 | 不同来源中的企业和产品事实保持一致 |
+| Machine Readability | 机器可读性 | 信息能够被系统清晰解析 |
+| Answer Coverage | 问题覆盖度 | 内容是否回答买家在采购过程中关心的问题 |
+
+#### 10.3 GEO 不等于“给 AI 喂文章”
+
+AI 搜索系统可能检索：
+
+- 企业官方网站；
+- 产品页面；
+- 行业媒体；
+- 协会资料；
+- 视频和字幕；
+- 技术文档；
+- 专业论坛；
+- 第三方目录；
+- 公开案例；
+- 其他可访问来源。
+
+企业无法要求某个 AI 系统必须使用自己的内容，也无法保证自己的页面会成为引用来源。
+
+#### 10.4 GEO 的核心任务
+
+1. 让企业实体身份明确；
+2. 让产品和技术信息准确；
+3. 让重要事实容易被理解；
+4. 为关键声明提供证据；
+5. 建立有价值的专业内容；
+6. 获得真实第三方提及；
+7. 建立多语言信息一致性；
+8. 持续测试 AI 搜索结果。
+
+#### 10.5 官方指导与研究的区别
+
+Google 官方指导指出，生成式 AI 搜索仍依赖基础 SEO、可抓取内容和有价值的原创信息；不需要特殊 GEO Schema 或专门的 `llms.txt` 才能出现在 Google AI 搜索中。
+
+一项 2025 年的 GEO 研究预印本对不同 AI 搜索服务的来源分布进行了实验分析，提出第三方媒体、内容可解析性和语言市场差异值得关注。但这类研究具有时间、样本和方法限制，不能被视为所有模型永久不变的排序规则。
+
+参考：
+- [Google AI Search Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Chen et al., Generative Engine Optimization: How to Dominate AI Search (2025)](https://arxiv.org/abs/2509.08919)
+
+---
+
+### 11. Module 10 — Entity SEO & Knowledge Architecture：企业实体与知识一致性
+
+#### 11.1 什么是 Entity？
+
+实体是能够被明确识别的对象，例如：
+
+- Company；
+- Brand；
+- Product；
+- Manufacturing Process；
+- Material；
+- Certification；
+- Industry Standard；
+- Location；
+- Person；
+- Organization。
+
+搜索系统不仅需要匹配关键词，也需要理解“这个名称代表什么”“它和哪些产品、能力、地点及组织有关”。
+
+#### 11.2 企业实体信息
+
+建议建立统一的 Company Entity Record：
+
+```yaml
+company_entity:
+  legal_name: ""
+  brand_name: ""
+  website: ""
+  alibaba_store_url: ""
+  linkedin_url: ""
+  primary_business_role: "Exporter / Sourcing Partner"
+  headquarters_country: "China"
+
+  product_categories:
+    - "Alloy Wheels"
+    - "Fashion Jewelry"
+
+  capabilities:
+    - "OEM"
+    - "ODM"
+    - "Custom Product Sourcing"
+
+  manufacturing_relationship:
+    model: "Multi-factory partner network"
+    evidence_required: true
+
+  public_contacts:
+    business_email: ""
+    business_phone: ""
+
+  evidence:
+    company_registration: ""
+    product_catalog: ""
+    quality_documents: []
+    factory_partner_documents: []
+
+  last_verified: null
+```
+
+不要公开私人联系方式或未经授权的合作工厂信息。公开资料应与实际业务角色一致。
+
+#### 11.3 实体关系图
+
+```mermaid
+flowchart TD
+    A["Company Entity"]
+    B["Brand Entity"]
+    C["Product Entity"]
+    D["Supplier / Factory Entity"]
+    E["Manufacturing Process"]
+    F["Material Entity"]
+    G["Standard / Certification"]
+    H["Case Study"]
+
+    A --> B
+    A --> C
+    A --> D
+    C --> E
+    C --> F
+    C --> G
+    A --> H
+    D --> E
+    H --> C
+```
+
+#### 11.4 轮毂实体示例
+
+```yaml
+product_entity:
+  product_id: "WHEEL-001"
+  product_name: "17-inch Flow Formed Alloy Wheel"
+  category: "Alloy Wheels"
+
+  specifications:
+    diameter_inch: 17
+    width_inch: 7.5
+    pcd: "5x114.3"
+    offset_et_mm: 40
+    center_bore_mm: 73.1
+    load_rating_kg: null
+
+  process:
+    - "Flow Forming"
+    - "CNC Machining"
+    - "Surface Finishing"
+
+  claims:
+    - claim: "Custom finish available"
+      evidence: "Approved finish sample"
+
+  supplier:
+    supplier_id: "SUP-WHEEL-001"
+    relationship: "Verified manufacturing partner"
+
+  last_verified: null
+```
+
+#### 11.5 饰品实体示例
+
+```yaml
+product_entity:
+  product_id: "JEWELRY-001"
+  product_name: "Gold Plated Stainless Steel Hoop Earrings"
+  category: "Fashion Jewelry"
+
+  specifications:
+    base_material: "Stainless Steel"
+    plating: "Gold Plated"
+    dimensions_mm: null
+    stone: "None"
+
+  customization:
+    logo: true
+    packaging: true
+    color: true
+
+  compliance:
+    claims: []
+    evidence_required: true
+
+  last_verified: null
+```
+
+#### 11.6 Entity Consistency Audit
+
+检查企业官网、Alibaba.com、LinkedIn、展会资料、行业目录和媒体文章中的：
+
+- 名称是否一致；
+- 企业角色是否一致；
+- 产品范围是否一致；
+- 规格是否一致；
+- 合作关系是否准确；
+- 认证是否仍然有效；
+- 联系方式是否过期；
+- 是否有相互矛盾的描述。
+
+**[图片模块 E-01：Company–Brand–Product Knowledge Graph]**
+
+**[图片模块 E-02：跨平台企业实体一致性审计]**
+
+---
+
+### 12. Module 11 — GEO Content Engineering：让内容容易被理解、验证和引用
+
+#### 12.1 内容要回答具体问题
+
+买家向 AI 提问的方式可能是：
+
+- Which Chinese alloy wheel suppliers offer OEM services?
+- What is the difference between cast and flow formed wheels?
+- What specifications should I provide when sourcing custom wheels?
+- Which jewelry manufacturers offer private label services?
+- What plating information should a jewelry buyer request?
+- How do I evaluate a supplier's quality control process?
+
+因此，内容规划不能只围绕短关键词，还要覆盖采购商的完整决策问题。
+
+#### 12.2 GEO 友好的内容结构
+
+推荐结构：
+
+```markdown
+# Clear Topic Title
+
+## Direct Answer
+先给出清楚、准确的核心回答。
+
+## Key Facts
+列出关键事实、规格或定义。
+
+## Detailed Explanation
+解释原因、流程和适用条件。
+
+## Comparison
+在需要时提供对比表。
+
+## Evidence
+给出数据来源、标准、测试记录或项目证据。
+
+## Limitations
+说明适用范围和未知条件。
+
+## FAQ
+回答相关采购问题。
+
+## Next Step
+引导读者查看产品、技术资料或联系企业。
+```
+
+这是一种有助于读者理解和事实核验的内容组织方法，不是已证实的 AI 排名黑客。
+
+#### 12.3 Answer-first Writing
+
+例如：
+
+**问题：What is wheel offset?**
+
+建议先直接回答：
+
+> Wheel offset (ET) is the distance between the wheel's mounting surface and its centerline, measured in millimeters. It affects the wheel's inboard and outboard position relative to the vehicle hub.
+
+然后再解释：
+
+- Positive Offset；
+- Zero Offset；
+- Negative Offset；
+- Fitment Impact；
+- Clearance Considerations；
+- Required Vehicle Information。
+
+注意技术内容必须由专业人员核实，不能让 AI 自行推断车辆适配结论。
+
+#### 12.4 证据型内容（Evidence-based Content）
+
+高价值内容应尽可能包含：
+
+- 实际产品规格；
+- 真实工艺照片；
+- 可核验测试方法；
+- 检测报告；
+- 适用标准；
+- 项目案例；
+- 供应商审核流程；
+- 真实交付记录；
+- 作者或技术审核人；
+- 发布和更新时间。
+
+不要为了“看起来权威”编造产能、客户名称、测试结果、证书或成功案例。
+
+#### 12.5 Comparison Content
+
+采购商经常需要比较供应方案。
+
+轮毂内容示例：
+
+| 比较项 | Cast | Flow Formed | Forged |
+|---|---|---|---|
+| 工艺路线 | 铸造 | 铸造坯料后进行旋压成形 | 锻造成形 |
+| 主要关注 | 结构、重量、成本 | 轮辋区域成形与性能 | 材料、结构、加工与成本 |
+| 采购问题 | 规格、测试、价格 | 工艺证据、重量、测试 | 材料、设计、加工和验证 |
+| 适用选择 | 依产品设计与应用判断 | 依产品设计与应用判断 | 依产品设计与应用判断 |
+
+饰品内容示例：
+
+| 比较项 | Stainless Steel | Brass | Zinc Alloy |
+|---|---|---|---|
+| 材料基础 | 不锈钢 | 黄铜 | 锌合金 |
+| 常见关注 | 牌号、耐腐蚀性、加工 | 基材成分、表面处理 | 压铸工艺、表面处理 |
+| 采购核验 | 材料证明、测试 | 材料与电镀证明 | 材料和工艺一致性 |
+
+比较文章必须写明适用条件，避免无条件地宣称某种工艺或材料“最好”。
+
+#### 12.6 FAQ 的正确用法
+
+FAQ 可以帮助买家理解：
+
+- MOQ；
+- Sample Policy；
+- Lead Time；
+- Customization；
+- Materials；
+- Testing；
+- Packaging；
+- Shipping；
+- Warranty。
+
+FAQ 不应为了堆砌关键词而重复同一答案。Google 对 FAQ 富媒体结果的展示资格和政策会变化，不能承诺加入 FAQ Schema 就会出现特殊搜索结果。
+
+#### 12.7 GEO Content Brief
+
+```yaml
+geo_content_brief:
+  topic: ""
+  target_buyer: ""
+  target_market: ""
+  language: "en"
+
+  buyer_questions:
+    - ""
+    - ""
+
+  core_answer: ""
+  key_facts: []
+  comparisons: []
+  limitations: []
+
+  evidence:
+    first_hand_experience: []
+    technical_documents: []
+    standards: []
+    images: []
+    expert_reviewer: ""
+
+  entities:
+    company: ""
+    products: []
+    materials: []
+    processes: []
+    standards: []
+
+  publication:
+    url: ""
+    published_at: null
+    updated_at: null
+    owner: ""
+```
+
+**[图片模块 G-01：传统关键词文章与证据型 GEO 内容对比]**
+
+**[图片模块 G-02：采购问题到证据内容的映射]**
+
+---
+
+### 13. Module 12 — Earned Media & Brand Authority：第三方权威与品牌提及
+
+#### 13.1 Owned、Earned、Shared、Paid Media
+
+| 类型 | 含义 | 示例 |
+|---|---|---|
+| Owned Media | 自有媒体 | 企业官网、博客、产品目录 |
+| Earned Media | 赢得的媒体 | 行业媒体报道、独立评测、协会引用 |
+| Shared Media | 共享传播 | 社交平台分享和讨论 |
+| Paid Media | 付费媒体 | 广告、赞助内容 |
+
+#### 13.2 为什么第三方证据重要？
+
+AI 系统在回答供应商比较、产品推荐和行业知识问题时，可能会使用来自企业官网之外的公开来源。
+
+2025 年一项 GEO 研究预印本发现，在其研究样本和测试条件下，不同 AI 搜索系统对第三方媒体来源的使用比例较高，同时不同模型、语言和行业之间存在明显差异。
+
+这可以作为重视第三方权威的研究线索，但不能推断所有 AI 系统都使用同一来源偏好，更不能把研究结果当作永久排名规律。
+
+#### 13.3 品牌权威建设路径
+
+**轮毂业务：**
+
+- 汽车零部件行业媒体；
+- 轮毂专业媒体；
+- 行业展会和协会；
+- 工程和材料相关出版物；
+- 合作伙伴案例；
+- 真实测试和制造能力资料。
+
+**饰品业务：**
+
+- 珠宝和时尚行业媒体；
+- 材料与制造专题；
+- 贸易展会目录；
+- 设计和供应链出版物；
+- 真实客户合作案例；
+- 合规与质量相关资源。
+
+#### 13.4 数字公关流程
+
+```mermaid
+flowchart TD
+    A["Identify Expertise"]
+    B["Create Original Evidence"]
+    C["Build Publisher List"]
+    D["Prepare Editorial Pitch"]
+    E["Publish / Mention"]
+    F["Verify Accuracy"]
+    G["Track Referral & Citations"]
+    H["Strengthen Authority Assets"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### 13.5 不要做的事情
+
+- 批量购买虚假媒体报道；
+- 伪造第三方测评；
+- 在无关网站大量植入品牌词；
+- 制作虚假客户案例；
+- 购买垃圾外链；
+- 以“保证 AI 推荐”为名购买不透明服务；
+- 让多个虚假网站复制同一企业介绍。
+
+---
+
+### 14. Module 13 — International SEO & Multilingual GEO：多语言与目标市场
+
+#### 14.1 国际 SEO 不等于机器翻译
+
+海外采购商使用的产品术语、采购表达和行业语言可能不同。
+
+例如：
+
+- 英国、美国、澳大利亚的拼写和用词存在差异；
+- 同一轮毂参数可能使用不同表达；
+- Jewelry / Jewellery 的拼写因市场而异；
+- 产品材质和合规术语必须按目标市场核实；
+- 采购商可能使用行业缩写，也可能使用通俗词语。
+
+#### 14.2 多语言网站结构
+
+可选结构示例：
+
+```text
+/en/
+  /alloy-wheels/
+  /forged-wheels/
+  /wheel-fitment-guide/
+
+/de/
+  /aluminiumfelgen/
+  /geschmiedete-felgen/
+
+/fr/
+  /jantes-alliance/
+```
+
+实际 URL 命名应由语言、目标市场、产品术语和网站架构共同决定。
+
+#### 14.3 Hreflang
+
+Hreflang 用于声明页面的语言 / 地区版本之间的关系。
+
+需要注意：
+
+- 每个语言版本应有对应的独立 URL；
+- 版本之间应正确互相引用；
+- 目标语言内容应真实完整；
+- 不要把不同语言的页面全部指向同一个 URL；
+- Canonical 与 Hreflang 应协调；
+- 使用 Search Console 和技术审计工具检查。
+
+#### 14.4 多语言 GEO
+
+不同 AI 搜索产品可能使用不同的检索来源和语言策略。不能假设把英文内容翻译成中文、德语、法语，就会自动获得当地市场的引用。
+
+建议：
+
+1. 研究目标国家真实买家问题；
+2. 使用当地行业常用术语；
+3. 引用当地适用标准和权威资料；
+4. 获得当地行业媒体或专业机构的真实提及；
+5. 建立语言版本的实体一致性；
+6. 分别测试不同 AI 搜索引擎。
+
+**[图片模块 M-01：英语与目标市场本地化内容关系图]**
+
+---
+
+### 15. Module 14 — SEO / GEO Measurement：搜索可见性与业务结果监测
+
+#### 15.1 Alibaba.com 站内指标
+
+- Search Impressions；
+- Product Views；
+- Product Clicks；
+- Click-through Rate；
+- Inquiries；
+- Keyword Performance；
+- Visitor Countries；
+- Product Performance；
+- RFQ Leads；
+- Inquiry Quality。
+
+具体字段以当前账号后台提供的数据为准。
+
+#### 15.2 独立站 SEO 指标
+
+- Indexed Pages；
+- Organic Impressions；
+- Organic Clicks；
+- CTR；
+- Average Position；
+- Non-brand Clicks；
+- Organic Landing Pages；
+- Referring Domains；
+- Backlink Quality；
+- Organic Leads；
+- Conversion Rate。
+
+#### 15.3 GEO 指标
+
+GEO 没有一个适用于所有平台、被统一认可的“AI 排名分数”。建议建立内部可重复的监测框架：
+
+- Brand Mention Rate：品牌提及率；
+- Citation Rate：引用率；
+- Cited URL Count：被引用页面数；
+- Share of Voice：目标问题中的可见性占比；
+- Source Diversity：引用来源多样性；
+- Citation Accuracy：引用准确性；
+- Product Fact Accuracy：产品事实准确性；
+- Competitor Mention Rate：竞品提及情况；
+- AI Referral Sessions：可识别的 AI 来源访问；
+- AI-assisted Qualified Leads：可追踪的 AI 来源合格询盘。
+
+#### 15.4 GEO Prompt Set
+
+不要只用一个问题测试 AI 是否认识企业。应建立固定的采购问题集合。
+
+轮毂问题示例：
+
+```yaml
+geo_prompts:
+  - "Which suppliers offer custom forged alloy wheels for distributors?"
+  - "What specifications are required to quote a custom alloy wheel?"
+  - "How do cast, flow formed, and forged wheels differ?"
+  - "What should an importer verify before choosing a Chinese wheel supplier?"
+  - "Which documents should a buyer request for wheel quality verification?"
+```
+
+饰品问题示例：
+
+```yaml
+geo_prompts:
+  - "Which suppliers offer private label stainless steel jewelry?"
+  - "What should a buyer verify when sourcing gold plated jewelry?"
+  - "What information is needed for a custom jewelry quotation?"
+  - "How do stainless steel and brass jewelry differ?"
+  - "What quality and compliance documents should jewelry importers request?"
+```
+
+#### 15.5 AI 搜索测试记录
+
+```yaml
+geo_test:
+  test_id: "GEO-2026-001"
+  engine: "ChatGPT / Perplexity / Gemini / Copilot"
+  date: null
+  language: "en"
+  market: "US"
+  prompt: ""
+
+  result:
+    brand_mentioned: false
+    brand_recommended: false
+    url_cited: false
+    cited_urls: []
+    competitors_mentioned: []
+    factual_errors: []
+
+  evaluation:
+    mention_accuracy: null
+    citation_accuracy: null
+    product_accuracy: null
+    opportunity: ""
+
+  follow_up:
+    action: ""
+    owner: ""
+    due_date: null
+```
+
+#### 15.6 测量原则
+
+- 固定问题集合；
+- 固定目标市场和语言；
+- 记录日期；
+- 记录模型 / 搜索产品；
+- 保存原始回答与引用 URL；
+- 区分品牌提及和实际引用；
+- 区分 AI 引用与 AI 来源网站访问；
+- 不能把单次回答当作长期趋势；
+- 不要把相关性误判为因果关系。
+
+#### 15.7 可用监测工具
+
+- [Google Search Console](https://search.google.com/search-console/about)
+- [Bing Webmaster Tools](https://www.bing.com/webmasters/about)
+- [Bing Webmaster Tools AI Performance](https://www.bing.com/webmasters/help/?topicid=9f8e7d6c)
+- Website Analytics / Server Logs；
+- 手工 AI Prompt Benchmark；
+- Backlink Monitoring；
+- CRM Source Attribution。
+
+Bing Webmaster Tools 已推出 AI Performance 报告，用于观察网站内容在部分 Microsoft Copilot 和 Bing AI 体验中的引用情况。功能范围和数据可用性应以账户实际界面为准。
+
+---
+
+## Part IV — Industry Practice 行业实战
+
+### 16. Alloy Wheels：轮毂 SEO / GEO 实战
+
+#### 16.1 产品主题地图
+
+```mermaid
+flowchart TD
+    A["Alloy Wheels"]
+    B["Cast Wheels"]
+    C["Flow Formed Wheels"]
+    D["Forged Wheels"]
+    E["Wheel Specifications"]
+    F["Vehicle Fitment"]
+    G["Quality Testing"]
+    H["OEM / ODM"]
+    I["Supplier Evaluation"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+    A --> H
+    A --> I
+```
+
+#### 16.2 关键词集群示例
+
+**Product Keywords**
+- alloy wheels；
+- aluminum alloy wheels；
+- forged alloy wheels；
+- flow formed wheels。
+
+**Specification Keywords**
+- 17x7.5 alloy wheels；
+- 5x114.3 wheels；
+- ET40 alloy wheels；
+- 73.1mm center bore。
+
+**Buyer Intent Keywords**
+- alloy wheel manufacturer；
+- alloy wheel supplier；
+- custom alloy wheels OEM；
+- wholesale alloy wheels。
+
+**Technical / Informational**
+- what is PCD；
+- wheel offset explained；
+- center bore explained；
+- cast vs forged wheels；
+- wheel load rating。
+
+#### 16.3 内容资产
+
+| 页面 | 内容 | 搜索意图 |
+|---|---|---|
+| Alloy Wheels Category | 产品分类 | Product |
+| Forged Wheels | 锻造产品 | Product / Supplier |
+| Flow Formed Wheels | 旋压产品 | Product / Technical |
+| Wheel Specifications Guide | 参数知识 | Informational |
+| PCD Guide | 孔距知识 | Informational |
+| Offset Guide | ET 知识 | Informational |
+| Wheel Fitment Guide | 车型适配 | Informational / Commercial |
+| Quality Testing | 测试与质量 | Trust / Supplier |
+| OEM / ODM | 定制开发 | Commercial |
+| Supplier Evaluation | 供应商审核 | Comparison / Decision |
+
+#### 16.4 GEO 证据资产
+
+- 真实产品规格表；
+- 轮毂工程图；
+- 真实制造工艺图片；
+- 经核实的疲劳和冲击测试文件；
+- 适用标准和认证说明；
+- 真实供应商审核流程；
+- 产品开发案例；
+- 规格核验责任人。
+
+不能只写“high quality”“best manufacturer”“top supplier”等空泛宣传词。要说明质量依据、适用范围和可提供的证据。
+
+---
+
+### 17. Jewelry：饰品 SEO / GEO 实战
+
+#### 17.1 产品主题地图
+
+```mermaid
+flowchart TD
+    A["Fashion Jewelry"]
+    B["Earrings"]
+    C["Necklaces"]
+    D["Bracelets"]
+    E["Rings"]
+    F["Materials"]
+    G["Plating"]
+    H["Stone Setting"]
+    I["Quality & Compliance"]
+    J["Private Label / OEM"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    F --> G
+    A --> H
+    A --> I
+    A --> J
+```
+
+#### 17.2 关键词集群示例
+
+**Product Keywords**
+- fashion jewelry；
+- stainless steel earrings；
+- gold plated necklace；
+- brass jewelry。
+
+**Buyer Intent Keywords**
+- wholesale jewelry supplier；
+- jewelry manufacturer；
+- private label jewelry；
+- custom jewelry OEM。
+
+**Technical / Informational**
+- gold plating process；
+- stainless steel jewelry material；
+- jewelry stone setting；
+- jewelry quality inspection；
+- nickel release testing。
+
+#### 17.3 内容资产
+
+| 页面 | 内容 | 搜索意图 |
+|---|---|---|
+| Stainless Steel Jewelry | 材质产品分类 | Product |
+| Gold Plated Earrings | 产品分类 | Product |
+| Private Label Jewelry | 定制服务 | Commercial |
+| Jewelry Plating Process | 电镀工艺 | Informational |
+| Jewelry Materials Guide | 材料知识 | Informational |
+| Stone Setting Guide | 镶嵌工艺 | Informational |
+| Jewelry QC | 质量控制 | Trust |
+| Compliance Guide | 目标市场合规 | Informational / Decision |
+| Custom Packaging | 定制包装 | Commercial |
+| Jewelry Supplier Audit | 供应商审核 | Comparison / Decision |
+
+#### 17.4 GEO 证据资产
+
+- 材料规格；
+- 电镀工艺说明；
+- 石材和镶嵌信息；
+- 尺寸与重量；
+- 测试文件；
+- 包装样品；
+- 定制流程；
+- 实际质量检验照片；
+- 可核验的产品案例。
+
+合规相关内容必须引用适用市场的官方法规或标准，并说明适用范围。不能仅凭供应商口头声明就宣称产品符合某项法规。
+
+---
+
+## Part V — Execution System 执行系统
+
+### 18. SEO / GEO 内容生产 SOP
+
+#### 18.1 从关键词到发布
+
+```mermaid
+flowchart TD
+    A["Business Goal"]
+    B["Buyer Research"]
+    C["Keyword / Prompt Research"]
+    D["Page Mapping"]
+    E["Content Brief"]
+    F["Technical / Product Evidence"]
+    G["Draft"]
+    H["Expert Review"]
+    I["Publish"]
+    J["Index / Citation Monitoring"]
+    K["Improve"]
+
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K
+    K --> C
+```
+
+#### 18.2 内容发布责任
+
+| 工作 | 负责人 | AI 可协助 | 必须人工核验 |
+|---|---|---|---|
+| 关键词收集 | SEO 运营 | 分类、扩展 | 搜索数据与意图 |
+| 产品规格 | 产品 / 供应链 | 格式化 | 规格真实性 |
+| 技术文章 | 内容运营 | 大纲、初稿 | 专家审核 |
+| 图片 Alt | 内容运营 | 候选文本 | 图片与文本一致 |
+| 外链开发 | SEO / PR | 研究媒体 | 媒体真实性与合规 |
+| GEO 测试 | SEO 运营 | 整理回答 | 引用与事实判断 |
+| 询盘归因 | 销售 | 分类与报告 | CRM 和客户核验 |
+
+#### 18.3 SEO / GEO 内容治理
+
+每个公开页面都应记录：
+
+- URL；
+- 页面类型；
+- 目标关键词；
+- 目标买家；
+- 目标市场；
+- 内容负责人；
+- 技术审核人；
+- 产品事实来源；
+- 图片授权；
+- 发布日期；
+- 最近更新；
+- 关联产品；
+- 内链；
+- 转化目标。
+
+---
+
+### 19. 90 天 SEO / GEO 实施路线
+
+![90 天 SEO 与 GEO 实施路线图：Phase 1 审计与基线、Phase 2 关键词与实体架构、Phase 3 Listing 与技术 SEO、Phase 4 内容与 GEO 资产、Phase 5 外链与权威、Phase 6 测量与优化，每阶段列出主要交付](/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/03-90-day-roadmap.webp)
+
+图：90 天路线从审计与基线开始，经关键词与实体架构、Listing 与技术优化、内容与 GEO 资产、外链与权威，最后落到测量与优化。验收标准不是保证排名，而是建立可复现的流程、可靠的资产和清晰的数据基线。
+
+#### Phase 1 — Days 1–15：Audit & Baseline
+
+交付：
+
+- Alibaba.com 站内产品 SEO 审计；
+- 重点 Listing 标题和属性审计；
+- Keyword Trends 研究；
+- 独立站索引与技术 SEO 检查；
+- 现有外链盘点；
+- 品牌实体资料盘点；
+- AI 搜索基准问题集合；
+- 当前自然流量与询盘基线。
+
+#### Phase 2 — Days 16–30：Keyword & Entity Architecture
+
+交付：
+
+- 关键词分类；
+- Keyword-to-Product Map；
+- Keyword-to-Page Map；
+- 轮毂 Topic Map；
+- 饰品 Topic Map；
+- Company Entity Record；
+- Product Entity Record；
+- 多语言术语表。
+
+#### Phase 3 — Days 31–45：Listing & Technical SEO
+
+交付：
+
+- 重点 Alibaba Listing 优化；
+- 产品属性补全；
+- 店铺内容优化；
+- 独立站 URL / Canonical / Sitemap 审计；
+- 内链结构；
+- 图片文件名与 Alt；
+- 多语言结构检查。
+
+#### Phase 4 — Days 46–60：Content & GEO Assets
+
+交付：
+
+- 核心产品页面；
+- 技术知识文章；
+- 采购 FAQ；
+- 对比文章；
+- 案例页面；
+- 产品规格资料；
+- 测试和质量证据；
+- GEO 内容 Brief。
+
+#### Phase 5 — Days 61–75：Backlinks & Authority
+
+交付：
+
+- 行业媒体名单；
+- 协会和展会资源名单；
+- 合作伙伴引用机会；
+- 专业内容 Pitch；
+- 真实案例发布；
+- 外链质量审计；
+- 品牌信息一致性检查。
+
+#### Phase 6 — Days 76–90：Measurement & Optimization
+
+交付：
+
+- Alibaba.com 站内表现报告；
+- Google / Bing SEO 报告；
+- AI 搜索引用测试报告；
+- 品牌提及监测；
+- 引用准确性审核；
+- 合格询盘来源分析；
+- 下季度内容和外链计划。
+
+**90 天验收不以保证排名或保证 AI 推荐为目标，而以建立可复现的优化流程、可靠的内容资产、真实的外部证据和清晰的数据基线为标准。**
+
+---
+
+### 20. 课程路线：20 节 SEO & GEO Academy
+
+| Lesson | 课程 | 主要交付 |
+|---|---|---|
+| 01 | Search Engine Fundamentals | 搜索工作原理图 |
+| 02 | B2B Search Intent | 买家搜索意图地图 |
+| 03 | Alibaba Internal SEO | 站内 SEO 审计 |
+| 04 | Keyword Research | 关键词研究表 |
+| 05 | Keyword-to-Product Mapping | 产品关键词地图 |
+| 06 | Listing SEO | 产品 Listing 优化 |
+| 07 | Storefront SEO | 店铺内容审计 |
+| 08 | Technical SEO | 技术 SEO 检查表 |
+| 09 | On-page SEO | 页面优化规范 |
+| 10 | Topic Clusters & Internal Links | Topic Map |
+| 11 | Image & Video SEO | 图片视频规范 |
+| 12 | Backlinks & Digital PR | 外链机会数据库 |
+| 13 | International SEO | 多语言 SEO 规划 |
+| 14 | GEO Fundamentals | GEO 检索流程图 |
+| 15 | Entity SEO & Knowledge Graph | 企业实体知识图谱 |
+| 16 | GEO Content Engineering | GEO 内容 Brief |
+| 17 | Earned Media & Brand Authority | 第三方权威建设计划 |
+| 18 | AI Search Benchmarking | AI 搜索测试集 |
+| 19 | SEO / GEO Analytics | 搜索与引用仪表盘 |
+| 20 | B2B Search Growth Capstone | 90 天增长项目 |
+
+#### 每课统一教学结构
+
+1. Learning Objectives；
+2. Core English Terminology；
+3. Concept Explanation；
+4. Search / AI Retrieval Diagram；
+5. Official Documentation；
+6. Industry Case；
+7. Step-by-step SOP；
+8. Common Mistakes；
+9. Practical Exercise；
+10. Knowledge Check；
+11. Obsidian Notes；
+12. Assessment。
+
+---
+
+## Appendix A — SEO / GEO 核心术语表
+
+| Term | 中文 | 说明 |
+|---|---|---|
+| SEO | 搜索引擎优化 | 提高内容在搜索引擎中的可发现性和表现 |
+| GEO | 生成式引擎优化 | 提高内容在生成式搜索体验中的可见性 |
+| AEO | 答案引擎优化 | 让内容更适合回答用户问题 |
+| SERP | 搜索引擎结果页 | 搜索结果页面 |
+| Search Intent | 搜索意图 | 用户发起查询的目的 |
+| Keyword Mapping | 关键词映射 | 关键词与页面 / 产品的对应关系 |
+| Long-tail Keyword | 长尾关键词 | 更具体、通常更明确的搜索词 |
+| Search Volume | 搜索量 | 某关键词在一定时间和市场中的查询量 |
+| Keyword Difficulty | 关键词难度 | 第三方工具估算的竞争指标 |
+| CTR | 点击率 | 点击量 / 展示量 |
+| Impression | 展示 | 页面或产品在搜索中被展示 |
+| Organic Traffic | 自然流量 | 非付费搜索访问 |
+| Crawl | 抓取 | 搜索引擎访问页面 |
+| Index | 索引 | 搜索引擎将内容纳入索引 |
+| Canonical | 规范 URL | 指定首选 URL |
+| Sitemap | 站点地图 | 帮助发现重要页面 |
+| Hreflang | 多语言标注 | 声明语言 / 地区版本关系 |
+| Structured Data | 结构化数据 | 机器可读的内容描述 |
+| Schema.org | 结构化词汇体系 | 常用于描述网页实体和内容 |
+| Backlink | 外链 | 其他网站指向本网站的链接 |
+| Referring Domain | 引用域名 | 至少有一个链接指向本站的域名 |
+| Anchor Text | 锚文本 | 可点击链接文字 |
+| Digital PR | 数字公关 | 通过专业媒体与公开内容建立品牌影响 |
+| E-E-A-T | 经验、专业、权威、可信 | Google 搜索质量评估相关概念 |
+| Entity | 实体 | 企业、品牌、产品等可识别对象 |
+| Knowledge Graph | 知识图谱 | 实体及其关系网络 |
+| RAG | 检索增强生成 | 检索外部信息辅助生成 |
+| Grounding | 来源依据 | 使用外部来源支撑回答 |
+| Citation | 引用 | AI 回答中展示的来源 |
+| Query Fan-out | 查询扩展 | 从一个问题派生多个相关检索问题 |
+| Earned Media | 赢得的媒体 | 独立第三方的自然报道或引用 |
+| Brand Mention | 品牌提及 | 公开内容中提及品牌 |
+| Citation Accuracy | 引用准确性 | AI 引用是否准确支持相关主张 |
+| Share of Voice | 可见性份额 | 品牌在目标搜索 / 问题集合中的相对出现情况 |
+
+---
+
+## Appendix B — SEO / GEO 周报模板
+
+```yaml
+search_growth_report:
+  period: "YYYY-WW"
+  owner: ""
+
+  alibaba:
+    optimized_listings: []
+    keyword_changes: []
+    impressions: null
+    clicks: null
+    inquiries: null
+    top_products: []
+    issues: []
+
+  external_seo:
+    organic_clicks: null
+    organic_impressions: null
+    ctr: null
+    indexed_pages: null
+    new_content: []
+    technical_issues: []
+    new_referring_domains: []
+
+  geo:
+    tested_engines: []
+    prompts_tested: null
+    brand_mentions: null
+    cited_urls: []
+    citation_accuracy: null
+    factual_errors: []
+    competitor_mentions: []
+
+  business:
+    qualified_leads: null
+    inquiry_sources: []
+    quotations: null
+    orders: null
+
+  decisions:
+    keep: []
+    improve: []
+    test: []
+    stop: []
+
+  next_week_actions: []
+```
+
+---
+
+## Appendix C — AI SEO / GEO Research Prompt
+
+```text
+You are a B2B International SEO and GEO Research Analyst.
+
+Your task is to research one product category and build an evidence-based search growth plan.
+
+Business context:
+- Industry: [Alloy Wheels / Jewelry]
+- Business role: [Manufacturer / Exporter / Sourcing Partner]
+- Target market: [Country]
+- Target buyer: [Importer / Distributor / Brand / Wholesaler]
+- Product category: [Category]
+
+Research requirements:
+
+1. Identify the buyer's search intents.
+2. Collect relevant Alibaba.com internal keyword opportunities where account data is available.
+3. Research external Google and Bing search queries.
+4. Group keywords by product, specification, supplier, application, comparison, and informational intent.
+5. Map keywords to existing or proposed pages and product listings.
+6. Identify content gaps and high-value buyer questions.
+7. Research authoritative technical and industry sources.
+8. Identify legitimate third-party media, association, and partner opportunities.
+9. Build a GEO question set for ChatGPT, Perplexity, Gemini, and Copilot.
+10. Record AI citations and verify every factual claim.
+11. Distinguish verified facts, estimates, hypotheses, and recommendations.
+12. Do not invent search volumes, keyword difficulty, backlinks, citations, factory capabilities, certifications, or customer cases.
+
+Required output:
+- Executive Summary
+- Search Intent Map
+- Keyword Cluster
+- Keyword-to-Page Map
+- Alibaba Listing Recommendations
+- Technical SEO Audit
+- Topic Cluster
+- GEO Buyer Question Set
+- Entity Consistency Audit
+- Backlink Opportunity List
+- Measurement Plan
+- 30 / 60 / 90 Day Action Plan
+
+Output format:
+Markdown + YAML.
+Every material claim must include a source URL and checked date.
+```
+
+---
+
+## Appendix D — 官方资料与研究文献
+
+### Alibaba.com 官方资料
+
+1. [Alibaba.com Keyword Trends](https://seller.alibaba.com/keywords-trends?locale=en) — 站内关键词趋势、相关查询、同义词和市场分布。
+2. [Optimizing Product Listings](https://activity.alibaba.com/ggs/optimizing_product_listings_video.html) — 产品名称、关键词、图片、视频、描述和 PIS。
+3. [Increase Sales with Optimized Product Listings](https://seller.alibaba.com/pages/dlx5yf9p5/index.html) — 产品优化工具与建议。
+4. [Selecting Appropriate Keywords](https://seller.alibaba.com/learningcenter/content/detail/PX2F8861.htm) — 关键词研究学习资料。
+5. [Getting to Know Your Analytics Tools](https://seller.alibaba.com/learningcenter/content/detail/PXN258V8.htm) — 店铺数据、买家搜索和产品表现。
+
+### Google 官方 SEO / GEO 文档
+
+6. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+7. [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+8. [Optimizing for Generative AI Features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+9. [Google Images SEO Best Practices](https://developers.google.com/search/docs/appearance/google-images)
+10. [Product Structured Data](https://developers.google.com/search/docs/appearance/structured-data/product)
+11. [Merchant Listing Structured Data](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)
+12. [Google Search Central Documentation Updates](https://developers.google.com/search/updates)
+
+### Bing 官方资料
+
+13. [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
+14. [Bing Webmaster Tools AI Performance](https://www.bing.com/webmasters/help/?topicid=9f8e7d6c)
+
+### GEO 学术研究
+
+15. [Chen et al. (2025), Generative Engine Optimization: How to Dominate AI Search](https://arxiv.org/abs/2509.08919) — 关于 AI 搜索来源、第三方媒体、跨语言差异和 GEO 策略的研究预印本。其结果应结合研究时间和方法限制解读，不应当作搜索平台官方规则。
+
+---
+
+## Appendix E — 最终验收标准
+
+一套成熟的 Alibaba.com SEO & GEO 系统，至少应具备：
+
+- [ ] 站内 SEO 与外部 SEO 的职责边界；
+- [ ] 轮毂与饰品独立关键词地图；
+- [ ] Keyword-to-Product / Page Mapping；
+- [ ] 重点 Listing 优化和审核记录；
+- [ ] 企业独立站技术 SEO 检查；
+- [ ] Topic Cluster 与内部链接结构；
+- [ ] 图片和视频 SEO 规范；
+- [ ] 白帽外链与数字公关流程；
+- [ ] 企业和产品 Entity Records；
+- [ ] 可核验的技术内容和证据资料；
+- [ ] 多语言内容和实体一致性；
+- [ ] GEO 固定问题测试集；
+- [ ] AI 引用与事实准确性记录；
+- [ ] 自然搜索、AI 引用与询盘的归因报告；
+- [ ] 每周优化与每月治理机制。
+
+**最终目标：** 让企业不只在 Alibaba.com 内部被采购商发现，也能在 Google、Bing 和生成式 AI 搜索生态中建立清晰、可信、可核验的数字身份。搜索优化负责建立发现能力，专业内容负责回答采购问题，第三方证据负责增强可信度，销售团队负责把机会转化为真实业务。

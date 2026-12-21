@@ -1,0 +1,28 @@
+<mxfile host="localhost">
+  <diagram id="n7plrf87-5wfm" name="Page-1">
+    <mxGraphModel dx="1516" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;fontSize=25;fontStyle=1;fontColor=#2d2d2d;whiteSpace=wrap;html=1;" value="开发资料与商店数据分开授权" vertex="1">
+          <mxGeometry height="50" width="680" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontColor=#2d2d2d;fontSize=21;spacing=12;whiteSpace=wrap;html=1;" value="开发文档与 API Schema&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;查资料、校验代码&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="600" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontColor=#2d2d2d;fontSize=21;spacing=12;whiteSpace=wrap;html=1;" value="AI 编程工作区&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;读取项目、提出变更、验证结果&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="600" x="80" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;strokeWidth=1.5;fontColor=#2d2d2d;fontSize=21;spacing=12;fillColor=#e6f0e4;strokeColor=#3f7d5a;whiteSpace=wrap;html=1;" value="商店数据与业务操作&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;认证、权限、执行确认&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="600" x="80" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="6" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2d2d2d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#2d2d2d;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,133 @@
+---
+title: 动态工作流怎样组织并行任务
+date: '2026-06-07'
+summary: 过去的 Agent 是单线作业，现在可以让脚本同时拉起多个 subagent，分阶段搜集、深读和互相反驳，最后只把整理好的结果带回主对话。本文讲清动态工作流的调度机制、四个名词的区别、成本控制，以及什么时候才值得并行。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=4fpZhuJuIls'
+videoId: 4fpZhuJuIls
+duration: '15:58'
+sourceFile: 2026-06-07 Dynamic Workflows：Claude 帮你写一段调度脚本.md
+tags:
+  - Dynamic-Workflow
+  - 并行
+  - subagent
+  - Agent 编排
+originalTitle: Dynamic Workflows：Claude 帮你写一段调度脚本
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+以前让模型做一件事，是它一个人慢慢做；现在可以让它先写一段调度脚本，用脚本一次拉起几十上百个 subagent，分头搜集、深读、互相挑错，最后收敛成一份整理好的答案。
+
+这期视频讨论的正是这层调度：它不只是“人多好办事”，而是把分发、隔离、对抗式验证和成本控制写进流程。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[Anthropic：Multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)、[Claude Code：Subagents](https://code.claude.com/docs/en/sub-agents) 和 [Claude Code：Agent teams](https://code.claude.com/docs/en/agent-teams) 重组。视频提到的具体触发命令、模型名称和界面行为属于当时的产品形态，会随版本变化；并行带来的收益和成本也取决于任务本身。
+</Callout>
+
+## 机制：脚本在后台调度，中间结果不进主对话
+
+动态工作流的核心结构可以拆成四步：
+
+1. 主对话让模型写一段调度脚本；
+2. 脚本在后台独立环境运行，主对话不卡，你可以继续聊别的；
+3. 各阶段 subagent 的中间结果留在脚本变量里，不塞进主上下文；
+4. 全部跑完后，只把一份整理好的答案带回主对话。
+
+这带来的最大结构差异是**隔离**。普通 subagent 的结果会回到主对话，agent team 是几个 agent 长期协作；动态工作流把几十个分支的中间过程留在脚本层，主上下文只收到最终产物，所以才有空间跑很多分支而不撑爆上下文。
+
+视频里的典型案例是分阶段的：
+
+- 第一阶段：五个 agent 从不同角度搜资料；
+- 第二阶段：二三十个 agent 逐篇深读；
+- 第三阶段：专门派一批 agent 互相反驳。
+
+每个阶段用几个 agent、配什么模型，都由 Claude 写脚本时安排。所以它的价值不只是并发，而是把“对抗式验证”内建进流程：一个人检查自己的作业容易有盲区，换一批专挑毛病的人来，撑得住的结论才可信。
+
+![动态工作流：主对话交给调度脚本，脚本分阶段并行调度 subagent，中间结果留在变量里，最后只把整理后的结果带回主对话](/images/youtube/garry-chen/2026-06-07-4fpZhuJuIls/01-workflow-architecture.webp)
+
+图注：调度层负责分发、收集与审核。中间结果留在脚本变量中，不进入主上下文，这是它和普通 subagent 最大的结构差异。
+
+## 一张表分清四个名词
+
+视频给了一个很好用的判据：**下一步是谁决定的？**
+
+| 机制 | 下一步谁决定 | 结果去哪里 | 适合什么 |
+| --- | --- | --- | --- |
+| Skill | Agent 按方法判断，遇到情况按步骤做 | 主对话 | 复用一套方法、判断标准与检查 |
+| Subagent | 主 Agent 临时派出去做一件事 | 结果回到主对话 | 独立的小任务、临时分工 |
+| Agent team | 几个 Agent 长期协作、可以互相辩论 | 团队共享 | 需要多角色持续讨论的问题 |
+| Dynamic Workflow | 写死在调度脚本里 | 中间结果留脚本变量，最终汇总回主对话 | 可切成多块、需要大量并行的任务 |
+
+简单记：**Skill 是食谱，Workflow 是同时叫多少人去做。** 两者可以叠加——workflow 拉出来的 subagent 也可以调用你的 Skill。
+
+Anthropic 在 Building effective agents 里也把 workflow 和 agent 区分开：workflow 是预先编排好的代码路径，agent 是模型自行决定流程和工具使用。动态工作流把两者的优点结合起来：脚本固定阶段与预算，阶段内部再由模型灵活执行。
+
+## 成本控制的三招
+
+并行跑几十个 agent，很容易烧钱。视频给了三个办法：
+
+1. **模型分级**：撒网阶段用便宜模型，收尾汇总用旗舰模型；
+2. **设预算上限**：下指令时直接限定 token 预算，超了就停；
+3. **先窄后宽**：先拿一个文件夹、一个窄问题试水，看花多少再放大。
+
+它的优缺点是一体的：用大量平行算力换单次跑不出来的广度和可信度。任务值这个算力，交易才划算。
+
+## 什么时候值得用
+
+关键问题只有一个：**这件事能不能切成一堆各自独立、又能同时做的小块？**
+
+- 能，才是主场：扫整个代码库的 bug、多维度 code review、一次改几百个文件的大迁移、跨来源深度研究；
+- 必须一步接一步，或者本来就是小事，就别用——杀鸡用牛刀。
+
+作者第一次跑之前，流程会先停下来把计划摊给你看，可以点开原始脚本再决定；跑起来能看到每个阶段用了几个 agent、烧了多少 token，不满意随时停。满意的流程可以存下来复用。具体命令和入口随产品版本变化，使用前以当前文档为准。
+
+![什么时候用 Workflow：先看下一步谁决定、任务能否切成可并行的小块，再对照多角度找 bug 的案例与保留意见](/images/youtube/garry-chen/2026-06-07-4fpZhuJuIls/02-workflow-decision.webp)
+
+图注：不是每个任务都需要并行。先判断谁决定下一步、任务能否独立切块，再决定用 Skill、Subagent、Agent team 还是 Workflow。
+
+## 案例：一个多维度 code review 工作流
+
+假设团队要给一个中等规模仓库做发版前审查，可以这样组织：
+
+1. **并行找问题**：用便宜模型派多个 subagent，分别从安全、并发、边界条件、依赖、可读性几个角度扫代码，各自输出候选问题与文件位置；
+2. **对抗验证**：每一个候选 bug 再派一个 agent 去反驳——“这段代码真的会触发吗？有没有上游校验？”
+3. **深读确认**：对通过反驳的候选项，由 agent 读取完整调用链和测试代码，补上复现路径；
+4. **强模型汇总**：由旗舰模型把最终确认的问题整理成报告，标注严重级别、证据与建议修改；
+5. **成本与验收**：先在一个模块上试跑，记录耗时、token 花费、误报率和漏报情况，再决定是否扩到整库。
+
+这套流程的产出不是“更长的清单”，而是每一条都能指到代码位置、说明触发条件、并经过一次以上反驳的结论。需要人工把关的地方仍然保留：涉及架构改动的建议，由人决定是否接受。
+
+## 保留意见
+
+视频作者自己也很坦白：目前没有遇到“没这个功能会死”的场景。动态工作流有几个现实限制：
+
+- **成本与等待时间不低**：并行几十个分支的计算量和时长都要算进账里；
+- **调度脚本是模型写的**：调度逻辑错了你很难看出来，除非真去读那段 JavaScript；
+- **对抗验证可能共享盲区**：如果所有 agent 用同一个模型、同一套资料，吵到最后也可能一起错。
+
+真正的验证最终还是要落到测试、数据和人的判断上。多 agent 系统的价值不在并发本身，而在隔离以及可观测的分工——否则只是把混乱分散到更多窗口。
+
+## 可以试的第一步
+
+先用产品内置的现成 workflow（例如深度研究）感受一下流程，再拿一个真实的小仓库试“扫 bug + 交叉验证”。看完账单和结果质量，再决定要不要把并行工作流纳入日常工作流。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频介绍了动态工作流的机制：Claude 写一段 JavaScript 调度脚本，在后台独立环境一次拉起多个 subagent，中间结果留在脚本变量、不进主上下文，最后只收回整理好的答案；典型形态是分阶段搜集、深读与互相反驳。视频用“下一步是谁决定的”区分 Skill、Subagent、Agent team 和 Workflow，并给出成本控制三招（便宜模型撒网 + 旗舰收尾、token 预算上限、先拿窄问题试水），以及适合的场景（扫代码库 bug、多维度 code review、几百个文件的大迁移、跨来源深度研究）。
+
+视频提到的触发方式、模型名称、界面与额度属于当时产品形态，可能随版本变化。“多角度找 bug 工作流”的五步拆解与成本验收方式是本文补充的假设案例，用于说明如何把并行调度落成可验收的流程。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Dynamic Workflows：Claude 帮你写一段调度脚本](https://www.youtube.com/watch?v=4fpZhuJuIls)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic：How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+- [Claude Code：Subagents](https://code.claude.com/docs/en/sub-agents)
+- [Claude Code：Agent teams](https://code.claude.com/docs/en/agent-teams)
+- [OpenAI：A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)

@@ -12,6 +12,43 @@ import {
 
 export const contentStatusSchema = z.enum(["draft", "published", "archived"]);
 
+export const youtubeNoteSchema = z.object({
+  slug: z.string().regex(/^\d{4}-\d{2}-\d{2}-[\w-]{11}$/),
+  title: z.string().min(1),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  summary: z.string().min(1),
+  status: contentStatusSchema,
+  topic: z.enum(["practice", "workflow", "engineering", "tools", "design", "business"]),
+  channel: z.literal("Gary Chen AI"),
+  sourceUrl: z.string().regex(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/),
+  videoId: z.string().regex(/^[\w-]{11}$/),
+  duration: z.string(),
+  sourceFile: z.string(),
+  tags: z.array(z.string()),
+  originalTitle: z.string().optional(),
+  updated: z.string().optional(),
+  editorialVersion: z.string().optional(),
+  body: z.string(),
+});
+
+export type YoutubeNote = z.infer<typeof youtubeNoteSchema>;
+
+export const shopifyCourseNoteSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  date: z.string(),
+  summary: z.string().min(1),
+  status: contentStatusSchema,
+  topic: z.string().min(1),
+  order: z.number().int().positive(),
+  sourceUrl: z.string().url().refine(url => new URL(url).hostname === "tenten.co"),
+  sourceFile: z.string(),
+  completeness: z.enum(["available", "missing"]),
+  tags: z.array(z.string()),
+  body: z.string(),
+});
+export type ShopifyCourseNote = z.infer<typeof shopifyCourseNoteSchema>;
+
 const stringArraySchema = z.array(z.string()).default([]);
 
 /**

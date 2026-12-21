@@ -1,0 +1,118 @@
+---
+title: 项目规则文件怎样保持简洁
+date: '2026-07-30'
+summary: CLAUDE.md 或 AGENTS.md 会在每次任务开始前被注进上下文，写得越多不一定越好。本文讲清用户级、项目级、本地级与嵌套级四层结构，init 生成的“太完整”为什么反而费钱，以及规则该删、该留还是该下沉给 Skill 和 Hook。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=wj7mHCviMvs'
+videoId: wj7mHCviMvs
+duration: '16:26'
+sourceFile: 2026-07-30 CLAUDE.md 该怎么写：三层、 init 和删掉八成规则.md
+tags:
+  - CLAUDE.md
+  - AGENTS.md
+  - context
+  - 项目规则
+originalTitle: CLAUDE.md 该怎么写：三层、/init 和删掉八成规则
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+作者说这是用 AI 时投资回报率最高的一件事：`CLAUDE.md`（Codex 里叫 `AGENTS.md`）会在你下任何指令前被强制注进上下文，当作最高指导原则。
+
+也正因为每轮都要加载，它同时是一份持续计费的文件。写进去的目录结构、命令和通用大道理，都会占掉模型本来可以用来理解当前任务的空间。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Claude Code：Memory](https://code.claude.com/docs/en/memory)、[AGENTS.md 规范](https://agents.md/) 和 [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) 重组。文中 `/init`、`/insights` 等命令行为及“官方删掉 80% 系统提示词”的说法来自视频转述与当时产品形态，具体加载方式与命令支持请以当前工具文档为准。
+</Callout>
+
+## 四层叠放：规则越靠近文件越具体
+
+| 层级 | 文件示例 | 放什么 |
+| --- | --- | --- |
+| 用户级 | `~/.claude/CLAUDE.md` | 所有项目通用的个人习惯，比如输出语言和思考方式 |
+| 项目级 | `CLAUDE.md` / `AGENTS.md` | 团队共通规则，跟着 Git 走 |
+| 本地级 | `CLAUDE.local.md` | 不上传，放不想共享的个人偏好 |
+| 嵌套级 | 子目录里的规则文件 | 前端 React 一套、后端 Python 一套 |
+
+加载顺序是“用户级 → 项目级 → 嵌套级”，越靠近正在改的文件，规则越具体。嵌套级特别适合那种“只对这个文件夹有效”的约定，比如 `components/` 下的样式命名规则不必写进整仓项目级文件。
+
+![项目规则文件的三层叠放：用户级、项目级、本地级与嵌套级，以及加载顺序、判断标准和删比加难三个提示](/images/youtube/garry-chen/2026-07-30-wj7mHCviMvs/01-rules-three-layers.webp)
+
+图注：规则按层级叠加，越靠近正在改的文件越具体。项目级文件最好只放全仓库都需要遵守的约定。
+
+## /init 的问题：太完整
+
+`/init` 会扫一遍项目生成起始版，通常包含项目简介、怎么启动构建测试、框架、目录结构、观察到的规范。问题恰恰在于它太完整——Claude 执行任务时本来就会自己扫目录、看 `package.json`，那些“它自己找得到”的内容写进去，每轮都要付一次 token。
+
+判断标准可以很直接：
+
+- **自己查得到的不写**：目录结构、依赖列表、常规启动命令；
+- **只对某个文件夹有效的下沉**到嵌套级；
+- **长流程或必须强制执行的交给 Skill 或 Hook**：SKILL.md 负责按需加载的方法，Hook 负责固定时机必须执行的检查。
+
+这也和 Anthropic 的上下文工程建议一致：上下文是有限资源，指令文件应该保持精炼，详细资料按需引用，而不是每次都全量加载。
+
+## 该留、该删、还是该升级
+
+![规则文件该留什么、删什么、升级什么：该删、该留、该下沉或升级三类，以及两个删减问题、去重同步和用数据决定加什么](/images/youtube/garry-chen/2026-07-30-wj7mHCviMvs/02-what-to-keep-or-delete.webp)
+
+图注：判断一条规则去留，先问它是否真的改变模型行为、模型是否自己查得到。只对局部有效的规则应该下沉，长流程交给 Skill，强制执行交给 Hook。
+
+删的时候有两个很好用的自问：
+
+1. **这句话真的改变模型的行为吗？** 如果模型本来就会这么做，这条只是在吃上下文；
+2. **这件事它自己查得到吗？** 项目结构、可用命令，读一下就知道，不用抄一份给它。
+
+真正值得写的是它查不到的东西：你们不成文的惯例、资料放在哪、哪些决定背后有什么原因，以及安全与验收边界。
+
+## 用数据决定加什么，也要敢删
+
+`/insights` 这类会话分析能给出线索：你习惯一次给完整规格还是分轮改、哪些提醒反复出现，然后建议哪些写进 `CLAUDE.md`、哪些做成 Skill、哪些该用 Hook。
+
+删比加难，理由有两个。一是模型变强了：视频提到 Claude Code 团队优化新模型的系统提示词时一口气删掉超过 80% 的规则，能力没有退步。这个数字来自官方对产品级系统提示词的调整，不能直接套到每个项目，但方向成立——模型越强，需要你手写兜底的越少。二是事实变了：代码早改了、流程早换了，规则还留着，就会误导模型。
+
+还有一个很实用的同步办法：在 `CLAUDE.md` 第一行引用 `AGENTS.md`，只维护一份 single source of truth，同时用 Claude 和 Codex 的人不用两边抄。
+
+### 假设案例：给博客仓库的规则文件瘦身
+
+假设一个写作仓库的 `CLAUDE.md` 里有几十条规则，可以这样归类处理：
+
+| 现有规则 | 处理 | 原因 |
+| --- | --- | --- |
+| “先运行 `ls` 查看目录结构” | 删 | 模型自己就会做 |
+| “文章必须带 frontmatter、中文正文、`series` 排序” | 留 | 项目特有约定，查不到就会漏 |
+| “published 内容修改、删除、推送 main 前必须确认” | 留 | 安全与验收边界 |
+| “配图用旧纸拼贴风，参考 `logo-mark-512.png`” | 留 / 下沉 | 稳定约定，可放根规则或配图嵌套目录 |
+| “先列三点再开始改” | 删或改成验收标准 | 属于 Workflow Control，模型本来就会分析 |
+| “详细配图步骤：选档、生成、核字、转 WebP” | 下沉到 Skill | 长流程按需加载，不进入每次对话 |
+| “提交前扫描密钥并阻止” | 升级为 Hook | 固定时机必须执行，不依赖模型记得 |
+
+整理后，根规则只保留标题、几条硬边界和目录入口，其余内容要么按需读取，要么交给自动化。
+
+## 保留意见
+
+三层结构在个人项目里够用，但团队项目真正的难点是“谁有权改项目级文件”。没有评审机制的话，`CLAUDE.md` 很快会变成各种临时补丁的堆积处，比不写更糟。
+
+作者最后引《必然》里的 becoming：codebase 在流动，模型在流动，这份文件也该是流动的。这个态度比任何一条规则都重要——规则不是越积越厚的资产，而是需要定期复核的配置。
+
+## 可以立刻做的
+
+跑一次会话分析（`/insights` 或人工回看最近几次反复纠正的记录），把重复出现的提醒写成规则；再花十分钟删掉三条“模型自己查得到”的内容，并把一条只对局部有效或属于长流程的规则移出根文件。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频介绍 `CLAUDE.md`（Codex 中为 `AGENTS.md`）会在指令前被强制注入上下文：用户级、项目级、本地级 `CLAUDE.local.md` 与子目录嵌套级形成三层叠放；`/init` 生成的起始文件虽然完整，但包含大量模型自己查得到的目录、命令与结构，每轮都在付 token；判断标准是自己查得到的不写、局部规则下沉到嵌套级、长流程给 Skill、强制执行给 Hook；`/insights` 可分析历史会话给出规则、Skill、Hook 建议；删减理由包括模型变强（官方优化新模型系统提示词时删掉超过 80% 规则）与事实变化；同步办法是在 `CLAUDE.md` 引用 `AGENTS.md` 只维护一份单一事实源；保留意见是团队里需要明确谁有权改项目级文件，否则会变成补丁堆。
+
+80% 的系统提示词删减来自官方产品级调整，未在本文独立核验。博客仓库规则瘦身表格是本文补充的假设案例，用于演示删、留、下沉与升级的分类方法。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：CLAUDE.md 该怎么写：三层、/init 和删掉八成规则](https://www.youtube.com/watch?v=wj7mHCviMvs)
+- [Claude Code：Memory](https://code.claude.com/docs/en/memory)
+- [AGENTS.md 规范](https://agents.md/)
+- [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)

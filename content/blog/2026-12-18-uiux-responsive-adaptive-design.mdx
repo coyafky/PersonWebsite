@@ -1,0 +1,41 @@
+---
+title: "响应式与自适应设计：用真实视口验证布局"
+date: "2026-12-18"
+summary: "理解 Responsive 与 Adaptive 的差异，依据内容拥挤程度设置断点，使用视口、图片裁切和测试矩阵验收不同设备。"
+tags:
+  - "UI/UX"
+  - "响应式设计"
+  - "自适应布局"
+  - "移动端"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 12
+domains: [creative-production]
+format: tutorial
+englishSummary: "Design and test responsive and adaptive layouts using real viewports, content-driven breakpoints, image cropping and device matrices."
+---
+<Callout type="info" title="断点依据内容，不依据设备品牌">Breakpoint 应该设置在内容开始拥挤、操作困难或可读性下降的位置。设备名称只能作为测试参考。</Callout>
+
+## Responsive 与 Adaptive 的差异
+
+Responsive 让同一内容结构随可用宽度连续变化，结合弹性尺寸、网格和媒体查询。Adaptive 预先定义多个离散布局，在不同宽度区间选择版本。实际产品经常混合两种策略。
+
+## 先观察真实视口
+
+Viewport 是浏览器用于布局的 CSS 像素区域，不等于物理像素。测试时要检查 390、768、1440 等代表性宽度，也要测试中间宽度，避免只适配几个固定截图。
+
+```mermaid
+flowchart LR
+  A[真实视口] --> B[内容拥挤点]
+  B --> C[断点与布局规则]
+  C --> D[文字与图片重排]
+  D --> E[触摸与键盘操作]
+  E --> F[设备矩阵 QA]
+```
+
+图：响应式设计从内容问题出发，最终要通过布局、操作和设备矩阵验收。
+
+## 图片和导航要单独检查
+
+图片需要合适的裁切和焦点，导航可能从横向菜单变成抽屉或底部入口。表格、筛选器、询盘按钮和购物按钮都要在移动端保持可操作。

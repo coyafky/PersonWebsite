@@ -1,0 +1,88 @@
+---
+title: Coding Agent 背后的工程基础设施
+date: '2026-04-08'
+summary: 大家看 Claude Code 源码在猜新功能，作者却看到另一件事：模型只占系统一部分，权限、状态、预算、日志与角色隔离才决定它是产品还是玩具。本文整理六个工程设计，并给出一份自己搭最小 Coding Agent 时可以照抄的检查表。
+status: published
+topic: engineering
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=-cnAz897A_0'
+videoId: '-cnAz897A_0'
+duration: '16:06'
+sourceFile: 2026-04-08 从 Claude Code 源码看：80% 是基础设施.md
+tags:
+  - Claude-Code
+  - harness
+  - 权限
+  - Agent 架构
+originalTitle: 从 Claude Code 源码看：80% 是基础设施
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+视频提到 Claude Code 源码外泄，1900 多个文件、51 万行。大家在看“即将上线什么功能”，作者想看的是：为什么它用起来跟别的工具不一样。
+
+他的结论是：模型只占系统的一部分，剩下大量代码是基础设施——权限、断线恢复、成本控制、故障定位。这些最无聊的东西，决定了它是产品还是玩具。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Claude Code：Security](https://code.claude.com/docs/en/security)、[Claude Code：Permissions](https://code.claude.com/docs/en/permissions)、[Claude Code：Costs](https://code.claude.com/docs/en/costs)、[Claude Code：Settings](https://code.claude.com/docs/en/settings) 和 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 重组。视频中关于源码规模、18 个安全模组、207 个命令等数字来自二手拆解，可能包含版本差异，本文没有独立核验；“80% 是基础设施”是粗略比例，不是测量结果。
+</Callout>
+
+## 六个值得借的工程设计
+
+![Coding Agent 背后的六个工程设计：权限三层与 18 道检查、Session 完整状态、预算控制、两层日志与 doctor、按需加载瘦身、角色与记忆隔离](/images/youtube/garry-chen/2026-04-08--cnAz897A_0/01-coding-agent-infra.webp)
+
+图注：决定 Coding Agent 敢不敢碰真东西的，往往不是模型分数，而是权限、状态、预算与可观测这些工程细节。
+
+1. **权限分层 + 多道检查**：工具按信任分——内建（读文件、搜代码）最高，插件中等可关，用户自定义最低。一个 shell 命令要过白名单、破坏性命令检测、防 force push、沙盒判断等多道独立检查，每道抓不同风险，这叫深度防御；
+2. **Session 存完整状态**：不只是对话，还包括上下文、已授权操作和进度；断线、崩溃、关标签后重开，仍然可以接着做；
+3. **预算控制**：每轮开始前先估算这一轮大概花多少，不够就提前通知并进入收尾模式，把手上的事做个了结，而不是做到一半突然断掉；
+4. **两层日志 + doctor**：streaming event 是即时的（选了哪个工具、权限决策、token 用量、为什么停），方便实时看与打断；history log 独立于对话记录，用于事后调试。每种结束方式都有名字——completed、budget exceeded、turn limit、user cancelled；doctor 模式在启动时自检凭证、连接与配置；
+5. **按需加载与瘦身**：工具按当前模式与权限组装，不载入全部命令；对话超过一定轮数做 summarize 而不是 truncate，浓缩重点而不是失忆；启动前完成账号验证、项目扫描、插件加载；
+6. **角色与记忆隔离**：Agent 分类型——explore 不能改文件、plan 不能跑命令，每个角色有自己的允许/禁止工具；memory 有多个模块，按相关性打分、旧记忆降权、区分团队/个人/项目。
+
+## 假设案例：搭一个最小可用的 Coding Agent
+
+假设你要自己做一个能改代码的小 Agent，不必一上来写五十一万行，但可以把上面六件事缩成最小版本：
+
+| 工程层 | 最小做法 |
+| --- | --- |
+| 工具权限 | 工具注册表里给每类工具标信任级；shell、删除、push 单独走检查 |
+| 状态持久化 | 把任务、已改文件、待办、已授权操作存进 `session.json`，崩溃后可恢复 |
+| 预算 | 每轮前用历史平均估算 token/费用，超过阈值先收尾并报告 |
+| 停止原因 | 统一枚举：完成、超预算、轮数上限、用户取消、工具失败 |
+| 可观测 | 实时事件流写终端/stdout，另存一份只追加的事件日志用于复盘 |
+| 模式隔离 | 先做两个模式：只读探索与可写执行，写模式才开放编辑与命令工具 |
+
+这些都不依赖某个特定模型，换模型也能继续用。Claude Code 的安全与权限文档也强调分层授权、最小权限与可审计，这和自己搭 Agent 时该做的事是同一方向。
+
+![自己搭 Agent 可以先抄的三条：给工具分信任等级、每轮先估预算、把为什么停结构化；以及状态持久化、可观测两层与保留意见](/images/youtube/garry-chen/2026-04-08--cnAz897A_0/02-infra-minimum.webp)
+
+图注：不需要读源码就能落地的三件事——工具分级、每轮预算、结构化停止原因。没有权限和日志，出了事既拦不住，也不知道它做了什么。
+
+## 保留意见
+
+“51 万行源码”“18 个模组”“207 个命令”等分析来自二手拆解，具体数字可能包含版本差异；“80% 是基础设施”是粗略比例，不是测量结果。
+
+但方向值得认同：自己搭 Agent 时，最先该写的不是 prompt，而是权限和日志。可以立刻借的三条是：
+
+1. 给工具分信任等级；
+2. 每轮先估预算；
+3. 把“为什么停”记录成结构化原因。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从 Claude Code 源码外泄（1900 多个文件、51 万行）说起，关注点不是新功能，而是为什么它用起来不同：模型只占系统一部分，大量代码是权限、断线恢复、成本控制与故障定位。视频总结了六个设计：权限三层加 18 道检查、Session 存完整状态、每轮前预算估算与收尾模式、两层日志（streaming event / history log）与 doctor 自检、按需加载与 summarize、角色与 memory 模块隔离；作者保留意见指出源码分析来自二手拆解、比例与数字含版本差异，并给出可迁移的三条：工具分信任等级、每轮估预算、结构化记录停止原因。
+
+源码规模、模组与命令数量来自视频转述，未在本文独立核验。“最小可用 Coding Agent”表格是本文补充的假设案例，用于演示如何把六个工程层落成可运行的最小实现。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：从 Claude Code 源码看：80% 是基础设施](https://www.youtube.com/watch?v=-cnAz897A_0)
+- [Claude Code：Security](https://code.claude.com/docs/en/security)
+- [Claude Code：Permissions](https://code.claude.com/docs/en/permissions)
+- [Claude Code：Costs](https://code.claude.com/docs/en/costs)
+- [Claude Code：Settings](https://code.claude.com/docs/en/settings)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)

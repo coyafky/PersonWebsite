@@ -1,0 +1,42 @@
+---
+title: "AI 线框与页面原型：先明确需求，再生成页面规格"
+date: "2026-12-18"
+summary: "区分 Wireframe 和 Skeleton Loading，用 WHY、WHO、WHAT、HOW 把商业需求转成可验证的低保真页面结构和 AI 提示词。"
+tags:
+  - "UI/UX"
+  - "AI 线框"
+  - "页面原型"
+  - "产品设计"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 9
+domains: [creative-production]
+format: playbook
+englishSummary: "Turn business goals into verifiable wireframes and page specifications with AI using explicit WHY, WHO, WHAT and HOW constraints."
+---
+<Callout type="warning" title="先写页面规格，再让 AI 画界面">“做一个高级网站”不是可执行需求。AI 需要明确业务目标、用户任务、内容顺序、CTA、状态和响应式规则。</Callout>
+
+## Wireframe 与 Skeleton Loading 不同
+
+Wireframe 是设计阶段的低保真原型，用来确认内容、结构、优先级和入口。Skeleton Loading 是运行时等待数据的占位状态。一个回答“页面应该有什么”，另一个回答“数据还没来时显示什么”。
+
+## 四个问题把需求变成规格
+
+WHY 是商业目标，WHO 是目标用户，WHAT 是用户任务与内容，HOW 是模块顺序、CTA、状态和响应式规则。
+
+```mermaid
+flowchart TD
+  A[WHY 商业目标] --> B[WHO 用户]
+  B --> C[WHAT 任务与内容]
+  C --> D[HOW 页面模块与状态]
+  D --> E[低保真 Wireframe]
+  E --> F[用户任务验证]
+  F --> G[页面规格与实现提示词]
+```
+
+图：AI 生成前先把业务问题转成页面规格，再验证结构。
+
+## 保真度逐步增加
+
+低保真验证结构，中保真加入真实文案和关键状态，高保真再加入品牌颜色、字体、素材和接近最终的交互。越早验证结构，返工成本越低。

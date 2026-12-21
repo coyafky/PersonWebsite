@@ -1,0 +1,41 @@
+---
+title: "HyperFrames 技术原理：从 HTML 画面到逐帧渲染"
+date: "2026-12-18"
+summary: "理解 CLI、项目结构、HTML/CSS/JS、时间到帧的映射、场景组合、预览、渲染和质量检查，建立程序化视频的工程心智模型。"
+tags:
+  - "HyperFrames"
+  - "程序化视频"
+  - "CLI"
+  - "渲染"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 3
+domains: [creative-production]
+format: tutorial
+englishSummary: "Understand the HyperFrames pipeline from project files and HTML/CSS/JS to time-to-frame sampling, preview, render and QA."
+---
+<Callout type="warning" title="命令和 API 以本地版本为准">课程中的 CLI、配置字段和目录结构可能随版本变化。实际操作前先查看当前安装版本的帮助和官方示例。</Callout>
+
+## HyperFrames 的工程心智模型
+
+程序化视频可以理解为一条管线。项目文件定义要制作什么，HTML 建立结构，CSS 控制视觉，JavaScript 根据时间计算状态，浏览器在指定时间生成画面，渲染器把帧编码为视频并组合音频。
+
+```mermaid
+flowchart LR
+  A[CLI 与项目] --> B[Scene 与 Composition]
+  B --> C[HTML CSS JS]
+  C --> D[时间映射到帧]
+  D --> E[浏览器渲染]
+  E --> F[视频与音频输出]
+```
+
+图：程序化视频不是录制屏幕，而是在每个时间点取得确定的画面状态。
+
+## 时间为什么要换算成帧
+
+帧率决定一秒包含多少个画面。场景中的位置、大小、透明度和旋转角度，都要能在指定时间被计算出来。只要时间到画面的映射稳定，预览和最终渲染才有机会一致。
+
+## 验证优先于猜测
+
+先读取项目入口、场景、资源、样式和输出目录。再运行最小预览，检查开始、中间和结束状态。最后用检查命令、快照或渲染结果确认时间轴、媒体和输出规格。

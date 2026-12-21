@@ -1,0 +1,634 @@
+[
+  {
+    "file": "2025-12-21--AHFhntQ07k.mdx",
+    "sourceTitle": "Oscar Health：用体验把医疗赔付率压下去",
+    "title": "Oscar Health 如何用服务体验管理成本",
+    "sourceSha256": "e9e8fd803f59ed4b21e06b3429c6d273e715b0b682356acfed6417c8bd9251c5",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-01-17-si9nuqsnymY.mdx",
+    "sourceTitle": "拆开 Amazon：利润从哪来，云还能涨多久",
+    "title": "理解 Amazon 的收入与利润结构",
+    "sourceSha256": "8e853011186db8bfbf8ecb3c9c1871cd6ef8cb46d7bcddbab87039bfb7c3c406",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-01-25-OAGdrYHz_5k.mdx",
+    "sourceTitle": "Google 的三层护城河：算力、数据、分发",
+    "title": "Google 的算力、数据与分发优势",
+    "sourceSha256": "3d116d08481a79c32a5117c171682a273f2a3f8a60f28c77241ce6bb01a70168",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-02-08-6gDfe3aTLH4.mdx",
+    "sourceTitle": "Amazon 财报后跌 10%：三个恐慌，和他的反驳",
+    "title": "Amazon 财报中的投入与现金流",
+    "sourceSha256": "7198cb8d94e86b3ad16de31fcdea0c5df1f7aa918df0c7cb2b79fdf5b722d720",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-02-20-VbWh0Yhl_xM.mdx",
+    "sourceTitle": "Bloom Energy：AI 缺的不是芯片，是电",
+    "title": "AI 数据中心为什么关心供电",
+    "sourceSha256": "f9a5d3cb167e7389d82723f06138ce50d9defbdc9f303c95067d1b6cbf5b18a3",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-02-22-8HoxCZrfKWo.mdx",
+    "sourceTitle": "AI 杀死软件股？他区分了产品与收费方式",
+    "title": "AI 怎样改变软件的产品与收费",
+    "sourceSha256": "9ac2136a7ca4575d7c72d012b6c253011ae7edd3c37fa63afd8d23b6e096bfef",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-02-28-KWAvlqxNVAk.mdx",
+    "sourceTitle": "META 财报后跌 10%：他在赌什么，又为什么不认同哪一块",
+    "title": "Meta 财报中的增长与资本开支",
+    "sourceSha256": "ca1d090d8e5f7990af4c425934b2e4fbe8fe79664277d2f5be0834d07310ef43",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-03-16-J82Drae0ZRE.mdx",
+    "sourceTitle": "OpenClaw 为什么看起来像活的：输入、队列、回圈",
+    "title": "OpenClaw 的输入、队列与运行循环",
+    "sourceSha256": "5773c4992e8f9589f0236461fb11007a23c25c3004e23ad9f2c1780ef32744c1",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-03-24-TiQOnrbVje0.mdx",
+    "sourceTitle": "提示词写法：六个区块与五个真正有用的技巧",
+    "title": "提示词如何说明任务与证据",
+    "sourceSha256": "eddc099b0c982d8f8cbb3602b2c92a177bbce389a422553ec803cd579990e589",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-03-28-ugKW_Dv37Bk.mdx",
+    "sourceTitle": "100 万行代码，0 行手写：OpenAI 的 harness 实验",
+    "title": "Harness 怎样支持 Agent 交付代码",
+    "sourceSha256": "2bd568177045dfd46ac913fffc4f09b69cdfa8740c9673258fa837a529bec07e",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-02-hsR4PFFH-wk.mdx",
+    "sourceTitle": "从聊天到交付：AI 原生工作者的四层能力",
+    "title": "AI 工作者如何从提问走向交付",
+    "sourceSha256": "9c591bad852c05635594692505d0b74525c16fed3b1a0ea80ec93dca70dbd7fb",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-06-b8ZmokNWjw0.mdx",
+    "sourceTitle": "为什么所有大厂都跟进了 Skills",
+    "title": "Skills 为什么需要持续维护",
+    "sourceSha256": "f782a23402f5d04731129958b699a48892639ecfed3bbfb8cd6831d9d311344c",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-08--cnAz897A_0.mdx",
+    "sourceTitle": "从 Claude Code 源码看：80% 是基础设施",
+    "title": "Coding Agent 背后的工程基础设施",
+    "sourceSha256": "b53f4052f0640d55b8c7199542510b8c0da4176ade75c194f779fc5f26cca00f",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-09-LFvsSCFVBm0.mdx",
+    "sourceTitle": "Anthropic Managed Agents：杀死 1000 家 startup 了吗",
+    "title": "Managed Agents 的运行环境与责任",
+    "sourceSha256": "0aa392a1f1d58f8871fbcb632db7ac86f11d2764cb59bd22776208bfd606c9c6",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-12-e6fdbYlUPZE.mdx",
+    "sourceTitle": "Mythos：一个强到不打算发布的模型",
+    "title": "模型能力评测怎样连接安全判断",
+    "sourceSha256": "c6e288b7ea18ac940bcc4d2e97f6dad74c70883b16181bc1b0c829f217ef46f6",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-14-FQ81w5UO9u8.mdx",
+    "sourceTitle": "AI 八成算力在搬砖：Processing 与 Thinking",
+    "title": "上下文整理如何影响模型工作",
+    "sourceSha256": "535f9f62bf401ca50f5cc08ca7ef2de14bfcc4ebd4959f01370cb4951beeff62",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-17-3e_YTF3id_8.mdx",
+    "sourceTitle": "Opus 4.7 出了，但降智的根因是算力",
+    "title": "模型升级后怎样重新评估工作流",
+    "sourceSha256": "fc10460374c20d18e31feb6cff268a0f2f235908f0995e01e14b62a72192a449",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-19-MdZWB8eC83Q.mdx",
+    "sourceTitle": "你的旧提示词正在拖垮新模型",
+    "title": "旧提示词怎样影响新模型",
+    "sourceSha256": "574bff335f4d2361d823ed1fc16bf4ad0cdf373c77518a64abd72de3469403bf",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-21-Z613KdxJpKg.mdx",
+    "sourceTitle": "Claude Design 评测：它给的是 80 分初稿",
+    "title": "AI 设计初稿怎样进入真实项目",
+    "sourceSha256": "a61ff715123b03ab71db24531ff5133ad993c6685bb05b9315fecc74758c2514",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-25-PuqX3Kv2ino.mdx",
+    "sourceTitle": "Skill 真正的门槛在维护：一条会腐烂的资产",
+    "title": "Skill 怎样从能运行走向可维护",
+    "sourceSha256": "fd1a242a9f3057a81eea889c7066921b93ee9fdd74f930d5358ac003b295cda7",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-04-28-WOMdoiy9Qas.mdx",
+    "sourceTitle": "4.7 变难用，不是变笨：行为改变与它的代价",
+    "title": "模型行为变化后怎样调整指令",
+    "sourceSha256": "d5af323a662b9dc145680066c122e81daac0978fb3d802cff64492886cf65110",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-04-eKW9ITaltWw.mdx",
+    "sourceTitle": "Stanford 那门课的骨架：从 LLM 的限制到 agent 系统",
+    "title": "怎样学习模型到 Agent 的工程链路",
+    "sourceSha256": "72413187e817f8f059a519d7a80491d63e6131014976bf73257e8e8f52fd6894",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-10-MlhsoWmyEKE.mdx",
+    "sourceTitle": "企业买 AI 卡在哪：不是模型，是签字的人",
+    "title": "企业 AI 落地怎样确定责任人",
+    "sourceSha256": "aa464c4f2a208743322b4176d071364c53e938a030b343ab16167fb3e33a8a7a",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-13-QHHTcYBEIEo.mdx",
+    "sourceTitle": "多工具工作流：先问资料在哪，再问用哪个 AI",
+    "title": "多工具协作先整理任务与资料",
+    "sourceSha256": "a74029c54f3f71d83871d04080a585300bfe2c1b1c6a7961eac517d1e772c541",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-17-_RD3iFDhuzs.mdx",
+    "sourceTitle": "Karpathy 的定位：可以外包思考，不能外包理解",
+    "title": "AI 协作中哪些理解需要自己保留",
+    "sourceSha256": "eb862a4a15f8ba5dec5f879e27df05b88433cd2086f6fa6d29acb59fbdffee63",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-21-BhHMGRcbPkQ.mdx",
+    "sourceTitle": "产出变便宜之后，贵的是读完它",
+    "title": "AI 产出增加后怎样控制阅读成本",
+    "sourceSha256": "a47254f2fb5166f325f73a00a8de4cc7c82f2c9b7346e593665e6fa3ee7c8775",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-24-PpeCur6fEXc.mdx",
+    "sourceTitle": "让 agent 连跑 27 小时：把「下班心态」写死",
+    "title": "长时间 Agent 任务怎样设置完成条件",
+    "sourceSha256": "b026523e914f4c0e848ddf3c48c3ce3b39479033c2cc85b7b269540a83217481",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-05-31-Yzpx4Xaigms.mdx",
+    "sourceTitle": "把一个大任务拆到 agent 走得动：四步与三个坑",
+    "title": "大任务怎样拆成可验收的步骤",
+    "sourceSha256": "1a50f8894dbae2d85bee34a771c43f11b251e1443ca830bce89ac4ba08de878c",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-03-PxPWaP7mXFM.mdx",
+    "sourceTitle": "十个人的独角兽：Anthropic 的创业四阶段",
+    "title": "小团队怎样安排 AI 产品开发",
+    "sourceSha256": "1d2001bf01d492e559b5c513a12c468fbc1eff95a85dec77298ce7ce802870f1",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-07-4fpZhuJuIls.mdx",
+    "sourceTitle": "Dynamic Workflows：Claude 帮你写一段调度脚本",
+    "title": "动态工作流怎样组织并行任务",
+    "sourceSha256": "76f70b78cb4ab7c5ccd423751d80018a14446e08daa567553f6785f519330368",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-11-KNP9Mr1rUQY.mdx",
+    "sourceTitle": "你不是不会写 Prompt，是不会定义任务",
+    "title": "任务定义怎样影响 AI 执行结果",
+    "sourceSha256": "4652eede28f669c073e350f6ba3faca7daddcc4ce11a4432f1136e99df662f1a",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-14-xFPiU5sit7g.mdx",
+    "sourceTitle": "Codex 新手入门：它不是一个桌面版 ChatGPT",
+    "title": "Codex 入门先理解项目与执行",
+    "sourceSha256": "37c23c4956a19ce91706ff40e74d430d17fc3583175e0d7cee932f719dd66247",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-18-L5LLzXrKFIY.mdx",
+    "sourceTitle": "Fable 5 的 72 小时：最强模型也会一夜消失",
+    "title": "模型服务变化后怎样保留工作能力",
+    "sourceSha256": "b75b4701cd86e875cdc629a0a939923024686a252ee3b3f8d28e803674674ba3",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-21-41LR-NhwHfI.mdx",
+    "sourceTitle": "当 App 的开始菜单变成 AI：从 UX 到 AX",
+    "title": "面向 Agent 的服务入口怎样设计",
+    "sourceSha256": "18fe1d8ed452645412f3c03f69fb35af66e3f64e5a39076892609da628cd34fd",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-06-27-xzrvAERmvRk.mdx",
+    "sourceTitle": "Cross-model review：让两个模型互相挑错",
+    "title": "跨模型审查怎样发现不同错误",
+    "sourceSha256": "e4e6c39e59c8d58d2f226a1ef3d71b471b7c338cb924a7fd49a90d2bb63cfc14",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-01-kGYFSDd-ZVY.mdx",
+    "sourceTitle": "Loop Engineering：把 prompt 换成循环",
+    "title": "Agent 循环怎样连接执行与验收",
+    "sourceSha256": "a77972977ac9ee5f33a7fb935214091db3038f4a1cc23bbbe2ce783f3656a763",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-07-5XeVLt9WejM.mdx",
+    "sourceTitle": "语音输入不是配角：它决定你给 AI 多少上下文",
+    "title": "语音输入怎样补足任务上下文",
+    "sourceSha256": "4a3b7ab31acb3f753c953e96109c514b617131382ae9abb639385a59080f7d92",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-10-GzHfE50N8x4.mdx",
+    "sourceTitle": "Google 的 AI 开课：vibe coding 只是光谱的一端",
+    "title": "从模型限制理解 Agent 系统",
+    "sourceSha256": "b1b0a2ac19778b1244c398d71ea06eca07f93f4923209e558519f7d491ec474d",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-12-pJR6I9_06e4.mdx",
+    "sourceTitle": "Codex 这轮更新：把「示范」录成技能",
+    "title": "示范怎样沉淀为可复用技能",
+    "sourceSha256": "47f7505e34bac45d3ccdfd172b2b835c15d6453c08c7c04c943949dd9bf2c78f",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-15-atqcAb7MFAM.mdx",
+    "sourceTitle": "Vibe Coder 的 Git 速成：commit 只是存档",
+    "title": "Git 的提交、分支与合并怎样配合",
+    "sourceSha256": "a4b12dee5c53f1e69b509e0cb5ec462073a71e74110ff0c6d25b516383e6389b",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-18-CMs8YMU6_RM.mdx",
+    "sourceTitle": "改 A 坏 B：AI 进别人项目前的五个步骤",
+    "title": "接手已有项目先建立修改地图",
+    "sourceSha256": "ab04ba475903055af3832dd049fa805a6da5d9b8768c2d023ae7e67c86340e16",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-22-aR97E7aKEgg.mdx",
+    "sourceTitle": "grill-me 拆解：五行字怎么管住一个黑盒",
+    "title": "需求追问怎样减少实现中的猜测",
+    "sourceSha256": "29bcf11fed2bbe7ae57fa44446a5cff1f604dac278cf2e590741ee69540c5264",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-26-XTCP1qoa3cc.mdx",
+    "sourceTitle": "Google 课程 Day 2-3：MCP、A2A 与 Skill 的四个坑",
+    "title": "MCP、A2A 与 Skill 各负责什么",
+    "sourceSha256": "540ff84855d857ee86e5fe3b311ae50e06b04cb3b8f9d0e692de14ee001a7c69",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-07-30-wj7mHCviMvs.mdx",
+    "sourceTitle": "CLAUDE.md 该怎么写：三层、/init 和删掉八成规则",
+    "title": "项目规则文件怎样保持简洁",
+    "sourceSha256": "c612e5ee63c8877ee7a9be10afb9e14a3f806eb585d061ad2cbcb904fb46c757",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-02-h7abDtqN9gs.mdx",
+    "sourceTitle": "Google 课程最后两天：spec、边界、验收",
+    "title": "AI 开发怎样明确规格、边界与验收",
+    "sourceSha256": "5cab3272d475ef72f1cb5d0b152d08d99e8d3a1fc1193c9971937ae2eb382678",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-05-ZLM6Qy7pAHk.mdx",
+    "sourceTitle": "模型分工：同一份任务，账单少一半",
+    "title": "模型分工怎样控制总任务成本",
+    "sourceSha256": "0a0e43b21c08c9439efcbcb113de8561b50f6e5eda0d076a6f39c403462e2d78",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-08-aZEmxJ9ivzg.mdx",
+    "sourceTitle": "学了那么多 AI，为什么还是没加薪",
+    "title": "AI 效率怎样转成可见业务价值",
+    "sourceSha256": "0a22823e965ccc82145c6081611cf514dbd4fe5c5f0f1568aa180d8de925b889",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-12-E8Bx9OlpmdM.mdx",
+    "sourceTitle": "Claude 没变笨，是说话方式对不上",
+    "title": "输出风格怎样帮助理解模型回答",
+    "sourceSha256": "73c3d814f4401e0b458862b0fc59f7863ecfa2137aaee4b6641bee434561fbb2",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-16-rLNGSDYkK-w.mdx",
+    "sourceTitle": "Hooks：把「别忘了」变成一定会发生",
+    "title": "Hooks 怎样把检查接入事件流程",
+    "sourceSha256": "e71ca8e668b8fc5a794196d88e6e7804b14140ef4fc29b8826321dc4c0ac6335",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-19-d4329xvSDK4.mdx",
+    "sourceTitle": "省 Token 的真正意义：把 context 清干净",
+    "title": "整理上下文怎样减少无效处理",
+    "sourceSha256": "74a74ea0db76c83eb8cd99084f8b767e62a9a7350539948246e5d49f2b4e1969",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-22-CKKJuFVMvXQ.mdx",
+    "sourceTitle": "Graph Engineering：当一件事长到十个步骤",
+    "title": "长工作流怎样表示分支与依赖",
+    "sourceSha256": "b4947c2baf210c6cf46addaa262f105b22a387954f946cce8827dc9eac23bbe0",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-26-Mhq6IS2vSQM.mdx",
+    "sourceTitle": "ChatGPT 走进你的浏览器：省下的是切分页的时间",
+    "title": "浏览器 Agent 怎样利用页面上下文",
+    "sourceSha256": "3b2e39f2ccc516f2a09cfab6b82321b25b36288e11b00d5b24672d1c60c73755",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-29-t9WA-BkLUps.mdx",
+    "sourceTitle": "Vibe Coding 的资安基本功：CIA 与两个真实漏洞",
+    "title": "AI 应用上线前怎样检查安全边界",
+    "sourceSha256": "352d328b44aabbd10c73c3547203e8ca3494c3f5eab50ab55e03ef9362d6a12b",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-08-30-ExWlrAQrfdc.mdx",
+    "sourceTitle": "平台泄露之后的三件事：撤销、封顶、缩小爆炸半径",
+    "title": "凭证泄露后怎样缩小影响范围",
+    "sourceSha256": "d8845859426635776a9d3d2732bb0b30532930702a0923606484da089805aae4",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-02-Z-4AsgTYv2c.mdx",
+    "sourceTitle": "每半年删掉你的 CLAUDE.md：提示词也会折旧",
+    "title": "项目指令怎样通过对照实验维护",
+    "sourceSha256": "882115bb5d2148c41dae23d2f9be2fd78717a521b4aeab043e230df79206ab31",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-05-UQDSftGndms.mdx",
+    "sourceTitle": "还要不要学 Make 和 n8n？",
+    "title": "自动化平台与代码工作流怎样选择",
+    "sourceSha256": "c4a2410b936e7c1c4cc1037a63973297e0360667a6fffd348b5bcc2a8f832510",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-08-UWdn0w-fbzQ.mdx",
+    "sourceTitle": "GPT-6 Astra 实测：不是 AGI，但补上了前端这块短板",
+    "title": "模型实测怎样比较能力与限制",
+    "sourceSha256": "43b713aaa1037fb2e7d882a64d7050edf5567d6d9a15d1cfc6831d8bd75098fe",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-12-dwGn39M5oX8.mdx",
+    "sourceTitle": "Claude Code 这波更新：把「人类确认」交给了分类器",
+    "title": "自动审批怎样影响 Agent 的权限边界",
+    "sourceSha256": "dce18605d262ea429097e6baa095d6e92098837708fb0a9ceb8e7fd31f778065",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-16-6bvEcpm72W0.mdx",
+    "sourceTitle": "部署到底在做什么：从 localhost 到别人能打开",
+    "title": "从本地项目到可访问网站",
+    "sourceSha256": "a232095b2c30712b04a84bb8c04cbb35ec2f18a3f96bcc98da3606d461b3a215",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-19-uflbrOB9ujQ.mdx",
+    "sourceTitle": "用嘴写代码：ChatGPT 桌面版 Voice Mode 实测",
+    "title": "语音交互怎样连接桌面任务",
+    "sourceSha256": "91634d849867a5964bb09378e417155b0ef1782976db15dad65c41b0fd6ae6ba",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-21-2mtn-Qp59y4.mdx",
+    "sourceTitle": "Jev：一个只会做判断的模型",
+    "title": "概率判断模型适合放在哪一步",
+    "sourceSha256": "0af125583a5c215b1a62f94ea9c5ecd3b047361fc003157f2b23cf712b94e52c",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-26-QuQ2FOznK18.mdx",
+    "sourceTitle": "AI 味到底是什么：Impeccable 的做法",
+    "title": "AI 界面怎样建立设计判断",
+    "sourceSha256": "8fc8c9f3a160dc7f30e466c5e7867ad2053483d364b465925ba541c9695d399c",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-09-29-3iXsVw9wsjw.mdx",
+    "sourceTitle": "一句提示词做出一支广告：差的是工具和自检",
+    "title": "AI 视频制作怎样检查工具与结果",
+    "sourceSha256": "a1f17bffa79662bca5cfaf5a893d77162ef4d8ff3d7339c3fac304ce7d3a8b67",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-03-xs6-p7fFYH8.mdx",
+    "sourceTitle": "Opus 5.5 提示词指南：把旧补丁删掉",
+    "title": "模型升级后怎样清理提示词补丁",
+    "sourceSha256": "0016f1367be19c2d5341b2f8bb4af375894e0687fe78bd8aee4c10b6820b6c90",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-06-2i3FT1vfcrA.mdx",
+    "sourceTitle": "Mods：Claude Code 的「裝潢自由」",
+    "title": "Harness 扩展怎样改变 Agent 工作流",
+    "sourceSha256": "e83f5eea942cd74d43d4a59378b593cd5579ce35782032f8804463de92cd9a3e",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-10-68sqg_knJqk.mdx",
+    "sourceTitle": "Gates 的警告：有些事即使 AI 做得到，也該留給人",
+    "title": "哪些 AI 应用需要保留人的决定权",
+    "sourceSha256": "5fe9391f09abc7401031d7d96d56a2f7d37d9306a26fa84371e76d418710aff1",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-13-_yFen1B8hdU.mdx",
+    "sourceTitle": "把 Jev 接进 Claude Code：三个该交给直觉的位置",
+    "title": "判断模型怎样接入分类与审核",
+    "sourceSha256": "026ecc018613763b2852dee3996b123845b17ef7fd8b8ad7e3552795c31d6806",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-15-r1jHxwwg5tk.mdx",
+    "sourceTitle": "REA 拆解：把逆向工程接给 agent 之后",
+    "title": "Agent 逆向分析怎样转成可编辑方案",
+    "sourceSha256": "2f2dafa936d336d0ca5c897df053174c89315ef21af5761f41a64da1aae177a0",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-17-QqhyqMvdx5Q.mdx",
+    "sourceTitle": "Matt Pocock 1.3：把「人肉循环」交给并行 agent",
+    "title": "并行实现怎样接上审查与复盘",
+    "sourceSha256": "72dc798af4d27526db70d93c30a684b601b22ca9d037b2b0fc918bd8db59fcc6",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-22-29F96QJEf6o.mdx",
+    "sourceTitle": "Claude Code 入门手册：十个概念，按使用顺序",
+    "title": "Claude Code 入门先理解哪些概念",
+    "sourceSha256": "1a12485f85e5d506ad77a6354829fb0cede86ca02a40fd7fac5002e12f3319e6",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-28-YM-6-QhGHgI.mdx",
+    "sourceTitle": "從零搞懂 RAG：先查資料，再回答",
+    "title": "RAG 怎样把资料接到回答流程",
+    "sourceSha256": "329cefbb3d64728aa3c4a67d16e6a224cf47ff699abe8a07bc432c5aebe13384",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-10-31-l_xDqUm0MDQ.mdx",
+    "sourceTitle": "pstack 拆解：一个人一个月合併 2500 張 PR 是怎麼做到的",
+    "title": "高频 PR 工作流怎样组织验收",
+    "sourceSha256": "81a617ce2062435379e8f28e1977a5f6f2d3b146b237b89f2ec87290bb54aebd",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-04-nnTqbMhKr3E.mdx",
+    "sourceTitle": "Grok Bot 上手：一台云端电脑，一群各有职责的同事",
+    "title": "云端 Agent 团队怎样分配职责",
+    "sourceSha256": "bd6b2d1b5a8f619c171a6e2e1fdd6218ffbc24254d375eac26477cb1f7f0c7d3",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-07-MzklWMQ87Yw.mdx",
+    "sourceTitle": "先问「然后呢」：把任务往上抬一层",
+    "title": "怎样把局部任务连接到最终目标",
+    "sourceSha256": "3e25133d0068fa294e34f81b78875e966b463c6eee4eb7f469a0d391082dc4a5",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-11-ZJkfmrbmuFg.mdx",
+    "sourceTitle": "AI 做梦：四层记忆，和一个会腐蚀的机制",
+    "title": "Agent 记忆怎样分层与更新",
+    "sourceSha256": "72e2537196ad9c793df90b544d87f22e658cfa37667728a4b260de2d963afbd9",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-14-qtHozNsemsI.mdx",
+    "sourceTitle": "别追新工具，先把大模型的底层逻辑搞懂",
+    "title": "理解模型原理怎样帮助选择工具",
+    "sourceSha256": "fac892a4c13283e1e13c2fa798d909b02b1707f43a711a52dc36ea0c006756af",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-18-aCvEYczBVSY.mdx",
+    "sourceTitle": "CI/CD 是什么：从「等 CI 过了再合并」说起",
+    "title": "CI/CD 怎样连接检查、合并与部署",
+    "sourceSha256": "42d8d03a44f561423dcbac5de8bafdd1adece93b5feceff3f3f5774a8cf8ac2a",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-24-UrFrDJ-G6h8.mdx",
+    "sourceTitle": "Meta Muse：免费 agent 的真正优势是生态",
+    "title": "社交生态怎样影响 Agent 的使用价值",
+    "sourceSha256": "11ae2ccfd4f62d5e2cbdeeac3ccb6f2bdad7678c9aaed90f57e0cb2457926fe5",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  },
+  {
+    "file": "2026-11-26-tE-ahWIDFIs.mdx",
+    "sourceTitle": "Artifacts 装成 App：省掉的是分发，不是构建",
+    "title": "网页应用怎样降低使用与分享门槛",
+    "sourceSha256": "324274ba57036a9097438820f0a06cc0630401ceed195d34d65686314e218ea2",
+    "status": "published",
+    "revision": "rewritten-reading-note-with-source-comparison"
+  }
+]

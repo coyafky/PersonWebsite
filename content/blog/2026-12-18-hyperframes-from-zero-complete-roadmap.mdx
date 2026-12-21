@@ -1,0 +1,110 @@
+---
+title: "HyperFrames 从 0 到 1：AI Agent 视频制作完整学习路线"
+date: "2026-12-18"
+summary: "从 HyperFrames 的定位、HTML 到 MP4 的渲染原理、Mac 与 Codex 接入、第一条视频、Skills、CLI、排错到外贸业务模板，建立完整学习路线。"
+tags: ["HyperFrames", "AI Agent", "视频制作", "视频工程", "Codex"]
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 0
+domains: [creative-production, ai-native]
+format: playbook
+englishSummary: "A complete HyperFrames roadmap covering its scope, HTML-to-MP4 rendering, Mac and Codex setup, first video, Skills, CLI, debugging and export-business templates."
+---
+
+<Callout type="info" title="资料边界">本文整理自《HyperFrames 从 0 到 1：完整学习手册》，并结合站内 HyperFrames 课程文章重组。命令、安装方式和产品能力会随版本变化，实际操作前应查看当前官方文档与本地 CLI 帮助。</Callout>
+
+## HyperFrames 解决什么问题
+
+HyperFrames 是一个用 HTML、CSS 和 JavaScript 组织画面、动画、字幕、时间轴和声音，再逐帧渲染成 MP4 的视频制作框架。最终产物包含可继续修改的项目文件，而不是只有一个不可编辑的视频文件。
+
+它适合产品介绍、动态字幕、规格图表、网站导览、工厂流程、教程和社交媒体短视频。真实产品、工厂和人物仍需要相机、手机或其他素材来源，HyperFrames 负责把素材组织成可编辑的视频项目。
+
+## 先区分开源框架与桌面应用
+
+HyperFrames 开源框架提供项目格式、时间轴、命令行、预览、渲染、组件目录和 Skills。HyperFrames Studio 是建立在引擎之上的可视化应用，功能、计划和额度属于应用服务层。
+
+常见使用路径有三种：桌面应用适合非技术人员，本地 CLI 加 Codex 适合把视频生产沉淀到项目文件夹，托管聊天连接器适合在受支持的工作区中快速生成内容。学习手册以 Mac、Codex、Skills 和本地 CLI 为主线。
+
+## HTML 如何变成 MP4
+
+可以把视频理解为一张不断变化的画布。HTML 描述画面中有哪些元素，CSS 定义字体、颜色、大小和位置，JavaScript 控制元素如何随时间变化，浏览器负责生成指定时间点的画面，FFmpeg 将帧和声音编码成 MP4。
+
+```mermaid
+flowchart LR
+  A[HTML CSS JavaScript] --> B[Composition 与 Clip]
+  B --> C[时间属性]
+  C --> D[浏览器按帧定位]
+  D --> E[画面捕获]
+  E --> F[FFmpeg 编码与混音]
+  F --> G[MP4 输出]
+```
+
+图：HyperFrames 把可编程网页画面转换成按时间排列的视频帧。
+
+每个 Clip 至少需要明确开始时间和持续时间。动画必须能够 seek，也就是直接定位到任意时间点。这样不同电脑上的预览和渲染才有机会保持一致。
+
+## 推荐的学习顺序
+
+1. 理解 HyperFrames 的定位和能力边界。
+2. 理解 Composition、Clip、时间轴、帧和确定性渲染。
+3. 在 Mac 上安装依赖、Skills 和 CLI，并让 Codex 识别项目规则。
+4. 用 10～15 秒标题动画完成第一次闭环。
+5. 再做一条产品介绍视频，练习素材、字幕、CTA 和镜头节奏。
+6. 学习 Skills、Registry、Media Use 和可复用组件。
+7. 掌握项目结构、预览、检查、快照、渲染和排错。
+8. 把流程应用到轮毂、饰品和服装业务。
+
+## 第一条视频应该怎样做
+
+先写 Brief 和分镜，再让 Agent 创建项目。第一个练习可以只有一个标题和一个简单运动，用来验证项目、时间轴、预览和渲染链路。第二个练习再加入产品图、规格、字幕和 CTA。
+
+```mermaid
+flowchart LR
+  A[Brief] --> B[Storyboard]
+  B --> C[项目初始化]
+  C --> D[素材与场景]
+  D --> E[Preview]
+  E --> F[Check 与 Snapshot]
+  F --> G[Render]
+  G --> H[交付 QA]
+```
+
+图：制作循环先验证结构，再扩大内容和复杂度。
+
+## Skills、素材与组件库
+
+Agent Skill 是给 Codex 的专项工作说明书，告诉它如何读取规则、使用工具和完成检查。Registry 提供可搜索的 Block 和 Component。Media Use 负责素材、声音和处理流程。品牌规范应转成可复用的颜色、字体、间距、字幕和安全区规则。
+
+素材目录要区分原始素材、处理素材、批准素材、项目文件、预览、渲染和报告。产品参数、工厂能力、认证和客户案例必须来自公司已核实的资料，不能让 Agent 自动补全。
+
+## CLI 与质量检查
+
+一个视频项目通常包含入口文件、场景、组件、素材、样式、脚本、预览和渲染输出。每次制作都应依次完成结构检查、项目检查、关键时间点快照、预览和渲染。
+
+出现错误时，向 Codex 提供当前命令、完整错误、项目路径、最近改动和预期结果。保留错误现场，避免直接删除项目或扩大权限来追求“先跑起来”。
+
+## 外贸团队的三个起步模板
+
+### 轮毂产品介绍
+
+15 秒可以分成品牌开场、轮毂整体、细节特写、规格信息和询盘 CTA。画面中的直径、宽度、PCD、ET、中心孔和材质必须与产品主数据一致。
+
+### 饰品新品短视频
+
+10～15 秒可以展示佩戴场景、产品细节、搭配方式和购买入口。材质、镀层和耐用性表述必须有真实产品资料支撑。
+
+### 工厂能力展示
+
+30 秒可以组织工厂环境、设备、工序、检测、包装和交付流程。未经核实的设备数量、产能、认证和客户案例不能写入画面。
+
+## 交付前检查
+
+- 画面、字幕、声音和时长符合 Brief。
+- 所有产品数据、品牌名称和 CTA 已核对。
+- 文字在安全区内，移动端版本仍可读。
+- 素材来源和授权状态有记录。
+- 预览、检查、快照和最终 MP4 都可以回溯。
+- 项目文件保留，后续可以替换产品图、标题、字幕和时间参数。
+
+推荐同时阅读本系列的[官方工作流](/blog/2026-12-18-hyperframes-official-workflow)、[技术原理](/blog/2026-12-18-hyperframes-technical-masterclass)和[专业视频生产流水线](/blog/2026-12-18-hyperframes-professional-video-pipeline)。

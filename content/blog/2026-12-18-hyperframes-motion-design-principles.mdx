@@ -1,0 +1,44 @@
+---
+title: "Motion Design 动画原则：让每个运动都服务于理解"
+date: "2026-12-18"
+summary: "用关键帧、插值、缓动、动态文字、层级和转场解释运动设计，再把传统动画原则转成可计算、可复现的 HyperFrames 任务。"
+tags:
+  - "HyperFrames"
+  - "Motion Design"
+  - "动画原理"
+  - "动态图形"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 2
+domains: [creative-production]
+format: tutorial
+englishSummary: "Use keyframes, interpolation, easing, hierarchy and transitions to turn animation principles into reproducible HyperFrames tasks."
+---
+<Callout type="info" title="动画是时间中的设计">每个运动都要回答谁在动、为什么动、从哪里到哪里、持续多久以及如何停止。</Callout>
+
+## 从静态设计到运动意图
+
+HyperFrames 动画可以拆成一条链：静态设计、运动意图、关键帧、插值、缓动、组合、渲染和 QA。关键帧定义状态，插值计算中间值，缓动改变速度感，组合把多个属性组织成一个动作。
+
+```mermaid
+flowchart LR
+  A[静态设计] --> B[运动意图]
+  B --> C[关键帧]
+  C --> D[插值]
+  D --> E[缓动]
+  E --> F[场景组合]
+  F --> G[渲染与 QA]
+```
+
+图：动画不是给元素随便加效果，而是把视觉意图转成可计算的属性变化。
+
+## 传统动画原则怎样服务知识视频
+
+预备动作帮助观众预期下一步，舞台呈现让主要信息更突出，缓入缓出减少机械感，次要动作可以强化主体。夸张要服务理解，不能让装饰抢走信息。
+
+程序化动画通常更适合先定义关键状态，再让时间函数产生中间变化。每个效果都要能被暂停、定位和复现。
+
+## 先做小实验
+
+用一个元素、一个位移和三个检查点验证时间轴，再扩展到多场景组件。这样更容易区分动画逻辑问题和视觉设计问题。

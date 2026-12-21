@@ -1,0 +1,42 @@
+---
+title: "HyperFrames 视频重建与逆向分析：从参考片到可编辑工程"
+date: "2026-12-18"
+summary: "把有授权的参考视频拆成元数据、镜头、图层、关键帧、动画和音频，再重建为可编辑工程，并用 Diff 与 QA 检查差异。"
+tags:
+  - "HyperFrames"
+  - "视频重建"
+  - "逆向分析"
+  - "视觉QA"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 6
+domains: [creative-production]
+format: playbook
+englishSummary: "Reverse-engineer an authorized reference video into an editable HyperFrames project using metadata, shots, layers, timing, audio and visual QA."
+---
+<Callout type="warning" title="只处理有权使用的参考视频">视频重建需要明确素材权限。实拍人物、复杂 3D、粒子和 AI 素材未必能还原成原始可编辑资产，应区分复用、替代、程序化重建和近似还原。</Callout>
+
+## 重建不是复制 MP4
+
+参考视频是视觉、时间和音频输入。可编辑工程由场景、元素、素材和时间结构组成。最终输出还要与参考片比较。三者的目标不同，不能只追求导出文件看起来相似。
+
+## 先测量，再设计
+
+先记录宽度、高度、帧率、时长和音频信息，再分析镜头切点、关键帧、图层、动画和声音。播放器窗口大小不能代表源文件规格。
+
+```mermaid
+flowchart LR
+  A[授权参考视频] --> B[元数据测量]
+  B --> C[镜头与图层分析]
+  C --> D[时间与音频标注]
+  D --> E[HyperFrames 重建]
+  E --> F[渲染]
+  F --> G[Diff 与 QA]
+```
+
+图：重建流程先建立可解释的分析，再生成工程并比较差异。
+
+## 差异是诊断资料
+
+画面不同可能来自镜头时长、坐标、字体、素材、颜色、音频或编码。把差异落到时间点和图层，比一句“整体不像”更容易修正。

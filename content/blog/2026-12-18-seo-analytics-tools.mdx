@@ -1,0 +1,1629 @@
+---
+title: "SEO 分析工具体系：Search Console、GA4、排名追踪与爬取工具"
+date: "2026-12-18"
+summary: "系统学习 Search Console、GA4、Rank Tracking、Crawl Tools、Log Analyzers 与 Dashboard Platforms，建立轮毂 B2B 和饰品 B2C 的 SEO 数据工具链。"
+tags:
+  - "SEO"
+  - "分析工具"
+  - "Search Console"
+  - "GA4"
+status: draft
+cover: "/images/blog/2026-12-18-seo-analytics-tools/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 22
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "SEO analytics tools: Search Console, GA4, rank tracking, crawl tools, log analyzers and dashboard platforms."
+---
+
+
+
+> SEO 分析不是把所有工具都装一遍，而是为每一种数据建立明确的职责、采集方式、分析口径和决策用途。
+
+本课承接 **SEO Foundations 21 — Measurement Planning**，进入 SEO Analytics 的工具层。
+
+本课根据课程思维导图，分为六个模块：
+
+1. Search Console；
+2. Web Analytics；
+3. Rank Tracking；
+4. Crawl Tools；
+5. Log Analyzers；
+6. Dashboard Platforms。
+
+学习目标：
+
+- 理解六类工具分别解决什么问题；
+- 能够区分 Google 官方数据与第三方估算数据；
+- 能够把搜索表现、网站行为、排名、爬取和服务器日志联系起来；
+- 为 Alloy Wheels B2B 与 Jewelry B2C 选择合适的工具组合；
+- 形成可交给 Cindy / Codex 实施的工具部署与报告规范。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 22 讲「SEO Analytics」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-seo-analytics-tools/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+## PART 01 — Analytics Tools Map｜SEO 分析工具地图
+
+### 01.1 六类工具的职责
+
+| Tool Category | 核心问题 | 推荐工具 |
+|---|---|---|
+| Search Console | Google 如何发现、展示和处理我们的网站？ | Google Search Console |
+| Web Analytics | 用户进入网站后做了什么？ | Google Analytics 4 |
+| Rank Tracking | 指定关键词在目标地区和设备上的排名如何变化？ | Semrush、SE Ranking |
+| Crawl Tools | 网站内部有哪些可发现的技术问题？ | Screaming Frog SEO Spider |
+| Log Analyzers | 搜索引擎机器人实际上访问了哪些 URL？ | Screaming Frog Log File Analyser |
+| Dashboard Platforms | 如何把数据整合、可视化并形成报告？ | Looker Studio |
+
+### 01.2 不要把不同数据源当成同一种数据
+
+| Data Source | 主要记录什么 | 不能直接证明什么 |
+|---|---|---|
+| Search Console | Google Search 中的曝光、点击、查询和页面表现 | 用户进入网站后的全部行为 |
+| GA4 | 网站访问、事件、关键事件和电商行为 | Googlebot 实际抓取了哪些 URL |
+| Rank Tracker | 指定关键词、地区、设备的排名快照或历史趋势 | 网站整体真实自然搜索流量 |
+| Crawler | 工具在某次爬取中发现的 URL 和页面问题 | Google 一定抓取或索引了这些页面 |
+| Server Logs | 服务器实际收到的请求 | 某个 URL 一定被 Google 收录 |
+| Dashboard | 汇总和呈现已连接的数据 | 自动保证数据准确或口径一致 |
+
+**核心原则：工具提供证据，分析人员解释证据，业务团队根据证据采取行动。**
+
+### 01.3 数据链路
+
+```text
+Google Search Results
+        |
+        v
+Google Search Console
+        |
+        | Search Impressions / Clicks / Queries
+        v
+Website Landing Page
+        |
+        +----------------------+
+        |                      |
+        v                      v
+      GA4                  Server Logs
+        |                      |
+        | Sessions / Events    | Bot Requests / Status
+        |                      |
+        +-----------+----------+
+                    |
+                    v
+              SEO Analysis
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      Rank Tracker          Crawler
+          |                   |
+          +---------+---------+
+                    |
+                    v
+              Dashboard
+                    |
+                    v
+          Business Decisions
+```
+
+注意：这是一张概念数据流图，不表示这些工具之间全部会自动互相传输数据。实际集成需要连接器、API、导出文件或数据管道。
+
+---
+
+## PART 02 — Search Console｜Google 搜索表现与索引数据
+
+### 02.1 What Is Google Search Console?
+
+Google Search Console（GSC）是 Google 提供的网站搜索表现与技术状态监测平台。
+
+它帮助站长了解：
+
+- 网站在 Google 搜索中的曝光；
+- 用户通过哪些查询找到网站；
+- 哪些页面获得点击；
+- 不同国家和设备的搜索表现；
+- Google 是否发现抓取或索引问题；
+- 网站地图提交与处理情况；
+- Google 对网站的抓取统计。
+
+官方入口：
+
+https://search.google.com/search-console
+
+官方文档：
+
+https://developers.google.com/search/docs/monitor-debug/search-console-start
+
+### 02.2 Search Console 的主要报告
+
+| Report | 用途 | 常见任务 |
+|---|---|---|
+| Performance | 搜索表现 | 分析 Query、Page、Country、Device |
+| URL Inspection | 单 URL 检查 | 查看 Google 索引信息、请求编入索引 |
+| Page Indexing | 页面索引状态 | 发现未编入索引的 URL 及原因 |
+| Sitemaps | Sitemap 管理 | 提交和检查 XML Sitemap |
+| Core Web Vitals | 体验数据 | 查看真实用户体验分组 |
+| HTTPS | HTTPS 状态 | 检查安全连接问题 |
+| Crawl Stats | Google 抓取统计 | 分析抓取请求、响应和主机状态 |
+
+具体报告是否显示，取决于属性类型、网站数据和 Google 当前的报告资格。
+
+### 02.3 Performance Report
+
+核心指标：
+
+- Impressions；
+- Clicks；
+- CTR；
+- Average Position。
+
+核心维度：
+
+- Queries；
+- Pages；
+- Countries；
+- Devices；
+- Search Appearance；
+- Dates。
+
+#### 实战分析步骤
+
+1. 打开 Search Console；
+2. 选择目标网站 Property；
+3. 进入 Performance → Search results；
+4. 选择最近 28 天；
+5. 与前一个相同长度的时间段比较；
+6. 查看 Queries；
+7. 查看 Pages；
+8. 按 Country 和 Device 拆分；
+9. 导出 CSV 或使用 API；
+10. 将异常记录到 SEO Issue Log。
+
+官方操作指南：
+
+https://support.google.com/webmasters/answer/17010961
+
+### 02.4 URL Inspection
+
+URL Inspection 用于检查单个 URL 的 Google 索引信息。
+
+适合检查：
+
+- URL 是否在 Google 索引中；
+- Google 选择的 Canonical；
+- 最近抓取信息；
+- 页面抓取是否成功；
+- 页面是否允许索引；
+- 是否存在相关增强功能信息。
+
+使用时需要区分：
+
+- Live Test：检查当前 URL 可访问性和当前页面状态；
+- Indexed Version：查看 Google 已知的索引版本信息。
+
+**Request Indexing 不是保证收录的按钮。** 提交请求只代表请求 Google 重新处理 URL，是否抓取和索引仍由 Google 决定。
+
+### 02.5 Page Indexing
+
+Page Indexing 报告适合回答：
+
+- 哪些页面已编入索引？
+- 哪些页面未编入索引？
+- 未编入索引的原因是什么？
+- 问题影响了哪些 URL？
+- 修复后状态是否发生变化？
+
+不能把所有 Not Indexed 页面都视为错误。
+
+例如：
+- 正确设置 noindex 的页面可能本来就不应该收录；
+- Canonical 指向其他 URL 的重复页面可能不需要独立收录；
+- 参数 URL 可能不适合进入索引；
+- 404 页面可能确实已经删除。
+
+需要根据页面预期用途判断。
+
+### 02.6 Crawl Stats
+
+Crawl Stats 报告可以查看 Google 抓取网站的历史统计，例如：
+
+- Crawl Requests；
+- Total Download Size；
+- Average Response Time；
+- Host Status；
+- Crawl Responses；
+- File Types；
+- Crawl Purpose；
+- Googlebot Types。
+
+官方文档：
+
+https://support.google.com/webmasters/answer/9679690
+
+Google 提醒：对于少于约 1,000 个页面的网站，通常不需要专门研究 Crawl Stats 的深层细节；出现抓取、服务器可用性或规模问题时再深入检查。
+
+### 02.7 Search Console 的局限
+
+1. 不会提供所有搜索查询，部分低量或敏感查询可能被隐藏；
+2. Average Position 不是固定排名；
+3. 搜索表现数据存在处理延迟；
+4. Search Console 不负责记录完整的网站内用户行为；
+5. Search Console 不能替代服务器日志；
+6. API 查询可能受行数、配额和数据聚合限制。
+
+### 02.8 2026 Search Analytics API 更新
+
+截至 2026-12-15，Google 在 2026 年 11 月公布了 Search Analytics API 的新筛选和报告能力。
+
+官方公告：
+
+https://developers.google.com/search/blog/2026/11/search-analytics-api-update
+
+此次更新涉及：
+- Branded Queries Filter；
+- Web Multimodal Search Reporting；
+- Multi-country Filtering；
+- Multi-device Filtering。
+
+这对国际 SEO 和自动化报告有价值：可以减少自行维护复杂关键词正则表达式、国家组合和设备组合的工作。
+
+注意：API 能力、配额、字段和可用范围应以官方文档与实际 API 响应为准。
+
+API 文档：
+
+https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+
+---
+
+## PART 03 — Web Analytics｜网站访问与用户行为分析
+
+### 03.1 What Is Web Analytics?
+
+Web Analytics 是对网站访问者、访问来源、页面浏览、用户行为和转化事件进行测量与分析。
+
+本课程以 Google Analytics 4（GA4）为主要教学工具。
+
+官方入口：
+
+https://analytics.google.com/
+
+官方帮助：
+
+https://support.google.com/analytics/
+
+### 03.2 GA4 的核心数据对象
+
+| Concept | 含义 | 示例 |
+|---|---|---|
+| User | 用户 | 一位访问者 |
+| Session | 会话 | 一次网站访问过程 |
+| Event | 事件 | page_view、add_to_cart |
+| Key Event | 关键事件 | generate_lead、purchase |
+| Dimension | 维度 | Country、Device、Source |
+| Metric | 指标 | Sessions、Users、Revenue |
+
+不要把 User、Session、Event 混为一谈。
+
+同一个用户可以产生多个 Session；一个 Session 又可以包含多个 Event。
+
+### 03.3 GA4 常用报告
+
+| Report | 用途 |
+|---|---|
+| Acquisition | 了解访问来源 |
+| Engagement | 了解页面和事件互动 |
+| Monetization | 了解电商收入和购买行为 |
+| User Attributes | 了解用户地区、设备等属性 |
+| Tech | 了解设备、浏览器和技术环境 |
+| Explore | 自定义分析和路径探索 |
+
+GA4 左侧常见导航包含 Reports、Explore、Advertising 和 Admin。具体报告集合可能因属性配置而不同。
+
+### 03.4 Traffic Acquisition
+
+路径：
+
+`Reports → Acquisition → Traffic acquisition`
+
+主要观察：
+
+- Session default channel group；
+- Session source / medium；
+- Sessions；
+- Engaged sessions；
+- Engagement rate；
+- Key events；
+- Revenue（适用时）。
+
+分析自然搜索时，可以筛选：
+
+`google / organic`
+
+不要把 Traffic Acquisition 与 User Acquisition 混为一谈：
+- Traffic Acquisition 关注会话来源；
+- User Acquisition 关注新用户首次获取来源。
+
+官方文档：
+
+https://support.google.com/analytics/answer/12923437
+
+### 03.5 Landing Page Analysis
+
+Landing Page 是用户进入网站时首先访问的页面。
+
+需要分析：
+
+- 哪些落地页带来最多自然搜索会话？
+- 哪些页面带来最多询盘？
+- 哪些页面流量高但转化低？
+- 哪些页面在特定国家表现突出？
+- 哪些页面的 Engagement Rate 异常？
+
+示例数据：
+
+| Landing Page | Organic Sessions | Leads |
+|---|---:|---:|
+| /alloy-wheels/ | 800 | 8 |
+| /oem-odm/ | 400 | 12 |
+| /forged-wheels/ | 500 | 10 |
+| /blog/wheel-offset/ | 1,200 | 2 |
+
+这是模拟数据。
+
+博客可能带来最多流量，但 OEM/ODM 页面可能带来更多询盘。页面价值不能只由流量决定。
+
+### 03.6 Events and Key Events
+
+GA4 通过事件记录用户行为。
+
+常见事件：
+
+- page_view；
+- scroll；
+- click；
+- view_item；
+- add_to_cart；
+- begin_checkout；
+- purchase；
+- generate_lead。
+
+Key Event 是对业务特别重要的事件。
+
+建议：
+- B2B：将成功提交询盘的 generate_lead 作为关键事件；
+- B2C：将 purchase 作为关键事件；
+- add_to_cart、begin_checkout 可作为重要漏斗事件。
+
+官方文档：
+
+https://support.google.com/analytics/answer/9267568
+
+### 03.7 B2B Lead Measurement
+
+建议把网站事件和 CRM 业务状态分开设计：
+
+| Event | 发生位置 | 含义 |
+|---|---|---|
+| generate_lead | Website | 成功提交询盘 |
+| qualify_lead | CRM | 被认定为合格线索 |
+| disqualify_lead | CRM | 被认定为不合格线索 |
+| working_lead | CRM | 销售已开始跟进 |
+| close_convert_lead | CRM | 成为客户 |
+
+不能把用户点击 Submit 按钮就当作成功询盘。应该在服务端确认提交成功后再触发相应事件，并做好去重。
+
+### 03.8 B2C Ecommerce Measurement
+
+建议覆盖：
+
+| Event | 含义 |
+|---|---|
+| view_item_list | 浏览商品列表 |
+| select_item | 选择商品 |
+| view_item | 浏览商品详情 |
+| add_to_cart | 加入购物车 |
+| view_cart | 查看购物车 |
+| begin_checkout | 开始结账 |
+| add_shipping_info | 提交配送信息 |
+| add_payment_info | 提交付款信息 |
+| purchase | 完成购买 |
+| refund | 退款 |
+
+官方推荐事件：
+
+https://support.google.com/analytics/answer/9267735
+
+### 03.9 Link Search Console with GA4
+
+可以把 Search Console Property 与 GA4 Web Data Stream 关联。
+
+可用报告包括：
+- Google Organic Search Queries；
+- Google Organic Search Traffic；
+- 符合条件的生成式 AI 搜索相关报告。
+
+需要注意：
+- 一个 GA4 Web Data Stream 只能关联一个 Search Console Property；
+- Search Console 数据最多保留 16 个月；
+- 数据通常在 Search Console 收集后约 48 小时才出现在 GA4 对应报告；
+- Search Console 查询数据有隐私保护限制；
+- 关联报告的维度兼容范围有限。
+
+官方文档：
+
+https://support.google.com/analytics/answer/10737381
+
+---
+
+## PART 04 — Rank Tracking｜关键词排名监测
+
+### 04.1 What Is Rank Tracking?
+
+Rank Tracking 是针对一组指定关键词，持续监测网站在特定搜索引擎、地区、语言和设备中的搜索排名变化。
+
+它主要回答：
+
+- 核心商业关键词是否提升？
+- 哪些关键词进入 Top 10？
+- 哪些关键词排名下降？
+- 不同国家的排名是否不同？
+- 桌面和移动设备是否存在差异？
+- 竞争对手是否超过我们？
+
+### 04.2 Search Console vs Rank Tracker
+
+| Dimension | Search Console | Rank Tracker |
+|---|---|---|
+| 数据性质 | Google 实际搜索表现数据 | 工具按设定条件采集的排名数据 |
+| Query Scope | 实际带来曝光的查询，存在隐私与数据限制 | 人工指定的追踪关键词 |
+| Location | 可按国家等维度分析 | 通常可设置更细的目标地区，取决于工具 |
+| Device | 可拆分设备 | 可独立建立桌面和移动追踪 |
+| Competitor | 不是专门的排名竞品管理系统 | 通常支持竞品比较 |
+| Main Purpose | 分析真实搜索表现 | 监测指定关键词的排名变化 |
+
+不要把第三方工具的某次排名截图当成 Google 官方排名数据。
+
+### 04.3 Recommended Tools
+
+#### Semrush Position Tracking
+
+适合：
+- 每日关键词排名监测；
+- 指定地区和设备；
+- 竞争对手比较；
+- SERP Features 监测；
+- 排名历史与可见度报告；
+- 关键词标签管理。
+
+官方说明：
+
+https://www.semrush.com/knowledge-base/en/articles/18178529-position-tracking
+
+#### SE Ranking
+
+可作为另一种商业 Rank Tracking 方案进行试用和比较。
+
+选择时重点核对：
+- 目标国家与城市是否支持；
+- 桌面和移动追踪；
+- 更新频率；
+- 历史数据保留；
+- 竞品数量；
+- 导出与 API；
+- 账户配额与价格。
+
+不要仅凭工具宣传页决定购买。
+
+### 04.4 Rank Tracking Setup
+
+每个追踪项目必须定义：
+
+```yaml
+rank_tracking:
+  project: alloy_wheels
+  domain: example.com
+  search_engine: google
+  language: en
+  location:
+    country: United States
+    region: null
+    city: null
+  devices:
+    - desktop
+    - mobile
+  keyword_groups:
+    - commercial
+    - product
+    - technical
+    - brand
+  competitors: []
+  frequency: daily
+```
+
+`example.com` 是占位符，正式实施时必须替换为实际域名。
+
+### 04.5 Keyword Grouping
+
+建议按搜索意图与业务类别组织关键词：
+
+| Group | Example |
+|---|---|
+| Commercial | alloy wheels manufacturer |
+| Product | 17 inch alloy wheels |
+| OEM / ODM | private label wheel manufacturer |
+| Technical | wheel offset explained |
+| Brand | company brand queries |
+| Market | forged wheels supplier Germany |
+
+### 04.6 Rank Tracking Metrics
+
+- Position；
+- Visibility；
+- Share of Voice；
+- Top 3 / Top 10 / Top 20 Keywords；
+- Ranking Distribution；
+- Competitor Visibility；
+- SERP Feature Ownership；
+- Position Changes。
+
+不同工具的 Visibility、Share of Voice 计算方式可能不同，报告中必须记录工具定义。
+
+### 04.7 Avoid Rank Tracking Mistakes
+
+1. 不要追踪几百个没有业务价值的关键词；
+2. 不要混淆不同国家和语言；
+3. 不要把 Desktop 排名当成 Mobile 排名；
+4. 不要每天因为小幅波动就修改页面；
+5. 不要只看排名而忽略点击和转化；
+6. 不要把第三方估算搜索量当成实际流量。
+
+---
+
+## PART 05 — Crawl Tools｜网站爬取与技术 SEO 审计
+
+### 05.1 What Is a Crawler?
+
+Crawler 是按照链接发现规则访问网站 URL，并提取页面信息的工具。
+
+SEO Crawler 可以帮助我们检查：
+
+- URL；
+- HTTP Status Code；
+- Title；
+- Meta Description；
+- H1 / H2；
+- Canonical；
+- Robots Directives；
+- Internal Links；
+- External Links；
+- Images；
+- Structured Data；
+- Hreflang；
+- JavaScript Rendering；
+- Redirect Chains。
+
+### 05.2 Recommended Tool — Screaming Frog SEO Spider
+
+官方入口：
+
+https://www.screamingfrog.co.uk/seo-spider/
+
+官方用户指南：
+
+https://www.screamingfrog.co.uk/seo-spider/user-guide/
+
+它适合进行：
+- 网站结构爬取；
+- 页面元素批量提取；
+- HTTP 状态码检查；
+- 内链分析；
+- 重定向分析；
+- Canonical 检查；
+- Hreflang 检查；
+- Structured Data 检查；
+- JavaScript 渲染检查；
+- Crawl Data 导出。
+
+### 05.3 Common Crawl Modes
+
+#### Spider Mode
+
+从起始 URL 开始，沿内部链接发现页面。
+
+适合：
+- 全站结构审计；
+- 内链分析；
+- 页面元素检查；
+- 发现可爬取页面。
+
+#### List Mode
+
+导入一份 URL 清单，只检查指定 URL。
+
+适合：
+- Sitemap URL 批量检查；
+- Search Console 导出的异常 URL；
+- 产品目录 URL 审核；
+- 网站迁移前后的 URL 检查；
+- 已知问题 URL 复查。
+
+### 05.4 JavaScript Rendering
+
+现代网站可能使用客户端 JavaScript 渲染内容。
+
+Screaming Frog 支持不同渲染方式，包括 JavaScript Rendering。
+
+需要比较：
+- Raw HTML；
+- Rendered HTML；
+- 页面正文；
+- 链接发现；
+- Meta 信息；
+- JavaScript Errors。
+
+注意：第三方爬虫模拟浏览器渲染，并不等于完全复制 Googlebot 的实际处理结果。
+
+### 05.5 Important Crawl Tabs
+
+| Tab | 用途 |
+|---|---|
+| Internal | 内部 URL |
+| External | 外部 URL |
+| Response Codes | HTTP 状态码 |
+| Page Titles | Title 检查 |
+| Meta Description | 描述检查 |
+| H1 / H2 | 标题结构 |
+| Images | 图片与 Alt |
+| Canonicals | Canonical |
+| Directives | Robots 指令 |
+| Hreflang | 国际语言标注 |
+| Structured Data | 结构化数据 |
+| Links | 内链和外链 |
+| JavaScript | JS 渲染与资源 |
+| Sitemaps | Sitemap 对比 |
+
+### 05.6 Common Technical Findings
+
+| Finding | Investigation |
+|---|---|
+| 404 | 页面是否删除、链接是否错误 |
+| 5XX | 服务器是否异常 |
+| 301 Chain | 是否存在多层重定向 |
+| Missing Title | 是否缺少页面标题 |
+| Duplicate Title | 页面是否存在重复定位 |
+| Missing H1 | 页面主体结构是否缺失 |
+| Canonical Conflict | Canonical 是否指向错误页面 |
+| Orphan URL | 页面是否缺少可发现的内链 |
+| Noindex | 是否符合页面预期 |
+| Hreflang Error | 国际语言版本是否互相对应 |
+
+### 05.7 Crawl vs Indexing
+
+必须区分：
+
+- Crawled：工具或搜索引擎访问了 URL；
+- Indexed：搜索引擎将页面纳入索引；
+- Ranked：页面针对某些查询获得搜索结果排名。
+
+第三方爬虫发现一个 URL，不代表 Google 一定抓取了它；Google 抓取了页面，也不代表页面一定被索引。
+
+### 05.8 Crawl Safety
+
+执行生产网站爬取前：
+
+1. 确认目标域名；
+2. 设置合理的 Crawl Speed；
+3. 避免无限参数 URL；
+4. 避免重复爬取大型筛选组合；
+5. 尊重适用的 robots.txt 和访问限制；
+6. 优先在低峰期执行大型爬取；
+7. 不要对生产站进行未经批准的高并发测试。
+
+官方配置：
+
+https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/
+
+---
+
+## PART 06 — Log Analyzers｜服务器日志分析
+
+### 06.1 What Are Server Logs?
+
+Web Server Access Logs 记录服务器实际收到的访问请求。
+
+日志通常可以包含：
+
+- Timestamp；
+- Request URL；
+- HTTP Method；
+- Status Code；
+- User-Agent；
+- Client IP；
+- Response Bytes；
+- Response Time；
+- Referer。
+
+日志分析可以帮助回答：
+
+- Googlebot 是否访问了重要产品页面？
+- 哪些 URL 被反复抓取？
+- 哪些页面很久没有被抓取？
+- 搜索引擎机器人是否频繁遇到 404 或 5XX？
+- 参数 URL 是否浪费抓取资源？
+- 服务器响应是否变慢？
+
+### 06.2 Access Logs vs Error Logs
+
+| Log Type | 内容 | SEO 用途 |
+|---|---|---|
+| Access Log | 所有或配置范围内的 HTTP 请求 | 分析机器人请求、状态码和访问频率 |
+| Error Log | 服务器应用或运行错误 | 排查 500、程序异常和资源问题 |
+
+SEO Log Analysis 通常首先需要 Access Logs。
+
+### 06.3 Log File Fields
+
+示例：
+
+```text
+203.0.113.10 - - [15/Dec/2026:10:20:00 +0000]
+"GET /alloy-wheels/ HTTP/1.1"
+200 24510
+"-"
+"Mozilla/5.0 ..."
+```
+
+注意：以上为教学格式示例，IP 和 User-Agent 均不代表真实 Googlebot 请求。
+
+常见字段：
+
+| Field | Meaning |
+|---|---|
+| IP | 请求来源 IP |
+| Timestamp | 请求时间 |
+| Method | GET / POST |
+| URL | 请求资源 |
+| Status | HTTP 状态码 |
+| Bytes | 响应字节 |
+| Referer | 来源页面 |
+| User-Agent | 请求客户端标识 |
+| Response Time | 响应耗时（取决于日志配置） |
+
+### 06.4 Recommended Tool — Screaming Frog Log File Analyser
+
+官方入口：
+
+https://www.screamingfrog.co.uk/log-file-analyser/
+
+官方用户指南：
+
+https://www.screamingfrog.co.uk/log-file-analyser/user-guide/
+
+常用分析视图：
+
+- Overview；
+- URLs；
+- Response Codes；
+- User Agents；
+- Referers；
+- Directories；
+- IPs；
+- Countries；
+- Bytes；
+- Events；
+- Imported URL Data。
+
+### 06.5 Log Analysis Workflow
+
+1. 从服务器或 CDN 获取 Access Logs；
+2. 确认日志时间范围和时区；
+3. 检查日志字段是否完整；
+4. 导入 Log File Analyser；
+5. 验证搜索引擎 Bot 身份；
+6. 筛选 Googlebot；
+7. 查看请求频率；
+8. 查看 URL 和目录；
+9. 查看 4XX / 5XX；
+10. 分析响应时间；
+11. 与 Sitemap 或 Crawler URL 数据对比；
+12. 输出问题清单。
+
+### 06.6 Verify Googlebot
+
+不能只相信 User-Agent 字符串。
+
+恶意请求者可能伪装成 Googlebot。
+
+Google 建议通过：
+- Reverse DNS Lookup；
+- Google 公布的 IP Ranges；
+
+验证请求来源。
+
+官方文档：
+
+https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
+
+### 06.7 Crawl Data vs Log Data
+
+| Crawler | Log Analyzer |
+|---|---|
+| 主动发现和请求页面 | 分析已经发生的服务器请求 |
+| 能检查页面元素 | 能检查真实机器人访问记录 |
+| 适合找页面结构问题 | 适合找抓取行为问题 |
+| 反映某次审计时的站点状态 | 反映日志覆盖时间内的请求历史 |
+
+两种数据结合可以发现：
+
+- 爬虫发现但日志中没有机器人访问的 URL；
+- 日志中出现但网站内链爬虫没有发现的 URL；
+- 可能的 Orphan Pages；
+- 旧 URL；
+- 频繁返回错误的页面。
+
+### 06.8 Log Analysis Caveats
+
+1. 日志可能只覆盖部分服务器；
+2. CDN 或反向代理可能改变可见请求范围；
+3. 时区不一致会影响日期比较；
+4. 日志字段不完整时无法分析所有指标；
+5. 需要验证 Bot 身份；
+6. GSC Crawl Stats 与服务器日志的数字不保证完全一致。
+
+官方参考：
+
+https://www.screamingfrog.co.uk/log-file-analyser/faq/
+
+---
+
+## PART 07 — Dashboard Platforms｜数据整合与可视化
+
+### 07.1 What Is a Dashboard Platform?
+
+Dashboard Platform 是将不同数据源连接起来，通过图表、指标卡、筛选器和报告页面呈现数据的工具。
+
+本课程优先学习 Google Looker Studio。
+
+官方入口：
+
+https://lookerstudio.google.com/
+
+官方文档：
+
+https://cloud.google.com/looker/docs/studio
+
+### 07.2 Why Looker Studio?
+
+适合：
+- 连接 Search Console；
+- 连接 GA4；
+- 连接 Google Sheets；
+- 创建可视化图表；
+- 设置日期筛选器；
+- 创建国家和设备筛选；
+- 共享报告；
+- 自动化定期报告交付（根据账户与产品功能）。
+
+Google Search Central 还提供将 Search Console 和 GA4 数据放在同一视图中的 SEO Dashboard 指引：
+
+https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console
+
+### 07.3 Connect Search Console
+
+操作步骤：
+
+1. 登录 Looker Studio；
+2. Create → Data Source；
+3. 选择 Search Console Connector；
+4. 授权 Google 账号；
+5. 选择网站 Property；
+6. 选择 Site Impression 或 URL Impression；
+7. 选择 Search Type；
+8. 点击 Connect；
+9. 创建 Report。
+
+官方说明：
+
+https://docs.cloud.google.com/data-studio/connect-to-search-console
+
+重要：Search Console Connector 有两种聚合类型：
+- Site Impression；
+- URL Impression。
+
+同一数据源只能选择一种。需要并排分析时，创建两个数据源，并明确图表的聚合粒度。
+
+### 07.4 Connect GA4
+
+操作步骤：
+
+1. Create → Data Source；
+2. 选择 Google Analytics Connector；
+3. 授权；
+4. 选择 Account；
+5. 选择 Property；
+6. 选择对应数据流；
+7. Connect；
+8. 添加到报告。
+
+注意：
+- 连接账号需要相应访问权限；
+- 报告的可见性受数据凭证设置影响；
+- 共享报告前必须检查数据访问权限。
+
+### 07.5 Recommended Dashboard Pages
+
+#### Page 1 — Executive Overview
+
+- Organic Sessions；
+- Search Clicks；
+- Impressions；
+- CTR；
+- Qualified Leads；
+- Purchases；
+- Revenue。
+
+#### Page 2 — Search Performance
+
+- Queries；
+- Pages；
+- Countries；
+- Devices；
+- Position；
+- CTR Trend。
+
+#### Page 3 — Landing Page Performance
+
+- Landing Page；
+- Organic Sessions；
+- Engagement；
+- Key Events；
+- Leads；
+- Revenue。
+
+#### Page 4 — Keyword Rankings
+
+- Tracked Keywords；
+- Top 3 / Top 10；
+- Visibility；
+- Competitor Comparison；
+- Position Changes。
+
+#### Page 5 — Technical SEO
+
+- Crawl Errors；
+- 4XX / 5XX；
+- Redirect Chains；
+- Indexability Issues；
+- Canonical Issues；
+- Sitemap Coverage。
+
+#### Page 6 — Business Conversion
+
+B2B：
+- Total Leads；
+- Qualified Leads；
+- Lead Quality；
+- RFQs；
+- Customers。
+
+B2C：
+- Product Views；
+- Add to Cart；
+- Checkout；
+- Purchases；
+- Revenue；
+- Refunds。
+
+### 07.6 Data Blending Risks
+
+将 Search Console 与 GA4 混合时必须注意：
+
+1. 两个数据源的统计粒度不同；
+2. Search Console Clicks 不等于 GA4 Sessions；
+3. Site Impression 与 URL Impression 不应混用；
+4. Query 维度不一定能与 GA4 用户维度直接关联；
+5. 日期时区和数据延迟可能不同；
+6. Blend Join Key 不合理可能造成重复行或指标膨胀。
+
+建议优先使用 Google 官方提供的 Search Console + GA4 集成报告，再逐步建立自定义数据模型。
+
+### 07.7 When to Use APIs?
+
+当网站、关键词或业务数据规模增大时，可以考虑 API 和数据仓库。
+
+| Data | API / Integration |
+|---|---|
+| Search Performance | Search Console API |
+| Website Events | GA4 Data API |
+| Keyword Ranking | 第三方 Rank Tracker API |
+| Crawl Data | Crawler Export / Automation |
+| Server Logs | Object Storage / Log Pipeline |
+| Dashboard | Looker Studio / BigQuery |
+
+不要在第一阶段就建立复杂的数据平台。
+
+先验证数据准确，再自动化。
+
+---
+
+## PART 08 — Tool Selection｜如何选择工具组合？
+
+### 08.1 Starter Stack
+
+适合刚开始建立 SEO 数据体系的网站：
+
+| Tool | Priority | Purpose |
+|---|---|---|
+| Google Search Console | P0 | 搜索表现 |
+| GA4 | P0 | 网站行为 |
+| Google Tag Manager | P0 | 事件部署与管理 |
+| Screaming Frog | P0 | 技术 SEO 爬取 |
+| Looker Studio | P1 | 数据可视化 |
+| Rank Tracker | P1 | 关键词监测 |
+| Log Analyzer | P2 | 深度抓取分析 |
+
+### 08.2 B2B Alloy Wheels Stack
+
+重点：
+- Search Console：国家、产品页和商业关键词表现；
+- GA4：OEM 页面、产品详情、RFQ 表单；
+- Rank Tracker：目标国家关键词；
+- Screaming Frog：产品目录、车型适配页、Canonical、Hreflang；
+- Log Analyzer：重要产品页和 Googlebot 抓取；
+- Looker Studio：SEO 与询盘报告。
+
+### 08.3 B2C Jewelry Stack
+
+重点：
+- Search Console：商品、分类、博客页面；
+- GA4：商品访问、购物车、结账、购买；
+- Rank Tracker：商品类别和品牌关键词；
+- Screaming Frog：商品 URL、变体 URL、重复页面、Canonical；
+- Log Analyzer：大型商品目录或异常抓取排查；
+- Looker Studio：流量、购买、收入和转化漏斗。
+
+### 08.4 Buy Tools Only When There Is a Clear Need
+
+工具购买前需要检查：
+
+- 是否有明确的分析问题？
+- 免费工具是否已经可以解决？
+- 是否需要每日排名数据？
+- 是否需要指定城市或邮编？
+- 是否需要竞品监测？
+- 是否需要大量关键词？
+- 是否需要 API？
+- 是否需要多人协作？
+- 数据导出和历史数据是否满足要求？
+
+不要为了拥有工具而购买工具。
+
+---
+
+## PART 09 — Integrated Workflow｜六类工具如何协同工作？
+
+### 09.1 Weekly SEO Workflow
+
+```text
+1. Search Console
+   ↓
+   检查曝光、点击、CTR、查询与页面
+
+2. GA4
+   ↓
+   检查自然流量、落地页和转化
+
+3. Rank Tracker
+   ↓
+   检查核心关键词和竞品变化
+
+4. Crawler
+   ↓
+   检查技术问题和页面结构
+
+5. Log Analyzer
+   ↓
+   有需要时检查真实 Bot 请求
+
+6. Dashboard
+   ↓
+   汇总变化、问题、负责人和行动
+```
+
+不是每周都需要执行全站爬取或日志分析。工具频率应与网站规模、技术风险和业务变化相匹配。
+
+### 09.2 Suggested Cadence
+
+| Frequency | Tool | Activity |
+|---|---|---|
+| Daily | Rank Tracker | 核心关键词变化（如有必要） |
+| Weekly | Search Console | 搜索表现复盘 |
+| Weekly | GA4 | 自然流量与转化 |
+| Monthly | Crawler | 全站或重点目录审计 |
+| Monthly / Incident | Log Analyzer | 抓取行为分析 |
+| Weekly / Monthly | Dashboard | 报告和业务复盘 |
+| Quarterly | All Tools | SEO 策略复核 |
+
+---
+
+## PART 10 — Practical Project｜建立双业务 SEO Analytics Center
+
+### 10.1 Project A — Alloy Wheels B2B
+
+建立以下工作目录：
+
+```text
+seo-analytics/
+└── alloy-wheels/
+    ├── 00-governance/
+    │   ├── analytics-tool-register.md
+    │   ├── data-dictionary.yaml
+    │   └── access-control.md
+    ├── 01-search-console/
+    │   ├── weekly-performance.md
+    │   ├── query-analysis.md
+    │   └── indexing-review.md
+    ├── 02-ga4/
+    │   ├── event-tracking-plan.yaml
+    │   ├── landing-page-analysis.md
+    │   └── lead-funnel.md
+    ├── 03-rank-tracking/
+    │   ├── keyword-groups.yaml
+    │   ├── target-markets.yaml
+    │   └── competitor-monitoring.md
+    ├── 04-crawling/
+    │   ├── crawl-configuration.md
+    │   ├── technical-findings.md
+    │   └── issue-log.yaml
+    ├── 05-log-analysis/
+    │   ├── log-source-register.md
+    │   └── bot-crawl-analysis.md
+    ├── 06-dashboards/
+    │   └── dashboard-spec.md
+    └── 07-reports/
+        ├── weekly/
+        ├── monthly/
+        └── quarterly/
+```
+
+### 10.2 Project B — Jewelry B2C
+
+```text
+seo-analytics/
+└── jewelry/
+    ├── 00-governance/
+    │   ├── analytics-tool-register.md
+    │   ├── data-dictionary.yaml
+    │   └── access-control.md
+    ├── 01-search-console/
+    │   ├── weekly-performance.md
+    │   ├── product-query-analysis.md
+    │   └── indexing-review.md
+    ├── 02-ga4/
+    │   ├── ecommerce-event-plan.yaml
+    │   ├── product-funnel.md
+    │   └── revenue-validation.md
+    ├── 03-rank-tracking/
+    │   ├── keyword-groups.yaml
+    │   └── competitor-monitoring.md
+    ├── 04-crawling/
+    │   ├── product-url-audit.md
+    │   ├── canonical-review.md
+    │   └── issue-log.yaml
+    ├── 05-log-analysis/
+    │   └── crawl-analysis.md
+    ├── 06-dashboards/
+    │   └── ecommerce-dashboard-spec.md
+    └── 07-reports/
+        ├── weekly/
+        ├── monthly/
+        └── quarterly/
+```
+
+### 10.3 Tool Register YAML
+
+```yaml
+---
+type: analytics_tool_register
+version: 1.0
+status: draft
+
+tools:
+  - name: Google Search Console
+    category: search_performance
+    owner: seo
+    priority: P0
+    purpose:
+      - impressions
+      - clicks
+      - queries
+      - indexing
+    data_source: google
+
+  - name: Google Analytics 4
+    category: web_analytics
+    owner: analytics
+    priority: P0
+    purpose:
+      - sessions
+      - events
+      - key_events
+      - ecommerce
+    data_source: website
+
+  - name: Rank Tracker
+    category: rank_tracking
+    owner: seo
+    priority: P1
+    purpose:
+      - keyword_positions
+      - competitors
+      - visibility
+    data_source: third_party
+
+  - name: Screaming Frog SEO Spider
+    category: crawler
+    owner: technical_seo
+    priority: P0
+    purpose:
+      - crawl_audit
+      - response_codes
+      - metadata
+      - internal_links
+    data_source: crawl
+
+  - name: Log File Analyser
+    category: log_analysis
+    owner: technical_seo
+    priority: P2
+    purpose:
+      - bot_requests
+      - crawl_frequency
+      - response_codes
+    data_source: server_logs
+
+  - name: Looker Studio
+    category: dashboard
+    owner: analytics
+    priority: P1
+    purpose:
+      - reporting
+      - visualization
+      - data_integration
+    data_source: connected_sources
+---
+```
+
+---
+
+## PART 11 — Cindy / Codex Implementation Prompt
+
+```text
+ROLE
+
+You are a Senior SEO Analytics Engineer.
+
+PROJECTS
+
+A. Alloy Wheels B2B
+B. Jewelry B2C
+
+OBJECTIVE
+
+Design and implement a reliable SEO Analytics
+toolchain with clear data ownership and validation.
+
+PHASE 1 — INVENTORY
+
+For each project:
+- Identify the production domain.
+- Identify Search Console properties.
+- Identify GA4 properties and web streams.
+- Identify GTM containers if used.
+- Identify available server access logs.
+- Identify existing rank tracking subscriptions.
+- Identify existing crawl configurations.
+- Identify dashboard reports.
+
+Do not invent credentials or assume access.
+
+PHASE 2 — SEARCH CONSOLE
+
+Audit:
+- Property verification.
+- Performance reports.
+- URL Inspection.
+- Page Indexing.
+- Sitemap status.
+- Crawl Stats.
+- API access and quota.
+
+Create:
+search-console-audit.md
+
+PHASE 3 — WEB ANALYTICS
+
+Audit:
+- GA4 Measurement ID.
+- Data streams.
+- Traffic acquisition.
+- Landing pages.
+- Events.
+- Key Events.
+- Ecommerce events.
+- Search Console integration.
+
+Create:
+ga4-audit.md
+event-tracking-plan.yaml
+
+PHASE 4 — RANK TRACKING
+
+Prepare:
+- Keyword groups.
+- Target countries.
+- Languages.
+- Devices.
+- Competitors.
+- Tracking frequency.
+- Reporting requirements.
+
+Do not purchase subscriptions without approval.
+
+PHASE 5 — CRAWLING
+
+Configure:
+- Spider Mode.
+- List Mode.
+- JavaScript Rendering.
+- Response Codes.
+- Titles and Meta.
+- Canonicals.
+- Hreflang.
+- Structured Data.
+- Internal Links.
+- XML Sitemaps.
+
+Set reasonable crawl limits.
+
+Do not run aggressive crawls on production.
+
+PHASE 6 — LOG ANALYSIS
+
+If server logs are available:
+- Inspect log format.
+- Validate time zones.
+- Identify User-Agent.
+- Verify Googlebot identity.
+- Analyze request frequency.
+- Analyze status codes.
+- Compare log URLs with crawler URLs.
+
+Do not upload private logs to external services
+without explicit authorization.
+
+PHASE 7 — DASHBOARD
+
+Design:
+- Executive Overview.
+- Search Performance.
+- Landing Page Performance.
+- Keyword Rankings.
+- Technical SEO.
+- Business Conversion.
+
+Document:
+- Source system.
+- Field definitions.
+- Aggregation level.
+- Time zone.
+- Refresh frequency.
+- Known limitations.
+
+PHASE 8 — VALIDATION
+
+Verify:
+- No duplicate event counting.
+- No incorrect revenue totals.
+- No mismatched currencies.
+- No accidental mixing of Clicks and Sessions.
+- No invalid data blending.
+- No sensitive personal information sent to analytics.
+- Permissions and data credentials are appropriate.
+
+PHASE 9 — DOCUMENTATION
+
+Produce:
+- analytics-tool-register.md
+- search-console-audit.md
+- ga4-audit.md
+- event-tracking-plan.yaml
+- rank-tracking-plan.yaml
+- crawl-configuration.md
+- log-analysis-plan.md
+- dashboard-spec.md
+- data-quality-checklist.md
+
+APPROVAL RULES
+
+Do not:
+- Change production tracking without approval.
+- Purchase paid subscriptions.
+- Modify robots.txt or indexing directives.
+- Change live site content.
+- Export sensitive customer information.
+- Send personal information to analytics systems.
+
+DELIVERABLE
+
+A documented, validated, maintainable SEO Analytics
+toolchain for both business projects.
+```
+
+---
+
+## PART 12 — Tool Evaluation Exercise｜工具选型实战
+
+为每种工具选择适合的方案。
+
+| Tool Category | Starter Choice | Advanced Choice |
+|---|---|---|
+| Search Console | Google Search Console | Search Console API |
+| Web Analytics | GA4 | GA4 Data API / BigQuery |
+| Rank Tracking | 手动观察核心关键词 | Semrush / SE Ranking |
+| Crawl Tools | Screaming Frog | 自动化 Crawl + API / 导出分析 |
+| Log Analyzers | GSC Crawl Stats | Screaming Frog Log File Analyser |
+| Dashboard | Looker Studio | Looker Studio + BigQuery |
+
+注意：Advanced 不一定更适合当前阶段。应先解决真实业务问题，再增加技术复杂度。
+
+---
+
+## PART 13 — Knowledge Check｜课后考试
+
+1. Search Console 和 GA4 分别负责什么？
+2. 为什么第三方 Rank Tracker 不能替代 Search Console？
+3. URL Inspection 和 Page Indexing 报告有什么区别？
+4. 为什么 Crawl Tool 发现 URL 不等于 Google 已经索引 URL？
+5. Spider Mode 和 List Mode 分别适合什么任务？
+6. 为什么不能仅凭 User-Agent 判断请求来自 Googlebot？
+7. Access Log 和 Error Log 有什么区别？
+8. Crawler 数据和 Log Data 为什么需要结合？
+9. Looker Studio 中 Site Impression 与 URL Impression 有什么区别？
+10. 为什么 Search Console Clicks 和 GA4 Sessions 不能直接相加或要求一致？
+
+### Graduation Task
+
+为 Alloy Wheels B2B 和 Jewelry B2C 各完成一份工具选型报告。
+
+必须包含：
+
+- 工具名称；
+- 解决的问题；
+- 数据来源；
+- 负责人；
+- 使用频率；
+- 是否付费；
+- 数据导出方式；
+- 关键限制；
+- 验收标准。
+
+---
+
+## PART 14 — Official Documentation & References
+
+### Google Search Console
+
+1. Search Console Getting Started  
+   https://developers.google.com/search/docs/monitor-debug/search-console-start
+
+2. Performance Report  
+   https://support.google.com/webmasters/answer/17010961
+
+3. Crawl Stats  
+   https://support.google.com/webmasters/answer/9679690
+
+4. Search Analytics API  
+   https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+
+5. November 2026 Search Analytics API Update  
+   https://developers.google.com/search/blog/2026/11/search-analytics-api-update
+
+### Google Analytics 4
+
+6. GA4 Traffic Acquisition  
+   https://support.google.com/analytics/answer/12923437
+
+7. GA4 Key Events  
+   https://support.google.com/analytics/answer/9267568
+
+8. GA4 Recommended Events  
+   https://support.google.com/analytics/answer/9267735
+
+9. Connect Search Console to Google Analytics  
+   https://support.google.com/analytics/answer/10737381
+
+### Rank Tracking
+
+10. Semrush Position Tracking  
+    https://www.semrush.com/knowledge-base/en/articles/18178529-position-tracking
+
+11. Semrush Tracking Configuration  
+    https://www.semrush.com/knowledge-base/en/articles/18179460-configuring-position-tracking
+
+### Crawl Tools
+
+12. Screaming Frog SEO Spider User Guide  
+    https://www.screamingfrog.co.uk/seo-spider/user-guide/
+
+13. Screaming Frog Configuration  
+    https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/
+
+### Log Analysis
+
+14. Screaming Frog Log File Analyser  
+    https://www.screamingfrog.co.uk/log-file-analyser/user-guide/
+
+15. Googlebot Verification  
+    https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
+
+16. Introduction to Log Files  
+    https://www.screamingfrog.co.uk/log-file-analyser/tutorials/introduction-to-log-files/
+
+### Dashboard Platforms
+
+17. Looker Studio Search Console Connector  
+    https://docs.cloud.google.com/data-studio/connect-to-search-console
+
+18. Google Search Central — Search Console + GA4 Dashboard  
+    https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console
+
+---
+
+## PART 15 — Key Takeaways｜本课总结
+
+| Tool | 最重要的价值 |
+|---|---|
+| Search Console | 了解 Google 搜索表现 |
+| Web Analytics | 了解用户访问和转化 |
+| Rank Tracking | 监测指定关键词排名 |
+| Crawl Tools | 发现网站内部技术问题 |
+| Log Analyzers | 观察搜索机器人真实访问 |
+| Dashboard Platforms | 汇总数据并辅助决策 |
+
+完整原则：
+
+**不要只收集数据，要建立数据之间的关系；不要只展示报告，要让报告推动下一步行动。**
+
+---
+
+## Next Lesson — SEO Foundations 23
+
+**Performance Analysis｜SEO 性能分析**
+
+下一课建议深入：
+
+1. Search Performance Analysis；
+2. Organic Traffic Trends；
+3. Keyword Performance Analysis；
+4. Landing Page Performance；
+5. Country & Device Segmentation；
+6. Competitor Performance Analysis；
+7. Technical Performance Analysis；
+8. Conversion Performance；
+9. SEO Opportunity Detection；
+10. Performance-Based Optimization。
+
+毕业实践：
+
+建立两个独立站的 SEO Performance Review，利用本课六类工具的数据，判断哪些页面、关键词、市场和技术问题最值得优先处理。

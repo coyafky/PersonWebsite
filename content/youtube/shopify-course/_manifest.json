@@ -1,0 +1,371 @@
+[
+  {
+    "slug": "introduction",
+    "title": "Shopify 开发大师课介绍",
+    "topic": "getting-started",
+    "order": 1,
+    "completeness": "available",
+    "sourceFile": "Shopify 开发大师课介绍 Shopify Dev MasterClass 4258de6ee7d281f8abe2cf8348f91492.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/introduction"
+  },
+  {
+    "slug": "environment-setup",
+    "title": "环境设置",
+    "topic": "getting-started",
+    "order": 2,
+    "completeness": "available",
+    "sourceFile": "环境设置 Shopify Dev MasterClass 4258de6ee7d281dea9fde1daee6f3ef9.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/environment-setup"
+  },
+  {
+    "slug": "first-shopify-app",
+    "title": "你的第一个 Shopify 应用",
+    "topic": "getting-started",
+    "order": 3,
+    "completeness": "available",
+    "sourceFile": "你的第一个 Shopify 应用 Shopify Dev MasterClass 4258de6ee7d281b28d3dd53a521ed641.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/first-shopify-app"
+  },
+  {
+    "slug": "shopify-partner-ecosystem",
+    "title": "Shopify 合作伙伴生态系统",
+    "topic": "getting-started",
+    "order": 4,
+    "completeness": "available",
+    "sourceFile": "Shopify 合作伙伴生态系统 Shopify Dev MasterClass 4258de6ee7d2811d9cf3c437c48727a0.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/shopify-partner-ecosystem"
+  },
+  {
+    "slug": "platform-architecture",
+    "title": "Shopify 平台架构",
+    "topic": "shopify-fundamentals",
+    "order": 5,
+    "completeness": "available",
+    "sourceFile": "Shopify 平台架构 Shopify Dev MasterClass 4258de6ee7d281a08a95c1a494e83969.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/platform-architecture"
+  },
+  {
+    "slug": "apis-overview",
+    "title": "Shopify API 概览",
+    "topic": "shopify-fundamentals",
+    "order": 6,
+    "completeness": "available",
+    "sourceFile": "Shopify API 概览 Shopify Dev MasterClass 4258de6ee7d281ea9273ddbc94338f52.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/apis-overview"
+  },
+  {
+    "slug": "graphql-essentials",
+    "title": "Shopify GraphQL 基础",
+    "topic": "shopify-fundamentals",
+    "order": 7,
+    "completeness": "available",
+    "sourceFile": "Shopify GraphQL 基础 Shopify Dev MasterClass 4258de6ee7d281b4bed6fed7383f5916.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/graphql-essentials"
+  },
+  {
+    "slug": "liquid-templating",
+    "title": "Liquid 模板语言",
+    "topic": "shopify-fundamentals",
+    "order": 8,
+    "completeness": "available",
+    "sourceFile": "Liquid 模板语言 Shopify Dev MasterClass 4258de6ee7d28167b4d7ce9cc2921b8c.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/liquid-templating"
+  },
+  {
+    "slug": "hydrogen-headless",
+    "title": "Hydrogen 与无头商务",
+    "topic": "shopify-fundamentals",
+    "order": 9,
+    "completeness": "available",
+    "sourceFile": "Hydrogen 与无头商务 Shopify Dev MasterClass 4258de6ee7d2817c8a44fbb65c15da0f.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/hydrogen-headless"
+  },
+  {
+    "slug": "shopify-functions",
+    "title": "Shopify Functions",
+    "topic": "shopify-fundamentals",
+    "order": 10,
+    "completeness": "available",
+    "sourceFile": "Shopify Functions Shopify Dev MasterClass 4258de6ee7d281cbb332e8477dd3d4cf.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/shopify-functions"
+  },
+  {
+    "slug": "claude-code-intro",
+    "title": "Claude Code 介绍",
+    "topic": "claude-code-shopify",
+    "order": 11,
+    "completeness": "available",
+    "sourceFile": "Claude Code 介绍 Shopify Dev MasterClass 4258de6ee7d281d0a34cffab8d593e63.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/claude-code-intro"
+  },
+  {
+    "slug": "claude-md-template",
+    "title": "Shopify CLAUDE.md 模板",
+    "topic": "claude-code-shopify",
+    "order": 12,
+    "completeness": "available",
+    "sourceFile": "Shopify CLAUDE md 模板 Shopify Dev MasterClass 4258de6ee7d281e8a2d8f0a152f51914.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/claude-md-template"
+  },
+  {
+    "slug": "shopify-workflows",
+    "title": "Shopify 开发工作流",
+    "topic": "claude-code-shopify",
+    "order": 13,
+    "completeness": "available",
+    "sourceFile": "Shopify 开发工作流 Shopify Dev MasterClass 4258de6ee7d281caa49dde8fb8840bc4.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/shopify-workflows"
+  },
+  {
+    "slug": "mcp-fundamentals",
+    "title": "MCP 基础",
+    "topic": "mcp-deep-dive",
+    "order": 14,
+    "completeness": "available",
+    "sourceFile": "MCP 基础 Shopify Dev MasterClass 4258de6ee7d281979c84da5b37a4775b.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/mcp-fundamentals"
+  },
+  {
+    "slug": "shopify-dev-mcp",
+    "title": "Shopify Dev MCP 服务器",
+    "topic": "mcp-deep-dive",
+    "order": 15,
+    "completeness": "available",
+    "sourceFile": "Shopify Dev MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281268cd5d41d87518d20.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/shopify-dev-mcp"
+  },
+  {
+    "slug": "shopify-store-mcp",
+    "title": "Shopify Store MCP 服务器",
+    "topic": "mcp-deep-dive",
+    "order": 16,
+    "completeness": "available",
+    "sourceFile": "Shopify Store MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281658161e18e4ce72148.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/shopify-store-mcp"
+  },
+  {
+    "slug": "building-custom-mcp",
+    "title": "构建自定义 MCP 服务器",
+    "topic": "mcp-deep-dive",
+    "order": 17,
+    "completeness": "missing",
+    "sourceFile": "构建自定义 MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281cf8206dc4fa87c3659.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/mcp-deep-dive/building-custom-mcp"
+  },
+  {
+    "slug": "analytics-mcp",
+    "title": "Analytics MCP 服务器",
+    "topic": "mcp-deep-dive",
+    "order": 18,
+    "completeness": "missing",
+    "sourceFile": "Analytics MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281fcadf5dd1f57a51d58.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/mcp-deep-dive/analytics-mcp"
+  },
+  {
+    "slug": "agentic-commerce",
+    "title": "什么是智能商务？",
+    "topic": "agentic-patterns",
+    "order": 19,
+    "completeness": "available",
+    "sourceFile": "什么是智能商务？ Shopify Dev MasterClass 4258de6ee7d2819c8ad4c8f800d75b0e.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/agentic-commerce"
+  },
+  {
+    "slug": "ai-shopping-agents",
+    "title": "AI 购物代理",
+    "topic": "agentic-patterns",
+    "order": 20,
+    "completeness": "missing",
+    "sourceFile": "AI 购物代理 Shopify Dev MasterClass 4258de6ee7d2810cbe5ac38e0059fd78.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/ai-shopping-agents"
+  },
+  {
+    "slug": "workflow-automation",
+    "title": "工作流自动化",
+    "topic": "agentic-patterns",
+    "order": 21,
+    "completeness": "missing",
+    "sourceFile": "工作流自动化 Shopify Dev MasterClass 4258de6ee7d28148a10fe2a3fc9a2e93.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/workflow-automation"
+  },
+  {
+    "slug": "sidekick-extensions",
+    "title": "Sidekick 扩展",
+    "topic": "agentic-patterns",
+    "order": 22,
+    "completeness": "missing",
+    "sourceFile": "Sidekick 扩展 Shopify Dev MasterClass 4258de6ee7d28166a812f6762b2a9041.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/sidekick-extensions"
+  },
+  {
+    "slug": "app-architecture",
+    "title": "应用架构",
+    "topic": "building-apps",
+    "order": 23,
+    "completeness": "available",
+    "sourceFile": "应用架构 Shopify Dev MasterClass 4258de6ee7d28128a92fe4271593b307.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/app-architecture"
+  },
+  {
+    "slug": "admin-ui-extensions",
+    "title": "管理后台 UI 扩展",
+    "topic": "building-apps",
+    "order": 24,
+    "completeness": "missing",
+    "sourceFile": "管理后台 UI 扩展 Shopify Dev MasterClass 4258de6ee7d281a3b8b4cb903ce25bde.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/building-apps/admin-ui-extensions"
+  },
+  {
+    "slug": "theme-app-extensions",
+    "title": "主题应用扩展",
+    "topic": "building-apps",
+    "order": 25,
+    "completeness": "missing",
+    "sourceFile": "主题应用扩展 Shopify Dev MasterClass 4258de6ee7d2819e83c6f1963d61da4f.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/building-apps/theme-app-extensions"
+  },
+  {
+    "slug": "checkout-extensions",
+    "title": "结账扩展",
+    "topic": "building-apps",
+    "order": 26,
+    "completeness": "missing",
+    "sourceFile": "结账扩展 Shopify Dev MasterClass 4258de6ee7d2812e8889dd0bba782ad7.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/building-apps/checkout-extensions"
+  },
+  {
+    "slug": "pos-ui-extensions",
+    "title": "POS UI 扩展",
+    "topic": "building-apps",
+    "order": 27,
+    "completeness": "missing",
+    "sourceFile": "POS UI 扩展 Shopify Dev MasterClass 4258de6ee7d281c8815ec7cbb73f21e1.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/building-apps/pos-ui-extensions"
+  },
+  {
+    "slug": "web-pixel-extensions",
+    "title": "Web Pixel 扩展",
+    "topic": "building-apps",
+    "order": 28,
+    "completeness": "available",
+    "sourceFile": "Web Pixel 扩展 Shopify Dev MasterClass 4258de6ee7d281cc9541ec219786ee5c.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/web-pixel-extensions"
+  },
+  {
+    "slug": "b2b-development",
+    "title": "B2B 开发",
+    "topic": "advanced",
+    "order": 29,
+    "completeness": "missing",
+    "sourceFile": "B2B 开发 Shopify Dev MasterClass 4258de6ee7d2817ea264cd79c2bf8128.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/advanced/b2b-development"
+  },
+  {
+    "slug": "internationalization",
+    "title": "国际化",
+    "topic": "advanced",
+    "order": 30,
+    "completeness": "available",
+    "sourceFile": "国际化 Shopify Dev MasterClass 4258de6ee7d281ec9115fc68f8f1c8f5.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/internationalization"
+  },
+  {
+    "slug": "performance-optimization",
+    "title": "性能优化",
+    "topic": "advanced",
+    "order": 31,
+    "completeness": "available",
+    "sourceFile": "性能优化 Shopify Dev MasterClass 4258de6ee7d281f8bd4bd30b987f44bc.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/performance-optimization"
+  },
+  {
+    "slug": "security-best-practices",
+    "title": "安全最佳实践",
+    "topic": "advanced",
+    "order": 32,
+    "completeness": "missing",
+    "sourceFile": "安全最佳实践 Shopify Dev MasterClass 4258de6ee7d2815d8169d68c69a25547.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/course/advanced/security-best-practices"
+  },
+  {
+    "slug": "testing-strategies",
+    "title": "测试策略",
+    "topic": "advanced",
+    "order": 33,
+    "completeness": "available",
+    "sourceFile": "测试策略 Shopify Dev MasterClass 4258de6ee7d281edaba6c8d4a200ae33.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/testing-strategies"
+  },
+  {
+    "slug": "app-deployment",
+    "title": "应用部署",
+    "topic": "deployment",
+    "order": 34,
+    "completeness": "available",
+    "sourceFile": "应用部署 Shopify Dev MasterClass 4258de6ee7d2817986b3ffbc2708470f.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-deployment"
+  },
+  {
+    "slug": "app-store-submission",
+    "title": "App Store 提交",
+    "topic": "deployment",
+    "order": 35,
+    "completeness": "available",
+    "sourceFile": "App Store 提交 Shopify Dev MasterClass 4258de6ee7d2818aa1f0ddcb156c105a.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-store-submission"
+  },
+  {
+    "slug": "mcp-resources",
+    "title": "MCP 资源中心",
+    "topic": "mcp-resources",
+    "order": 36,
+    "completeness": "available",
+    "sourceFile": "MCP 资源中心 Shopify Dev MasterClass 4258de6ee7d28119abb3d9a8670b9164.md",
+    "sourceUrl": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources"
+  },
+  {
+    "slug": "official-mcp-servers",
+    "title": "官方 Shopify Dev MCP 服务器",
+    "topic": "mcp-resources",
+    "order": 37,
+    "completeness": "missing",
+    "sourceFile": "官方 Shopify Dev MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281129e08f6c156cb3c5b.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/mcp-resources/official-mcp-servers"
+  },
+  {
+    "slug": "community-mcp-servers",
+    "title": "社区 MCP 服务器",
+    "topic": "mcp-resources",
+    "order": 38,
+    "completeness": "missing",
+    "sourceFile": "社区 MCP 服务器 Shopify Dev MasterClass 4258de6ee7d2817bb7edef755d341d61.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/mcp-resources/community-mcp-servers"
+  },
+  {
+    "slug": "mcp-setup-guides",
+    "title": "MCP 设置指南",
+    "topic": "mcp-resources",
+    "order": 39,
+    "completeness": "missing",
+    "sourceFile": "MCP 设置指南 Shopify Dev MasterClass 4258de6ee7d281a9b6f8cd71a1f55ece.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-setup-guides"
+  },
+  {
+    "slug": "mcp-tools-reference",
+    "title": "MCP 工具参考",
+    "topic": "mcp-resources",
+    "order": 40,
+    "completeness": "missing",
+    "sourceFile": "MCP 工具参考 Shopify Dev MasterClass 4258de6ee7d281caa259cab8aecb357d.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-tools-reference"
+  },
+  {
+    "slug": "mcp-integration-patterns",
+    "title": "MCP 集成模式",
+    "topic": "mcp-resources",
+    "order": 41,
+    "completeness": "missing",
+    "sourceFile": "MCP 集成模式 Shopify Dev MasterClass 4258de6ee7d28166ad05dc9b10d412d3.md",
+    "sourceUrl": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-integration-patterns"
+  }
+]

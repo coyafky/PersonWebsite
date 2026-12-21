@@ -1,0 +1,66 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="716" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="SEO 四道关：一个页面被搜到的完整链路" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="18" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="input" value="网站页面：产品页 · 技术文章 · 知识指南" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="300" y="60" width="360" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="g1" value="&lt;b&gt;第一关&lt;/b&gt;&lt;br&gt;技术 SEO&lt;br&gt;抓取 + 索引" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="128" width="180" height="102" as="geometry" />
+    </mxCell>
+    <mxCell id="c1a" value="&lt;b&gt;抓取&lt;/b&gt;　robots.txt 放行 · HTTP 200 · 真实链接 · Sitemap" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=8;" vertex="1" parent="1">
+      <mxGeometry x="235" y="128" width="480" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="c1b" value="&lt;b&gt;索引&lt;/b&gt;　无意外 noindex · canonical 规范 · 渲染后有正文" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=8;" vertex="1" parent="1">
+      <mxGeometry x="235" y="184" width="480" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="f1" value="&lt;b&gt;卡在这里&lt;/b&gt;&lt;br&gt;被 robots.txt 拦 · 超时&lt;br&gt;登录墙 · 页面写了 noindex" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=13;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="735" y="128" width="200" height="102" as="geometry" />
+    </mxCell>
+    <mxCell id="g2" value="&lt;b&gt;第二关&lt;/b&gt;&lt;br&gt;结构化数据&lt;br&gt;读懂页面对象" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="262" width="180" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" value="&lt;b&gt;说清对象&lt;/b&gt;　用 Schema.org 的词汇，写成 JSON-LD&lt;br&gt;Organization · Person · BlogPosting · Product&lt;br&gt;字段必须真实，并且与页面上可见的内容一致" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=8;" vertex="1" parent="1">
+      <mxGeometry x="235" y="262" width="700" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="g3" value="&lt;b&gt;第三关&lt;/b&gt;&lt;br&gt;实体优化&lt;br&gt;统一身份" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="386" width="180" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="c3" value="&lt;b&gt;身份一致&lt;/b&gt;　Organization → Brand → Product；Person → Article&lt;br&gt;sameAs 只指向官方页面&lt;br&gt;名称、品牌、社媒、联系方式在各处保持一致" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=8;" vertex="1" parent="1">
+      <mxGeometry x="235" y="386" width="700" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="g4" value="&lt;b&gt;第四关&lt;/b&gt;&lt;br&gt;反向链接&lt;br&gt;外部信任" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="510" width="180" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="c4" value="&lt;b&gt;别人引用你&lt;/b&gt;　行业媒体 · 协会 · 真实案例 → 指向你的文章&lt;br&gt;属性：rel=sponsored / ugc / nofollow&lt;br&gt;锚文本自然，来源与行业相关" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=8;" vertex="1" parent="1">
+      <mxGeometry x="235" y="510" width="455" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="f4" value="&lt;b&gt;别做&lt;/b&gt;&lt;br&gt;买链接 · 自动建链&lt;br&gt;论坛评论堆链接 · 批量软文" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=13;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="710" y="510" width="225" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="exit" value="&lt;b&gt;出口&lt;/b&gt;　进入索引库 → 按查询排序展现 → 真实访问与询盘" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=15;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="235" y="638" width="700" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="e0" edge="1" parent="1" source="input" target="c1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="c1b" target="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="c2" target="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="c3" target="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="c4" target="exit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

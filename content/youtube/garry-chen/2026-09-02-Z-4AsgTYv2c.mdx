@@ -1,0 +1,117 @@
+---
+title: 项目指令怎样通过对照实验维护
+date: '2026-09-02'
+summary: 你的 CLAUDE.md、Skill 和 Hook 也会折旧：模型变强后，当年的补丁会从保险变成阻力。本文讲清 Unhobbling 与提示词负债、三类规则的不同处理方式，以及如何用 ablation 对照实验和真实任务验证，决定哪些规则该删、该留、该加回。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=Z-4AsgTYv2c'
+videoId: Z-4AsgTYv2c
+duration: '15:05'
+sourceFile: 2026-09-02 每半年删掉你的 CLAUDE.md：提示词也会折旧.md
+tags:
+  - CLAUDE.md
+  - 提示词负债
+  - eval
+  - unhobbling
+  - 项目指令
+originalTitle: 每半年删掉你的 CLAUDE.md：提示词也会折旧
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+Claude Code 之父 Boris Cherny 在访谈里说，每六个月要把自己的 `CLAUDE.md`、Skills、Hooks 全部删掉。作者听完的反应很有意思：认同方向，但不建议 100% 照做。
+
+这个提醒有价值，是因为它戳中了一个大家不爱承认的事实：你的提示词、规则和流程都会折旧。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Claude Code：Memory](https://code.claude.com/docs/en/memory)、[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)、[Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 和 [OpenAI：Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) 重组。“每六个月删光”、Unhobbling 的说法来自视频转述的访谈；作者个人实验中的行数、耗时与“eval 活 1–3 个模型世代”属于经验记录，未在本文独立核验。
+</Callout>
+
+## Unhobbling：把脚镣解开
+
+`Hobble` 是给马套脚镣，`Unhobbling` 就是解套。它说的不是把模型训练得更强，而是拿掉那些限制模型发挥的外部设定。
+
+这个视角反过来了：以前 Agent 读文件不稳，你写一套绕路流程；它总漏格式，你加六道检查。现在工具和模型都变强了，那些补丁还在，于是从“保险”变成了“阻力”。作者给它起了个名字，叫**提示词负债**——很像公司里那种“新人寄错过一次附件，就多加一道签核”的 SOP，几年后换了个更强的员工，寄封信还是要过五关。
+
+![提示词也会折旧：Unhobbling、提示词负债与反例，下方把规则分成必要 Context、Workflow Control 与安全验收边界三类](/images/youtube/garry-chen/2026-09-02-Z-4AsgTYv2c/01-instruction-debt.webp)
+
+图注：规则清理不能一刀切。先分清哪些是模型不知道的背景、哪些是过时的做法控制、哪些是必须保留的安全边界。
+
+## 先分三类，别一刀切
+
+视频作者替 Boris 补了一套分类，比“全删”实用得多：
+
+| 类别 | 包含什么 | 处理方式 |
+| --- | --- | --- |
+| 必要 Context | 模型不可能自己知道的背景：品牌定位、目标受众、资料放在哪 | 删了模型就真的不知道，**必须留** |
+| Workflow Control | 规定它必须怎么做：先列三点、固定工具顺序、把模型本来就会的动作写死 | 最可能是旧补丁，**优先拿去测** |
+| 安全与验收边界 | 哪些数据不能碰、哪些操作必须人工确认、引用要附来源、达到什么条件才能发布 | 不是用来提升智力的，**别为精简关掉** |
+
+删 Workflow Control 也不等于留白。Boris 给的方向是把“怎么做”换成“要达成什么、不能踩哪条线、做到什么程度算完成”。
+
+## 他自己做了一次
+
+作者拿自己频道的影片生产线做了实验：从场景规划、写代码到质量审查，全是一年多长出来的 Skill，光视频制作那一个就三百多行，里面还画了一张文字流程图，规定九步一步都不许跳。
+
+大扫除的结果（来自视频自述）：15 个文件，删掉两千五百多行，加回三百多行；代价是花两个完整工作日边测边补，中间有几次踩到他明确说过不能碰的禁忌；收益是同品质下 context 明显变小、token 更省，而且每个 Skill 都压到 100 行以内，改起来轻松。他的总结是：**不再教 Agent 怎么走，只告诉它走到哪。**
+
+## 怎么测：Ablation 与 eval
+
+删之前要能比较。视频给的三步很朴素：
+
+1. **跑基线**：挑几个最常做的任务，用现有设定跑几轮，记下改稿次数和耗时；
+2. **做 Ablation**：在干净 session 里删掉那些 Workflow Control，保留必要 Context 和安全边界，用同样任务再跑几轮；
+3. **对比**：看平均表现和失败率，而不是各挑一次最好的结果。发现问题就整类加回，再拆到单条规则复测。
+
+![对照实验清理流程：分类、跑基线、Ablation、对比，以及结果处理、真实验证和 eval 也会过期](/images/youtube/garry-chen/2026-09-02-Z-4AsgTYv2c/02-ablation-eval-loop.webp)
+
+图注：“删光再重建”的实质是强制做一次回归测试。决定去留靠证据而不是感觉，验证必须真的打开网页、跑测试、点开引用链接。
+
+这套流程卡在一个地方：你怎么知道这次算好还是算坏？这也是访谈里说得最重的一句——大家把时间花在调 prompt，真正做错的地方是**验证**。要求它验证网页，就得让它真的打开网页；要求测试通过，就得真的跑测试；引用要来源，就得真的点得开链接。模型验证不了的标准，最后都会回到你身上。
+
+还有一句反直觉但成立的话：**eval 也会过期**。视频里说一份评测大概只能活一到三个模型世代，新模型考满分之后，这份卷子就失去分辨力，只能重出。模型稳定满分不是值得庆祝的事，而是该换题了。
+
+### 假设案例：给博客仓库做一次规则瘦身对照实验
+
+假设一个写作仓库的 `CLAUDE.md` 里同时有背景、做法控制和安全边界，可以这样跑一次小型对照实验：
+
+1. **固定三个真实任务**：给一篇新草稿补 frontmatter 与图注；按站点配图规范检查一组图片；改一处组件样式并跑站点检查。
+2. **基线**：在现有规则下各跑两轮，记录改稿次数、漏项、耗时与是否触碰禁区。
+3. **Ablation**：在干净会话删掉做法控制类规则，比如“先列三点再写”“必须按顺序逐字执行这份长清单”“先解释思路再动手”；保留必要 Context（旧纸拼贴风的配色与字体、资料目录、发布流程）和安全边界（published 内容修改前必须确认、不编造数字、不自动推送 main）。
+4. **对比**：如果删掉后平均改稿次数和漏项没有变差，说明这些做法控制是旧补丁，可以继续留在 Skill 之外；如果变差，就整类加回，再把最可疑的单条规则拆出来复测。
+5. **把验证做成真检查**：不靠模型说“检查过了”，而是实际跑 `mdx:check`、`images:check`、`typecheck`、`build`，图片链接点得开，frontmatter 字段解析得出来。
+
+## 两个可以立刻用的问题
+
+清理时只问两句：
+
+1. **这句话有没有真的改变模型的行为？** 如果它本来就这么做，那这句只是在吃 context；
+2. **这件事它自己查得到吗？** 项目结构、可用命令，读一下就知道，不用抄一份给它。
+
+真正值得写的是它查不到的东西：你们不成文的惯例，以及某个决定背后的原因。
+
+## 保留意见与现实节奏
+
+“删光再重建”听起来激进，但实质是强制做一次回归测试。值得肯定的是方法论：分类、对照、验证、留下有证据支持的少数规则。
+
+保留意见有两个：两个工作日对个人项目已经很贵，对团队更贵；而且 ablation 依赖你有一组稳定的测试任务，多数人并没有。所以更现实的版本是——**每次换模型时，先删掉最明显的 Workflow 补丁，用三个真实任务跑一遍，别追求一次清干净。**
+
+至于 eval 会过期这件事，值得写进团队日历：模型更新那天，除了升级依赖，也该重跑一遍评测，并删掉已经失去分辨力的旧题。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从 Boris Cherny “每六个月删掉自己的 CLAUDE.md、Skills、Hooks”的说法讲起，解释 Unhobbling 与提示词负债；把规则分成必要 Context、Workflow Control、安全与验收边界三类，指出删 Workflow Control 不等于留白而应改成结果与边界；作者分享自己影片生产线的大扫除（15 个文件、删两千五百多行、加回三百多行、两个工作日、Skill 压到 100 行以内）；给出 Ablation 对照实验三步（基线、删减重跑、对比平均表现与失败率），强调真实验证和 eval 也会过期；最后留下两个删减自问（是否真的改变模型行为、是否自己查得到）以及现实节奏建议。
+
+访谈原话、产品名称、作者实验行数与耗时、eval 寿命估计均来自视频转述，未在本文独立核验。博客仓库规则瘦身对照实验是本文补充的假设案例，用于演示分类、删减与验证步骤。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：每半年删掉你的 CLAUDE.md：提示词也会折旧](https://www.youtube.com/watch?v=Z-4AsgTYv2c)
+- [Claude Code：Memory](https://code.claude.com/docs/en/memory)
+- [Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+- [OpenAI：Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)

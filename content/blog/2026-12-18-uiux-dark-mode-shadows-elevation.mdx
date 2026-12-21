@@ -1,0 +1,40 @@
+---
+title: "暗色模式、阴影与视觉层次：不要简单反转颜色"
+date: "2026-12-18"
+summary: "理解浅色和深色主题中的表面层级、对比度、边框、阴影和 Elevation，建立适合各自背景亮度的视觉系统。"
+tags:
+  - "UI/UX"
+  - "暗色模式"
+  - "阴影"
+  - "视觉层次"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 6
+domains: [creative-production]
+format: tutorial
+englishSummary: "Design dark and light themes with surface hierarchy, contrast, borders, shadows and elevation instead of simply inverting colors."
+---
+<Callout type="warning" title="暗色模式不是颜色反转">暗色主题需要重新建立表面、文字、边框、语义色和阴影规则。直接反转亮色主题，通常会得到刺眼的边框和失真的层级。</Callout>
+
+## 用表面明度建立层级
+
+亮色模式可以依靠浅背景上的阴影让卡片浮起。暗色模式更常使用背景与卡片之间的明度差、柔和边框和文字对比来区分层级。标签和装饰元素通常需要降低亮度与饱和度。
+
+```mermaid
+flowchart LR
+  A[主题背景] --> B[页面表面]
+  B --> C[卡片表面]
+  C --> D[弹出层]
+  D --> E[主要文字与 CTA]
+```
+
+图：Elevation 是一组表面和对比关系，不是单独添加更重的阴影。
+
+## 阴影应该说明空间关系
+
+阴影越明显，越容易成为视觉焦点。先判断元素是否真的需要脱离背景，再选择边框、明度差、阴影或它们的组合。深色模式中的阴影尤其要克制。
+
+## 验收两套主题
+
+分别检查文字对比、焦点状态、禁用状态、语义色、图片、表单和弹层。浅色主题通过，不代表深色主题也成立。

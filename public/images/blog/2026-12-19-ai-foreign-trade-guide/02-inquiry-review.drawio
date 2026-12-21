@@ -1,0 +1,46 @@
+<mxfile host="localhost">
+  <diagram id="a5yxhiju-uthk" name="Page-1">
+    <mxGraphModel dx="1516" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#ebe4d6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="516" width="730" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;fontSize=25;fontStyle=1;fontColor=#2d2d2d;whiteSpace=wrap;html=1;" value="200 只轮毂的询盘，哪些话可以写进回复？" vertex="1">
+          <mxGeometry height="48" width="680" x="24" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="客户已说明" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="200 只，18 × 8.5，偏好亮黑色" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="销售向客户确认" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="中心孔单位、亮黑是否必选" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="采购向工厂核实" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#2d2d2d;whiteSpace=wrap;html=1;" value="样品能否提供、生产需要多久" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="尚未取得答复" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#d93d2b;whiteSpace=wrap;html=1;" value="只发澄清问题，暂缓正式报价" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#fbf7ef;strokeColor=#f39c12;fontStyle=1;whiteSpace=wrap;html=1;" value="成本与条款齐备" vertex="1">
+          <mxGeometry height="64" width="190" x="24" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fontColor=#2d2d2d;strokeWidth=1.5;rounded=1;arcSize=13;fontSize=20;fillColor=#e6f0e4;strokeColor=#3f7d5a;whiteSpace=wrap;html=1;" value="负责人复核报价版本后再发送" vertex="1">
+          <mxGeometry height="64" width="462" x="244" y="412" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

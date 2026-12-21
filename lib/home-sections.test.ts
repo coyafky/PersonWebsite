@@ -30,7 +30,7 @@ test("hero 恰好一个且必须启用", () => {
 test("默认顺序稳定（改顺序必须先改测试，避免静默重排）", () => {
   assert.deepEqual(
     getEnabledSections().map((s) => s.id),
-    ["hero", "activity", "learning", "projects", "writing", "lab", "contact"],
+    ["hero", "pathways", "writing", "lab", "activity", "contact"],
   );
 });
 
@@ -40,6 +40,6 @@ test("关掉一个区块不影响其它区块的顺序", () => {
   );
   assert.deepEqual(
     getEnabledSections(config).map((s) => s.id),
-    ["hero", "activity", "learning", "projects", "writing", "contact"],
+    ["hero", "pathways", "writing", "activity", "contact"],
   );
 });

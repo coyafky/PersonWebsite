@@ -1,0 +1,42 @@
+---
+title: "微交互与叠加层：确认操作并保持内容可读"
+date: "2026-12-18"
+summary: "用 Toast、状态变化、遮罩、渐变和渐进式模糊处理操作确认与图片文字关系，避免反馈缺失和背景干扰。"
+tags:
+  - "UI/UX"
+  - "微交互"
+  - "Overlay"
+  - "交互设计"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 8
+domains: [creative-production]
+format: tutorial
+englishSummary: "Use microinteractions, toasts, overlays, gradients and blur to confirm actions and preserve content readability."
+---
+<Callout type="info" title="两个问题，两类工具">微交互负责确认操作，叠加层负责协调前景内容与背景图片的关系。两者都应轻量、及时和可逆。</Callout>
+
+## 微交互围绕一个动作展开
+
+复制、收藏、切换、加载和提交都可以有微交互。它不需要抢走注意力，只要让用户知道动作已发生、是否成功或是否需要修正。
+
+## 叠加层保护文字可读性
+
+图片上的标题可以使用线性渐变、半透明遮罩或渐进式模糊。强度应由文字对比和背景复杂度决定。不能为了保持图片“完整”而牺牲阅读。
+
+```mermaid
+flowchart LR
+  A[用户操作] --> B[即时状态]
+  B --> C{是否完成}
+  C -- 是 --> D[Toast 或成功状态]
+  C -- 否 --> E[加载或错误说明]
+  F[复杂背景] --> G[渐变 / 遮罩 / 模糊]
+  G --> H[可读文字与控件]
+```
+
+图：反馈确认动作，叠加层保护内容，两条路径解决不同体验问题。
+
+## 检查可访问性
+
+不要只用颜色表达成功和错误。Toast 需要可读、可关闭或在合理时间后消失。模糊和遮罩不能遮住主要信息，也不能让键盘焦点丢失。

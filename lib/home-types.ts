@@ -48,4 +48,15 @@ export type LabWork = {
   model: string;
 };
 
+export type HomePathwayKey =
+  | "skills"
+  | "international-trade"
+  | "gallery"
+  | "writing";
+
+export type HomePathway = {
+  key: HomePathwayKey;
+  sample: { title: string; href: string } | null;
+};
+
 export type { ActivityItem, LearningTopic } from "./home-activity.ts";

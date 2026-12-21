@@ -1,0 +1,126 @@
+---
+title: Agent 循环怎样连接执行与验收
+date: '2026-07-01'
+summary: 把“人类审核后给反馈”换成“人把标准写下来，让 Agent 自己执行、观察、修正和停下”，这就是 Loop Engineering。本文讲清循环的两个支点 Trigger 与 Verifiable Goal、rubric 与二元清单两种验收写法、三种失控方式，以及什么时候才值得用循环。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=kGYFSDd-ZVY'
+videoId: kGYFSDd-ZVY
+duration: '13:07'
+sourceFile: 2026-07-01 Loop Engineering：把 prompt 换成循环.md
+tags:
+  - Loop-Engineering
+  - agent
+  - 验证
+  - Agent 循环
+originalTitle: Loop Engineering：把 prompt 换成循环
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+以前的用法是：你改一句、它改一版、你再看、再说哪里不对——循环由你推动，你既是验收人也是瓶颈。
+
+Loop Engineering 是把这套“执行 → 观察 → 修正”的循环写清楚，让 Agent 自己跑：自己改、自己跑测试、自己读报错、自己再改，直到通过，或者连续几轮没进展就停下来汇报。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Addy Osmani：Loop Engineering](https://addyo.substack.com/p/loop-engineering)、[Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)、[Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 和 [OpenAI：Agent evals](https://developers.openai.com/api/docs/guides/agent-evals) 重组。视频提到的人名、社区讨论与市场判断属于当时观察，具体产品与工具能力会随版本变化。
+</Callout>
+
+## 循环是什么
+
+视频里的例子很好懂：让 Agent 做十张封面，给它四个标准——一眼看懂、勾好奇心、视觉对比、与内容相符——让它自己打分、挑没过关的重做、再打分，两轮后把最高分的三张交上来。
+
+一句话：不是让 AI 更聪明，是让它第一次交到你手上时，已经是 85 分而不是 60 分。
+
+![Agent 循环：Trigger 触发、Action 行动、Observe 观察、Verify 验收，下方是三种失控方式、Hard Stop 规则与两个支点](/images/youtube/garry-chen/2026-07-01-kGYFSDd-ZVY/01-loop-cycle.webp)
+
+图注：循环不是无止境重试。验收通过就交付，不通过就修正重跑，并且必须有明确的停止规则。
+
+## 它和前面几个概念的关系
+
+视频把这些年冒出来的词排了个序：
+
+| 概念 | 解决什么 |
+| --- | --- |
+| Prompt | 把话说清楚 |
+| Context | 在对的时机给对的资料 |
+| Harness | 给办公室、工具、权限 |
+| Loop | 把“人类审核后给反馈”换成“人类把标准写下来，让 Agent 自己 review 和迭代” |
+
+所以 Loop 的两个支点是 **Trigger** 和 **Verifiable Goal**：什么时候开始（事件、排程、手动），以及什么算完成、AI 怎么自己验证。
+
+![Loop 在工程链路里的位置：Prompt、Context、Harness、Loop 各补一层，以及做十张封面的案例、两种验收写法与成本提醒](/images/youtube/garry-chen/2026-07-01-kGYFSDd-ZVY/02-loop-relations.webp)
+
+图注：Loop 不是替代前面几层，而是补上“执行后自己检查并迭代”。没有前面的 Prompt、Context 和 Harness，循环只会更快地重复错误。
+
+## 验收怎么写
+
+coding 任务相对好办：测试通过、类型没报错、lint 干净、build 成功。麻烦的是“写得好”“改得顺”这种。视频给了两种方法：
+
+- **rubric 评分**：把标准拆成几个维度，每个分数段写清定义。比如 5 分是完全符合人设，3 分是有时会出戏，1 分是根本没有；
+- **二元检查清单**：开头三句有没有钩子、有没有数据、有没有结论，逐条 yes/no。
+
+关键不是有分数就客观——**AI 自己给自己打分就是球员兼裁判**。产出和检查要分开：一个 Agent 写，另一个 Agent 查，关键节点留人。Anthropic 的测试与评估指南也建议把明确的行为写成可重复的检查，并区分可自动化的确定性检查与需要 rubric 的开放式判断。
+
+### 假设案例：每周一自动做一次草稿自检
+
+假设你有一个写作仓库，希望每周一早上自动检查上周新写的草稿是否达标，可以写成四行：
+
+```text
+触发条件：每周一 09:00，或手动说“跑一遍草稿检查”
+完成标准：
+  - mdx:check / images:check / typecheck 通过；
+  - 每篇草稿包含摘要、至少一张图，且图有 alt 与图注；
+  - 按 rubric 逐条核对：标题有钩子、开头三句有冲突或问题、结论有行动项；
+不能碰：
+  - 不改 published 文章，不删除任何文件，不自动提交或推送；
+  - 缺图或改不了格式的问题只报告，不自己编造链接。
+最多跑几轮：最多 3 轮；连续 2 轮没有新进展就停止，输出未解决项清单。
+```
+
+评审 Agent 只负责核对和指出问题，修改由另一个执行环节完成；第一周人工抽查结果，发现 rubric 里“标题有钩子”太模糊，就改成具体规则（比如“标题必须包含具体对象与一个动词”）。
+
+## 三种会失控的方式
+
+| 失控方式 | 表现 | 规则 |
+| --- | --- | --- |
+| 不知道该停 | 你说“优化一下”，它改一点跑一下，觉得还能再改，变成 token 黑洞 | **Hard Stop**：最多几轮、最多多久、最多多少 token；连续三轮没进展就停 |
+| 改了不该碰的 | 让优化性能却重构架构；让修 bug 却去改测试 | **定义边界**：不能删测试、不能改公开 API、不能动 schema |
+| 验证器失效 | 目标太模糊，Agent 只能“感觉差不多了” | **把验收变成可检查的东西**，必要时分离产出与检查 |
+
+Claude Code 等工具的最佳实践也强调把验证闭环交给可执行检查（测试、lint、browser 实测），而不是让模型口头保证“完成了”。
+
+## 成本这一关
+
+Loop 很迷人：按一下按钮事情就自己往前走。但每一步都在读上下文、调工具、跑测试、重试，再加上 reviewer 和 subagent，成本叠得很快。视频提到 Addy Osmani 自己也说这套还在早期，要非常注意 token。
+
+作者的判断很直接：大多数人在这个时间点不需要 multi-agent 系统，也不需要 Agent 不眠不休跑 27 小时。真要用，从小任务开始——范围小、目标清楚、工具有限、停止条件明确，比如每天整理一个固定文件夹、用固定 checklist 检查一篇文章。
+
+## 保留意见
+
+Loop Engineering 的核心不是“自动化”，而是“把模糊意图翻译成可执行、可验收、可停止、又不容易钻空子的条件”。
+
+但文章里说“设计 loop 让 Agent 自己跑”，真正难的是第三点——验证器。测试能覆盖的部分好办，审美、策略、客户感受覆盖不了；强行用 rubric 量化，容易得到“分数很高但产品没变好”的结果。所以 loop 适合有明确机械判据的任务，其他任务老老实实 human in the loop 更划算。
+
+## 可以先做的
+
+挑一件你每周重复、且能用一句话判断成功/失败的事，写成四行：触发条件、完成标准、不能碰什么、最多跑几轮。跑一次看看它会不会钻空子——通常第一次就会。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从 Peter Steinberger 与 Boris Cherny 的讨论、Addy Osmani 整理的 Loop Engineering 框架说起，解释 Loop 是把“执行 → 观察 → 修正”写清楚，让 Agent 自己跑；用做十张封面并按四个标准自评重做的例子说明价值；把 Prompt、Context、Harness、Loop 排成互补关系，提出 Trigger 与 Verifiable Goal 两个支点；给出 rubric 评分与二元检查清单两种验收写法，强调产出与检查分开；列出三种失控方式（不知道该停、改了不该碰的、验证器失效）与对应规则（Hard Stop、边界、可检查验收），并提醒成本叠加，建议从小任务开始。作者保留意见认为验证器是真正难点，没有明确机械判据的任务更适合 human in the loop。
+
+文中提到的人名、社区观点和产品功能形态属于视频转述与当时观察。“每周一草稿自检”的四行配置是本文补充的假设案例，用于演示触发、验收、边界与停止条件如何落成文本。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Loop Engineering：把 prompt 换成循环](https://www.youtube.com/watch?v=kGYFSDd-ZVY)
+- [Addy Osmani：Loop Engineering](https://addyo.substack.com/p/loop-engineering)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic：Claude Code best practices](https://code.claude.com/docs/en/best-practices)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+- [OpenAI：Agent evals](https://developers.openai.com/api/docs/guides/agent-evals)

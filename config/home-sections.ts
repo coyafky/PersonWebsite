@@ -7,6 +7,7 @@
 
 export const SECTION_IDS = [
   "hero",
+  "pathways",
   "activity",
   "learning",
   "projects",
@@ -37,17 +38,18 @@ export type SectionConfig = {
  */
 export const homeSections: readonly SectionConfig[] = [
   { id: "hero", enabled: true },
+  { id: "pathways", enabled: true },
+  { id: "writing", enabled: true },
+  { id: "lab", enabled: true },
   { id: "activity", enabled: true },
   // learning：笔记模块 2026-12-13 收敛为「专栏」，笔记内容整体归档，
   // 该区块的数据源（学习集合）已无公开内容 → 关闭。
   // 若要恢复笔记模块，先恢复 content/notes 的 published 状态再打开这里。
   { id: "learning", enabled: false },
-  { id: "projects", enabled: true },
-  { id: "writing", enabled: true },
-  { id: "lab", enabled: true },
-  // contact：内容与 footer 的 Connect 组 100% 重复（关于/GitHub/邮件全部已有），
-  // 且仅 70 字却占 324px。保留组件文件，仅在此关闭。
-  { id: "contact", enabled: false },
+  // projects：用户要求删除首页「从学习到实践」区块；保留组件与数据源，
+  // 仅在首页配置中关闭。项目列表页 /projects 不受影响。
+  { id: "projects", enabled: false },
+  { id: "contact", enabled: true },
 ] as const;
 
 /** 实际参与渲染的区块，保持配置顺序。 */

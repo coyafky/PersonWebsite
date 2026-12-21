@@ -1,0 +1,77 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="520" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="实体关系图：企业、品牌、作者、产品怎么连起来" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="org" value="&lt;b&gt;Organization&lt;/b&gt;&lt;br&gt;Example Manufacturing&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;官网 · 地址 · 联系方式&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="196" width="210" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="brand" value="&lt;b&gt;Brand&lt;/b&gt;&lt;br&gt;Example Wheels" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="380" y="74" width="190" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="product" value="&lt;b&gt;Product&lt;/b&gt;&lt;br&gt;Model A · 真实规格" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="680" y="74" width="250" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="person" value="&lt;b&gt;Person&lt;/b&gt;&lt;br&gt;作者 / 工程师" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="380" y="184" width="190" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="article" value="&lt;b&gt;Article&lt;/b&gt;&lt;br&gt;技术文章 · 作者署名" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="680" y="184" width="250" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="factory" value="工厂 / 制造基地" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="380" y="294" width="190" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="service" value="OEM / ODM 服务" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="380" y="400" width="190" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="samea" value="LinkedIn 官方主页" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#8a6d3b;dashed=1;dashPattern=4 4;strokeWidth=1.5;fontSize=13;fontColor=#5a4a2a;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="340" width="210" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="sameb" value="官方社媒 / 协会资料" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#8a6d3b;dashed=1;dashPattern=4 4;strokeWidth=1.5;fontSize=13;fontColor=#5a4a2a;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="412" width="210" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="这张图是网站内部的实体模型，不代表搜索引擎按同一结构存储" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#6b5b4a;" vertex="1" parent="1">
+      <mxGeometry x="380" y="478" width="580" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="rail" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#2d2d2d;strokeWidth=1.5;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="304" y="106" as="sourcePoint" />
+        <mxPoint x="304" y="430" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_trunk" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#2d2d2d;strokeWidth=1.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="org">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="304" y="244" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_owns" value="owns" edge="1" parent="1" target="brand" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="304" y="106" as="sourcePoint" /></mxGeometry>
+    </mxCell>
+    <mxCell id="e_employs" value="employs" edge="1" parent="1" target="person" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="304" y="216" as="sourcePoint" /></mxGeometry>
+    </mxCell>
+    <mxCell id="e_operates" value="operates" edge="1" parent="1" target="factory" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="304" y="324" as="sourcePoint" /></mxGeometry>
+    </mxCell>
+    <mxCell id="e_provides" value="provides" edge="1" parent="1" target="service" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"><mxPoint x="304" y="430" as="sourcePoint" /></mxGeometry>
+    </mxCell>
+    <mxCell id="e_ident" value="identifies" edge="1" parent="1" source="brand" target="product" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_authors" value="authors" edge="1" parent="1" source="person" target="article" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_samea" value="sameAs" edge="1" parent="1" source="org" target="samea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#8a6d3b;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#5a4a2a;labelBackgroundColor=#ebe4d6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_sameb" value="sameAs" edge="1" parent="1" source="org" target="sameb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#8a6d3b;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#5a4a2a;labelBackgroundColor=#ebe4d6;exitX=1;exitY=0.9;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="272" y="282"/><mxPoint x="272" y="439"/></Array></mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

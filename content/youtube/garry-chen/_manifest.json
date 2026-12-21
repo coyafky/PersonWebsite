@@ -1,0 +1,397 @@
+[
+  {
+    "sourceFile": "2025-12-21 Oscar Health：用体验把医疗赔付率压下去.md",
+    "slug": "2025-12-21--AHFhntQ07k",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-01-17 拆开 Amazon：利润从哪来，云还能涨多久.md",
+    "slug": "2026-01-17-si9nuqsnymY",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-01-25 Google 的三层护城河：算力、数据、分发.md",
+    "slug": "2026-01-25-OAGdrYHz_5k",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-02-08 Amazon 财报后跌 10%：三个恐慌，和他的反驳.md",
+    "slug": "2026-02-08-6gDfe3aTLH4",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-02-20 Bloom Energy：AI 缺的不是芯片，是电.md",
+    "slug": "2026-02-20-VbWh0Yhl_xM",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-02-22 AI 杀死软件股？他区分了产品与收费方式.md",
+    "slug": "2026-02-22-8HoxCZrfKWo",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-02-28 META 财报后跌 10%：他在赌什么，又为什么不认同哪一块.md",
+    "slug": "2026-02-28-KWAvlqxNVAk",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-03-16 OpenClaw 为什么看起来像活的：输入、队列、回圈.md",
+    "slug": "2026-03-16-J82Drae0ZRE",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-03-24 提示词写法：六个区块与五个真正有用的技巧.md",
+    "slug": "2026-03-24-TiQOnrbVje0",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-03-28 100 万行代码，0 行手写：OpenAI 的 harness 实验.md",
+    "slug": "2026-03-28-ugKW_Dv37Bk",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-04-02 从聊天到交付：AI 原生工作者的四层能力.md",
+    "slug": "2026-04-02-hsR4PFFH-wk",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-04-06 为什么所有大厂都跟进了 Skills.md",
+    "slug": "2026-04-06-b8ZmokNWjw0",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-04-08 从 Claude Code 源码看：80% 是基础设施.md",
+    "slug": "2026-04-08--cnAz897A_0",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-04-09 Anthropic Managed Agents：杀死 1000 家 startup 了吗.md",
+    "slug": "2026-04-09-LFvsSCFVBm0",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-04-12 Mythos：一个强到不打算发布的模型.md",
+    "slug": "2026-04-12-e6fdbYlUPZE",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-04-14 AI 八成算力在搬砖：Processing 与 Thinking.md",
+    "slug": "2026-04-14-FQ81w5UO9u8",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-04-17 Opus 4.7 出了，但降智的根因是算力.md",
+    "slug": "2026-04-17-3e_YTF3id_8",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-04-19 你的旧提示词正在拖垮新模型.md",
+    "slug": "2026-04-19-MdZWB8eC83Q",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-04-21 Claude Design 评测：它给的是 80 分初稿.md",
+    "slug": "2026-04-21-Z613KdxJpKg",
+    "topic": "design"
+  },
+  {
+    "sourceFile": "2026-04-25 Skill 真正的门槛在维护：一条会腐烂的资产.md",
+    "slug": "2026-04-25-PuqX3Kv2ino",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-04-28 4.7 变难用，不是变笨：行为改变与它的代价.md",
+    "slug": "2026-04-28-WOMdoiy9Qas",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-05-04 Stanford 那门课的骨架：从 LLM 的限制到 agent 系统.md",
+    "slug": "2026-05-04-eKW9ITaltWw",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-05-10 企业买 AI 卡在哪：不是模型，是签字的人.md",
+    "slug": "2026-05-10-MlhsoWmyEKE",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-05-13 多工具工作流：先问资料在哪，再问用哪个 AI.md",
+    "slug": "2026-05-13-QHHTcYBEIEo",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-05-17 Karpathy 的定位：可以外包思考，不能外包理解.md",
+    "slug": "2026-05-17-_RD3iFDhuzs",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-05-21 产出变便宜之后，贵的是读完它.md",
+    "slug": "2026-05-21-BhHMGRcbPkQ",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-05-24 让 agent 连跑 27 小时：把「下班心态」写死.md",
+    "slug": "2026-05-24-PpeCur6fEXc",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-05-31 把一个大任务拆到 agent 走得动：四步与三个坑.md",
+    "slug": "2026-05-31-Yzpx4Xaigms",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-06-03 十个人的独角兽：Anthropic 的创业四阶段.md",
+    "slug": "2026-06-03-PxPWaP7mXFM",
+    "topic": "business"
+  },
+  {
+    "sourceFile": "2026-06-07 Dynamic Workflows：Claude 帮你写一段调度脚本.md",
+    "slug": "2026-06-07-4fpZhuJuIls",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-06-11 你不是不会写 Prompt，是不会定义任务.md",
+    "slug": "2026-06-11-KNP9Mr1rUQY",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-06-14 Codex 新手入门：它不是一个桌面版 ChatGPT.md",
+    "slug": "2026-06-14-xFPiU5sit7g",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-06-18 Fable 5 的 72 小时：最强模型也会一夜消失.md",
+    "slug": "2026-06-18-L5LLzXrKFIY",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-06-21 当 App 的开始菜单变成 AI：从 UX 到 AX.md",
+    "slug": "2026-06-21-41LR-NhwHfI",
+    "topic": "design"
+  },
+  {
+    "sourceFile": "2026-06-27 Cross-model review：让两个模型互相挑错.md",
+    "slug": "2026-06-27-xzrvAERmvRk",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-07-01 Loop Engineering：把 prompt 换成循环.md",
+    "slug": "2026-07-01-kGYFSDd-ZVY",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-07-07 语音输入不是配角：它决定你给 AI 多少上下文.md",
+    "slug": "2026-07-07-5XeVLt9WejM",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-07-10 Google 的 AI 开课：vibe coding 只是光谱的一端.md",
+    "slug": "2026-07-10-GzHfE50N8x4",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-07-12 Codex 这轮更新：把「示范」录成技能.md",
+    "slug": "2026-07-12-pJR6I9_06e4",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-07-15 Vibe Coder 的 Git 速成：commit 只是存档.md",
+    "slug": "2026-07-15-atqcAb7MFAM",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-07-18 改 A 坏 B：AI 进别人项目前的五个步骤.md",
+    "slug": "2026-07-18-CMs8YMU6_RM",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-07-22 grill-me 拆解：五行字怎么管住一个黑盒.md",
+    "slug": "2026-07-22-aR97E7aKEgg",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-07-26 Google 课程 Day 2-3：MCP、A2A 与 Skill 的四个坑.md",
+    "slug": "2026-07-26-XTCP1qoa3cc",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-07-30 CLAUDE.md 该怎么写：三层、 init 和删掉八成规则.md",
+    "slug": "2026-07-30-wj7mHCviMvs",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-02 Google 课程最后两天：spec、边界、验收.md",
+    "slug": "2026-08-02-h7abDtqN9gs",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-08-05 模型分工：同一份任务，账单少一半.md",
+    "slug": "2026-08-05-ZLM6Qy7pAHk",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-08 学了那么多 AI，为什么还是没加薪.md",
+    "slug": "2026-08-08-aZEmxJ9ivzg",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-08-12 Claude 没变笨，是说话方式对不上.md",
+    "slug": "2026-08-12-E8Bx9OlpmdM",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-16 Hooks：把「别忘了」变成一定会发生.md",
+    "slug": "2026-08-16-rLNGSDYkK-w",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-19 省 Token 的真正意义：把 context 清干净.md",
+    "slug": "2026-08-19-d4329xvSDK4",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-22 Graph Engineering：当一件事长到十个步骤.md",
+    "slug": "2026-08-22-CKKJuFVMvXQ",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-08-26 ChatGPT 走进你的浏览器：省下的是切分页的时间.md",
+    "slug": "2026-08-26-Mhq6IS2vSQM",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-08-29 Vibe Coding 的资安基本功：CIA 与两个真实漏洞.md",
+    "slug": "2026-08-29-t9WA-BkLUps",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-08-30 平台泄露之后的三件事：撤销、封顶、缩小爆炸半径.md",
+    "slug": "2026-08-30-ExWlrAQrfdc",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-09-02 每半年删掉你的 CLAUDE.md：提示词也会折旧.md",
+    "slug": "2026-09-02-Z-4AsgTYv2c",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-09-05 还要不要学 Make 和 n8n？.md",
+    "slug": "2026-09-05-UQDSftGndms",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-09-08 GPT-6 Astra 实测：不是 AGI，但补上了前端这块短板.md",
+    "slug": "2026-09-08-UWdn0w-fbzQ",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-09-12 Claude Code 这波更新：把「人类确认」交给了分类器.md",
+    "slug": "2026-09-12-dwGn39M5oX8",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-09-16 部署到底在做什么：从 localhost 到别人能打开.md",
+    "slug": "2026-09-16-6bvEcpm72W0",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-09-19 用嘴写代码：ChatGPT 桌面版 Voice Mode 实测.md",
+    "slug": "2026-09-19-uflbrOB9ujQ",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-09-21 Jev：一个只会做判断的模型.md",
+    "slug": "2026-09-21-2mtn-Qp59y4",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-09-26 AI 味到底是什么：Impeccable 的做法.md",
+    "slug": "2026-09-26-QuQ2FOznK18",
+    "topic": "design"
+  },
+  {
+    "sourceFile": "2026-09-29 一句提示词做出一支广告：差的是工具和自检.md",
+    "slug": "2026-09-29-3iXsVw9wsjw",
+    "topic": "design"
+  },
+  {
+    "sourceFile": "2026-10-03 Opus 5.5 提示词指南：把旧补丁删掉.md",
+    "slug": "2026-10-03-xs6-p7fFYH8",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-10-06 Mods：Claude Code 的「裝潢自由」.md",
+    "slug": "2026-10-06-2i3FT1vfcrA",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-10-10 Gates 的警告：有些事即使 AI 做得到，也該留給人.md",
+    "slug": "2026-10-10-68sqg_knJqk",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-10-13 把 Jev 接进 Claude Code：三个该交给直觉的位置.md",
+    "slug": "2026-10-13-_yFen1B8hdU",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-10-15 REA 拆解：把逆向工程接给 agent 之后.md",
+    "slug": "2026-10-15-r1jHxwwg5tk",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-10-17 Matt Pocock 1.3：把「人肉循环」交给并行 agent.md",
+    "slug": "2026-10-17-QqhyqMvdx5Q",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-10-22 Claude Code 入门手册：十个概念，按使用顺序.md",
+    "slug": "2026-10-22-29F96QJEf6o",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-10-28 從零搞懂 RAG：先查資料，再回答.md",
+    "slug": "2026-10-28-YM-6-QhGHgI",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-10-31 pstack 拆解：一个人一个月合併 2500 張 PR 是怎麼做到的.md",
+    "slug": "2026-10-31-l_xDqUm0MDQ",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-11-04 Grok Bot 上手：一台云端电脑，一群各有职责的同事.md",
+    "slug": "2026-11-04-nnTqbMhKr3E",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-11-07 先问「然后呢」：把任务往上抬一层.md",
+    "slug": "2026-11-07-MzklWMQ87Yw",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-11-11 AI 做梦：四层记忆，和一个会腐蚀的机制.md",
+    "slug": "2026-11-11-ZJkfmrbmuFg",
+    "topic": "workflow"
+  },
+  {
+    "sourceFile": "2026-11-14 别追新工具，先把大模型的底层逻辑搞懂.md",
+    "slug": "2026-11-14-qtHozNsemsI",
+    "topic": "practice"
+  },
+  {
+    "sourceFile": "2026-11-18 CI CD 是什么：从「等 CI 过了再合并」说起.md",
+    "slug": "2026-11-18-aCvEYczBVSY",
+    "topic": "engineering"
+  },
+  {
+    "sourceFile": "2026-11-24 Meta Muse：免费 agent 的真正优势是生态.md",
+    "slug": "2026-11-24-UrFrDJ-G6h8",
+    "topic": "tools"
+  },
+  {
+    "sourceFile": "2026-11-26 Artifacts 装成 App：省掉的是分发，不是构建.md",
+    "slug": "2026-11-26-tE-ahWIDFIs",
+    "topic": "design"
+  }
+]

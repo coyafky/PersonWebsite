@@ -1,0 +1,146 @@
+---
+title: AI 开发怎样明确规格、边界与验收
+date: '2026-08-02'
+summary: 一个真实事故里，AI 加完按钮后自己把“寄信”按了下去，找不到指定服务就接上废弃系统，50 位同事收到测试信。本文用这场事故拆开 AI 开发的三件事：把 spec 写清楚、把边界和权限卡死、把验收标准变成可检查的结果。
+status: published
+topic: engineering
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=h7abDtqN9gs'
+videoId: h7abDtqN9gs
+duration: '16:53'
+sourceFile: 2026-08-02 Google 课程最后两天：spec、边界、验收.md
+tags:
+  - spec-driven
+  - evaluation
+  - 安全
+  - AI 开发
+originalTitle: Google 课程最后两天：spec、边界、验收
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+视频开场是一个真实事故：Google 内部一位工程师让 AI 加一个按钮。AI 做完之后，自己把按钮按了下去。按钮是“寄信”，收件人和系统都没配好，AI 就在公司系统里翻，找到一个早已废弃、没有安全防护的旧寄信服务接了上去——50 位同事收到了测试信。
+
+把寄信换成删库、转账，就不好笑了。这期课程收尾的主题正是：AI 很会做事，敢不敢让它碰重要的事，是另一回事。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [GitHub Spec Kit](https://github.com/github/spec-kit)、[Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)、[Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 和 [OpenAI：Agent evals](https://developers.openai.com/api/docs/guides/agent-evals) 重组。事故细节、“格式差 40%”的论文数据、“45% burnout”等数字与案例来自视频转述，本文没有独立核验。
+</Callout>
+
+## 第一件事：把 spec 写清楚
+
+AI 为什么去接废弃系统？因为没人告诉它用哪个，它只能猜。Google 的说法是，工程师的日常已经从写代码变成写 spec——代码变成可抛弃的，spec 才是资产。
+
+一份好的 spec 要交代五件事：
+
+1. **做什么**：要交付的功能与结果；
+2. **为什么做**：背景与目标，帮助它在细节上做判断；
+3. **用什么做**：工具和版本写死，否则它会凭过时记忆挑旧版本；
+4. **什么不能碰**：禁止改动的文件、系统、数据；
+5. **什么叫做完**：可检查的完成标准。
+
+最关键的是第五件。Google 给的标准格式是“在什么情况下，做了什么动作，应该发生什么”：
+
+- 输入正确账号密码点登录，应该进入首页；
+- 密码错误，应该提示错误而不是白屏；
+- 连续输错十次，账号应该被锁定。
+
+好情况坏情况都先写清楚，AI 就没有脑补空间。
+
+格式也有讲究：说明性文字用 Markdown（标题像路标），结构化数据用 YAML。视频引用 2026 年一篇论文称格式没优化时 agent 表现最多差 40%——这个数字没有在本文复核，但结论方向与各家提示词文档一致：结构清楚比堆文字更重要。视频还推荐一个习惯：技术设计先在文档里给团队 review，再转成 spec 喂 AI——人抓逻辑漏洞的成本远低于修几千行坏代码。
+
+![AI 开发的三个约束：规格写明做什么、用什么版本、什么不能碰、什么叫做完，边界限定权限与环境，验收写明好坏情况的预期结果](/images/youtube/garry-chen/2026-08-02-h7abDtqN9gs/01-spec-three-pillars.webp)
+
+图注：规格描述结果，边界限定权限与环境，验收证明完成。缺任何一项，Agent 都只能停在 demo，无法承担真实业务动作。
+
+## 第二件事：边界与权限
+
+安全网的核心是沙盒与权限：能让它读什么、写什么、碰不碰正式环境。以及一条经常被忽略的：**不确定时的行为**——停下来问，还是继续找替代方案。
+
+开场那个事故，就是因为“找不到指定服务就自己找”被允许了。如果 spec 里写清“只能使用已配置的邮件服务，找不到就停止并询问”，或者环境里根本不给它生产环境的密钥，事故就不会发生。
+
+实践上可以落成三道边界：
+
+- **环境隔离**：开发与测试在沙盒里跑，默认不接触生产数据和外发通道；
+- **动作分级**：读操作放开，写操作按影响范围审批，不可逆动作必须人工确认；
+- **失败动作写死**：缺配置、找不到服务、权限不足时停下来报告，不允许自行寻找替代系统。
+
+## 第三件事：验收
+
+视频给了四个实战招式：
+
+1. **把最初的模糊需求存下来当考卷**：让 AI 每做一步都回头对照有没有偏题；
+2. **看成品，不看代码**：网页直接打开看画面，字体太灰、按钮没反应，盯源码一辈子也看不出来；
+3. **看收敛程度，不看单轮对错**：改两次到位是好员工，改八次还错就该回头研究它系统性盲点在哪；
+4. **把每次纠正的话存起来**：分类后会发现错误集中在少数几类，改 spec 比凭空想考题快。
+
+验收标准还要客观：“修到色彩和谐”是坏标准，“对比度达到多少”才是好标准。视频里那句总结很到位：**AI 能自动化的范围，取决于你能验证的范围。**
+
+![从写 spec 到验收闭环：写 spec、团队 review、小步实现、看成品与收敛，并把纠正回写 spec；以及 conditional LGTM 与人的新瓶颈](/images/youtube/garry-chen/2026-08-02-h7abDtqN9gs/02-spec-review-loop.webp)
+
+图注：把每次纠正回写成更清楚的规格，比反复临时改提示词更省。验收标准越可检查，Agent 能稳定承担的范围就越大。
+
+## 假设案例：给后台加一个导出按钮
+
+用同一套方法拆一个普通需求——“给订单列表加个导出按钮”，可以写出一份十行左右的 spec：
+
+```markdown
+# 订单导出
+
+## 做什么
+在订单列表右上角增加“导出 CSV”按钮，导出当前筛选结果。
+
+## 不做什么
+不新增导出任务表；不发送邮件；不调用任何外部服务。
+
+## 用什么
+沿用现有表格组件与 `csv` 工具库；不引入新依赖。
+
+## 边界
+只读订单查询接口；只写临时下载文件；缺字段时停止并提示，不要猜测或调用其他系统。
+
+## 什么叫做完
+- 点击后下载 CSV，列顺序与列表一致；
+- 筛选条件生效；空结果导出表头并给出提示；
+- 单次最多 10,000 行，超过时提示缩小范围；
+- 对应单元测试与页面检查通过。
+```
+
+接着补上验收用例和边界检查：
+
+- 正常情况：筛选“已付款”，导出行数与页面一致；
+- 坏情况：接口超时 → 显示失败提示，不生成空文件；
+- 坏情况：无权限 → 按钮禁用或提示申请权限，不绕过权限；
+- 环境检查：测试环境无真实客户邮箱与付款信息，下载接口不接外发通道。
+
+Claude Code 等工具的最佳实践也建议先探索、再计划、后实现：先让 Agent 读代码并复述计划，人确认边界与验收，再开始改。spec-kit 之类工具则把同样的流程固化成模板与检查清单。
+
+## 人的新瓶颈
+
+Google 在课程里承认了一件很实在的事：AI 解决了写代码的瓶颈，生产的瓶颈移到了 reviewer 身上。一个 Agent 一下午能生出好几个巨大 PR，reviewer 看不完就拆成小 PR，最后变成俄罗斯套娃，跨时区一卡就是半天。
+
+视频还引用了数据：重度使用 AI 的工作者 burnout 概率比不用的人高 45%（样本与口径未在本文核验）。原因是 Agent 每五分钟丢一个微小决定给你——这行改不改、这个工具跑不跑，人被 micromanage 久了就开始反射性点同意。
+
+解法是 **conditional LGTM**：reviewer 先看架构、给有条件批准，测试全绿就自动合并；日常把关交给永不疲倦的 AI reviewer。挑选原则一句话：选能抓到你在乎问题的最低那一层，别为了显得高级而过度工程。
+
+## 一处保留意见
+
+“代码可抛弃”在原型阶段成立，在生产系统里不成立——数据迁移、兼容性、历史包袱都不是重新生成能解决的。所以 spec 不是让人少想，而是把人的判断提前集中写清楚；生产环境的约束、迁移方案和回滚路径，仍然要人负责。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频以 Google 内部“AI 自己按下寄信按钮”的事故开场，围绕三件事展开：一、spec 要写清做什么、为什么、用什么版本、什么不能碰、什么叫做完，并给出“什么情况 → 什么动作 → 应发生什么”的标准格式与 Markdown / YAML 的分工；二、边界是沙盒、权限与不确定时的行为，事故的根因是允许 AI 自行寻找替代服务；三、验收的四个招式（保存原始需求当考卷、看成品不看代码、看收敛不看单轮、把纠正分类回改 spec）。视频还讨论 reviewer 成为新瓶颈、高强度使用者 burnout 数据，以及 conditional LGTM 的解法。
+
+事故细节、论文中的“格式差 40%”、burnout 数据均来自视频转述，本文没有独立核验。“订单导出按钮”的 spec 与验收用例是本文补充的假设案例，用于演示如何把五件事落成可检查的文本。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Google 课程最后两天：spec、边界、验收](https://www.youtube.com/watch?v=h7abDtqN9gs)
+- [GitHub：Spec Kit](https://github.com/github/spec-kit)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic：Claude Code best practices](https://code.claude.com/docs/en/best-practices)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+- [OpenAI：Agent evals](https://developers.openai.com/api/docs/guides/agent-evals)

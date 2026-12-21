@@ -4,6 +4,8 @@ import { ArticleLayout } from "@/components/article-layout";
 import { MdxContent } from "@/components/mdx-content";
 import { getBlogPosts } from "@/lib/content";
 import { extractHeadings } from "@/lib/content/headings";
+import Image from "next/image";
+import { getImageMeta } from "@/lib/image-manifest";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -29,6 +31,7 @@ export default async function DraftPreview({
           <span>本地草稿预览 · 尚未发布</span>
           <h1>{post.title}</h1>
           <p>{post.summary}</p>
+          {post.cover && <Image src={post.cover} alt={post.coverAlt ?? ""} width={getImageMeta(post.cover)?.width ?? 1024} height={getImageMeta(post.cover)?.height ?? 1024} className="markdown-image" priority />}
         </header>
         <MdxContent source={post.body} />
       </article>

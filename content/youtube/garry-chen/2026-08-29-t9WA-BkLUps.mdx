@@ -1,0 +1,126 @@
+---
+title: AI 应用上线前怎样检查安全边界
+date: '2026-08-29'
+summary: 当一个非技术创作者用 AI 做的字幕工具两天破万注册，社群在惊叹产品力时，也有人指出了安全隐患。本文用机密性、完整性、可用性三个方向，加上资产、权限、底线三份清单，再拆开数据库缺隔离与扣点时间差两个真实漏洞，讲清上线前怎样检查核心资产能否自我防卫。
+status: published
+topic: engineering
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=t9WA-BkLUps'
+videoId: t9WA-BkLUps
+duration: '22:44'
+sourceFile: 2026-08-29 Vibe Coding 的资安基本功：CIA 与两个真实漏洞.md
+tags:
+  - 资安
+  - CIA
+  - RLS
+  - race-condition
+  - 安全边界
+originalTitle: Vibe Coding 的资安基本功：CIA 与两个真实漏洞
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+起因是一个非技术创作者用 AI 做的字幕工具两天破万注册。社群在惊叹产品力，同时也有安全背景的网友揪出了隐患。作者借这个话题讲一件很实际的事：当你开始经手真实用户的账号、隐私和金钱，你就得承担保护他们的责任。
+
+生成代码必须接受检查，安全清单不是教你修 bug，而是给你一套检查方向。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [NIST：Confidentiality, Integrity, Availability](https://csrc.nist.gov/glossary/term/confidentiality_integrity_availability)、[OWASP Top 10](https://top10.owasp.org/)、[OWASP ASVS](https://asvs.owasp.org/)、[PostgreSQL：Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) 和 [Supabase：Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) 重组。字幕工具事件与两个漏洞细节来自视频转述，未在本文独立复现；检查清单只能作为入口，不能证明系统没有问题。
+</Callout>
+
+## 先看 CIA：三个检查方向
+
+视频用 CIA 三要素做安全扫描的起点：
+
+| 方向 | 含义 | 例子 |
+| --- | --- | --- |
+| 机密性 Confidentiality | 资料不被无权限的人看到 | 别人的项目列表出现在你面前 |
+| 完整性 Integrity | 规则不被篡改 | 字幕被改掉、点数被改成无限 |
+| 可用性 Availability | 系统不被搞挂 | 大量假请求把服务器塞死，正常用户登不进去 |
+
+CIA 不教你怎么修 bug，它给你一套检查方向。写 prompt 时也可以直接引用：“帮我检查资料会不会被偷看、规则会不会被篡改、系统会不会被搞挂。”
+
+![上线前先看 CIA：机密性、完整性与可用性，以及先盘资产、再定权限、最后定底线和上线四问](/images/youtube/garry-chen/2026-08-29-t9WA-BkLUps/01-cia-security-map.webp)
+
+图注：安全把关的顺序是资产 → 权限 → 底线 → 沿数据流检查，而不是一上来就找某个框架或工具。
+
+## 先盘资产，再谈防线
+
+做安全把关前先问：产品里哪些东西一旦外泄会让我赔钱、信用破产？
+
+以字幕工具为例，作者列出：绑着信用卡的 AI API key、创作者未公开的影片与字幕、用户账号密码、点数余额、数据库密码。
+
+然后补两份清单：
+
+1. **权限**：谁能用什么功能？哪个接口能读写哪些数据？
+2. **底线**：哪些行为绝对不能发生？比如免费用户无限刷算力。
+
+这三份清单就是给 AI 检查的依据——可以直接贴在对话里，也可以写成项目里的 `SECURITY.md`，让扫描工具每次自动读取。
+
+## 两个高危案例
+
+![两个真实漏洞与两条核心原则：数据库缺少用户隔离与 RLS 行级安全，扣点时间差与立即预扣，以及两条防御原则](/images/youtube/garry-chen/2026-08-29-t9WA-BkLUps/02-two-vulnerabilities.webp)
+
+图注：数据库要自己核对权限，扣点要在入口处原子预扣；永远假设外围防线已被突破，核心资产必须能自我防卫。
+
+### 漏洞一：数据库缺少用户隔离
+
+很多产品只在前端做了“看不到别人资料”的逻辑，但浏览器本身有连数据库的权限。绕过界面直接下指令，底层会把所有用户档案吐出来。
+
+正确做法是把隔离写进数据库层，也就是 RLS（行级安全）：不管请求从哪来，当前登录是 A，就只准返回 A 的数据。
+
+由此得到第一条原则：**永远假设外围防线已被突破，核心资产必须能自我防卫。** 前端限制、API 检查、防火墙都可能被绕过，数据库自己要能核对权限。
+
+### 漏洞二：扣点的时间差
+
+用户点生成，系统查余额够（10 点），就把音频送去跑；等 AI 返回的五秒里点数还没扣。有人写脚本在同一毫秒发十个请求，每个都看到“余额 10 点”，于是触发十次昂贵运算，只付一份钱。
+
+解法是立即预扣：第一个请求进来先冻结 8 点，可用余额变 2，后面的请求直接被拒。
+
+由此得到第二条原则：**不要假设用户会按部就班操作，要假设有人会用机器人一秒按一万次。** 在工程上，这意味着把“检查余额 + 扣减”做成原子操作或数据库事务，而不是靠应用层先后两步。
+
+## 假设案例：一个 AI 写作订阅工具上线前
+
+假设你要上线一个小型写作 SaaS，可以让 AI 检查沿这张表走一遍：
+
+| 检查项 | 具体问题 | 最小防线 |
+| --- | --- | --- |
+| 资产盘点 | LLM API key、用户草稿、账号密码、订阅额度、数据库连接串 | 列出并标明存放位置与访问者 |
+| 用户隔离 | 只在前端隐藏了别人的草稿？ | 每条查询都带用户身份，数据库层启用 RLS |
+| 额度扣减 | 先查余额、生成完再扣？ | 请求入口原子预扣，失败再退回 |
+| 外部输入 | 用户输入的提示词直接拼接系统指令？ | 分隔不可信输入，限制可调用工具与外发动作 |
+| 危险动作 | 删除、批量导出、发送邮件 | 人工确认或二次验证，记录审计日志 |
+| 密钥泄露 | 密钥写在前端或仓库里？ | 服务端环境变量/密钥管理，定期轮换 |
+| 可用性 | 单用户疯狂刷生成接口 | 限流、队列、每用户预算上限 |
+
+## 保留意见
+
+RLS 与预扣点数的例子都偏数据库/SaaS，对做本地工具或纯前端项目的人参考价值有限；另外“让 AI 扫一遍”不能替代真正的渗透测试，AI 容易漏掉业务逻辑层面的组合漏洞。
+
+但两条原则值得记住：核心资产要自我防卫；假设请求会被并发轰炸。这两条不只适用于代码，也适用于任何自动化流程。
+
+## 上线前四问
+
+1. 哪些资产最值钱？
+2. 谁能访问？
+3. 哪些行为绝不能发生？
+4. 如果外层全被绕过，核心还能不能自己挡住？
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频以非技术创作者用 AI 做的字幕工具两天破万注册、却被安全背景网友揪出隐患为引子，说明经手真实用户账号、隐私与金钱就必须承担保护责任；介绍 CIA 三要素（机密性、完整性、可用性）作为检查方向；提出先盘资产（API key、未公开影片字幕、账号密码、点数余额、数据库密码）、再定权限、最后定底线的三份清单，可写进 `SECURITY.md` 供 AI 扫描读取；拆解两个高危案例：数据库缺少用户隔离（解法是数据库层 RLS）与扣点时间差（解法是立即预扣），并提炼两条原则：核心资产必须能自我防卫、假设请求会被并发轰炸；最后给出上线前四问，并提醒 AI 扫描不能替代渗透测试。
+
+字幕工具事件、两个漏洞与点数示例均来自视频转述，未在本文独立核验。AI 写作订阅工具检查表是本文补充的假设案例，用于演示资产、权限、底线与数据流检查如何落地。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Vibe Coding 的资安基本功：CIA 与两个真实漏洞](https://www.youtube.com/watch?v=t9WA-BkLUps)
+- [NIST Glossary：Confidentiality, Integrity, Availability](https://csrc.nist.gov/glossary/term/confidentiality_integrity_availability)
+- [OWASP Top 10](https://top10.owasp.org/)
+- [OWASP Application Security Verification Standard](https://asvs.owasp.org/)
+- [PostgreSQL：Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [Supabase：Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [OWASP：Business Logic Vulnerability](https://community.owasp.org/vulnerabilities/Business_logic_vulnerability)

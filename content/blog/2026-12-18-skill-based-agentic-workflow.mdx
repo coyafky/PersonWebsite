@@ -1,0 +1,47 @@
+---
+title: "从 Skill 到自动化：如何搭建可运行的 AI 工作流"
+date: "2026-12-18"
+summary: "把业务拆分、总调度 Skill、状态文件、运行日志、审核返工和定时自动化连接起来，建立可恢复、可审计的 Agent 工作流。"
+tags:
+  - "AI Agent"
+  - "Skill"
+  - "自动化工作流"
+  - "项目治理"
+status: draft
+lang: zh
+series: "Agent 工程与工作流"
+seriesOrder: 1
+domains: [ai-native]
+format: playbook
+englishSummary: "Build a runnable agentic workflow with task decomposition, orchestrator skills, state, logs, review loops and scheduled automation."
+---
+<Callout type="info" title="工作流的完成标准">一个可运行的 Agent 工作流需要能恢复状态、记录运行结果、在失败后返工，并让人知道每一步的输入、输出和责任边界。</Callout>
+
+## 先拆业务，再决定自动化
+
+不要从“让 Agent 自动完成所有事情”开始。先把业务拆成输入、判断、执行、审核、交付和复盘，再判断哪些步骤适合自动化。重复且规则清晰的步骤适合 Skill，依赖业务判断的步骤保留人工确认。
+
+## 总调度 Skill 负责组织，不负责吞掉一切
+
+总调度 Skill 可以读取任务、判断当前阶段、调用专职 Skill、收集结果和触发审核。它不应该把所有业务规则都塞进一个巨大文件，否则会变得难以测试和维护。
+
+```mermaid
+flowchart TD
+  A[任务输入] --> B[总调度 Skill]
+  B --> C[专职 Skill]
+  C --> D[结果文件]
+  D --> E[审核 Skill]
+  E -- 通过 --> F[交付]
+  E -- 返工 --> C
+  F --> G[更新状态与日志]
+```
+
+图：调度、执行、审核和记录是四类不同职责。
+
+## state.md 和 log.md 记录不同信息
+
+`state.md` 记录当前阶段、已完成步骤、阻塞点和下一步。`log.md` 记录每次运行的时间、输入、输出、错误和重试。状态文件回答“现在到哪了”，日志回答“刚才发生了什么”。
+
+## 从手动运行到定时自动化
+
+先连续手动跑通，再加入审核和失败处理，最后才接入定时任务。定时器只负责触发，不应该掩盖任务失败。每次自动运行都要有可追踪的任务 ID 和输出位置。

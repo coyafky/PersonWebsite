@@ -1,0 +1,1877 @@
+---
+title: "内容创作：原创研究、专家审核、Helpful Content 与信源标注"
+date: "2026-12-18"
+summary: "系统学习 Original Research、Expert Review、Helpful Content、Clear Structure、Source Attribution 与 Editorial Standards。以 Google Search Central 官方指南为核心，建立 AI 辅助、专家核验、来源追踪和人工批准的 SEO 内容生产流程。"
+tags:
+  - "SEO"
+  - "内容创作"
+  - "Helpful Content"
+  - "编辑标准"
+status: draft
+cover: "/images/blog/2026-12-18-content-creation/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 11.2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Content creation for SEO: original research, expert review, helpful content, clear structure, source attribution and editorial standards."
+---
+
+
+
+> **本课核心：把经过规划的主题和 Content Brief，转化为准确、原创、可信、清晰、对读者真正有帮助的内容。**
+
+根据路线图截图，`Content Creation` 包含六个子模块：
+
+1. Original Research — 原创研究。
+2. Expert Review — 专家审核。
+3. Helpful Content — 有帮助的内容。
+4. Clear Structure — 清晰的内容结构。
+5. Source Attribution — 信息来源归属与引用。
+6. Editorial Standards — 编辑与内容质量标准。
+
+本课与上一课的分工：
+
+- **11A — Content Planning：** 决定生产什么内容、为谁生产、采用什么形式、何时发布。
+- **11B — Content Creation：** 研究、写作、审核、组织、引用和质量控制。
+- **后续 Publishing Workflow：** 将通过审核的内容发布到网站，并持续监测和更新。
+
+本课最重要的实践问题是：
+
+**如何让 AI Agent 帮助团队提高内容生产效率，同时避免拼凑资料、虚构事实、误用来源、复制竞品内容，以及生产大量没有独特价值的页面？**
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-content-creation/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 00. Official Principles vs Editorial Practice｜官方原则与编辑实践的边界
+
+先区分 Google 官方搜索指导与编辑团队的内部流程。
+
+| 项目 | 来源性质 | 本课中的作用 |
+|---|---|---|
+| People-first content | Google 官方指导 | 内容应该首先服务读者 |
+| Original information, research or analysis | Google 官方自评问题 | 检查是否有原创价值 |
+| Clear sourcing and evidence of expertise | Google 官方自评问题 | 建立可信度 |
+| Helpful, complete and accurate information | Google 官方指导 | 内容质量控制 |
+| Who / How / Why | Google 官方内容自评框架 | 说明作者、制作方式和创作目的 |
+| Expert review | 企业编辑治理实践 | 对专业事实进行核验 |
+| Source register | 编辑与研究工作流 | 追踪事实来源和证据 |
+| Editorial standards | 编辑团队内部规范 | 统一风格、术语、格式和审核流程 |
+| H1 / H2 / H3 structure | 网页内容与可访问性实践 | 帮助用户浏览和理解内容 |
+
+Google 并没有要求每一篇普通博客必须经过某种固定的专家签字流程，也没有规定所有文章必须采用同一种引用格式。专家审核、来源登记和编辑标准，是团队为了提高准确性、可追溯性和一致性而建立的治理机制。
+
+Google 的核心要求是内容要有帮助、可靠、准确、原创，并且主要为人而创作。参考：
+
+- [Google — Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google — Search Engine Optimization Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google — Guidance on Using Generative AI Content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 11B 讲「Content Strategy」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 区分原创研究、资料整理和简单改写。
+2. 建立适合企业内容生产的 Original Research 流程。
+3. 判断哪些内容需要技术专家、产品专家或行业人员审核。
+4. 根据读者任务判断内容是否真正有帮助。
+5. 建立易于阅读、浏览和理解的文章结构。
+6. 正确引用外部资料、标准、数据和专家观点。
+7. 建立 Editorial Standards 和内容审核清单。
+8. 将 AI Agent 纳入研究、初稿、事实核验和编辑工作流。
+9. 为轮毂 B2B 与饰品 B2C 内容建立不同的事实审核规则。
+10. 形成可以复用的 Markdown + YAML 内容生产 SOP。
+
+---
+
+## PART 01 — Original Research｜原创研究
+
+### 02. What Is Original Research?
+
+Original Research 是通过自己的研究、观察、测试、访谈、数据分析或实际业务经验，形成新的信息、分析或结论。
+
+它不等于：
+
+- 搜索十篇文章后重新组织段落。
+- 把竞争对手的文章翻译成中文。
+- 把多个网站的定义拼接成一篇长文。
+- 让 AI 对搜索结果进行同义词改写。
+- 只增加关键词和篇幅。
+
+真正的原创价值可以来自：
+
+- First-hand Experience：第一手经验。
+- Original Data：原创数据。
+- Interviews：访谈。
+- Product Testing：产品测试。
+- Case Studies：案例研究。
+- Expert Insights：专家观点。
+- Comparative Analysis：对比分析。
+- Process Documentation：真实流程记录。
+- Proprietary Knowledge：企业内部专业知识。
+
+Google 的 People-First Content 指南明确建议创作者自问：内容是否提供原创信息、报道、研究或分析？是否超越对其他来源的简单复制和改写，并提供实质性的附加价值？
+
+### 2.1 Original Research vs Secondary Research
+
+| 维度 | Original Research | Secondary Research |
+|---|---|---|
+| 中文 | 原创研究 / 一手研究 | 二手研究 / 文献研究 |
+| 资料来源 | 自己采集的数据和经验 | 已经公开的资料 |
+| 主要工作 | 测试、访谈、调查、观察 | 查找、阅读、比较、综合 |
+| 产出 | 新数据、新观察、新分析 | 对已有知识的准确解释 |
+| 典型证据 | 测试记录、访谈、现场照片 | 官方文档、标准、研究报告 |
+
+两种方法都可以用于优秀内容。二手研究并不天然低质量；关键是准确理解来源，并在此基础上提供有用的解释、比较和应用价值。
+
+### 2.2 Six Types of Original Research
+
+#### A. First-hand Experience｜第一手经验
+
+亲自参与、观察或执行某项业务流程。
+
+轮毂案例：
+
+- 实际观察轮毂生产流程。
+- 记录低压铸造与旋压工艺的不同环节。
+- 记录供应商如何检查产品外观。
+- 记录一个 OEM 项目从图纸确认到样品交付的过程。
+
+饰品案例：
+
+- 实际测量戒指内径。
+- 记录不同链长的佩戴效果。
+- 观察饰品包装和发货流程。
+- 对不同材质样品进行日常使用观察。
+
+第一手经验必须真实存在，不能让 AI 虚构“我们测试了”“我们的工程师发现了”。
+
+#### B. Original Data｜原创数据
+
+由团队自行收集并整理的数据。
+
+例如：
+
+- 不同轮毂型号的规格分布。
+- 不同客户询盘中常见的 PCD 需求。
+- 不同饰品款式的尺寸统计。
+- 客户最常提出的五类材料问题。
+- 某一时期的产品咨询问题分布。
+
+发布数据时应说明：
+
+- 数据来自哪里。
+- 样本范围是什么。
+- 统计时间是什么。
+- 使用了什么方法。
+- 有哪些局限性。
+- 是否经过授权和脱敏。
+
+#### C. Interviews｜访谈研究
+
+采访真正了解业务的人。
+
+轮毂可采访：
+
+- Production Manager。
+- Quality Control Engineer。
+- Product Engineer。
+- Export Sales Manager。
+- Supplier Representative。
+
+饰品可采访：
+
+- Jewelry Designer。
+- Production Technician。
+- Material Supplier。
+- Quality Inspector。
+- Product Developer。
+
+访谈记录建议包含：
+
+```yaml
+interview:
+  interview_id: "INT-WHEEL-001"
+  date: "2026-12-15"
+  subject_role: "Quality Control Engineer"
+  topic: "Wheel Fatigue Testing"
+  interviewer: "Content Team"
+  consent_status: "pending"
+  recording_location: ""
+  transcript_location: ""
+  quote_approval: "pending"
+  publish_permission: "pending"
+```
+
+未经同意，不要公开受访者姓名、录音、照片、客户信息或商业机密。
+
+#### D. Product Testing｜产品测试
+
+对于有条件开展测试的内容，保留可追溯记录。
+
+轮毂示例：
+
+- 尺寸测量。
+- 重量记录。
+- 外观检查。
+- 经授权的检测报告解读。
+
+饰品示例：
+
+- 戒指尺寸测量。
+- 链长测量。
+- 产品重量记录。
+- 镀层样品的观察记录。
+
+注意：日常观察不能替代实验室测试。没有正式测试报告，不得把观察结果包装成 ASTM、ISO、REACH 或其他标准认证结论。
+
+#### E. Case Studies｜案例研究
+
+用真实项目展示过程和结果。
+
+建议结构：
+
+1. Client Background：客户背景。
+2. Business Challenge：客户问题。
+3. Requirements：项目要求。
+4. Proposed Solution：解决方案。
+5. Execution Process：执行过程。
+6. Verified Outcome：已验证结果。
+7. Lessons Learned：经验总结。
+
+没有客户授权时，应匿名处理，并删除可识别的商业敏感信息。
+
+#### F. Comparative Analysis｜对比分析
+
+基于明确的比较维度进行分析。
+
+例如：
+
+- Forged vs Flow Formed Wheels。
+- Stainless Steel vs Brass Jewelry。
+- Different Ring Closure Designs。
+- Different Wheel Coating Finishes。
+
+对比时应确保：
+
+- 对比对象定义清楚。
+- 比较条件一致。
+- 数据来源可核实。
+- 说明适用范围。
+- 不夸大单一方案的优势。
+
+### 2.3 Original Research Workflow
+
+```text
+Define Research Question
+        |
+        v
+Set Scope and Method
+        |
+        v
+Identify Data Sources
+        |
+        v
+Collect Evidence
+        |
+        v
+Record Method and Limitations
+        |
+        v
+Analyze Findings
+        |
+        v
+Verify Facts
+        |
+        v
+Develop Original Insights
+        |
+        v
+Write and Publish
+```
+
+### 2.4 Research Evidence Record
+
+```yaml
+---
+evidence_id: "EVD-WHEEL-001"
+research_id: "RES-WHEEL-001"
+evidence_type: "first_hand_observation"
+topic: "Wheel Manufacturing"
+collected_at: "2026-12-15"
+collected_by: "Content Team"
+verification_status: "pending"
+permission_status: "internal_only"
+---
+
+# Evidence Record
+
+## Research Question
+What are the main stages in the selected wheel manufacturing process?
+
+## Method
+On-site observation and process documentation.
+
+## Evidence
+- Original photographs
+- Process notes
+- Interview notes
+
+## Findings
+待补充真实观察结果。
+
+## Limitations
+本记录仅描述实际观察到的流程，不代表所有工厂采用相同工艺。
+
+## Verification
+- Process owner: pending
+- Technical reviewer: pending
+- Publication permission: pending
+```
+
+### 2.5 Original Research Checklist
+
+- [ ] 研究问题明确。
+- [ ] 数据来源真实。
+- [ ] 研究方法有记录。
+- [ ] 样本范围清晰。
+- [ ] 图片和访谈取得必要授权。
+- [ ] 数据没有被随意修改。
+- [ ] 结论没有超出证据支持范围。
+- [ ] 局限性已经说明。
+- [ ] 专业结论经过适当审核。
+
+---
+
+## PART 02 — Expert Review｜专家审核
+
+### 03. What Is Expert Review?
+
+Expert Review 是由具有相关知识和实际经验的人，对内容中的专业事实、技术解释、产品信息和结论进行核验。
+
+专家审核不等于简单地请一个人看一遍语法。
+
+它重点回答：
+
+- 技术解释是否正确？
+- 产品参数是否准确？
+- 是否遗漏重要限制条件？
+- 是否把不同标准混为一谈？
+- 是否存在不合理的商业承诺？
+- 文章中的结论是否有证据支持？
+
+Google 的 People-First Content 指南建议创作者检查内容是否由真正了解主题的专家或爱好者撰写或审核，以及内容是否存在容易核实的事实错误。
+
+这并不意味着每篇文章都必须有专家审核。审核等级应根据内容风险和专业复杂度决定。
+
+### 3.1 Reviewer Types
+
+| Reviewer | 主要职责 |
+|---|---|
+| Technical Expert | 技术参数、工艺和工程事实 |
+| Product Expert | 产品规格、材料和功能 |
+| Industry Expert | 行业实践和业务逻辑 |
+| Legal / Compliance Reviewer | 法律和合规声明 |
+| SEO Editor | 搜索意图、页面结构和 SEO |
+| Language Editor | 语法、表达和语言一致性 |
+
+### 3.2 Risk-Based Review
+
+建议建立风险分级。
+
+| Risk | 内容类型 | 审核要求 |
+|---|---|---|
+| Low | 一般品牌故事、基础介绍 | 编辑审核 |
+| Medium | 产品比较、购买指南 | 产品事实核验 |
+| High | 工程参数、检测标准、材料声明 | 专业人员审核 |
+| Critical | 法律、认证、健康安全或重大合规声明 | 对应专业人员正式审核 |
+
+示例：
+
+轮毂文章中，解释 PCD 的基本定义可以由内容编辑根据可靠资料起草；涉及具体产品载荷、认证、检测结果或车辆适配结论时，需要有对应证据和专业审核。
+
+饰品文章中，介绍产品外观可以由编辑完成；涉及镍释放、铅镉、低敏、防水、镀层寿命等声明时，必须有相应产品资料或测试依据。
+
+### 3.3 Expert Review Workflow
+
+```text
+AI / Writer Draft
+        |
+        v
+Editorial Review
+        |
+        v
+Technical Fact Check
+        |
+        v
+Reviewer Comments
+        |
+        v
+Writer Revision
+        |
+        v
+Reviewer Approval
+        |
+        v
+Final SEO Review
+        |
+        v
+Human Publishing Approval
+```
+
+### 3.4 Review Record Template
+
+```yaml
+---
+review_id: "REV-WHEEL-001"
+content_id: "WHEEL-BLOG-001"
+reviewer_role: "Technical Reviewer"
+reviewer_name: ""
+review_status: "pending"
+review_date: ""
+---
+
+# Expert Review
+
+## Review Scope
+- Technical definitions
+- Product specifications
+- Manufacturing process
+- Standards and claims
+- Technical limitations
+
+## Findings
+- [ ] All facts verified
+- [ ] Claims supported by evidence
+- [ ] Units and terminology consistent
+- [ ] No unsupported certification claims
+- [ ] Limitations disclosed
+
+## Required Changes
+- ""
+
+## Approval
+status: "pending"
+approved_version: ""
+```
+
+### 3.5 Expert Review Rules
+
+1. 不允许 AI 自行创建专家身份。
+2. 不允许虚构作者资历和认证。
+3. 不允许把“已审核”作为没有实际审核的装饰性标签。
+4. 审核人员必须具备与审核范围相匹配的能力。
+5. 专家意见应记录，而不是只保留一个“Approved”。
+6. 修改重要技术事实后，应重新审核相关部分。
+
+---
+
+## PART 03 — Helpful Content｜有帮助的内容
+
+### 04. What Is Helpful Content?
+
+Helpful Content 是能够帮助目标读者解决真实问题、完成任务或作出更好决策的内容。
+
+判断重点不是文章有多长、关键词出现多少次，而是读者看完之后是否真正获得了价值。
+
+Google 的 People-First Content 文档提供了一组自我评估问题，包括：
+
+- 是否有明确的目标受众？
+- 内容是否体现第一手经验和深入知识？
+- 用户读完后是否获得足够信息来完成目标？
+- 用户是否得到令人满意的体验？
+- 内容是否有原创研究、分析或实质性附加价值？
+
+### 4.1 Helpful Content vs Search-First Content
+
+| Helpful Content | Search-First Content |
+|---|---|
+| 从用户问题出发 | 从关键词数量出发 |
+| 提供真实价值 | 重复已有搜索结果 |
+| 有证据和专业解释 | 充满未经核实的结论 |
+| 结构服务读者 | 结构只服务关键词 |
+| 解决用户任务 | 只追求访问量 |
+| 有明确内容目的 | 大量覆盖无关主题 |
+
+### 4.2 The Reader Task Test
+
+在写作之前，先回答：
+
+1. 谁会阅读这篇内容？
+2. 他为什么需要它？
+3. 他目前遇到什么问题？
+4. 阅读后应该能够做什么？
+5. 哪些信息是他必须知道的？
+6. 哪些常见误解需要纠正？
+7. 我们有什么独特证据或经验？
+8. 用户下一步应该做什么？
+
+### 4.3 Example — Wheel PCD Guide
+
+不够有帮助的写法：
+
+> PCD is an important wheel specification. It is very important when choosing alloy wheels.
+
+问题：
+
+- 没有解释 PCD。
+- 没有说明测量方法。
+- 没有解释错误选择的影响。
+- 没有提供适配检查方法。
+
+更有帮助的内容应包括：
+
+1. PCD 的定义。
+2. 常见标注格式。
+3. 不同螺栓数量的测量方法。
+4. 如何确认原厂规格。
+5. 适配时还需要检查哪些参数。
+6. 常见错误。
+7. 真实示意图。
+8. 适用限制和专业提醒。
+
+### 4.4 Example — Gold Plated Jewelry Care
+
+不够有帮助的写法：
+
+> Our jewelry is beautiful and durable. You can wear it every day.
+
+更有帮助的内容：
+
+- 说明具体产品材质。
+- 说明镀层类型（仅在供应商确认后）。
+- 提供清洁方法。
+- 解释应避免的化学品和环境。
+- 说明储存方法。
+- 不承诺未经验证的防水或镀层寿命。
+- 让消费者知道如何根据实际产品信息作出选择。
+
+### 4.5 Helpful Content Quality Questions
+
+| 检查项 | 判断问题 |
+|---|---|
+| Relevance | 是否回答用户真正的问题？ |
+| Completeness | 是否覆盖完成任务所需的信息？ |
+| Originality | 是否有原创信息或分析？ |
+| Accuracy | 是否有事实错误？ |
+| Experience | 是否体现真实经验？ |
+| Clarity | 是否容易理解？ |
+| Trust | 是否有可核验的来源？ |
+| Satisfaction | 用户是否能完成目标？ |
+
+### 4.6 Avoid Artificial Content Expansion
+
+不要为了达到某个字数要求而：
+
+- 重复同一个观点。
+- 在每个小节重复关键词。
+- 添加无关历史背景。
+- 将一个简单问题拆成大量没有必要的页面。
+- 把其他网站的观点重新排列。
+- 让 AI 自动生成大量缺乏审核的页面。
+
+内容长度应由主题、用户任务和必要证据决定。
+
+---
+
+## PART 04 — Clear Structure｜清晰的内容结构
+
+### 05. Why Does Structure Matter?
+
+优秀内容不仅要正确，还必须让用户容易找到、理解和使用信息。
+
+Google SEO Starter Guide 建议内容易读、组织良好、自然表达，并使用段落和标题帮助用户浏览。
+
+Nielsen Norman Group 的网页写作研究也强调：
+
+- 简洁表达。
+- 可扫描结构。
+- 有意义的标题。
+- 适当的层级标题。
+- 将相关信息组织成逻辑单元。
+
+### 5.1 Standard Article Structure
+
+```text
+H1: Main Article Title
+
+Introduction
+  - Direct Answer
+  - User Problem
+  - Article Scope
+
+H2: Main Topic 1
+  H3: Supporting Detail
+  H3: Example
+
+H2: Main Topic 2
+  H3: Explanation
+  H3: Practical Steps
+
+H2: Comparison / Application
+  - Table
+  - Example
+  - Limitations
+
+H2: Common Mistakes
+
+H2: FAQ
+
+H2: Conclusion
+  - Key Takeaways
+  - Next Step / CTA
+```
+
+这是一种可复用的编辑模板，不是每篇文章都必须机械遵循的固定 SEO 结构。
+
+### 5.2 Heading Hierarchy
+
+建议：
+
+- H1：页面的主要标题。
+- H2：主要章节。
+- H3：H2 下的子主题。
+- H4：只有在确有必要时进一步细分。
+
+示例：
+
+```html
+<h1>How to Choose the Right Wheel Offset</h1>
+
+<h2>What Is Wheel Offset?</h2>
+
+<h2>Positive, Zero and Negative Offset</h2>
+
+<h2>How Offset Affects Fitment</h2>
+
+<h3>Inner Clearance</h3>
+
+<h3>Outer Clearance</h3>
+
+<h2>How to Check Your Vehicle Specifications</h2>
+```
+
+不要为了视觉字号而随意跳跃标题层级。标题应描述内容，而不是仅仅用于装饰。
+
+### 5.3 Inverted Pyramid｜倒金字塔写法
+
+先给读者最重要的信息，再提供解释和背景。
+
+```text
+Most Important Answer
+        |
+        v
+Essential Explanation
+        |
+        v
+Examples and Evidence
+        |
+        v
+Additional Background
+        |
+        v
+Further Reading
+```
+
+例如，文章讨论 PCD 时，开头应该先明确 PCD 是什么、为什么重要，再逐步解释测量和适配细节。
+
+### 5.4 Scannability｜可扫描性
+
+推荐使用：
+
+- 短段落。
+- 描述性标题。
+- 项目列表。
+- 步骤编号。
+- 比较表格。
+- 关键术语解释。
+- 图片与图注。
+- 有意义的内部链接。
+- 长文目录。
+
+不要把一篇文章写成连续的大段文字。
+
+但也不要把所有内容都拆成列表。需要深入解释的技术逻辑仍然应该使用完整段落。
+
+### 5.5 Content Structure by Page Type
+
+| Page Type | 推荐结构 |
+|---|---|
+| Educational Article | 定义 → 原理 → 步骤 → 案例 → FAQ |
+| Comparison | 比较对象 → 维度 → 差异 → 适用场景 |
+| Product Page | 产品图 → 规格 → 特点 → 适配 → CTA |
+| Category Page | 分类说明 → 产品集合 → 筛选 → FAQ |
+| Case Study | 背景 → 问题 → 方案 → 执行 → 结果 |
+| Service Landing Page | 服务对象 → 能力 → 流程 → 证据 → CTA |
+
+### 5.6 Accessibility and Readability
+
+内容结构也应考虑无障碍：
+
+- 图片使用准确的替代文本。
+- 链接文本应描述目的。
+- 标题层级应有逻辑。
+- 表格应有明确表头。
+- 不要只通过颜色传递重要信息。
+- 视频应考虑字幕或文字说明。
+- 重要信息不应只存在于图片中。
+
+### 5.7 Clear Structure Checklist
+
+- [ ] 页面只有一个明确的主标题。
+- [ ] H2 / H3 层级合理。
+- [ ] 开头直接回应主要问题。
+- [ ] 每个章节只承担明确任务。
+- [ ] 段落长度适合屏幕阅读。
+- [ ] 表格适合展示比较信息。
+- [ ] 图片有必要的解释。
+- [ ] 链接文本具有描述性。
+- [ ] 长文提供合理的导航。
+- [ ] 移动端阅读体验良好。
+
+---
+
+## PART 05 — Source Attribution｜来源归属与引用
+
+### 06. What Is Source Attribution?
+
+Source Attribution 是明确说明信息、数据、观点、图片或研究来自哪里，以及如何正确给予原作者或机构信用。
+
+它的目的包括：
+
+- 让读者验证事实。
+- 区分自己的观点与外部资料。
+- 保护原创作者的权益。
+- 提高内容透明度。
+- 让编辑团队能够追踪资料。
+- 降低错误传播风险。
+
+Google 的 People-First Content 指南将清晰来源、专业背景和作者信息列为建立信任的重要参考。
+
+Content Marketing Institute 的写作规范也明确要求：文章应使用可靠来源，正确引用，并进行事实核验。
+
+### 6.1 When Should We Attribute Sources?
+
+通常需要特别关注以下情况：
+
+1. 引用了具体数据。
+2. 使用了研究报告的结论。
+3. 引用了官方标准或法规。
+4. 使用了专家原话。
+5. 使用了他人的图表或图片。
+6. 对其他文章进行了实质性总结。
+7. 使用了供应商或客户提供的资料。
+8. 使用了产品检测报告。
+
+并不是每一个常识性句子都需要外部链接。重点是让关键事实和具有争议或专业性的结论能够追溯。
+
+### 6.2 Source Types and Reliability
+
+| Source Type | 示例 | 使用建议 |
+|---|---|---|
+| Official Documentation | Google 官方文档 | 解释 Google 搜索规则时优先 |
+| Government / Regulatory | 政府和监管机构 | 法规与合规问题 |
+| Standards Organization | ISO、ASTM、SAE 等 | 标准定义和适用范围 |
+| Academic Research | 学术论文 | 研究发现和方法 |
+| Industry Association | 行业协会 | 行业背景和趋势 |
+| Manufacturer Documentation | 制造商资料 | 产品和工艺事实 |
+| Expert Interview | 专家访谈 | 专业经验和观点 |
+| Community Discussion | 论坛讨论 | 用户体验线索，需交叉验证 |
+
+来源的可信度要结合具体问题判断。官方来源也需要检查版本、适用地区和发布日期。
+
+### 6.3 Citation vs Attribution vs Backlink
+
+三个概念不要混淆：
+
+| Term | Meaning |
+|---|---|
+| Citation | 对事实、数据或观点提供来源引用 |
+| Attribution | 明确说明内容或作品的原作者 / 来源 |
+| Backlink | 从其他网站指向自己网站的外部链接 |
+
+一个文章可以引用外部资料，但不代表它一定获得了 Backlink。
+
+一个网站也可能获得 Backlink，但这不代表其页面中的每个事实都经过引用。
+
+### 6.4 Citation Examples
+
+#### A. Official Source Link
+
+```markdown
+According to Google Search Central,
+content should primarily be created to help people.
+
+Source:
+[Google — Creating Helpful, Reliable, People-First Content]
+(https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+```
+
+#### B. Research Attribution
+
+```markdown
+A research report published by [Organization]
+describes the methodology and findings.
+
+Source: [Original Research Report](https://example.com/report)
+```
+
+此处的 example.com 仅是格式演示，实际发布时必须替换成真实来源。
+
+#### C. Expert Quote
+
+```markdown
+"Approved quotation from the interview."
+
+— Reviewer Name, Quality Control Engineer
+
+Interview date: YYYY-MM-DD
+```
+
+只有取得必要授权后，才能公开专家姓名和原话。
+
+#### D. Product Data Attribution
+
+```markdown
+Product specifications supplied by the manufacturer
+and verified against the approved product datasheet.
+
+Document ID: SPEC-001
+Revision: Rev. B
+Verification date: YYYY-MM-DD
+```
+
+### 6.5 Source Register
+
+建议每篇文章单独维护来源登记表：
+
+```yaml
+sources:
+  - source_id: "SRC-001"
+    title: "Google People-First Content"
+    organization: "Google Search Central"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    source_type: "official_documentation"
+    accessed_at: "2026-12-15"
+    supports:
+      - "people_first_content"
+      - "original_research"
+    claim_status: "verified"
+
+  - source_id: "SRC-002"
+    title: "Supplier Product Specification"
+    organization: "Manufacturer"
+    url: ""
+    source_type: "manufacturer_document"
+    document_id: "SPEC-001"
+    supports:
+      - "product_dimensions"
+    claim_status: "pending_verification"
+```
+
+### 6.6 Source Attribution Rules
+
+1. 优先链接原始来源，而不是只引用转载文章。
+2. 引用时不要改变原文含义。
+3. 专家原话应保持准确。
+4. 图片、图表和数据要检查使用权限。
+5. 不要把 AI 生成的引用当作真实来源。
+6. 不要引用没有实际打开或核实的网页。
+7. 不要只引用搜索结果摘要。
+8. 重要事实应保存来源、版本和访问日期。
+9. 需要付费授权的资料，不要默认可以公开复制。
+10. 不要把引用当成原创价值的替代品。
+
+### 6.7 Claim-to-Source Mapping
+
+建议建立事实与来源之间的一对一或一对多映射。
+
+| Claim ID | Claim | Source ID | Status |
+|---|---|---|---|
+| CLM-001 | Google 强调 People-First Content | SRC-001 | Verified |
+| CLM-002 | 某型号轮毂重量为 8.4 kg | SPEC-001 | Pending |
+| CLM-003 | 某饰品镀层可保持 12 个月 | SUP-003 | Unverified |
+
+发布前，所有重要产品和技术事实都应该有明确状态。
+
+---
+
+## PART 06 — Editorial Standards｜编辑标准
+
+### 07. What Are Editorial Standards?
+
+Editorial Standards 是团队统一执行的内容质量和编辑规范。
+
+它定义：
+
+- 写作风格。
+- 术语使用。
+- 事实核验。
+- 引用规则。
+- 图片规范。
+- SEO 基础要求。
+- 作者和审核信息。
+- 内容修改和更新规则。
+- 发布审批流程。
+
+它的意义是让不同作者、不同 AI Agent 和不同时间生产的内容保持一致。
+
+### 7.1 Editorial Standards Categories
+
+#### A. Language & Tone
+
+定义语言风格：
+
+- 专业但易理解。
+- 不夸张。
+- 不使用没有证据支持的绝对化描述。
+- 根据目标受众决定技术术语深度。
+- 第一次出现专业缩写时解释含义。
+
+#### B. Terminology
+
+建立统一术语库。
+
+轮毂示例：
+
+| Preferred Term | Avoid Inconsistent Usage |
+|---|---|
+| Center Bore | Hub Hole / Center Hole 混用 |
+| Wheel Offset | ET / Offset 未解释 |
+| Flow Forming | Flow Formed / Flowforming 无规则混用 |
+| Radial Fatigue Test | Radial Test 未说明 |
+| Load Rating | Load Capacity 混淆 |
+
+饰品示例：
+
+| Preferred Term | Notes |
+|---|---|
+| Gold Plated | 需明确实际镀层工艺 |
+| Stainless Steel | 不自动等于所有产品均低敏 |
+| Sterling Silver | 需要确认材料成分 |
+| Cubic Zirconia (CZ) | 不要误称天然钻石 |
+| Ring Size | 明确使用的尺码标准 |
+
+#### C. Claims & Evidence
+
+禁止未经核验的表述：
+
+- Best in the world。
+- 100% waterproof。
+- Hypoallergenic for everyone。
+- Guaranteed lifetime plating。
+- Certified by an organization（没有对应证据时）。
+- Meets all international standards（没有适用范围和证据时）。
+
+优先使用准确、有条件、有证据的描述。
+
+#### D. SEO & Metadata
+
+内容发布前检查：
+
+- Title。
+- Meta Description。
+- H1。
+- H2 / H3。
+- URL Slug。
+- Image Alt Text。
+- Internal Links。
+- Canonical。
+- Article metadata。
+- Structured Data（适用时）。
+
+这些元素应准确描述页面内容，不要把关键词堆砌当成优化。
+
+#### E. Visual Assets
+
+图片规范建议包含：
+
+- Original Asset ID。
+- 图片来源。
+- 使用许可。
+- 产品型号。
+- 拍摄日期。
+- 图片是否经过 AI 修改。
+- 图片是否准确呈现产品。
+- Alt Text。
+- 文件名。
+- 使用页面。
+
+#### F. Author & Reviewer
+
+需要明确：
+
+- Author。
+- Technical Reviewer（适用时）。
+- Editor。
+- Published Date。
+- Updated Date。
+- Reviewer Credentials（真实且相关时）。
+
+不得编造作者、专家身份、资历或审核经历。
+
+### 7.2 Editorial Style Guide Template
+
+```yaml
+---
+document: "Editorial Style Guide"
+version: "1.0"
+owner: "Content Operations"
+status: "approved"
+last_reviewed: "2026-12-15"
+---
+
+language:
+  primary: "English"
+  support: "Chinese"
+  tone:
+    - "Professional"
+    - "Clear"
+    - "Helpful"
+    - "Evidence-based"
+
+writing:
+  paragraph_style: "Short and focused"
+  headings: "Descriptive"
+  claims: "Evidence-backed"
+  keyword_usage: "Natural"
+  prohibited:
+    - "Keyword stuffing"
+    - "Unsupported superlatives"
+    - "Invented statistics"
+    - "Fake testimonials"
+
+research:
+  primary_sources_preferred: true
+  source_register_required: true
+  fact_check_required: true
+
+review:
+  seo_review: true
+  human_approval: true
+  expert_review_when_required: true
+
+publishing:
+  author_byline: "Accurate when appropriate"
+  published_date: true
+  modified_date: true
+  image_alt_required: true
+```
+
+### 7.3 Editorial Workflow
+
+```text
+Content Brief Approved
+        |
+        v
+Research & Evidence Collection
+        |
+        v
+First Draft
+        |
+        v
+Structural Editing
+        |
+        v
+Fact Checking
+        |
+        v
+Expert Review (if required)
+        |
+        v
+Source Attribution Check
+        |
+        v
+SEO & Metadata Review
+        |
+        v
+Language & Visual Review
+        |
+        v
+Human Final Approval
+        |
+        v
+Publishing
+```
+
+### 7.4 Editorial Acceptance Criteria
+
+- [ ] 主题符合 Content Brief。
+- [ ] 原创价值明确。
+- [ ] 关键事实有证据。
+- [ ] 专业内容已按风险等级审核。
+- [ ] 文章能够解决用户问题。
+- [ ] 标题和结构清楚。
+- [ ] 来源引用准确。
+- [ ] 图片授权和 Alt Text 已检查。
+- [ ] 术语和语气符合 Style Guide。
+- [ ] SEO Metadata 准确。
+- [ ] 没有虚构作者或专家身份。
+- [ ] 最终人工批准完成。
+
+---
+
+## PART 07 — AI-Assisted Content Creation｜AI 辅助内容生产
+
+### 08. What Google Says About Generative AI Content
+
+Google 的官方指导并不是简单地禁止 AI 内容。
+
+Google 表示，生成式 AI 可以用于研究主题和组织原创内容；但如果利用 AI 大量生成页面，却没有为用户增加价值，可能涉及 Scaled Content Abuse。
+
+Google 也特别提醒：
+
+- 生成模型可能产生事实错误。
+- 自动生成的内容必须进行人工事实核验。
+- 核验范围还包括 Title、Meta Description、Structured Data 和 Image Alt Text。
+- 内容应准确、相关、有质量。
+- 在用户合理需要了解制作方式时，可以提供相应背景说明。
+
+官方文档：
+
+https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+
+### 8.1 AI Should Assist, Not Invent
+
+适合 AI 的任务：
+
+- 研究资料整理。
+- 访谈转录和归纳。
+- 内容大纲。
+- 初稿撰写。
+- 语言润色。
+- 术语一致性检查。
+- 引用完整性检查。
+- FAQ 归纳。
+- 内容结构检查。
+- SEO Metadata 初稿。
+
+必须由真实资料或人员确认的任务：
+
+- 产品规格。
+- 制造工艺事实。
+- 实验结果。
+- 认证声明。
+- 法律与合规信息。
+- 客户案例。
+- 专家观点。
+- 产品安全承诺。
+
+### 8.2 AI Content Production Pipeline
+
+```text
+Content Brief
+      |
+      v
+Research Agent
+      |
+      v
+Source Register
+      |
+      v
+Original Evidence Collection
+      |
+      v
+Writing Agent
+      |
+      v
+Editorial Agent
+      |
+      v
+Fact-checking Agent
+      |
+      v
+Expert Reviewer
+      |
+      v
+SEO Reviewer
+      |
+      v
+Human Approval
+      |
+      v
+Publish
+```
+
+这里的 Agent 可以由一个模型通过多个阶段执行，也可以拆分为多个 Agent。重要的是每个阶段有明确输入、输出和验收条件。
+
+### 8.3 AI Content Creation Prompt
+
+```text
+ROLE
+
+You are an SEO Content Editor and Research Assistant.
+
+OBJECTIVE
+
+Create an accurate, original, helpful article based on the approved Content Brief and verified source materials.
+
+SOURCE RULES
+
+1. Use supplied primary sources first.
+2. Open and verify important sources.
+3. Never invent URLs, quotations, data or references.
+4. Separate verified facts from assumptions.
+5. Flag unsupported claims.
+6. Do not copy competitor content.
+7. Add original explanation and business context.
+8. Do not invent first-hand experience.
+9. Do not invent author or expert credentials.
+
+CONTENT RULES
+
+1. Answer the main user question clearly.
+2. Follow the approved Content Brief.
+3. Use a logical H1/H2/H3 hierarchy.
+4. Write for the target audience.
+5. Explain technical terms.
+6. Use examples where useful.
+7. Include relevant tables and lists.
+8. Add appropriate internal links.
+9. Include a relevant CTA.
+10. Avoid keyword stuffing and artificial expansion.
+
+QUALITY CONTROL
+
+Before submitting:
+- Verify all important facts.
+- Check every citation.
+- Check terminology.
+- Check technical units.
+- Check claims and limitations.
+- Check title and metadata.
+- Check image Alt Text.
+- List unresolved questions.
+
+OUTPUT
+
+1. article.mdx
+2. source-register.yaml
+3. fact-check-report.md
+4. editorial-checklist.md
+5. unresolved-claims.md
+
+STATUS
+
+Never mark content as approved or published.
+Submit the completed draft for human review.
+```
+
+---
+
+## PART 08 — Business Practice｜企业实战
+
+### 09. Alloy Wheels B2B Content Creation
+
+轮毂业务的内容应重点体现真实制造能力、技术知识和供应链专业性。
+
+#### Example 1 — Wheel Fatigue Testing
+
+原创研究资料：
+
+- 供应商提供的检测文件。
+- 适用标准的官方资料。
+- 经许可的检测照片。
+- 技术人员访谈。
+- 实际测试设备和流程记录。
+
+专家审核：
+
+- 检测方法是否准确。
+- 标准版本是否正确。
+- 测试条件是否明确。
+- 结果是否有证据。
+- 是否把内部测试误写为第三方认证。
+
+内容结构：
+
+```text
+H1: Alloy Wheel Fatigue Testing Explained
+
+H2: What Is Fatigue Testing?
+
+H2: Radial Fatigue Testing
+
+H2: Cornering Fatigue Testing
+
+H2: Testing Standards and Requirements
+
+H2: How Buyers Should Evaluate Test Reports
+
+H2: Common Misunderstandings
+
+H2: FAQ
+```
+
+#### Example 2 — Forged vs Flow Formed Wheels
+
+原创价值：
+
+- 实际工艺资料。
+- 经确认的产品规格。
+- 供应商提供的工艺说明。
+- 适用场景分析。
+- 采购人员的选择建议。
+
+禁止：
+
+- 无依据地宣称某工艺在所有条件下都更强。
+- 把不同型号的重量直接当成工艺差异。
+- 虚构成本节省比例。
+- 虚构检测成绩。
+
+#### Example 3 — OEM Wheel Manufacturing
+
+真实资料：
+
+- 项目流程。
+- 设计确认记录。
+- 样品开发流程。
+- 生产能力说明。
+- 质量控制节点。
+- 包装和交付要求。
+
+专家审核应覆盖：
+
+- 模具归属。
+- 设计与图纸权限。
+- MOQ。
+- Lead Time。
+- 质量标准。
+- 客户保密要求。
+
+---
+
+### 10. Jewelry B2C Content Creation
+
+饰品内容的核心是产品事实、消费者理解和购买信心。
+
+#### Example 1 — Gold Plated Jewelry Care
+
+资料来源：
+
+- 供应商材质说明。
+- 实际产品信息。
+- 经核验的保养说明。
+- 必要时的检测报告。
+
+文章结构：
+
+```text
+H1: How to Care for Gold Plated Jewelry
+
+H2: What Is Gold Plated Jewelry?
+
+H2: How to Store Gold Plated Jewelry
+
+H2: How to Clean It Safely
+
+H2: What Should You Avoid?
+
+H2: How to Check Your Product Material
+
+H2: Frequently Asked Questions
+```
+
+#### Example 2 — Ring Size Guide
+
+需要真实确认：
+
+- 尺寸单位。
+- 美码、英码或其他尺码标准。
+- 内径与周长换算。
+- 测量方法。
+- 尺码误差。
+- 是否为活口戒指。
+
+可以使用原创测量图、尺寸表和交互计算工具增加实用价值。
+
+#### Example 3 — Product Detail Content
+
+每个产品详情页应核验：
+
+- Product Name。
+- Material。
+- Plating。
+- Dimensions。
+- Weight（如有可靠数据）。
+- Closure Type。
+- Color。
+- Care Instructions。
+- Product Images。
+- Variant Accuracy。
+
+不要把没有证据的 Waterproof、Hypoallergenic 或 Tarnish-free 当成通用卖点。
+
+---
+
+## PART 09 — Content QA & Governance｜内容质量治理
+
+### 11. Content QA Checklist
+
+| QA Area | Validation |
+|---|---|
+| Originality | 是否提供原创价值 |
+| Accuracy | 事实是否正确 |
+| Expertise | 是否经过适当审核 |
+| Helpfulness | 是否解决用户问题 |
+| Structure | 是否易于阅读 |
+| Attribution | 是否正确引用 |
+| Terminology | 术语是否一致 |
+| Visuals | 图片是否准确且有权限 |
+| SEO | 元数据和链接是否合理 |
+| Compliance | 是否存在未经证实的承诺 |
+| Approval | 是否通过人工审批 |
+
+### 11.1 Content Status Model
+
+```text
+RESEARCH
+   ↓
+EVIDENCE READY
+   ↓
+DRAFTING
+   ↓
+EDITORIAL REVIEW
+   ↓
+FACT CHECK
+   ↓
+EXPERT REVIEW (IF REQUIRED)
+   ↓
+SEO REVIEW
+   ↓
+APPROVED
+   ↓
+PUBLISHED
+   ↓
+MONITORING
+   ↓
+UPDATED / ARCHIVED
+```
+
+### 11.2 Change Management
+
+文章发布后，如果修改了以下内容，应重新检查：
+
+- 核心技术结论。
+- 产品规格。
+- 标准版本。
+- 法规要求。
+- 材料声明。
+- 重要数据。
+- 图片和图表。
+- 主要 CTA。
+
+每次修改应记录：
+
+- 修改时间。
+- 修改人员。
+- 修改原因。
+- 修改内容。
+- 是否需要重新审核。
+- 新的版本号。
+
+---
+
+## PART 10 — Obsidian Knowledge Base｜知识库结构
+
+### 12. Recommended Folder Structure
+
+```text
+SEO/
+└── 07-Content-Creation/
+    ├── README.md
+    │
+    ├── 01-Original-Research/
+    │   ├── Research-SOP.md
+    │   ├── Interview-Template.md
+    │   ├── Evidence-Template.md
+    │   ├── Research-Records/
+    │   └── Data-Records/
+    │
+    ├── 02-Expert-Review/
+    │   ├── Review-Policy.md
+    │   ├── Reviewer-Directory.md
+    │   └── Review-Records/
+    │
+    ├── 03-Helpful-Content/
+    │   ├── People-First-Checklist.md
+    │   ├── Reader-Task-Test.md
+    │   └── Content-Examples/
+    │
+    ├── 04-Clear-Structure/
+    │   ├── Article-Structure.md
+    │   ├── Heading-Standards.md
+    │   └── Page-Type-Templates/
+    │
+    ├── 05-Source-Attribution/
+    │   ├── Citation-Policy.md
+    │   ├── Source-Register-Template.md
+    │   └── Source-Records/
+    │
+    ├── 06-Editorial-Standards/
+    │   ├── Editorial-Style-Guide.md
+    │   ├── Terminology-Glossary.md
+    │   ├── Claims-Policy.md
+    │   ├── Visual-Asset-Policy.md
+    │   └── QA-Checklist.md
+    │
+    └── 07-Production-Records/
+        ├── Drafts/
+        ├── Fact-Check-Reports/
+        ├── Editorial-Reviews/
+        └── Published-Records/
+```
+
+### 12.1 Business Project Records
+
+```text
+projects/
+├── alloy-wheels/
+│   └── seo/
+│       └── content-creation/
+│           ├── research/
+│           ├── evidence/
+│           ├── expert-reviews/
+│           ├── source-registers/
+│           ├── drafts/
+│           ├── fact-checks/
+│           └── published/
+│
+└── jewelry/
+    └── seo/
+        └── content-creation/
+            ├── research/
+            ├── evidence/
+            ├── product-fact-checks/
+            ├── source-registers/
+            ├── drafts/
+            ├── editorial-reviews/
+            └── published/
+```
+
+建议每篇文章使用独立 `content_id`，让 Brief、Research、Evidence、Review 和 Published Record 可以相互关联。
+
+---
+
+## PART 11 — Knowledge Check｜课后测试
+
+#### Q1. Original Research 的核心是什么？
+
+A. 把十篇文章合并。  
+B. 通过真实研究、数据、经验或分析创造新价值。  
+C. 改写竞争对手内容。  
+D. 增加文章长度。
+
+#### Q2. Secondary Research 是否没有价值？
+
+A. 是。  
+B. 否，准确的二手研究与综合分析也能提供价值。  
+
+#### Q3. Expert Review 最重要的作用是什么？
+
+A. 检查关键词密度。  
+B. 核验专业事实、技术解释和结论。  
+C. 修改所有句子的长度。  
+D. 替代作者写作。
+
+#### Q4. Helpful Content 最重要的判断标准是什么？
+
+A. 文章是否足够长。  
+B. 是否出现足够多关键词。  
+C. 是否帮助目标用户解决真实问题。  
+D. 是否复制了排名第一的文章。
+
+#### Q5. Clear Structure 的主要作用是什么？
+
+A. 只为了改变字体大小。  
+B. 帮助用户浏览、理解和使用内容。  
+C. 只为了插入更多关键词。  
+D. 让文章看起来更长。
+
+#### Q6. Source Attribution 应该做什么？
+
+A. 只列出 Google。  
+B. 说明资料、数据和观点的真实来源。  
+C. 复制其他网站的图片。  
+D. 使用 AI 自动生成参考文献。
+
+#### Q7. Editorial Standards 的主要价值是什么？
+
+A. 让所有文章完全一样。  
+B. 统一内容质量、术语、语言和审核规范。  
+C. 只规范 H1。  
+D. 只控制发布时间。
+
+#### Q8. AI 生成的内容是否可以直接发布？
+
+A. 可以，不需要检查。  
+B. 只要语法正确即可。  
+C. 需要事实核验、来源检查和必要的人工审核。  
+D. 只需要加上作者名字。
+
+#### Q9. 产品镀层寿命没有供应商或测试证据时，应该如何处理？
+
+A. 让 AI 给一个合理数字。  
+B. 参考竞争对手的数字。  
+C. 标记为待核实，不发布未经证实的承诺。  
+D. 使用“永久耐用”。
+
+#### Q10. 什么情况下需要重新进行专家审核？
+
+A. 修改一个标点符号。  
+B. 修改可能影响技术结论、产品规格或合规声明的内容。  
+C. 修改文件名。  
+D. 调整网页背景颜色。
+
+---
+
+## PART 12 — Official & Recommended Resources｜官方与优秀参考资料
+
+### A. Google Search Central — Official Documentation
+
+#### 01. Creating Helpful, Reliable, People-First Content
+
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+重点学习：
+
+- Original Information。
+- People-First Content。
+- Experience and Expertise。
+- Content Quality。
+- Clear Sourcing。
+- Who / How / Why。
+- Self-Assessment Questions。
+
+#### 02. Google Search's Guidance on Using Generative AI Content
+
+https://developers.google.com/search/docs/fundamentals/using-gen-ai-content/
+
+重点学习：
+
+- AI Research Assistance。
+- Scaled Content Abuse。
+- Accuracy and Quality。
+- Manual Fact Checking。
+- AI Content Transparency。
+- Metadata Verification。
+
+#### 03. SEO Starter Guide
+
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+重点学习：
+
+- Useful and Interesting Content。
+- Readability。
+- Content Organization。
+- Unique Content。
+- Updating Content。
+- Descriptive Links。
+
+#### 04. Google Article Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/article
+
+重点学习：
+
+- Article。
+- Author。
+- datePublished。
+- dateModified。
+- Headline。
+- Image。
+
+注意：结构化数据有助于搜索引擎理解页面，但不保证获得特定搜索展示。
+
+#### 05. Google Search Essentials
+
+https://developers.google.com/search/docs/essentials
+
+重点学习：
+
+- Technical Requirements。
+- Spam Policies。
+- Search Best Practices。
+
+### B. Nielsen Norman Group — Web Writing & UX
+
+#### 06. Be Succinct! (Writing for the Web)
+
+https://www.nngroup.com/articles/be-succinct-writing-for-the-web/
+
+重点学习：
+
+- Concise Writing。
+- Scannability。
+- Meaningful Headings。
+- Hypertext Structure。
+- Inverted Pyramid。
+
+#### 07. How Users Read on the Web
+
+https://www.nngroup.com/articles/how-users-read-on-the-web/
+
+重点学习：
+
+- 用户如何浏览网页。
+- 为什么需要清晰标题。
+- 为什么需要短段落。
+- 为什么重要信息应该放在前面。
+
+### C. Microsoft Style Guide
+
+#### 08. Scannable Content
+
+https://learn.microsoft.com/en-us/style-guide/scannable-content/
+
+重点学习：
+
+- Headings。
+- Lists。
+- Tables。
+- First Things First。
+- Consistent Patterns。
+- Short Paragraphs。
+
+### D. Content Marketing Institute
+
+#### 09. Writing Guideline FAQs
+
+https://contentmarketinginstitute.com/writing-guideline-faqs
+
+重点学习：
+
+- Editorial Review。
+- Reliable Sources。
+- Fact Checking。
+- Citation。
+- AI-Assisted Writing。
+- Contributor Standards。
+
+CMI 的投稿规则明确要求作者对内容原创性、来源引用和事实准确性负责，适合作为编辑工作流的参考。
+
+---
+
+## 13. Key Takeaways｜本课总结
+
+本课六个模块：
+
+1. **Original Research：** 不只是收集资料，而是形成自己的证据、经验和分析。
+2. **Expert Review：** 专业事实必须由适当的人审核。
+3. **Helpful Content：** 让读者真正解决问题，而不是单纯覆盖关键词。
+4. **Clear Structure：** 使用清晰的层级、标题、段落和视觉组织。
+5. **Source Attribution：** 每项重要事实都应能够追溯来源。
+6. **Editorial Standards：** 建立可持续复用的内容质量规范。
+
+最重要的原则：
+
+**AI 可以帮助我们更快地研究、整理和写作，但不能替代真实证据、专业判断和最终责任。**
+
+---
+
+## 14. Graduation Practice｜毕业实践
+
+分别为两个业务制作一篇完整的 SEO 内容。
+
+### Project A — Alloy Wheels B2B
+
+主题建议：
+
+**How Alloy Wheel Fatigue Testing Works**
+
+必须交付：
+
+- Content Brief。
+- Original Research Plan。
+- 至少 5 条可核验来源或内部证据记录。
+- 1 份技术人员访谈提纲。
+- 文章初稿。
+- Claim-to-Source Mapping。
+- Expert Review Record。
+- Editorial QA Checklist。
+- 最终 MDX 文件。
+
+必须核验：
+
+- 检测项目的定义。
+- 标准和版本。
+- 测试条件。
+- 数据和结果。
+- 适用范围。
+
+没有正式证据的检测结论不得发布。
+
+### Project B — Jewelry B2C
+
+主题建议：
+
+**How to Care for Gold Plated Jewelry**
+
+必须交付：
+
+- Content Brief。
+- 材料信息来源。
+- 供应商问题清单。
+- 文章初稿。
+- 图片和示意图。
+- Source Register。
+- Product Fact Check。
+- Editorial QA Checklist。
+- 最终 MDX 文件。
+
+必须核验：
+
+- 实际产品材料。
+- 镀层工艺（如有资料）。
+- 保养建议。
+- 产品尺寸与属性。
+- 不得出现未经验证的防水或镀层寿命承诺。
+
+### Graduation Acceptance Criteria
+
+- [ ] 内容有明确的原创价值。
+- [ ] 重要事实可以追溯。
+- [ ] 专业内容经过适当审核。
+- [ ] 文章真正回答目标用户的问题。
+- [ ] 结构清楚，阅读体验良好。
+- [ ] 引用准确。
+- [ ] 术语统一。
+- [ ] 没有虚构数据、案例和作者身份。
+- [ ] AI 输出经过人工事实核验。
+- [ ] 最终版本经过人工批准。
+
+---
+
+## 15. Next Lesson｜下一课
+
+完成 Content Creation 后，建议进入：
+
+**Content Publishing & Distribution — 内容发布与分发**
+
+重点学习：
+
+1. MDX Content Publishing。
+2. CMS Publishing Workflow。
+3. Next.js Metadata。
+4. Article Structured Data。
+5. Sitemap & Indexing。
+6. Social Content Repurposing。
+7. Newsletter Distribution。
+8. Content Promotion。
+9. Content Performance Monitoring。
+10. Content Refresh & Maintenance。
+
+**最终目标：** 把 Topic Research、Content Planning、Content Creation、Publishing、Distribution 和 Measurement 串成一套完整的企业 SEO 内容运营系统。

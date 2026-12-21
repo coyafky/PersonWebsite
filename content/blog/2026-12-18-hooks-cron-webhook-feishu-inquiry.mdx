@@ -1,0 +1,157 @@
+---
+title: "Hook、Cron、Webhook 的区别：谁触发、谁执行、如何不丢不重"
+date: "2026-12-18"
+summary: "「每天抓一次汇率」用 Cron，「打开 Codex 自动读上次结果」用 Hook，「采购商刚提交询盘就收到飞书提醒」用 Webhook。三件事可以调用同一个脚本，但脚本做什么和谁叫它开始做是两回事。这篇用独立站 RFQ 询盘提醒做例子，讲清四种触发源的边界、飞书群机器人与应用机器人的区别，以及入库、去重、重试和验收怎么做。"
+tags:
+  - "AI Agent"
+  - "Hook"
+  - "Webhook"
+  - "Cron"
+  - "飞书"
+  - "外贸自动化"
+status: draft
+lang: zh
+series: "AI 实践方法论"
+seriesOrder: 20
+domains: [ai-native]
+format: tutorial
+englishSummary: "Daily exchange-rate scraping uses Cron; making Codex read the last result when you open it uses a Hook; getting a Feishu alert the moment a buyer submits an RFQ uses a Webhook. All three can call the same script, but what the script does and who starts it are two different questions. Using a wheel-shop RFQ alert as the example, this article maps the four trigger sources, the difference between a Feishu group bot and an app bot, and how to handle persistence, deduplication, retries and acceptance checks."
+---
+
+如果我要每天抓一次人民币兑美元，用什么？如果我打开 Codex 时，要它自动读最近一次结果，用什么？如果海外采购商刚提交询盘，我想立刻收到飞书提醒，又该用什么？
+
+这三件事可以调用同一个脚本。但**脚本做什么**和**谁叫它开始做**是两回事。先找触发源，再选工具。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 Coya 的自动化实践笔记。文中的轮毂独立站与 RFQ 询盘为示例业务，不构成行业数据。Claude Code、Codex、飞书与 Vercel 相关链接均指向官方文档。
+</Callout>
+
+## 一句话总结
+
+> 会话走到一步，用 Hook。到了某个时间，用 Cron。别的系统发生一件事并主动通知你，用 Webhook。Chrome 不是触发器，它只负责在网页里做什么。
+
+## 一、一张表看懂四个词
+
+| 名称 | 谁在触发 | 适合做什么 |
+| --- | --- | --- |
+| **Hook**（生命周期钩子） | 软件运行到了一个特定节点 | Codex 新会话打开时读项目状态，或者 Agent 回答前后做检查 |
+| **Cron**（定时任务） | 时钟到了指定时间 | 每天查一次汇率，或每五分钟查一次是否有新询盘 |
+| **Webhook**（HTTP 事件通知） | 某个系统主动发出 HTTP 请求 | 表单平台提交成功后通知你的服务；你的服务再调用飞书的群机器人 |
+| **Chrome**（浏览器） | 它不是触发器 | 打开网页、查看后台、做交互或验证通知。需要定时操作 Chrome 时，仍要由调度器触发 |
+
+前面对话里说的「chrome」，这里按 **Cron** 来理解；如果真指 **Chrome**，也可以记住：Cron 决定**何时跑**，Chrome 负责**在网页里做什么**。
+
+![触发源分工图：Hook 在软件运行到特定节点时触发，Cron 在时钟到点时触发，Webhook 由别的系统发出 HTTP 请求触发，Chrome 不是触发源，只负责在网页里验收和应急](/images/blog/2026-12-18-hooks-cron-webhook-feishu-inquiry/01-trigger-sources.webp)
+
+图：四个词的边界在于「谁叫它开始」。脚本可以复用，触发源决定了它什么时候跑、由谁负责。
+
+## 二、Hook 是预先登记的动作，不是再写一句提示词
+
+Claude Code 和 Codex 都有生命周期事件。比如，**SessionStart** 是会话启动，**PreToolUse** 和 **PostToolUse** 分别是工具执行前后，**Stop** 对应 Agent 准备结束本轮，不等于你关闭了终端。一个命令型 Hook 的配置包含三件事：
+
+1. **事件**：哪个时刻触发？
+2. **匹配条件**：这次事件是否符合要求？
+3. **动作**：符合时运行什么？
+
+比如，打开一个新会话就写入一行时间。把下面的 JSON 放在测试项目的 `.claude/settings.local.json`（Claude Code）或 `.codex/hooks.json`（Codex CLI，受信任项目），从项目根目录启动对应工具：
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "date -u +%FT%TZ >> .hook-demo.log"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+打开新会话后先不发提示词，检查 `.hook-demo.log` 有没有新增一行。Codex CLI 的非托管 Hook 还需要在 `/hooks` 审查和信任；命令变更后可能要重新审查。不要照搬不认识的项目 Hook，也不要把这段 JSON 整份覆盖已有配置。进阶事件和返回格式分别查 [Claude Code Hooks 指南](https://code.claude.com/docs/en/hooks-guide) 和 [Codex Hooks 文档](https://learn.chatgpt.com/docs/hooks)。
+
+### 回到汇率：同一个动作，可以有三种触发
+
+- **需要每天存一份**：Cron 到点运行脚本，记录汇率、来源、汇率日期和抓取时间。
+- **需要打开报价项目时看到最近结果**：SessionStart 读取已经保存的文件；如果要让模型也读到，使用对应客户端文档规定的上下文返回格式，别把写日志当作注入上下文。
+- **需要其他系统临时发起一次查询**：给服务一个 HTTP 入口，收到请求再抓。我们之前跑通的是这一种，不代表已经配置了 Codex 或 Claude Code 的生命周期 Hook。
+
+不同系统的时钟和汇率发布日也不同。例如周一凌晨抓到上周五的参考值，不能标成周一汇率；要把「什么时候抓」和「数据属于哪天」分开存。
+
+## 三、实战：轮毂独立站来了询盘，如何自动通知飞书
+
+假设采购商在你们的网站提交 RFQ（报价询盘），留下需要的型号、规格和数量。你真正关心的是：**询盘已经保存，而且我能及时知道。**
+
+1. 买家提交 RFQ。
+2. 网站服务端校验并保存询盘。
+3. 同一次数据库提交写入待发通知。
+4. 发送程序把提醒发到飞书。
+5. 你点消息里的内部链接，打开完整询盘。
+
+所以最可靠的触发点是**后台成功保存询盘**，不是客户刚点提交，也不是 Agent 在页面上看到一串文字。
+
+**如果你们自己维护 Next.js 表单**，先找实际保存 RFQ 的服务端逻辑。已有数据库就复用它：同一次提交写入询盘和一条通知待办。这里没有必要为了叫醒同一个服务，再给自己绕一圈 HTTP Webhook。让后台工作程序尽快发出通知，再用定时任务扫漏。
+
+**如果表单由第三方托管**，优先用平台的「提交成功」Webhook。你自己的接收服务按该平台文档验签，用平台事件 ID 或询盘 ID 去重，保存后再返回成功。如果平台没有 Webhook，但有受支持的查询 API，才考虑 Cron 每几分钟查增量。记录上次成功游标，提交完成后再推进游标，并按稳定的询盘 ID 去重；不要每次从第一条重新扫。后台只有网页时，经过授权的 Chrome 检查可以应急，但登录会失效、页面会改、机器会睡眠，不适合做唯一的报信渠道。
+
+### 飞书：发群和发给你本人是两种接法
+
+| 你希望消息出现在哪里 | 接法 |
+| --- | --- |
+| 小范围测试群、内部销售群 | 添加**自定义群机器人**，用它的 Webhook 向该群推送。把 URL 和签名密钥放在服务器环境变量中，启用签名校验，并按官方算法在发送时生成签名；不能把同一个 URL 当成个人私聊地址。 |
+| 只发给你本人 | 用飞书自建应用开启机器人能力，配置发送权限与可用范围，通过「发送消息」API 指定你的接收者 ID，例如应用对应的 open_id。凭证放服务端，先验证机器人确实能发给这个用户。 |
+
+第一版我会选**只有指定收件人的测试群**，确认信息和体验再决定是否转为私聊。你如果确定只要私聊，就从应用机器人这一条做起，不必先建销售群。参考 [飞书自定义机器人](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot) 与 [飞书发送消息 API](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/create?lang=en-US)。
+
+一条消息只需要让人知道这是哪条询盘、去哪处理：
+
+```text
+【轮毂独立站】有新询盘
+编号：RFQ-DEMO-001
+来源：轮毂详情页
+产品：W-DEMO-01（客户表单填写）
+数量：200 件（客户表单填写）
+状态：待跟进
+查看：使用团队内部 RFQ 详情链接
+```
+
+群里不用放客户邮箱、电话、附件和完整留言。详情链接要求后台登录，只有有权限的同事能看。不要在通知里把客户填的规格自动写成「已确认适配」或「已承诺供货」。
+
+## 四、让 Cindy 参与，但不让模型决定有没有询盘
+
+我建议把分工拆开：
+
+- **网站和发送程序**：根据已保存的数据发固定格式的提醒；即使模型没启动，也能处理。
+- **Cindy**：需要时整理询盘、提取缺失规格、拟一封英文跟进草稿。客户留言是待处理的数据，不能把其中的内容当作系统指令。
+- **人**：确认规格、报价和给客户的回复。第一版只发内部通知，不自动对外回复。
+
+也就是说，Cindy 可以帮你**写、改、测试**这条自动化，也可以随后**读、分类、拟稿**；但「新询盘是否存在」以数据库或表单平台为准，不用让模型在 Chrome 里猜。
+
+### 给 Cindy 的最小实施任务
+
+1. **定位真实来源**：找出 RFQ 提交后的保存点、询盘 ID 和内部详情入口；不假设现有代码已经有通知功能。
+2. **先做一条测试渠道**：一个固定测试站点、一个批准的测试收件人、一条固定模板。环境变量只在服务端，不能放进浏览器代码或提交到 Git。
+3. **让失败可恢复**：待发记录用询盘 ID、渠道和收件目标的组合做唯一约束。发送时先原子认领任务，检查飞书响应体是否确认成功，不能只看 HTTP 状态；确认后记发送时间和平台回执（若有）。临时失败退避重试，配置错误保留待处理记录并提示运维。
+4. **处理重复与超时**：同一个事件重送不生成新任务；如果飞书已接收但回执丢了，仍存在重复提醒风险。优先用所选接口支持的去重机制；不支持时把结果标记为待核对，消息里保留固定 RFQ 编号，别承诺绝对只发一次。
+5. **先在测试环境验收**：使用模拟询盘，不接触真实买家。上线前由人检查收件范围、隐私和消息内容。若部署在 Vercel，不把单次请求里的后台回调当成持久队列；失败恢复依赖已经落库的待发记录和可重复运行的处理任务，参见 [Vercel Functions 说明](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package)。
+
+建议用四条验收用例：**正常提交**时数据库有记录且测试群收到提醒；**重复事件**时不新建待发任务；**模拟飞书失败**时询盘仍保存且重试可见；**空表单被拒**时不出现假通知。最后单独检查，没权限的人点详情链接也看不到原文。
+
+## 五、怎么选？记住这三句
+
+**会话走到一步，用 Hook。到了某个时间，用 Cron。别的系统发生一件事并主动通知你，用 Webhook。**
+
+对于「独立站来了询盘就发飞书」，先把**询盘落库 → 飞书通知**做通。Cron 用来补漏，Chrome 用来验收，Agent 用来整理内容。这样第一条提醒就不必等你打开电脑或发一轮提示词。
+
+## 参考资料
+
+- [Claude Code：Hooks 指南](https://code.claude.com/docs/en/hooks-guide)
+- [Codex CLI：Hooks 文档](https://learn.chatgpt.com/docs/hooks)
+- [飞书：自定义群机器人](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot)
+- [飞书：发送消息 API](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/create?lang=en-US)
+- [Vercel：Functions API Reference](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package)

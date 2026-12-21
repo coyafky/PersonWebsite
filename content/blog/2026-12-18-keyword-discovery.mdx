@@ -1,0 +1,1785 @@
+---
+title: "关键词发现：从种子词、搜索建议到问题关键词与修饰词"
+date: "2026-12-18"
+summary: "依据 SEO 学习路线图，系统学习 Seed Keywords、Search Suggestions、Related Searches、Question Keywords、Keyword Modifiers 与 Topic Expansion，结合 Google Search Central、Google Autocomplete、Google Trends、Search Console、Ahrefs 和 Semrush，为轮毂 B2B 与饰品 B2C 建立关键词发现流程。"
+tags:
+  - "SEO"
+  - "关键词研究"
+  - "关键词发现"
+status: draft
+cover: "/images/blog/2026-12-18-keyword-discovery/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 7.1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Keyword discovery: seed keywords, search suggestions, related searches, question keywords, keyword modifiers and topic sources."
+---
+
+
+
+> **本课核心：先从业务和客户需求出发，建立 Seed Keywords，再利用搜索建议、相关搜索、问题关键词、修饰词和主题扩展，系统发现用户可能使用的搜索表达。**
+
+在前面的 SEO Foundations 课程中，我们已经学习：
+
+- Search Intent：搜索意图。
+- Search Engine Basics：搜索引擎基础。
+- SEO Terminology：SEO 核心术语。
+- Business Goals：商业目标。
+- Audience Research：受众研究。
+- Competitive Research：竞争对手研究。
+
+现在进入 **Keyword Research（关键词研究）**。
+
+本课依据用户提供的路线图截图。截图中左侧清晰显示两个阶段：
+
+- Keyword Discovery — 关键词发现。
+- Keyword Evaluation — 关键词评估。
+
+右侧可辨认的关键词发现子模块共有 **六项**，不是五项：
+
+1. Seed Keywords — 种子关键词。
+2. Search Suggestions — 搜索建议。
+3. Related Searches — 相关搜索。
+4. Question Keywords — 问题型关键词。
+5. Keyword Modifiers — 关键词修饰词。
+6. Topic Expansion — 主题扩展。
+
+本课只讲截图中可见的 Keyword Discovery 六项内容。Keyword Evaluation 虽然出现在截图左侧，但其右侧子模块没有完整显示，因此不擅自推断其完整课程清单；我们会在最后说明如何把发现结果交给下一阶段评估。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-keyword-discovery/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 从产品、服务、客户问题和商业目标中提取 Seed Keywords。
+2. 使用 Google Autocomplete 等搜索建议发现真实查询表达。
+3. 从 Google SERP 的 Related Searches 中寻找相邻需求。
+4. 利用问题关键词识别用户的信息需求和内容机会。
+5. 使用 Keyword Modifiers 系统生成更具体的查询组合。
+6. 从单个关键词扩展到主题、子主题和相关实体。
+7. 区分关键词发现、关键词评估和关键词聚类。
+8. 为轮毂 B2B 与饰品 B2C 建立可持续维护的关键词发现库。
+
+---
+
+### 02. Keyword Discovery vs Keyword Evaluation｜发现与评估的区别
+
+关键词研究不是一开始就筛选搜索量，也不是收集到一个词就马上决定创建页面。
+
+它至少包含两个不同任务：
+
+#### Keyword Discovery｜关键词发现
+
+回答：
+
+- 用户可能搜索什么？
+- 还有哪些不同的表达方式？
+- 用户会提出哪些问题？
+- 一个主题还可以扩展到哪些相关主题？
+- 有哪些我们尚未想到的查询？
+
+#### Keyword Evaluation｜关键词评估
+
+回答：
+
+- 这个关键词是否与业务相关？
+- 是否有真实搜索需求？
+- 搜索意图是什么？
+- 竞争难度如何？
+- 是否有商业价值？
+- 我们是否有能力创建更好的页面？
+- 应该优先做还是暂时放弃？
+
+| 阶段 | 核心任务 | 主要产出 |
+|---|---|---|
+| Keyword Discovery | 尽可能系统地发现相关查询 | Keyword Ideas Pool |
+| Keyword Evaluation | 验证、筛选、判断价值 | Qualified Keyword List |
+| Keyword Clustering | 按主题和搜索意图归组 | Keyword Clusters |
+| Keyword Mapping | 将主题分配到网站页面 | Keyword-to-Page Map |
+
+**本课重点是扩大并整理 Keyword Ideas Pool，不提前把所有关键词都判定为值得建设。**
+
+---
+
+### 03. Keyword Discovery Framework｜关键词发现框架
+
+```mermaid
+flowchart TD
+    A["Business Goals & Audience Research"] --> B["Seed Keywords"]
+    B --> C["Search Suggestions"]
+    B --> D["Related Searches"]
+    B --> E["Question Keywords"]
+    B --> F["Keyword Modifiers"]
+    B --> G["Topic Expansion"]
+    C --> H["Keyword Ideas Pool"]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+    H --> I["Deduplicate & Normalize"]
+    I --> J["Keyword Evaluation"]
+    J --> K["Keyword Clustering"]
+    K --> L["Keyword-to-Page Mapping"]
+```
+
+关键词发现可以反复进行。某个新发现的相关主题，也可能成为下一轮研究的 Seed Keyword。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 07A 讲「Keyword Research」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Seed Keywords｜种子关键词
+
+### 04. What Are Seed Keywords?｜什么是种子关键词？
+
+Seed Keyword 是关键词研究的起点。
+
+它通常是一个简短的单词或短语，用来代表一个产品、服务、主题或用户需求。
+
+例如：
+
+- alloy wheels
+- forged wheels
+- OEM wheels
+- fashion jewelry
+- gold plated earrings
+- stainless steel necklace
+
+Seed Keyword 本身不一定是最终要优化的关键词。它的主要作用是帮助我们展开更多关键词和主题。
+
+#### 4.1 Seed Keywords 的来源
+
+不要只依赖关键词工具。建议从以下来源提取：
+
+| 来源 | 研究内容 | 示例 |
+|---|---|---|
+| Products | 产品名称 | Alloy Wheels |
+| Services | 服务名称 | OEM Manufacturing |
+| Specifications | 技术规格 | Wheel Offset |
+| Customer Questions | 客户问题 | What is PCD? |
+| Sales Conversations | 真实询盘 | Custom PCD |
+| Competitors | 竞争者页面主题 | Private Label Wheels |
+| Existing Website | 已有分类和页面 | Forged Wheels |
+| Search Console | 已获得展示的查询 | alloy wheel supplier |
+
+#### 4.2 Alloy Wheels B2B Seed Keywords
+
+建议从不同业务维度建立种子词。
+
+**产品类 Product**
+
+```text
+alloy wheels
+forged wheels
+flow formed wheels
+cast wheels
+off-road wheels
+aftermarket wheels
+```
+
+**制造与合作类 Manufacturing & Sourcing**
+
+```text
+alloy wheel manufacturer
+alloy wheel supplier
+OEM alloy wheels
+ODM wheels
+private label wheels
+custom alloy wheels
+wholesale alloy wheels
+```
+
+**技术规格类 Specifications**
+
+```text
+wheel PCD
+wheel offset
+wheel center bore
+wheel load rating
+wheel bolt pattern
+wheel dimensions
+```
+
+**工艺与质量类 Process & Quality**
+
+```text
+low pressure casting wheels
+gravity casting wheels
+flow forming wheels
+forged wheel manufacturing
+wheel fatigue testing
+wheel impact testing
+```
+
+这些是初始研究种子，不代表每一个词都有足够搜索量或适合单独建立页面。
+
+#### 4.3 Jewelry B2C Seed Keywords
+
+**产品类 Product**
+
+```text
+fashion jewelry
+gold earrings
+silver earrings
+necklaces
+rings
+bracelets
+hoop earrings
+```
+
+**材料类 Materials**
+
+```text
+stainless steel jewelry
+brass jewelry
+gold plated jewelry
+sterling silver jewelry
+CZ jewelry
+pearl jewelry
+```
+
+**使用场景类 Use Cases**
+
+```text
+everyday jewelry
+gift jewelry
+minimalist jewelry
+layered necklaces
+jewelry for sensitive skin
+```
+
+**护理与尺寸类 Care & Sizing**
+
+```text
+jewelry care
+ring size
+necklace length
+gold plating durability
+earring size
+```
+
+#### 4.4 Seed Keyword 的分类结构
+
+建议每个 Seed Keyword 都有明确的业务和主题归属。
+
+```yaml
+seed_keyword:
+  id: "SEED-WHEEL-001"
+  keyword: "alloy wheels"
+  business: "Alloy Wheels B2B"
+
+  category: "Product"
+  topic: "Wheel Products"
+
+  target_market:
+    - "United States"
+    - "United Kingdom"
+
+  source:
+    - "Product Catalog"
+    - "Sales Research"
+
+  related_products:
+    - "Forged Wheels"
+    - "Flow Formed Wheels"
+    - "Cast Wheels"
+
+  status: "Discovered"
+  notes: ""
+```
+
+#### 4.5 Seed Keyword 选择原则
+
+一个好的 Seed Keyword 应满足：
+
+1. 与实际产品、服务或客户需求有关。
+2. 能够代表一个明确主题。
+3. 可以继续扩展出有意义的相关查询。
+4. 不应过度宽泛，以至于无法判断业务关联。
+5. 不应过度具体，导致无法发现相邻需求。
+
+例如：
+
+`wheels` 可能太宽泛。
+
+`alloy wheels` 是更明确的起点。
+
+`17x7.5 5x114.3 ET40 alloy wheel` 则可能过于具体，适合在后续规格和适配研究中使用。
+
+---
+
+## PART 02 — Search Suggestions｜搜索建议
+
+### 05. What Are Search Suggestions?｜什么是搜索建议？
+
+Search Suggestions 通常指用户在搜索框输入部分文字时，搜索引擎自动提供的补全建议。
+
+Google 将这项功能称为 **Autocomplete（自动补全）**。
+
+例如，输入：
+
+`alloy wheels`
+
+可能看到类似以下建议：
+
+```text
+alloy wheels for sale
+alloy wheels manufacturer
+alloy wheels sizes
+alloy wheels vs steel wheels
+alloy wheels for trucks
+```
+
+以上是用于说明研究方式的示例，不是当前实时 Google 搜索建议的截图或统计结果。
+
+#### 5.1 Google Autocomplete 的工作特点
+
+Google 官方说明，Autocomplete 的预测可能受到以下因素影响：
+
+- Common queries：常见查询。
+- Language：查询语言。
+- Location：查询位置。
+- Trending interest：趋势兴趣。
+- Past searches：过去的搜索记录。
+
+因此，Autocomplete 不是一个简单的月搜索量排行榜，也不能直接把出现次数理解为搜索量。
+
+官方资料：
+
+[How Google Autocomplete Predictions Work](https://support.google.com/websearch/answer/7368877)
+
+#### 5.2 实际操作方法
+
+1. 打开 Google。
+2. 选择目标国家或地区。
+3. 使用目标语言。
+4. 输入 Seed Keyword。
+5. 观察自动补全建议。
+6. 逐个记录相关表达。
+7. 尝试在 Seed Keyword 后添加不同字母或词组。
+8. 对有价值的查询继续搜索 SERP，验证意图。
+
+#### 5.3 搜索建议的扩展方式
+
+以 `forged wheels` 为例：
+
+```text
+forged wheels
+forged wheels manufacturer
+forged wheels supplier
+forged wheels for trucks
+forged wheels vs flow formed
+forged wheels price
+forged wheels custom
+```
+
+以 `gold plated earrings` 为例：
+
+```text
+gold plated earrings
+gold plated earrings sensitive skin
+gold plated earrings care
+gold plated earrings waterproof
+gold plated earrings for everyday wear
+gold plated earrings gift
+```
+
+#### 5.4 Search Suggestions 采集记录
+
+```yaml
+search_suggestion:
+  id: "SUGGEST-WHEEL-001"
+  seed_keyword: "forged wheels"
+
+  source:
+    platform: "Google Autocomplete"
+    country: "United States"
+    language: "English"
+    checked_at: ""
+
+  suggestions:
+    - "forged wheels manufacturer"
+    - "forged wheels supplier"
+    - "forged wheels vs flow formed"
+    - "custom forged wheels"
+
+  collection_method: "Manual"
+  verification_status: "Needs SERP Review"
+```
+
+#### 5.5 使用时的注意事项
+
+- 不同国家可能显示不同建议。
+- 不同时间可能出现不同建议。
+- 个性化和搜索上下文可能影响预测。
+- 不是所有建议都适合你的业务。
+- 建议词出现不代表它具有足够搜索量。
+- 不要将自动补全结果伪装成官方搜索量数据。
+
+---
+
+## PART 03 — Related Searches｜相关搜索
+
+### 06. What Are Related Searches?｜什么是相关搜索？
+
+Related Searches 是搜索结果页面中用于帮助用户继续探索相关查询的搜索建议。
+
+它们可以帮助我们发现：
+
+- 用户还会搜索哪些相近主题？
+- 用户是否会进一步比较产品？
+- 是否存在不同的产品表达？
+- 是否有尚未发现的需求？
+- 当前关键词周围还有哪些主题？
+
+Related Searches 与 Autocomplete 不完全相同：
+
+| 对比 | Autocomplete | Related Searches |
+|---|---|---|
+| 出现位置 | 搜索框输入过程中 | 搜索结果页面 |
+| 使用时机 | 输入查询之前或过程中 | 查看搜索结果之后 |
+| 主要用途 | 补全当前查询 | 探索相关查询 |
+| 研究价值 | 查询表达扩展 | 相邻主题和需求发现 |
+
+#### 6.1 实战：轮毂
+
+研究：
+
+`wheel offset`
+
+可以进一步探索：
+
+```text
+wheel offset explained
+positive wheel offset
+negative wheel offset
+wheel offset calculator
+wheel offset vs backspacing
+how to measure wheel offset
+```
+
+#### 6.2 实战：饰品
+
+研究：
+
+`gold plated jewelry`
+
+可以进一步探索：
+
+```text
+gold plated vs gold vermeil
+gold plated jewelry care
+how long does gold plating last
+gold plated jewelry waterproof
+gold plated jewelry tarnish
+```
+
+这些是教学用查询示例。实际 Related Searches 应当在目标市场的 Google SERP 中采集和验证。
+
+#### 6.3 Related Searches 的分析方法
+
+每个相关搜索都需要进一步判断：
+
+1. 是否与原始主题相关？
+2. 是否表达新的用户需求？
+3. 是否属于新的搜索意图？
+4. 是否值得单独研究？
+5. 是否应该合并到现有主题？
+6. 是否适合当前业务？
+
+例如：
+
+`wheel offset calculator` 和 `what is wheel offset` 都与 Wheel Offset 相关，但用户的任务不同：
+
+- 一个可能想了解概念。
+- 一个可能想计算参数。
+
+不应因为它们包含相同词语，就自动认定它们必须由同一页面解决。需要结合 SERP 和实际页面需求判断。
+
+#### 6.4 Related Searches YAML
+
+```yaml
+related_search:
+  id: "RELATED-WHEEL-001"
+  parent_keyword: "wheel offset"
+
+  source:
+    platform: "Google SERP"
+    country: "United States"
+    language: "English"
+    checked_at: ""
+
+  queries:
+    - keyword: "positive wheel offset"
+      topic: "Offset Types"
+    - keyword: "negative wheel offset"
+      topic: "Offset Types"
+    - keyword: "wheel offset calculator"
+      topic: "Offset Calculation"
+    - keyword: "wheel offset vs backspacing"
+      topic: "Technical Comparison"
+
+  review:
+    relevance: "Pending"
+    intent_review: "Pending"
+    duplicate_check: "Pending"
+```
+
+---
+
+## PART 04 — Question Keywords｜问题型关键词
+
+### 07. What Are Question Keywords?｜什么是问题型关键词？
+
+Question Keywords 是以问题形式表达的搜索查询。
+
+常见结构：
+
+- What is...
+- Why...
+- How...
+- When...
+- Where...
+- Which...
+- Can...
+- Does...
+- Is...
+- How much...
+- How long...
+
+问题型关键词能够帮助我们了解用户正在寻找什么答案。
+
+例如：
+
+```text
+what is wheel offset
+how to measure wheel PCD
+can wheel offset be changed
+how long does gold plating last
+is stainless steel jewelry waterproof
+how to measure ring size
+```
+
+### 7.1 问题型关键词的价值
+
+它们可以用于：
+
+1. 发现用户的知识缺口。
+2. 规划 FAQ。
+3. 设计技术指南。
+4. 创建产品护理文章。
+5. 优化产品详情页。
+6. 识别用户在购买之前的顾虑。
+7. 建立内容主题集群。
+
+但问题型关键词不意味着一定要建立一篇独立博客。多个相近问题可能应该在同一个完整页面中回答。
+
+### 7.2 五种问题类型
+
+| 类型 | 用户目标 | 轮毂示例 |
+|---|---|---|
+| Definition | 理解概念 | What is PCD? |
+| How-to | 学习操作 | How to measure wheel offset? |
+| Comparison | 比较方案 | Forged vs flow formed wheels? |
+| Compatibility | 判断适配 | Will these wheels fit my car? |
+| Commercial | 了解采购条件 | What is the MOQ for OEM wheels? |
+
+饰品示例：
+
+| 类型 | 用户目标 | 查询 |
+|---|---|---|
+| Definition | 了解材料 | What is gold vermeil? |
+| How-to | 学习测量 | How to measure ring size? |
+| Comparison | 比较材料 | Stainless steel vs brass jewelry? |
+| Durability | 了解耐久 | How long does gold plating last? |
+| Purchase | 购买决策 | Where to buy affordable gold earrings? |
+
+### 7.3 Question Keyword 的发现渠道
+
+#### A. Google Search Suggestions
+
+输入疑问词与 Seed Keyword 组合：
+
+```text
+how + wheel offset
+what + PCD
+can + custom alloy wheels
+```
+
+#### B. Google SERP 的 People Also Ask
+
+观察目标查询对应的 People Also Ask 问题。
+
+注意：该模块可能随查询、地区和时间变化，不保证每个关键词都出现。
+
+#### C. Search Console
+
+查看真实用户已经使用的查询，特别是带有：
+
+- how
+- what
+- why
+- can
+- is
+- does
+
+等表达的查询。
+
+#### D. Ahrefs / Semrush Questions Filter
+
+第三方关键词工具提供 Question Keywords 筛选功能，可用于批量发现问题查询。
+
+参考：
+
+- [Ahrefs — Keyword Ideas Reports](https://help.ahrefs.com/en/articles/5331899-how-to-use-the-keyword-ideas-reports-in-keywords-explorer)
+- [Semrush — Find Popular Questions](https://www.semrush.com/knowledge-base/tr/articles/18180402-using-semrush-to-find-popular-questions-about-your-product-industry)
+
+### 7.4 Question Keyword 到内容的映射
+
+| Question | 建议内容形式 |
+|---|---|
+| What is wheel offset? | Technical Guide |
+| How to measure PCD? | How-to Guide |
+| Forged vs flow formed? | Comparison Article |
+| What is your MOQ? | OEM FAQ / Landing Page |
+| How long does gold plating last? | Jewelry Care Article |
+| How to measure ring size? | Size Guide |
+
+#### 7.5 Question Bank YAML
+
+```yaml
+question_keyword:
+  id: "QUESTION-WHEEL-001"
+  keyword: "what is wheel offset"
+
+  question_type: "Definition"
+  business: "Alloy Wheels B2B"
+
+  audience:
+    segment: "Wheel Buyers"
+    persona: "Purchasing Manager"
+
+  source:
+    - "Google Autocomplete"
+    - "Google People Also Ask"
+
+  intent_hypothesis: "Informational"
+
+  content:
+    proposed_page_type: "Technical Guide"
+    target_url: ""
+    status: "Discovered"
+
+  evidence:
+    checked_at: ""
+    source_urls: []
+```
+
+---
+
+## PART 05 — Keyword Modifiers｜关键词修饰词
+
+### 08. What Are Keyword Modifiers?｜什么是关键词修饰词？
+
+Keyword Modifiers 是添加在核心关键词前后，用来进一步限定用户需求、产品特征、使用场景或购买条件的词语。
+
+例如：
+
+Seed Keyword：
+
+`alloy wheels`
+
+加入不同修饰词后：
+
+```text
+OEM alloy wheels
+custom alloy wheels
+wholesale alloy wheels
+forged alloy wheels
+alloy wheels manufacturer
+alloy wheels supplier
+```
+
+这些修饰词让查询变得更加具体。
+
+### 8.1 常见 Modifier 分类
+
+| Modifier Type | 作用 | 示例 |
+|---|---|---|
+| Commercial | 供应商和商业需求 | supplier, manufacturer |
+| Transactional | 购买和行动 | buy, order, quote |
+| Quality | 品质和性能 | premium, durable |
+| Price | 价格 | affordable, price, cost |
+| Comparison | 比较 | vs, alternative, best |
+| Location | 地理位置 | USA, UK, Australia |
+| Product Attribute | 产品属性 | forged, lightweight |
+| Specification | 技术参数 | 17 inch, 5x114.3 |
+| Use Case | 使用场景 | off-road, daily driving |
+| Audience | 目标人群 | wholesale, retail, for women |
+| Material | 材料 | stainless steel, brass |
+| Style | 风格 | minimalist, vintage |
+
+### 8.2 B2B Modifier 示例
+
+核心词：
+
+`alloy wheels`
+
+商业修饰：
+
+```text
+alloy wheels manufacturer
+alloy wheels supplier
+alloy wheels factory
+alloy wheels wholesale
+alloy wheels distributor
+```
+
+合作修饰：
+
+```text
+OEM alloy wheels
+ODM alloy wheels
+private label alloy wheels
+custom alloy wheels
+```
+
+规格修饰：
+
+```text
+17 inch alloy wheels
+5x114.3 alloy wheels
+lightweight alloy wheels
+high load capacity alloy wheels
+```
+
+### 8.3 Jewelry Modifier 示例
+
+核心词：
+
+`gold earrings`
+
+价格：
+
+```text
+affordable gold earrings
+gold earrings under $50
+```
+
+材料：
+
+```text
+gold plated stainless steel earrings
+gold plated brass earrings
+```
+
+场景：
+
+```text
+everyday gold earrings
+gold earrings for sensitive ears
+gift gold earrings
+```
+
+款式：
+
+```text
+minimalist gold earrings
+vintage gold earrings
+small gold hoop earrings
+```
+
+### 8.4 Modifier 组合方法
+
+可以建立关键词组合矩阵。
+
+```text
+[Product] + [Material]
+[Product] + [Price]
+[Product] + [Style]
+[Product] + [Use Case]
+[Product] + [Audience]
+[Product] + [Location]
+[Service] + [Commercial Modifier]
+[Product] + [Specification]
+```
+
+例如：
+
+```text
+gold earrings + minimalist
+gold earrings + affordable
+gold earrings + everyday
+gold earrings + stainless steel
+```
+
+轮毂：
+
+```text
+alloy wheels + manufacturer
+alloy wheels + wholesale
+alloy wheels + custom
+alloy wheels + 17 inch
+```
+
+### 8.5 不要机械生成所有组合
+
+如果有 10 个产品词、10 个材料词、10 个场景词，机械组合就会产生大量没有实际意义的查询。
+
+建议：
+
+1. 先生成组合。
+2. 删除语义不合理的组合。
+3. 检查目标市场实际搜索结果。
+4. 验证搜索意图。
+5. 再进入 Keyword Evaluation。
+
+不要为了覆盖关键词而创建大量相似、低价值页面。
+
+#### 8.6 Keyword Modifier YAML
+
+```yaml
+keyword_modifier:
+  seed: "alloy wheels"
+
+  modifier_groups:
+    commercial:
+      - "manufacturer"
+      - "supplier"
+      - "wholesale"
+      - "distributor"
+
+    customization:
+      - "custom"
+      - "OEM"
+      - "ODM"
+      - "private label"
+
+    specification:
+      - "17 inch"
+      - "5x114.3"
+      - "ET40"
+
+    quality:
+      - "lightweight"
+      - "durable"
+      - "high load capacity"
+
+  generation:
+    method: "Controlled Combination"
+    status: "Needs Validation"
+```
+
+---
+
+## PART 06 — Topic Expansion｜主题扩展
+
+### 09. What Is Topic Expansion?｜什么是主题扩展？
+
+Topic Expansion 是从一个核心关键词或主题出发，发现与其相关的子主题、相邻概念、用户任务和更广泛的知识需求。
+
+它比单纯增加关键词变体更深入。
+
+例如：
+
+从 `wheel offset` 出发，可以扩展到：
+
+- Wheel Fitment。
+- PCD。
+- Center Bore。
+- Backspacing。
+- Wheel Width。
+- Wheel Diameter。
+- Suspension Clearance。
+- Tire Fitment。
+
+从 `gold plated jewelry` 出发，可以扩展到：
+
+- Electroplating。
+- Base Metals。
+- Gold Thickness。
+- Tarnishing。
+- Jewelry Care。
+- Sensitive Skin。
+- Water Exposure。
+- Product Durability。
+
+### 9.1 Keyword Expansion vs Topic Expansion
+
+| Keyword Expansion | Topic Expansion |
+|---|---|
+| 发现更多查询表达 | 发现更多相关主题 |
+| 侧重词语变化 | 侧重知识与需求关系 |
+| manufacturer / supplier | OEM Manufacturing / Quality Control |
+| gold plated earrings / gold earrings | Electroplating / Jewelry Care / Materials |
+| 适合扩大关键词池 | 适合规划 Topic Map |
+
+### 9.2 Topic Expansion 的五种方式
+
+#### A. Attribute Expansion
+
+从产品属性扩展：
+
+轮毂：
+
+- Diameter。
+- Width。
+- PCD。
+- Offset。
+- Center Bore。
+- Load Rating。
+- Finish。
+
+饰品：
+
+- Material。
+- Plating。
+- Size。
+- Weight。
+- Color。
+- Stone Type。
+- Closure Type。
+
+#### B. Use-case Expansion
+
+从使用场景扩展：
+
+轮毂：
+
+- Daily Driving。
+- Off-road。
+- Track Use。
+- Commercial Vehicles。
+
+饰品：
+
+- Everyday Wear。
+- Gift Giving。
+- Wedding。
+- Workwear。
+- Special Occasions。
+
+#### C. Process Expansion
+
+从生产工艺扩展：
+
+轮毂：
+
+- Casting。
+- Flow Forming。
+- Forging。
+- CNC Machining。
+- Surface Finishing。
+- Quality Testing。
+
+饰品：
+
+- Stamping。
+- Casting。
+- Polishing。
+- Electroplating。
+- Stone Setting。
+- Assembly。
+
+#### D. Problem Expansion
+
+从用户痛点扩展：
+
+轮毂：
+
+- Fitment Problems。
+- Vibration。
+- Wheel Clearance。
+- Load Capacity。
+- Corrosion。
+
+饰品：
+
+- Tarnishing。
+- Plating Wear。
+- Skin Sensitivity。
+- Sizing Problems。
+- Stone Loss。
+
+#### E. Comparison Expansion
+
+从比较需求扩展：
+
+轮毂：
+
+- Cast vs Forged。
+- Flow Formed vs Cast。
+- Different Wheel Finishes。
+
+饰品：
+
+- Stainless Steel vs Brass。
+- Gold Plated vs Gold Vermeil。
+- CZ vs Natural Gemstones。
+
+### 9.3 Topic Expansion 示例：Alloy Wheels
+
+```mermaid
+flowchart TD
+    A["Alloy Wheels"] --> B["Manufacturing"]
+    A --> C["Specifications"]
+    A --> D["Fitment"]
+    A --> E["Quality"]
+    A --> F["Commercial Supply"]
+
+    B --> B1["Casting"]
+    B --> B2["Flow Forming"]
+    B --> B3["Forging"]
+
+    C --> C1["Diameter"]
+    C --> C2["Width"]
+    C --> C3["PCD / Offset / CB"]
+
+    D --> D1["Vehicle Compatibility"]
+    D --> D2["Tire Fitment"]
+    D --> D3["Clearance"]
+
+    E --> E1["Fatigue Testing"]
+    E --> E2["Impact Testing"]
+    E --> E3["Coating"]
+
+    F --> F1["OEM / ODM"]
+    F --> F2["MOQ"]
+    F --> F3["Private Label"]
+```
+
+### 9.4 Topic Expansion 示例：Jewelry
+
+```mermaid
+flowchart TD
+    A["Fashion Jewelry"] --> B["Materials"]
+    A --> C["Manufacturing"]
+    A --> D["Product Types"]
+    A --> E["Care"]
+    A --> F["Styling"]
+
+    B --> B1["Stainless Steel"]
+    B --> B2["Brass"]
+    B --> B3["Silver"]
+
+    C --> C1["Electroplating"]
+    C --> C2["Polishing"]
+    C --> C3["Stone Setting"]
+
+    D --> D1["Rings"]
+    D --> D2["Earrings"]
+    D --> D3["Necklaces"]
+
+    E --> E1["Cleaning"]
+    E --> E2["Tarnishing"]
+    E --> E3["Plating Durability"]
+
+    F --> F1["Everyday Wear"]
+    F --> F2["Layering"]
+    F --> F3["Gift Styling"]
+```
+
+这些主题图是知识结构示例，不代表每个节点都必须单独创建网页。
+
+### 9.5 Topic Expansion 的数据记录
+
+```yaml
+topic:
+  id: "TOPIC-WHEEL-001"
+  parent_topic: "Alloy Wheels"
+
+  subtopics:
+    - name: "Manufacturing"
+      children:
+        - "Casting"
+        - "Flow Forming"
+        - "Forging"
+
+    - name: "Specifications"
+      children:
+        - "Diameter"
+        - "Width"
+        - "PCD"
+        - "Offset"
+        - "Center Bore"
+
+    - name: "Quality"
+      children:
+        - "Fatigue Testing"
+        - "Impact Testing"
+        - "Coating"
+
+  business_relevance: "Needs Evaluation"
+  content_coverage: "Not Audited"
+  source_urls: []
+```
+
+### 9.6 Topic Expansion 不等于盲目追求 Topical Authority
+
+扩展主题的目的不是让网站覆盖整个行业的所有知识。
+
+每个主题都应该经过判断：
+
+- 是否与目标受众有关？
+- 是否符合业务定位？
+- 是否有真实用户需求？
+- 是否有能力提供可靠信息？
+- 是否能与现有主题形成合理关系？
+
+Google 的 People-First Content 指南强调内容应当服务既定受众，并展示真实经验和专业知识。不要为了搜索流量而无限扩展到自己没有经验或能力的主题。
+
+官方参考：
+
+[Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+
+---
+
+## PART 07 — Research Tools｜关键词发现工具
+
+### 10. Recommended Tools
+
+| 工具 | 对应模块 | 主要用途 |
+|---|---|---|
+| Google Autocomplete | Search Suggestions | 发现搜索补全表达 |
+| Google SERP | Related Searches | 发现相关查询 |
+| Google People Also Ask | Question Keywords | 发现问题 |
+| Google Search Console | Seed / Questions | 研究已有查询 |
+| Google Trends | Related Topics / Queries | 研究趋势与相关主题 |
+| Ahrefs Keywords Explorer | 全部发现模块 | 关键词建议和问题查询 |
+| Semrush Keyword Magic Tool | 全部发现模块 | 关键词、问题和主题分组 |
+| Customer Interviews | Seed / Questions | 收集真实客户表达 |
+| CRM | Seed / Questions | 提取询盘和采购语言 |
+| Competitor Websites | Topic Expansion | 发现竞争者覆盖的主题 |
+
+#### A. Google Autocomplete
+
+官方说明：
+
+[How Google Autocomplete Predictions Work](https://support.google.com/websearch/answer/7368877)
+
+Autocomplete 的预测会考虑语言、地区、趋势和其他上下文，因此要在目标市场环境下研究。
+
+#### B. Google Trends
+
+Google Search Central 专门发布了利用 Trends 进行关键词研究的指南。
+
+[Get Started with Google Trends](https://developers.google.com/search/docs/monitor-debug/trends-start)
+
+其中包括：
+
+- 比较搜索词。
+- 查看时间趋势。
+- 查看国家和地区兴趣。
+- 查看 Related Topics。
+- 查看 Related Queries。
+- 查看 Rising Searches。
+
+Google 还建议将 Trends 发现与 Search Console 中已经获得展示和点击的查询结合起来，并判断这些词是否真正符合业务与专业能力。
+
+#### C. Ahrefs Keywords Explorer
+
+[Ahrefs Keyword Research Guide](https://ahrefs.com/seo/keyword-research)
+
+[Ahrefs Keyword Ideas Reports](https://help.ahrefs.com/en/articles/5331899-how-to-use-the-keyword-ideas-reports-in-keywords-explorer)
+
+重点学习：
+
+- Matching Terms。
+- Related Terms。
+- Questions。
+- Also Rank For。
+- Also Talk About。
+- Keyword Clusters。
+
+#### D. Semrush Keyword Magic Tool
+
+[Semrush Keyword Magic Tool Guide](https://www.semrush.com/knowledge-base/en/articles/18179593-how-to-use-the-keyword-magic-tool)
+
+Semrush 的工具支持：
+
+- Seed Keyword 输入。
+- Broad / Phrase / Exact / Related Match。
+- Question Keywords 筛选。
+- 关键词分组与子分组。
+- Search Volume 和 Keyword Difficulty。
+- Search Intent。
+- 国家和语言筛选。
+
+注意：Ahrefs 和 Semrush 的搜索量、难度、流量等指标是第三方工具的估算数据，不是 Google 内部排名数据。
+
+---
+
+## PART 08 — Business Application｜两个业务的关键词发现项目
+
+### 11. Alloy Wheels B2B Keyword Discovery
+
+建议按照以下结构建立种子词库：
+
+```yaml
+keyword_discovery:
+  business: "Alloy Wheels B2B"
+
+  target_markets:
+    - "United States"
+    - "United Kingdom"
+    - "Australia"
+
+  seed_categories:
+    product:
+      - "alloy wheels"
+      - "forged wheels"
+      - "flow formed wheels"
+
+    manufacturing:
+      - "alloy wheel manufacturer"
+      - "OEM alloy wheels"
+      - "private label wheels"
+
+    specifications:
+      - "wheel PCD"
+      - "wheel offset"
+      - "wheel center bore"
+
+    quality:
+      - "wheel fatigue testing"
+      - "wheel impact testing"
+      - "wheel coating"
+
+    commercial:
+      - "wholesale alloy wheels"
+      - "alloy wheel supplier"
+      - "custom alloy wheels"
+
+  discovery_sources:
+    - "Google Autocomplete"
+    - "Google Related Searches"
+    - "Google People Also Ask"
+    - "Google Trends"
+    - "Google Search Console"
+    - "Ahrefs"
+    - "Semrush"
+    - "Customer Inquiries"
+
+  outputs:
+    - "Seed Keyword List"
+    - "Suggestion Keyword List"
+    - "Related Search List"
+    - "Question Keyword Bank"
+    - "Modifier Matrix"
+    - "Topic Expansion Map"
+```
+
+建议优先覆盖：
+
+1. 产品关键词。
+2. OEM / ODM 采购关键词。
+3. 轮毂技术规格关键词。
+4. 制造工艺关键词。
+5. 质量检测关键词。
+6. 定制与供应链关键词。
+
+### 12. Jewelry B2C Keyword Discovery
+
+```yaml
+keyword_discovery:
+  business: "Jewelry B2C"
+
+  target_market:
+    - "United States"
+
+  seed_categories:
+    products:
+      - "gold earrings"
+      - "necklaces"
+      - "rings"
+      - "bracelets"
+
+    materials:
+      - "stainless steel jewelry"
+      - "brass jewelry"
+      - "gold plated jewelry"
+
+    styles:
+      - "minimalist jewelry"
+      - "vintage jewelry"
+      - "everyday jewelry"
+
+    use_cases:
+      - "gift jewelry"
+      - "jewelry for everyday wear"
+
+    education:
+      - "ring size"
+      - "necklace length"
+      - "jewelry care"
+
+  discovery_sources:
+    - "Google Autocomplete"
+    - "Google Related Searches"
+    - "Google People Also Ask"
+    - "Google Trends"
+    - "Google Search Console"
+    - "Ahrefs"
+    - "Semrush"
+    - "Shopify Customer Reviews"
+    - "Customer Support"
+
+  outputs:
+    - "Seed Keyword List"
+    - "Suggestion Keyword List"
+    - "Related Search List"
+    - "Question Keyword Bank"
+    - "Modifier Matrix"
+    - "Topic Expansion Map"
+```
+
+---
+
+## PART 09 — Keyword Discovery Data Architecture｜关键词发现数据结构
+
+### 13. Recommended Local Folder Structure
+
+建议在 Obsidian / Markdown 知识库中使用以下目录：
+
+```text
+SEO/
+└── 03-Keyword-Research/
+    ├── README.md
+    ├── 01-Keyword-Discovery/
+    │   ├── README.md
+    │   ├── seed-keywords/
+    │   │   ├── alloy-wheels.yaml
+    │   │   └── jewelry.yaml
+    │   ├── search-suggestions/
+    │   ├── related-searches/
+    │   ├── question-keywords/
+    │   ├── keyword-modifiers/
+    │   ├── topic-expansion/
+    │   └── raw-exports/
+    │
+    ├── 02-Keyword-Evaluation/
+    │   ├── README.md
+    │   ├── volume/
+    │   ├── difficulty/
+    │   ├── search-intent/
+    │   ├── business-value/
+    │   └── qualified-keywords/
+    │
+    ├── 03-Keyword-Clustering/
+    ├── 04-Keyword-Mapping/
+    ├── 05-Topic-Clusters/
+    └── 06-Reports/
+```
+
+#### 13.1 建议的文件命名规则
+
+```text
+YYYY-MM-DD_business_market_topic_source.md
+```
+
+例如：
+
+```text
+2026-12-15_wheels_us_seed-keywords_google.md
+2026-12-15_jewelry_us_question-keywords_gsc.md
+```
+
+#### 13.2 关键词记录应保留来源
+
+每个关键词至少记录：
+
+- keyword。
+- source。
+- source URL 或查询记录。
+- country。
+- language。
+- collected_at。
+- seed_keyword。
+- topic。
+- discovery_method。
+- validation_status。
+
+这样以后才能追溯一个关键词是来自 Google 搜索建议、客户询盘、竞争对手分析还是第三方工具。
+
+---
+
+## PART 10 — Common Mistakes｜常见错误
+
+### 14. Keyword Discovery 的十个误区
+
+#### Mistake 01：只从一个 Seed Keyword 开始
+
+单一入口容易遗漏产品、客户、问题和商业需求。
+
+#### Mistake 02：把 Autocomplete 当成搜索量数据
+
+Google Autocomplete 不是月搜索量排行榜。
+
+#### Mistake 03：把 Related Searches 当成必须创建的页面清单
+
+相关搜索只提供发现线索，需要验证搜索意图和业务相关性。
+
+#### Mistake 04：只收集 What / How 问题
+
+商业型、比较型和决策型问题同样重要。
+
+#### Mistake 05：机械组合 Keyword Modifiers
+
+不是所有词语组合都自然、真实或有搜索需求。
+
+#### Mistake 06：把同义词全部当成独立关键词
+
+不同表达可能由同一个页面满足，需要在后续 SERP 分析和聚类阶段判断。
+
+#### Mistake 07：只追求关键词数量
+
+关键词发现的目的不是积累最大数量，而是找到有用的需求线索。
+
+#### Mistake 08：忽略地区和语言
+
+不同市场的查询表达可能存在差异。
+
+#### Mistake 09：发现关键词后立即创建页面
+
+应先经过 Keyword Evaluation、SERP Review 和 Keyword Clustering。
+
+#### Mistake 10：不保存原始来源
+
+没有来源、国家和采集日期，未来很难复核数据。
+
+---
+
+## PART 11 — Practical SOP｜关键词发现执行流程
+
+### 15. Keyword Discovery SOP
+
+#### Step 1 — Prepare Seed Keywords
+
+- [ ] 从产品目录提取关键词。
+- [ ] 从服务和解决方案提取关键词。
+- [ ] 从客户问题提取关键词。
+- [ ] 从竞争者页面提取主题。
+- [ ] 从现有网站和 Search Console 提取查询。
+- [ ] 按业务和主题分类。
+
+#### Step 2 — Collect Search Suggestions
+
+- [ ] 选择目标国家。
+- [ ] 选择目标语言。
+- [ ] 使用 Google Autocomplete。
+- [ ] 记录相关查询。
+- [ ] 标注来源和日期。
+- [ ] 不将建议词直接等同于搜索量。
+
+#### Step 3 — Collect Related Searches
+
+- [ ] 搜索 Seed Keywords。
+- [ ] 查看 SERP Related Searches。
+- [ ] 识别相邻主题。
+- [ ] 检查意图是否不同。
+- [ ] 记录新发现的主题。
+
+#### Step 4 — Collect Question Keywords
+
+- [ ] 使用 What / Why / How / Can / Is 等表达。
+- [ ] 检查 People Also Ask。
+- [ ] 使用 Ahrefs Questions。
+- [ ] 使用 Semrush Questions。
+- [ ] 收集客户真实问题。
+- [ ] 建立 Question Bank。
+
+#### Step 5 — Build Keyword Modifier Matrix
+
+- [ ] Commercial Modifiers。
+- [ ] Transactional Modifiers。
+- [ ] Price Modifiers。
+- [ ] Quality Modifiers。
+- [ ] Location Modifiers。
+- [ ] Specification Modifiers。
+- [ ] Use-case Modifiers。
+
+#### Step 6 — Conduct Topic Expansion
+
+- [ ] Attribute Expansion。
+- [ ] Use-case Expansion。
+- [ ] Process Expansion。
+- [ ] Problem Expansion。
+- [ ] Comparison Expansion。
+
+#### Step 7 — Clean the Keyword Pool
+
+- [ ] 删除明显无关词。
+- [ ] 去重。
+- [ ] 统一大小写和空格。
+- [ ] 保留原始查询。
+- [ ] 标记来源。
+- [ ] 记录市场和语言。
+
+#### Step 8 — Hand Over to Keyword Evaluation
+
+- [ ] 输出原始关键词池。
+- [ ] 输出种子词分类。
+- [ ] 输出问题关键词库。
+- [ ] 输出修饰词矩阵。
+- [ ] 输出主题扩展图。
+- [ ] 标记待验证项目。
+
+---
+
+## PART 12 — Practical Exercises｜课后实战
+
+### Exercise A — Seed Keywords
+
+分别为两个业务建立 Seed Keyword List：
+
+- Alloy Wheels B2B：至少 30 个种子词。
+- Jewelry B2C：至少 30 个种子词。
+
+要求按照 Product、Service、Specification、Material、Use Case、Education 分类。
+
+### Exercise B — Search Suggestions
+
+选择：
+
+- `forged wheels`
+- `gold plated earrings`
+
+分别在 Google 中采集目标市场的自动补全建议。
+
+每个 Seed 至少收集 10 个有效建议，并记录国家、语言和采集日期。
+
+### Exercise C — Related Searches
+
+选择：
+
+- `wheel offset`
+- `stainless steel jewelry`
+
+分别查看目标市场的 SERP Related Searches。
+
+每个主题收集至少 10 个相关查询，并说明它们与原主题的关系。
+
+### Exercise D — Question Keywords
+
+轮毂与饰品各收集 20 个真实问题。
+
+分类：
+
+- Definition。
+- How-to。
+- Comparison。
+- Compatibility / Durability。
+- Commercial。
+
+### Exercise E — Keyword Modifiers
+
+分别为：
+
+- alloy wheels
+- gold earrings
+
+建立至少 6 种 Modifier 分类，并生成有实际意义的查询组合。
+
+### Exercise F — Topic Expansion
+
+绘制两个 Topic Expansion Map：
+
+1. Alloy Wheels。
+2. Fashion Jewelry。
+
+每个核心主题至少包含 5 个一级子主题，并继续展开二级主题。
+
+### Exercise G — Discovery Handover
+
+输出：
+
+```text
+keyword-discovery-report.md
+seed-keywords.yaml
+search-suggestions.yaml
+related-searches.yaml
+question-keywords.yaml
+keyword-modifiers.yaml
+topic-expansion.yaml
+```
+
+所有记录都必须保留来源和验证状态。
+
+---
+
+## PART 13 — Knowledge Check｜知识测试
+
+#### Q1. Seed Keyword 的主要作用是什么？
+
+A. 直接决定最终页面标题  
+B. 作为关键词发现和扩展的起点  
+C. 代表网站全部关键词  
+D. 直接提供搜索量
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. Google Autocomplete 是否等于关键词月搜索量？
+
+A. 是  
+B. 否，它是搜索预测功能，受到语言、地区和其他因素影响  
+C. 只有英文查询才是  
+D. 只在移动端成立
+
+**查看答案**
+
+**答案：B。**
+
+#### Q3. Related Searches 的主要价值是什么？
+
+A. 直接替代关键词评估  
+B. 发现相关查询和相邻主题  
+C. 自动决定页面 URL  
+D. 代替客户研究
+
+**查看答案**
+
+**答案：B。**
+
+#### Q4. Question Keywords 可以帮助我们做什么？
+
+A. 发现用户问题并规划内容  
+B. 只用于广告  
+C. 自动提升排名  
+D. 代替所有产品页面
+
+**查看答案**
+
+**答案：A。**
+
+#### Q5. Keyword Modifiers 的主要用途是什么？
+
+A. 删除关键词  
+B. 限定产品、价格、地点、场景和商业需求  
+C. 自动生成外链  
+D. 代替搜索意图
+
+**查看答案**
+
+**答案：B。**
+
+#### Q6. Topic Expansion 与 Keyword Expansion 有什么区别？
+
+A. 完全相同  
+B. 前者扩展相关主题和知识关系，后者主要扩展查询表达  
+C. Topic Expansion 只研究搜索量  
+D. Keyword Expansion 只研究网站设计
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. 关键词发现之后，应该立即创建页面吗？
+
+A. 是，发现一个词就创建一个页面  
+B. 否，应该进入评估、聚类和页面映射  
+C. 只需要看搜索量  
+D. 只需要看竞争者
+
+**查看答案**
+
+**答案：B。**
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+截图中的六个知识点可以归纳为：
+
+1. **Seed Keywords：** 从业务、产品、服务和客户需求中找到研究起点。
+2. **Search Suggestions：** 通过搜索建议发现用户可能使用的查询表达。
+3. **Related Searches：** 从相关搜索中发现相邻查询和主题。
+4. **Question Keywords：** 从用户提出的问题中发现信息需求。
+5. **Keyword Modifiers：** 使用修饰词扩展更具体的搜索表达。
+6. **Topic Expansion：** 从单个关键词扩展到完整主题和知识结构。
+
+本课最重要的结论：
+
+**Keyword Discovery 的目标不是收集最多的关键词，而是尽可能完整地发现与业务和用户需求相关的搜索主题。**
+
+在完成发现后，我们还必须进行关键词评估，避免把不相关、无价值或搜索意图不匹配的词直接转化为网站页面。
+
+---
+
+## 15. Official & Recommended Resources｜官方与推荐资料
+
+### A. Google Search Central
+
+1. [Get Started with Google Trends](https://developers.google.com/search/docs/monitor-debug/trends-start)  
+   Google 官方关键词研究教程，介绍 Trends、相关查询、地区趋势，以及如何结合 Search Console 发现关键词。
+
+2. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)  
+   学习如何理解用户搜索词，并围绕用户需求创建网站内容。
+
+3. [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)  
+   学习内容规划和主题扩展时如何避免无价值内容。
+
+### B. Google Search Help
+
+4. [How Google Autocomplete Predictions Work](https://support.google.com/websearch/answer/7368877)  
+   理解自动补全的来源、地区和语言影响，以及它与 Google Trends 的区别。
+
+### C. Ahrefs
+
+5. [Keyword Research: The Beginner's Guide](https://ahrefs.com/seo/keyword-research)  
+   学习关键词发现、相关关键词、问题查询和关键词聚类。
+
+6. [How to Use Keyword Ideas Reports](https://help.ahrefs.com/en/articles/5331899-how-to-use-the-keyword-ideas-reports-in-keywords-explorer)  
+   学习 Matching Terms、Related Terms 和 Questions。
+
+### D. Semrush
+
+7. [How to Use the Keyword Magic Tool](https://www.semrush.com/knowledge-base/en/articles/18179593-how-to-use-the-keyword-magic-tool)  
+   学习 Seed Keywords、关键词匹配方式、Questions、Keyword Groups 和 Topic Subgroups。
+
+8. [How to Do Keyword Research in 2026](https://www.semrush.com/blog/keyword-research/)  
+   学习关键词发现、扩展、筛选和组织。
+
+---
+
+## 16. Next Lesson｜下一课
+
+截图左侧已经显示：
+
+**Keyword Evaluation — 关键词评估**
+
+因此下一课应该继续进入：
+
+### Keyword Research 07B — Keyword Evaluation
+
+建议围绕以下评估问题组织课程：
+
+1. Search Volume：搜索量。
+2. Keyword Difficulty：关键词难度。
+3. Search Intent：搜索意图验证。
+4. Business Relevance：业务相关性。
+5. Commercial Value：商业价值。
+6. SERP Analysis：搜索结果竞争程度。
+7. Trend & Seasonality：趋势与季节性。
+8. Traffic Potential：流量潜力。
+9. Keyword Prioritization：关键词优先级。
+10. Qualified Keyword List：最终合格关键词库。
+
+这些是下一课的建议教学结构，并非截图中已经完整显示的子模块。
+
+**下一课实践项目：**
+
+将本课发现的轮毂 B2B 和饰品 B2C 关键词池，分别进行评估、去重、意图判断、优先级排序，最终交付两份 Qualified Keyword Database。
+
+之后再进入 Keyword Clustering 和 Keyword-to-Page Mapping，把关键词真正分配到独立站的首页、分类页、产品页、解决方案页和博客页面。

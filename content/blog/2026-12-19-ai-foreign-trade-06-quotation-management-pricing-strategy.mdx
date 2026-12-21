@@ -1,0 +1,341 @@
+---
+title: "外贸报价怎么算，20% 加价率与毛利率差多少"
+date: "2026-12-19"
+summary: "用 100 美元单件成本和 9,000 美元整单成本核算报价，检查阶梯价、有效期与版本审批。"
+tags: ["外贸 + AI", "报价", "定价策略", "毛利率"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 6
+englishSummary: "Calculate markup and gross margin, then review the scope and version of an export quote."
+---
+
+## 100 美元的成本，报 120 还是 125
+
+加价率用成本做分母。成本 100 美元，加价 20%，售价就是 120 美元。此时毛利为 20 美元，占售价约 16.67%。
+
+毛利率用售价做分母。目标毛利率为 20% 时，成本占售价的 80%。用 100 除以 0.8，得到 125 美元。两种算法每件相差 5 美元。
+
+## 把整单费用放回算式
+
+课件有一笔练习订单。采购 8,000 美元，包装和标签 300 美元，验货等费用 100 美元，出口段 400 美元，风险和资金成本 200 美元。按这套内部口径，合计 9,000 美元。
+
+目标收入为 9,000 ÷ 0.8 = 11,250 美元。两者相差 2,250 美元。资金成本是否计入毛利，要按企业核算口径决定。对外定价还要结合市场需求与竞争，可查[美国国际贸易署的出口定价指南](https://www.trade.gov/pricing-strategy)。
+
+## 客户改了数量，报价也要换版本
+
+每个数量档分别核对最低起订量、模具费分摊、包装和运费。给客户的报价单写清币种、单价、数量、指定地点、贸易术语版本、交期起算条件和有效期。内部底价只放审批记录。
+
+客户接受报价后，可以用形式发票（PI）进一步确认交易条件。若数量或条款变化，保留旧版，生成新版并记录差额。AI 负责重算和标出变动，授权人复核后再发出。
+
+## 实操练习
+
+把示例成本改为 9,600 美元，保持目标毛利率 20%。新目标收入应为 12,000 美元。若沿用旧报价，重新计算毛利率，再决定哪些条件需要重谈。
+
+**自测**　产品成本是 $100，公司希望获得 20% 的毛利率。正确的目标售价是多少？
+
+- A. $120
+- B. $125
+- C. $130
+
+<Accordion title="查看答案与理由">
+
+选 B。售价 = 成本 ÷ (1 − 毛利率) = 100 ÷ 0.8 = $125。$120 对应的是 20% 成本加价率，而不是 20% 毛利率。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 06 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="报价单与形式发票">
+
+| 比较维度 | Quotation | Proforma Invoice |
+| --- | --- | --- |
+| 主要目的 | 提出价格和供货条件 | 列明拟议交易和付款信息 |
+| 核心信息 | 产品、数量、价格、交期、有效期 | 买卖双方、货物、金额、付款、交付信息 |
+| 常见阶段 | 询价、报价、谈判 | 订单确认、付款安排前后 |
+| 是否等于正式订单 | 不等于 | 不当然等于。需结合合同与双方约定 |
+| 后续文件 | 修订报价或 PI | 商业发票、装箱单等交易文件 |
+
+</Accordion>
+
+<Accordion title="报价单字段">
+
+| 模块 | 字段 | 为什么重要 |
+| --- | --- | --- |
+| Seller / Buyer | 卖方公司、客户公司、联系人、地址。 | 明确交易双方。 |
+| Quote Reference | 报价编号、日期、版本、负责人。 | 便于追踪和避免版本混乱。 |
+| Product Details | SKU、图片、型号、规格、材质、颜色。 | 避免产品理解不一致。 |
+| Quantity &amp; Price | 数量、单位、单价、币种、金额。 | 明确计价方式。 |
+| Trade Terms | Incoterm 版本、指定地点/港口。 | 明确交付责任和费用边界。 |
+| Delivery | 生产周期、预计发货时间、运输方式。 | 明确交付预期。 |
+| Payment | 定金比例、尾款节点、付款方式。 | 明确资金安排。 |
+| Validity &amp; Notes | 有效期、报价假设、排除项、特殊说明。 | 防止误解和价格争议。 |
+
+</Accordion>
+
+<Accordion title="阶梯价示例">
+
+| 订单数量 | 示例单价 | 适用说明 |
+| --- | --- | --- |
+| 100–299 pcs | USD 12.00 | 小批量订单 |
+| 300–499 pcs | USD 10.80 | 中等批量 |
+| 500–999 pcs | USD 9.90 | 批量订单 |
+| 1,000+ pcs | USD 9.20 | 大批量，需核实产能 |
+
+</Accordion>
+
+<Accordion title="贸易术语与费用">
+
+| 术语 | 报价时需要考虑 | 重要提醒 |
+| --- | --- | --- |
+| EXW | 指定地点备货、包装及合同约定的交货准备。 | 卖方义务较少。买方负责后续安排。出口清关能力需特别核实。 |
+| FCA | 产品、约定地点交货、适用的出口手续。 | 适合多种运输方式和集装箱交付场景。 |
+| FOB | 产品、出口手续、装运港装船前卖方承担的费用。 | 仅适用于海运和内河运输。 |
+| CFR | FOB 相关成本 + 至指定目的港的海运费。 | 卖方支付运费，但风险在装运港装船时转移。 |
+| CIF | CFR 相关成本 + 规则要求的货运保险。 | 保险责任有规则要求的最低范围。风险转移点并非目的港。 |
+| DAP | 产品、运输至指定目的地的费用。 | 买方通常负责进口清关和进口税费。 |
+| DDP | 运输、进口清关及卖方承担的进口税费。 | 卖方须确认在目的国具备合法履行进口责任的能力。 |
+
+</Accordion>
+
+<Accordion title="客户类型与价格">
+
+| 客户类型 | 价格考虑因素 | 管理方式 |
+| --- | --- | --- |
+| New Buyer | 小批量、首次合作、沟通和样品成本。 | 按标准报价政策，控制最低利润。 |
+| Wholesaler | 采购频率、批量、SKU 数量和复购潜力。 | 按数量阶梯和产品组合定价。 |
+| Distributor | 年度采购计划、区域覆盖、库存和售后责任。 | 经过审批的合作价格或年度协议。 |
+| OEM / ODM Buyer | 开发费用、模具、测试、定制包装和项目风险。 | 区分一次性开发费与量产单价。 |
+| Strategic Account | 长期价值、预测准确度、付款表现和服务投入。 | 设定专属价格规则和定期复审。 |
+
+</Accordion>
+
+<Accordion title="版本记录">
+
+| 字段 | 作用 |
+| --- | --- |
+| Quote ID | 同一个报价项目的唯一编号。 |
+| Version | V1、V2、V3，区分每次价格和条件修订。 |
+| Cost Snapshot | 保存该版本使用的供应商成本和费用数据。 |
+| Approval Record | 记录审批人、时间、结果和备注。 |
+| Sent At | 记录实际发送时间和收件人。 |
+| Valid Until | 明确报价有效截止日期和时区/适用条件。 |
+| Supersedes | 标记新版本替代哪一个旧版本。 |
+
+</Accordion>
+
+<Accordion title="英文报价单、核算与版本字段">
+
+```text
+QUOTATION
+
+Seller: [Your Company Legal Name]
+Buyer: [Customer Legal Name]
+Quotation No.: Q-2026-0001
+Date: [YYYY-MM-DD]
+Version: V1
+Currency: USD
+
+Item 01
+Product: [Product Name]
+SKU / Model: [SKU]
+Specification: [Confirmed Specification]
+Quantity: 500 pcs
+Unit Price: USD [XX.XX]
+Amount: USD [X,XXX.XX]
+
+Trade Term: FOB Ningbo, Incoterms® 2020
+Production Lead Time: [Confirmed lead time]
+Payment Terms: [Approved terms]
+Packing: [Included / excluded details]
+Quotation Validity: Until [Date]
+
+Notes:
+- Price is based on the stated quantity and specification.
+- Any specification change may require re-quotation.
+- Unlisted costs and exclusions are stated explicitly.
+
+Prepared by: [Name]
+Approved by: [Authorized Person]
+```
+
+```text
+假设：
+产品采购成本             USD 8,000
+包装与标签               USD   300
+验货及其他约定费用       USD   100
+出口段费用               USD   400
+内部风险/资金成本         USD   200
+
+内部核算成本合计         USD 9,000
+
+若目标毛利率 = 20%
+销售收入目标 = 9,000 / (1 - 20%)
+             = USD 11,250
+
+毛利 = 11,250 - 9,000
+     = USD 2,250
+
+注意：
+成本项目是否应纳入某个 Incoterm 报价，
+必须按具体交付责任和内部核算口径判断。
+以上为简化示例，不代表真实费用。
+```
+
+```text
+Product: 500 pcs
+Product cost: USD 10,000
+
+Illustrative:
+EXW [Factory Location]
+  = Product cost + agreed factory-side costs
+
+FCA [Named Place]
+  = EXW-related cost + seller's FCA obligations
+
+FOB [Port], Incoterms 2020
+  = Seller's applicable costs up to on-board delivery
+
+CIF [Destination Port], Incoterms 2020
+  = CIF seller costs + freight + required insurance
+
+DAP [Named Destination]
+  = Seller's cost to deliver to named destination
+    (buyer handles import clearance and duties)
+
+DDP [Named Destination]
+  = DAP-related cost + seller's import clearance
+    and applicable import duties/taxes
+
+每个方案都必须根据实际路线、费用报价和责任逐项核算。
+```
+
+```text
+Target Price:
+  Preferred commercial price
+
+Opening Price:
+  Initial approved offer
+
+Negotiation Range:
+  Authorized adjustment range
+
+Floor Price:
+  Minimum permitted price after
+  all relevant costs and risk allowance
+
+Approval Required:
+  Any price below delegated threshold,
+  non-standard payment or exceptional terms
+```
+
+```text
+Quotation
+  quote_id
+  inquiry_id
+  customer_id
+  currency
+  incoterm
+  named_place
+  version
+  status
+  valid_until
+  created_by
+  approved_by
+  sent_at
+
+QuotationLine
+  quote_id
+  product_id
+  specification_snapshot
+  quantity
+  unit
+  unit_price
+  line_amount
+
+CostSnapshot
+  quote_id
+  supplier_quote_refs
+  logistics_quote_refs
+  exchange_rate
+  additional_costs
+  calculated_at
+
+PricingDecision
+  quote_id
+  target_margin
+  actual_margin
+  floor_price
+  exception_reason
+  approval_status
+
+QuotationEvent
+  event_id
+  quote_id
+  event_type
+  previous_status
+  new_status
+  actor
+  timestamp
+  evidence_ref
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: Foreign Trade Quotation Management & Pricing Agent
+
+OBJECTIVE:
+Convert verified supplier and logistics costs into
+accurate, approved and traceable customer quotations.
+
+INPUT:
+- confirmed customer inquiry and product specification
+- supplier quotations and their validity
+- logistics cost and Incoterm basis
+- approved FX rate and internal pricing policy
+- customer segment and authorized discount rules
+
+PROCESS:
+1. Verify product, quantity, specification and destination.
+2. Check supplier quotation validity and cost evidence.
+3. Build a dated cost snapshot with source references.
+4. Normalize currency, quantity tier and Incoterm basis.
+5. Calculate unit cost, total cost, target price,
+   gross profit, gross margin and floor price.
+6. Check MOQ, price breaks and one-time charges.
+7. Draft a standard quotation with clear assumptions,
+   exclusions, payment terms and validity.
+8. Compare against customer pricing policy.
+9. Identify approval exceptions and route them to owners.
+10. Generate a versioned quotation draft.
+11. After approval, send only through authorized channels.
+12. Track customer response, negotiation and expiry.
+13. Preserve every version, cost snapshot and approval event.
+
+GUARDRAILS:
+- Never invent supplier cost, freight, FX or delivery dates.
+- Never confuse markup with gross margin.
+- Never mix EXW, FOB, CIF, DAP or DDP cost bases.
+- Never overwrite a previously issued quotation.
+- Never send an unapproved price or payment commitment.
+- Flag expired costs and unsupported product claims.
+
+OUTPUT:
+Cost sheet, pricing calculation, margin analysis,
+quotation draft, approval checklist, version record,
+follow-up schedule and next action.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 06 课，Quotation Management & Pricing Strategy。
+- [美国国际贸易署的出口定价指南](https://www.trade.gov/pricing-strategy)

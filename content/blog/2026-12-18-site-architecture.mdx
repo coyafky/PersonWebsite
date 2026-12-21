@@ -1,0 +1,1689 @@
+---
+title: "网站架构：层级、URL 结构、导航、面包屑与孤儿页面"
+date: "2026-12-18"
+summary: "系统学习 Site Hierarchy、URL Structure、Internal Navigation、Breadcrumbs、Pagination 与 Orphan Pages 六个技术 SEO 模块。结合 Google Search Central 官方文档、轮毂 B2B 与饰品 B2C 案例，建立可抓取、可导航、可维护的网站架构。"
+tags:
+  - "SEO"
+  - "网站架构"
+  - "信息架构"
+  - "URL"
+status: draft
+cover: "/images/blog/2026-12-18-site-architecture/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 8.1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Site architecture for SEO: site hierarchy, URL structure, internal navigation, breadcrumbs, pagination and orphan pages."
+---
+
+
+
+> **本课核心：设计一个用户容易理解、搜索引擎能够发现、抓取和理解，并且能够持续扩展的网站结构。**
+
+在 Keyword Research 阶段，我们已经完成：
+
+- **07A — Keyword Discovery：** 发现关键词。
+- **07B — Keyword Evaluation：** 评估关键词。
+- **07C — Keyword Mapping：** 将关键词集群分配给目标页面。
+
+现在进入 Technical SEO（技术 SEO）。
+
+本课依据学习路线图截图，包含六个知识节点：
+
+1. Site Hierarchy — 网站层级结构。
+2. URL Structure — URL 结构。
+3. Internal Navigation — 内部导航。
+4. Breadcrumbs — 面包屑导航。
+5. Pagination — 分页。
+6. Orphan Pages — 孤立页面。
+
+这六项共同构成网站架构的基础。
+
+**重要说明：** Site Architecture 是 SEO 从业者用于组织网站内容和导航的综合概念。Google 官方文档分别说明网站组织、URL、可抓取链接、电商导航、Breadcrumb 结构化数据和分页抓取，并没有把本课六个节点定义为一套独立的 Google 排名公式。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-site-architecture/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 设计清晰的网站层级，区分首页、分类页、子分类页、产品页和内容页。
+2. 规划稳定、可读、可维护的 URL 结构。
+3. 设计可以被用户和 Googlebot 理解的内部导航。
+4. 实现可见 Breadcrumbs，并理解 `BreadcrumbList` 结构化数据。
+5. 选择 Pagination、Load More 或 Infinite Scroll，并保证内容可发现。
+6. 识别和处理 Orphan Pages（孤立页面）。
+7. 使用 Sitemap、内部链接、爬虫工具和 Search Console 完成网站架构审计。
+8. 为轮毂 B2B 网站和饰品 B2C 网站建立不同的 Site Architecture。
+
+---
+
+### 02. What Is Site Architecture?｜什么是网站架构？
+
+Site Architecture 是网站页面、目录、导航、链接和内容之间的组织方式。
+
+它不仅是 URL 文件夹，也不只是 Header 菜单。
+
+一个完整的网站架构至少包含：
+
+- **Information Architecture：** 信息架构，页面内容如何分类。
+- **URL Architecture：** URL 如何命名和组织。
+- **Navigation Architecture：** 用户如何浏览和寻找页面。
+- **Internal Linking：** 页面之间如何建立上下文链接。
+- **Crawl Discovery：** 搜索引擎如何发现重要页面。
+- **Content Hierarchy：** 页面之间的父子、主题和业务关系。
+
+#### 2.1 Site Architecture 的三个观察视角
+
+| 视角 | 核心问题 | 典型交付 |
+|---|---|---|
+| User Experience | 用户能否快速找到内容？ | 导航树、用户流程 |
+| Search Engine | Googlebot 能否发现和理解页面？ | 内链图、Sitemap、抓取报告 |
+| Engineering | URL、路由和模板能否稳定维护？ | Route Map、CMS Schema |
+
+#### 2.2 一个重要的 Google 官方原则
+
+Google 通过页面之间的链接关系来理解网站结构。对电商网站而言，菜单、分类页、子分类页和产品页之间的链接非常重要。
+
+Google 也明确指出，网站 URL 的目录结构并不一定能代表 Google 对网站层级的判断；页面之间的链接关系是重要信息来源。
+
+因此：
+
+**漂亮的 URL 不等于完整的网站架构；有 URL 的页面也不代表 Google 一定能通过网站导航发现它。**
+
+官方参考：
+
+- [Google — Help Google Understand Your Ecommerce Website Structure](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)
+- [Google — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+---
+
+### 03. Site Architecture Overview｜网站架构总览
+
+```mermaid
+flowchart TD
+    A["Homepage"] --> B["Primary Navigation"]
+    A --> C["Core Landing Pages"]
+    B --> D["Category Pages"]
+    D --> E["Subcategory Pages"]
+    E --> F["Product Pages"]
+    A --> G["Content Hub"]
+    G --> H["Guides / Articles"]
+    H --> D
+    H --> E
+    F --> I["Related Products"]
+    F --> J["Related Guides"]
+```
+
+这张图是用于规划的示意结构，不代表所有网站都必须采用完全相同的层级。
+
+不同业务可以有不同的信息架构：
+
+- B2B 企业站：业务能力、产品、解决方案、质量、案例、询盘。
+- B2C 商城：产品分类、子分类、产品详情、品牌内容、购物流程。
+- 知识库：领域、主题、课程、文章、术语和关联资源。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 08A 讲「Technical SEO」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Site Hierarchy｜网站层级结构
+
+### 04. What Is Site Hierarchy?｜什么是网站层级结构？
+
+Site Hierarchy 是按照内容类别、业务关系和用户任务组织页面的层级。
+
+一个典型的电商结构：
+
+```text
+Homepage
+  ├── Category
+  │     ├── Subcategory
+  │     │      ├── Product A
+  │     │      ├── Product B
+  │     │      └── Product C
+  │     └── Subcategory
+  ├── About
+  ├── Blog
+  │     ├── Article A
+  │     └── Article B
+  └── Contact
+```
+
+这里需要区分：
+
+- **Hierarchy：** 页面在信息架构中的关系。
+- **Navigation：** 用户如何通过链接访问页面。
+- **URL Path：** 页面地址中的路径表达。
+
+三者应该相互协调，但不一定需要完全相同。
+
+### 4.1 Alloy Wheels B2B 网站层级
+
+```mermaid
+flowchart TD
+    H["Homepage"]
+    H --> P["Products"]
+    H --> S["Solutions"]
+    H --> M["Manufacturing"]
+    H --> Q["Quality"]
+    H --> R["Resources"]
+    H --> A["About"]
+    H --> C["Contact"]
+
+    P --> P1["Cast Wheels"]
+    P --> P2["Flow Formed Wheels"]
+    P --> P3["Forged Wheels"]
+
+    S --> S1["OEM"]
+    S --> S2["ODM"]
+    S --> S3["Private Label"]
+
+    M --> M1["Casting"]
+    M --> M2["Flow Forming"]
+    M --> M3["Forging"]
+
+    Q --> Q1["Testing"]
+    Q --> Q2["Certifications"]
+
+    R --> R1["Wheel Specifications"]
+    R --> R2["Technical Guides"]
+    R --> R3["Industry Articles"]
+```
+
+建议的 URL 示例：
+
+```text
+/
+├── /wheels/
+│   ├── /wheels/cast/
+│   ├── /wheels/flow-formed/
+│   └── /wheels/forged/
+├── /solutions/
+│   ├── /solutions/oem/
+│   ├── /solutions/odm/
+│   └── /solutions/private-label/
+├── /manufacturing/
+├── /quality-testing/
+├── /resources/
+│   ├── /resources/wheel-specifications/
+│   └── /resources/technical-guides/
+├── /about/
+└── /contact/
+```
+
+注意：如果 OEM 和 ODM 内容高度相似，也可以由一个综合解决方案页面承接；是否拆分应由客户需求、内容差异和业务流程决定。
+
+### 4.2 Jewelry B2C 网站层级
+
+```mermaid
+flowchart TD
+    H["Homepage"]
+    H --> E["Earrings"]
+    H --> N["Necklaces"]
+    H --> R["Rings"]
+    H --> B["Bracelets"]
+    H --> G["Guides"]
+    H --> A["About"]
+    H --> C["Customer Service"]
+
+    E --> E1["Hoop Earrings"]
+    E --> E2["Stud Earrings"]
+    E --> E3["Drop Earrings"]
+
+    R --> R1["Stacking Rings"]
+    R --> R2["Statement Rings"]
+
+    G --> G1["Jewelry Materials"]
+    G --> G2["Ring Size Guide"]
+    G --> G3["Jewelry Care"]
+```
+
+Shopify URL 示例：
+
+```text
+/
+├── /collections/earrings/
+├── /collections/hoop-earrings/
+├── /collections/necklaces/
+├── /collections/rings/
+├── /collections/bracelets/
+├── /products/product-handle/
+├── /blogs/guides/
+└── /pages/contact/
+```
+
+Shopify 的实际 URL 路由通常由平台决定，应该尊重平台原生结构，不要为了追求自定义层级而随意改变系统路由。
+
+### 4.3 Hierarchy Design Principles｜层级设计原则
+
+#### Principle 1 — Business First
+
+优先围绕真实业务和用户任务组织页面，不要只按照关键词列表创建分类。
+
+#### Principle 2 — Logical Grouping
+
+相关主题应该形成合理的分组。
+
+#### Principle 3 — Important Pages Must Be Discoverable
+
+重要页面应该能够从导航、分类页或相关内容中访问。
+
+#### Principle 4 — Avoid Unnecessary Depth
+
+不要让用户经过大量无意义的中间页面才能找到核心内容。
+
+但不要将“点击深度必须小于三次”当作 Google 官方排名规则。实际需要根据页面数量、用户流程和导航可用性判断。
+
+#### Principle 5 — Scalability
+
+网站需要能够支持后续新增产品、分类、语言和文章，而不需要不断推翻原有结构。
+
+### 4.4 Site Hierarchy YAML
+
+```yaml
+site_architecture:
+  site: "Alloy Wheels B2B"
+
+  homepage:
+    path: "/"
+
+  sections:
+    - id: "products"
+      title: "Products"
+      path: "/wheels/"
+      children:
+        - title: "Cast Wheels"
+          path: "/wheels/cast/"
+        - title: "Flow Formed Wheels"
+          path: "/wheels/flow-formed/"
+        - title: "Forged Wheels"
+          path: "/wheels/forged/"
+
+    - id: "solutions"
+      title: "Solutions"
+      path: "/solutions/"
+      children:
+        - title: "OEM Solutions"
+          path: "/solutions/oem/"
+        - title: "ODM Solutions"
+          path: "/solutions/odm/"
+
+  architecture_status: "Draft"
+  reviewed_at: ""
+```
+
+---
+
+## PART 02 — URL Structure｜URL 结构
+
+### 05. What Is URL Structure?｜什么是 URL 结构？
+
+URL（Uniform Resource Locator）是用于定位网络资源的地址。
+
+例如：
+
+```text
+https://www.example.com/wheels/forged/
+```
+
+可以拆分为：
+
+| 部分 | 示例 | 说明 |
+|---|---|---|
+| Scheme | https | 协议 |
+| Host | www.example.com | 主机名 |
+| Path | /wheels/forged/ | 路径 |
+| Query | ?sort=price | 查询参数 |
+| Fragment | #specifications | 页面片段 |
+
+URL 设计需要同时考虑：
+
+- 用户能否理解。
+- 页面是否具有稳定地址。
+- 是否产生大量重复 URL。
+- 参数是否会造成无限组合。
+- 多语言和地区路由如何组织。
+- 页面 canonical 如何设置。
+
+### 5.1 Google 官方 URL 最佳实践
+
+Google Search Central 建议：
+
+1. 使用简洁、逻辑清楚的 URL。
+2. 尽可能使用有意义的可读单词。
+3. 使用目标受众能够理解的语言。
+4. 使用连字符 `-` 分隔单词，而不是下划线 `_`。
+5. 尽量减少不必要的参数。
+6. 保持大小写一致，因为 URL 路径可能区分大小写。
+7. 不要依靠 URL Fragment（`#` 后的部分）切换需要单独抓取的页面内容。
+
+官方资料：
+
+[Google — URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+### 5.2 Good URL vs Bad URL
+
+| 推荐 | 不推荐 |
+|---|---|
+| `/wheels/forged/` | `/page?id=1283` |
+| `/guides/wheel-offset/` | `/blog/post-001/` |
+| `/collections/hoop-earrings/` | `/collections/cat-22/` |
+| `/products/gold-hoop-earrings/` | `/product/827361/` |
+
+URL 中包含关键词本身不是排名保证。URL 首先应该稳定、清晰并且方便维护。
+
+### 5.3 URL Naming Convention
+
+建议统一：
+
+```text
+lowercase
+hyphen-separated
+descriptive
+stable
+no unnecessary parameters
+```
+
+例如：
+
+```text
+/wheels/flow-formed/
+/guides/center-bore/
+/solutions/private-label/
+```
+
+避免：
+
+```text
+/Wheels/Flow_Formed/
+/page123/
+/product?id=123&ref=abc&session=xyz
+```
+
+### 5.4 URL Parameters｜URL 参数
+
+参数通常用于：
+
+- 排序。
+- 筛选。
+- 搜索。
+- 分页。
+- 产品变体。
+- 追踪。
+
+例如：
+
+```text
+/collections/earrings/?sort_by=price-ascending
+```
+
+```text
+/collections/earrings/?filter.v.option.color=Gold
+```
+
+问题在于，多个筛选条件可能组合出大量 URL：
+
+```text
+?color=gold
+?color=silver
+?color=gold&material=steel
+?color=gold&material=steel&sort=price
+```
+
+这些页面可能只改变展示顺序或商品集合的一小部分。
+
+需要区分：
+
+- 对用户有价值、值得独立索引的筛选落地页。
+- 仅供用户临时筛选的参数组合。
+- 不应被索引的排序、会话和追踪 URL。
+
+不要默认让所有筛选参数都被索引，也不要不加分析地屏蔽所有参数。
+
+### 5.5 URL 与 Canonical
+
+如果同一产品可以通过多个 URL 访问，应该检查规范 URL。
+
+例如：
+
+```text
+/products/gold-hoop-earrings
+/products/gold-hoop-earrings?variant=123
+```
+
+需要根据页面实际内容、变体索引策略和平台实现确定 canonical 关系。
+
+对于应当独立索引的变体，需要有明确的独立 URL 和内容策略；对于只是同一内容的重复入口，则应考虑规范化。
+
+官方资料：
+
+[Google — Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+
+### 5.6 URL Structure YAML
+
+```yaml
+url_policy:
+  casing: "lowercase"
+  separator: "hyphen"
+  trailing_slash: "consistent"
+  query_parameters:
+    tracking: "exclude_from_canonical"
+    sorting: "review_indexing"
+    filters: "case_by_case"
+    pagination: "unique_url_per_page"
+
+  examples:
+    product_category: "/wheels/forged/"
+    technical_guide: "/guides/wheel-offset/"
+    solution: "/solutions/oem/"
+
+  canonical_policy: "self-referencing for indexable pages"
+```
+
+---
+
+## PART 03 — Internal Navigation｜内部导航
+
+### 06. What Is Internal Navigation?｜什么是内部导航？
+
+Internal Navigation 是用户通过网站内部链接，在不同页面之间移动的方式。
+
+典型导航系统包括：
+
+- Header Navigation。
+- Mega Menu。
+- Category Navigation。
+- Footer Navigation。
+- Contextual Links。
+- Related Products。
+- Related Articles。
+- Breadcrumb Navigation。
+
+导航不仅是 UX 功能，也是 Google 发现和理解页面关系的重要方式。
+
+Google 官方指出，电商网站应该确保重要页面能够通过导航链接访问，例如：
+
+```text
+Menu
+  ↓
+Category
+  ↓
+Subcategory
+  ↓
+Product
+```
+
+Googlebot 通常通过 HTML 中的 `<a href>` 链接发现其他 URL，不应把仅依靠用户点击事件的按钮当作唯一导航方式。
+
+官方资料：
+
+[Google — Ecommerce Website Structure](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)
+
+### 6.1 Navigation Components
+
+#### A. Header Navigation
+
+用于展示最重要的业务入口。
+
+轮毂：
+
+```text
+Home
+Products
+Solutions
+Manufacturing
+Quality
+Resources
+About
+Contact
+```
+
+饰品：
+
+```text
+Home
+Earrings
+Necklaces
+Rings
+Bracelets
+New Arrivals
+About
+```
+
+#### B. Mega Menu
+
+当分类数量较多时，可以使用 Mega Menu。
+
+设计原则：
+
+- 分类清楚。
+- 使用可抓取链接。
+- 重要分类优先展示。
+- 不要把所有页面都塞进菜单。
+- 移动端需要有可用的展开和返回交互。
+
+#### C. Contextual Internal Links
+
+在正文中，根据上下文链接相关页面。
+
+例如：
+
+一篇 `Wheel Offset Guide` 可以链接到：
+
+- Wheel Specifications。
+- Vehicle Fitment。
+- Forged Wheels。
+- OEM Customization。
+
+#### D. Footer Navigation
+
+Footer 适合放置：
+
+- About。
+- Contact。
+- Policies。
+- Important Categories。
+- Support。
+- Social Media。
+
+Footer 不应变成无差别的关键词链接集合。
+
+### 6.2 Crawlable Link Implementation
+
+推荐：
+
+```html
+<a href="/wheels/forged/">
+  Forged Wheels
+</a>
+```
+
+不推荐把唯一导航方式写成：
+
+```html
+<div onclick="navigateToForgedWheels()">
+  Forged Wheels
+</div>
+```
+
+如果需要使用 JavaScript 实现菜单交互，仍然应该确保实际链接是正常的 `<a href>` 元素。
+
+### 6.3 Internal Linking Architecture
+
+建议每个重要页面至少考虑：
+
+1. Parent Page：所属父级页面。
+2. Related Pages：相关页面。
+3. Supporting Content：支持内容。
+4. Conversion Destination：转化目标。
+
+例如：
+
+```mermaid
+flowchart TD
+    A["Homepage"] --> B["Forged Wheels Category"]
+    B --> C["Forged Wheel Product"]
+    B --> D["Forging Process Guide"]
+    D --> B
+    C --> E["Request a Quote"]
+    D --> F["OEM Solutions"]
+    F --> E
+```
+
+### 6.4 Internal Navigation YAML
+
+```yaml
+navigation:
+  primary:
+    - label: "Products"
+      href: "/wheels/"
+      children:
+        - label: "Forged Wheels"
+          href: "/wheels/forged/"
+        - label: "Flow Formed Wheels"
+          href: "/wheels/flow-formed/"
+
+    - label: "Solutions"
+      href: "/solutions/"
+
+    - label: "Resources"
+      href: "/resources/"
+
+  footer:
+    - label: "About"
+      href: "/about/"
+    - label: "Contact"
+      href: "/contact/"
+
+  implementation:
+    links_use_anchor_href: true
+    mobile_navigation: "required"
+    keyboard_accessible: "required"
+```
+
+---
+
+## PART 04 — Breadcrumbs｜面包屑导航
+
+### 07. What Are Breadcrumbs?｜什么是面包屑导航？
+
+Breadcrumbs 是显示当前页面在网站层级中位置的导航组件。
+
+例如：
+
+```text
+Home > Wheels > Forged Wheels > Product A
+```
+
+它帮助用户：
+
+- 了解自己当前的位置。
+- 返回上一级页面。
+- 快速切换到相关分类。
+- 理解网站内容层级。
+
+Google 官方将 Breadcrumb 定义为能够帮助用户理解和探索网站层级的导航路径。
+
+官方资料：
+
+[Google — Breadcrumb Structured Data](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+
+### 7.1 Breadcrumb vs URL
+
+Breadcrumb 不一定必须逐字复制 URL。
+
+例如：
+
+URL：
+
+```text
+/products/forged/17-inch-model-a/
+```
+
+Breadcrumb：
+
+```text
+Home
+  > Wheels
+  > Forged Wheels
+  > 17 Inch Model A
+```
+
+Google 建议 Breadcrumb 反映用户典型的浏览路径，而不是机械地照搬 URL 结构。
+
+### 7.2 BreadcrumbList Structured Data
+
+Google 支持使用 Schema.org `BreadcrumbList` 描述面包屑关系。
+
+JSON-LD 示例：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wheels",
+      "item": "https://example.com/wheels/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Forged Wheels",
+      "item": "https://example.com/wheels/forged/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Product A"
+    }
+  ]
+}
+```
+
+注意：
+
+- `BreadcrumbList` 至少包含两个 `ListItem`。
+- 每个项目要有正确的顺序。
+- 页面上可见的 Breadcrumb 和结构化数据应该保持一致。
+- 不要标记虚构的分类关系。
+- 结构化数据有效不代表 Google 一定展示富媒体结果。
+
+### 7.3 Breadcrumb HTML Example
+
+```html
+<nav aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/wheels/">Wheels</a></li>
+    <li><a href="/wheels/forged/">Forged Wheels</a></li>
+    <li aria-current="page">Product A</li>
+  </ol>
+</nav>
+```
+
+### 7.4 Breadcrumb YAML
+
+```yaml
+breadcrumb:
+  page: "/wheels/forged/product-a/"
+
+  items:
+    - name: "Home"
+      url: "/"
+
+    - name: "Wheels"
+      url: "/wheels/"
+
+    - name: "Forged Wheels"
+      url: "/wheels/forged/"
+
+    - name: "Product A"
+      url: null
+
+  structured_data:
+    type: "BreadcrumbList"
+    enabled: true
+```
+
+---
+
+## PART 05 — Pagination｜分页
+
+### 08. What Is Pagination?｜什么是分页？
+
+Pagination 是把较长的内容列表拆分成多个页面，帮助用户逐步浏览。
+
+常见场景：
+
+- 产品分类页。
+- 博客文章列表。
+- 新闻列表。
+- 用户评论。
+- 大型目录册。
+- 搜索结果列表。
+
+例如：
+
+```text
+/collections/earrings?page=1
+/collections/earrings?page=2
+/collections/earrings?page=3
+```
+
+每个分页 URL 应当能够对应到不同的结果集合。
+
+### 8.1 Three Common Pagination Patterns
+
+#### A. Traditional Pagination
+
+```text
+Previous  1  2  3  4  5  Next
+```
+
+特点：
+
+- 当前页清楚。
+- 用户能够直接跳页。
+- 每页通常对应独立 URL。
+- 有利于实现明确的链接关系。
+
+#### B. Load More
+
+```text
+[Load More Products]
+```
+
+特点：
+
+- 页面体验连续。
+- 用户无需进入全新的页面。
+- 需要确保加载出的内容仍然有可访问的 URL 或其他发现路径。
+
+#### C. Infinite Scroll
+
+用户持续向下滚动，页面自动加载更多内容。
+
+特点：
+
+- 浏览连续。
+- 适合图片目录和长列表。
+- 需要考虑页面状态、URL 和可访问性。
+- 不能只依赖滚动事件让 Googlebot 发现后续内容。
+
+### 8.2 Google 官方分页建议
+
+Google 建议：
+
+1. 使用不同 URL 表示分页结果。
+2. 使用 `<a href>` 连接相邻分页。
+3. 页面之间按顺序建立链接。
+4. 考虑从分页页面返回集合第一页。
+5. 不要仅依靠 JavaScript 按钮点击或滚动事件加载内容。
+6. 避免让排序和筛选参数生成大量没有独立价值的索引 URL。
+
+Google 不再使用 `rel="next"` 和 `rel="prev"` 来识别分页关系。
+
+官方资料：
+
+[Google — Pagination and Incremental Page Loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)
+
+### 8.3 Pagination HTML Example
+
+```html
+<nav aria-label="Pagination">
+  <a href="/collections/earrings?page=1">
+    Previous
+  </a>
+
+  <a href="/collections/earrings?page=1">
+    1
+  </a>
+
+  <a href="/collections/earrings?page=2"
+     aria-current="page">
+    2
+  </a>
+
+  <a href="/collections/earrings?page=3">
+    3
+  </a>
+
+  <a href="/collections/earrings?page=3">
+    Next
+  </a>
+</nav>
+```
+
+这是概念示例。实际实现时，第一页通常可以使用不带 `?page=1` 的标准集合 URL，并且需要确保同一个分页页面在站内链接、canonical 和 Sitemap 中采用一致的 URL 规则。
+
+### 8.4 Pagination 与 Canonical
+
+一个常见错误是把所有分页页面都 canonical 到第一页。
+
+如果第 2 页和第 3 页包含不同的商品，它们并不是完全相同的页面。
+
+因此，不要默认将所有分页 URL canonical 到第一页。
+
+需要：
+
+- 为分页结果提供稳定、唯一的 URL。
+- 让 Googlebot 能够通过链接发现后续页面。
+- 根据页面实际内容决定索引策略。
+- 对无意义的排序、过滤 URL 单独制定规范化和抓取策略。
+
+### 8.5 Pagination YAML
+
+```yaml
+pagination:
+  collection: "/collections/earrings/"
+  strategy: "traditional"
+
+  page_size: 24
+  total_pages: 5
+
+  url_pattern: "?page={number}"
+
+  navigation:
+    previous_link: true
+    next_link: true
+    numbered_links: true
+    links_use_anchor_href: true
+
+  seo:
+    unique_url_per_page: true
+    canonical_policy: "self-referencing for distinct indexable pages"
+    filter_parameters: "review_separately"
+```
+
+---
+
+## PART 06 — Orphan Pages｜孤立页面
+
+### 09. What Are Orphan Pages?｜什么是孤立页面？
+
+Orphan Page 是没有任何其他网站页面通过内部链接指向它的页面。
+
+例如：
+
+```text
+Homepage
+  ├── Products
+  ├── Solutions
+  └── About
+
+Unlinked Product Page
+  /products/old-forged-wheel/
+```
+
+这个产品页面虽然存在，也可能可以通过直接 URL 访问，但没有其他页面链接到它。
+
+因此用户无法通过正常网站导航发现它，搜索引擎也可能更难通过内部链接发现它。
+
+#### 重要区别
+
+孤立页面不一定完全无法被 Google 发现。
+
+Google 仍可能通过：
+
+- XML Sitemap。
+- 外部网站链接。
+- 已知 URL。
+- 其他发现渠道。
+
+发现它们。
+
+所以不能简单地说“孤立页面一定不会被索引”。
+
+更准确的说法是：
+
+**没有内部链接的页面缺少正常的网站发现路径，也缺少通过内部链接建立页面关系的机会。**
+
+这也是 Screaming Frog、Ahrefs 等 SEO 审计工具会专门识别 Orphan Pages 的原因。
+
+### 9.1 Common Causes
+
+| 原因 | 示例 |
+|---|---|
+| New Page Not Linked | 新产品上线但没有加入分类 |
+| Site Migration | 改版后旧链接丢失 |
+| Deleted Navigation | 页面仍存在，但菜单入口被删除 |
+| Old Campaign Pages | 旧活动落地页没有被管理 |
+| CMS Publishing Errors | CMS 创建了页面但未加入内容结构 |
+| Discontinued Products | 下架产品仍然保留但没有替代链接 |
+
+### 9.2 How to Find Orphan Pages
+
+建议结合三类数据：
+
+#### A. Website Crawl
+
+使用：
+
+- Screaming Frog SEO Spider。
+- Ahrefs Site Audit。
+- Semrush Site Audit。
+
+从首页开始抓取内部链接，查看哪些 URL 无法通过已发现的链接路径到达。
+
+#### B. XML Sitemap
+
+将 Sitemap 中的 URL 与网站爬虫发现的 URL 对比。
+
+如果 Sitemap 中存在页面，但从网站内部链接无法发现，就需要检查它是否是孤立页面。
+
+#### C. Google Search Console
+
+结合：
+
+- Pages / Indexing Report。
+- URL Inspection。
+- Performance Report。
+- Sitemap Report。
+
+判断页面是否被发现、是否索引，以及是否有搜索流量。
+
+### 9.3 How to Fix Orphan Pages
+
+| 页面情况 | 建议处理 |
+|---|---|
+| 重要产品页 | 链接到对应分类页 |
+| 有价值的博客 | 从主题文章或资源页建立链接 |
+| 重要解决方案 | 加入主导航或相关业务页面 |
+| 已废弃产品 | 评估替代产品、重定向或移除 |
+| 重复页面 | 评估合并与 Canonical |
+| 测试页面 | 删除或限制索引 |
+
+不要为了消除审计报告中的 Orphan Page 数量，就给所有页面随意添加链接。
+
+应该先判断页面是否有保留价值。
+
+### 9.4 Orphan Page Audit YAML
+
+```yaml
+orphan_page_audit:
+  id: "ORPHAN-WHEEL-001"
+
+  url: "/products/old-forged-wheel/"
+
+  checks:
+    found_in_crawl: false
+    found_in_sitemap: true
+    incoming_internal_links: 0
+    indexed_in_google: "Unknown"
+    external_backlinks: "Not Checked"
+
+  page:
+    business_value: "Needs Review"
+    content_status: "Published"
+
+  decision:
+    action: "Pending"
+    possible_actions:
+      - "Add Internal Links"
+      - "Redirect"
+      - "Remove"
+
+  reviewed_at: ""
+  reviewer: ""
+```
+
+---
+
+## PART 07 — Site Architecture Audit｜网站架构审计
+
+### 10. The Complete Audit Workflow
+
+```mermaid
+flowchart TD
+    A["Export All URLs"] --> B["Build Site Hierarchy"]
+    B --> C["Audit URL Structure"]
+    C --> D["Crawl Internal Navigation"]
+    D --> E["Validate Breadcrumbs"]
+    E --> F["Test Pagination"]
+    F --> G["Find Orphan Pages"]
+    G --> H["Compare XML Sitemap"]
+    H --> I["Review Search Console"]
+    I --> J["Create Fix Priorities"]
+```
+
+#### Step 1 — Export URLs
+
+数据来源：
+
+- CMS。
+- Shopify 产品和集合。
+- XML Sitemap。
+- Google Search Console。
+- Screaming Frog。
+
+#### Step 2 — Review Site Hierarchy
+
+检查：
+
+- 首页是否清楚。
+- 核心分类是否存在。
+- 分类与子分类是否合理。
+- 产品是否有明确的归属。
+- 内容中心是否有清楚的主题结构。
+
+#### Step 3 — Review URL Structure
+
+检查：
+
+- URL 是否可读。
+- 是否有大小写不一致。
+- 是否存在无意义参数。
+- 是否存在重复 URL。
+- 是否有不必要的深层路径。
+- 是否有稳定的 canonical 策略。
+
+#### Step 4 — Review Internal Navigation
+
+检查：
+
+- Header。
+- Mega Menu。
+- Footer。
+- Category Links。
+- Contextual Links。
+- Related Products。
+- Related Articles。
+
+#### Step 5 — Review Breadcrumbs
+
+检查：
+
+- 可见面包屑。
+- 链接是否正确。
+- 当前页面是否标识正确。
+- `BreadcrumbList` 是否有效。
+- 结构化数据是否与可见内容一致。
+
+#### Step 6 — Review Pagination
+
+检查：
+
+- 每页是否有独立 URL。
+- 是否有正常的上一页和下一页链接。
+- 后续内容能否被抓取。
+- 是否存在无价值的参数 URL。
+- 是否错误地把所有分页 canonical 到第一页。
+
+#### Step 7 — Find Orphan Pages
+
+将：
+
+```text
+Sitemap URLs
++
+Crawler URLs
++
+Search Console URLs
+```
+
+进行交叉比对。
+
+#### Step 8 — Build Fix Plan
+
+按照以下顺序处理：
+
+- P0：重要页面无法访问、关键导航断裂、错误的 URL 或索引配置。
+- P1：重要页面缺少内部链接、分页不可抓取、关键 Breadcrumb 错误。
+- P2：低价值孤立页面、次要导航和可维护性优化。
+
+---
+
+## PART 08 — Engineering Implementation｜工程实现
+
+### 11. Next.js Site Architecture
+
+对于使用 Next.js 的 B2B 独立站，建议使用清楚的 Route Structure：
+
+```text
+src/
+├── app/
+│   ├── page.tsx
+│   │
+│   ├── wheels/
+│   │   ├── page.tsx
+│   │   ├── cast/
+│   │   │   └── page.tsx
+│   │   ├── flow-formed/
+│   │   │   └── page.tsx
+│   │   └── forged/
+│   │       └── page.tsx
+│   │
+│   ├── solutions/
+│   │   ├── page.tsx
+│   │   ├── oem/
+│   │   │   └── page.tsx
+│   │   └── odm/
+│   │       └── page.tsx
+│   │
+│   ├── guides/
+│   │   ├── page.tsx
+│   │   └── wheel-offset/
+│   │       └── page.tsx
+│   │
+│   ├── blog/
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   │
+│   ├── about/
+│   │   └── page.tsx
+│   └── contact/
+│       └── page.tsx
+│
+├── components/
+│   ├── navigation/
+│   │   ├── Header.tsx
+│   │   ├── MegaMenu.tsx
+│   │   ├── MobileNavigation.tsx
+│   │   ├── Footer.tsx
+│   │   └── Breadcrumbs.tsx
+│   │
+│   └── seo/
+│       ├── BreadcrumbJsonLd.tsx
+│       └── InternalLink.tsx
+│
+└── lib/
+    ├── routes.ts
+    ├── navigation.ts
+    └── breadcrumbs.ts
+```
+
+这是示意架构，实际路由应结合 CMS、现有项目结构和页面数量调整。
+
+#### 11.1 Navigation Component
+
+```tsx
+type NavItem = {
+  label: string;
+  href: string;
+  children?: NavItem[];
+};
+
+const navigation: NavItem[] = [
+  {
+    label: "Products",
+    href: "/wheels/",
+    children: [
+      {
+        label: "Forged Wheels",
+        href: "/wheels/forged/",
+      },
+      {
+        label: "Flow Formed Wheels",
+        href: "/wheels/flow-formed/",
+      },
+    ],
+  },
+  {
+    label: "Solutions",
+    href: "/solutions/",
+  },
+  {
+    label: "Resources",
+    href: "/guides/",
+  },
+];
+```
+
+#### 11.2 Breadcrumb Component
+
+```tsx
+type BreadcrumbItem = {
+  name: string;
+  href?: string;
+};
+
+export function Breadcrumbs({
+  items,
+}: {
+  items: BreadcrumbItem[];
+}) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol>
+        {items.map((item, index) => (
+          <li key={`${item.name}-${index}`}>
+            {item.href ? (
+              <a href={item.href}>{item.name}</a>
+            ) : (
+              <span aria-current="page">
+                {item.name}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+```
+
+生产项目可以使用 Next.js 的 `<Link>` 组件，并根据需要实现 JSON-LD。
+
+#### 11.3 Technical Implementation Checklist
+
+- [ ] 重要导航使用可抓取链接。
+- [ ] 页面使用稳定 URL。
+- [ ] 动态内容有明确的 URL 状态。
+- [ ] 重要分类可以被直接访问。
+- [ ] 产品页面可以通过分类或其他链接发现。
+- [ ] Breadcrumbs 与真实页面关系一致。
+- [ ] 分页链接能够被爬虫发现。
+- [ ] Sitemap 只包含需要被索引的规范 URL。
+- [ ] Canonical 与内部链接保持一致。
+- [ ] 404、301 和 410 按页面实际情况处理。
+
+---
+
+## PART 09 — Practical SOP｜实战执行流程
+
+### 12. Site Architecture SOP
+
+#### Phase A — Inventory
+
+- [ ] 导出现有全部 URL。
+- [ ] 导出 CMS 页面。
+- [ ] 导出 Shopify Products / Collections。
+- [ ] 下载 XML Sitemap。
+- [ ] 获取 Search Console 数据。
+- [ ] 记录页面类型和状态。
+
+#### Phase B — Architecture Design
+
+- [ ] 绘制 Site Hierarchy。
+- [ ] 确定核心导航。
+- [ ] 确定分类与子分类。
+- [ ] 确定产品和内容页面归属。
+- [ ] 建立 URL 命名规范。
+- [ ] 建立页面之间的关系。
+
+#### Phase C — Navigation
+
+- [ ] Header Navigation。
+- [ ] Mega Menu。
+- [ ] Mobile Navigation。
+- [ ] Footer Navigation。
+- [ ] Contextual Internal Links。
+- [ ] Related Content。
+
+#### Phase D — Technical Components
+
+- [ ] Breadcrumbs。
+- [ ] BreadcrumbList JSON-LD。
+- [ ] Pagination。
+- [ ] Canonical。
+- [ ] Sitemap。
+- [ ] Redirect Map。
+
+#### Phase E — Audit
+
+- [ ] 检查 URL。
+- [ ] 检查内部链接。
+- [ ] 检查分页。
+- [ ] 检查孤立页面。
+- [ ] 检查错误链接。
+- [ ] 检查 Search Console。
+
+#### Phase F — Documentation
+
+交付：
+
+```text
+site-hierarchy.md
+url-structure-policy.md
+navigation-map.yaml
+breadcrumb-map.yaml
+pagination-spec.md
+orphan-page-audit.yaml
+site-architecture-audit.md
+redirect-map.csv
+```
+
+---
+
+## PART 10 — Obsidian Knowledge Base｜本地知识库结构
+
+### 13. Folder Structure
+
+```text
+SEO/
+└── 04-Technical-SEO/
+    ├── README.md
+    │
+    ├── 01-Site-Architecture/
+    │   ├── README.md
+    │   ├── 01-Site-Hierarchy/
+    │   ├── 02-URL-Structure/
+    │   ├── 03-Internal-Navigation/
+    │   ├── 04-Breadcrumbs/
+    │   ├── 05-Pagination/
+    │   ├── 06-Orphan-Pages/
+    │   └── 07-Site-Architecture-Audit/
+    │
+    ├── 02-Crawling/
+    ├── 03-Indexing/
+    ├── 04-Rendering/
+    ├── 05-Canonicalization/
+    ├── 06-Sitemaps/
+    └── 07-Technical-SEO-Reports/
+```
+
+建议使用：
+
+```text
+YYYY-MM-DD_business_topic_owner.md
+```
+
+例如：
+
+```text
+2026-12-15_wheels_site-architecture_feng.md
+2026-12-15_jewelry_navigation-audit_feng.md
+```
+
+---
+
+## PART 11 — Practical Exercises｜实战练习
+
+### 14. Exercise A — Build Site Hierarchy
+
+为轮毂 B2B 网站建立：
+
+- Homepage。
+- Products。
+- Solutions。
+- Manufacturing。
+- Quality。
+- Resources。
+- About。
+- Contact。
+
+每个一级分类至少规划 2 个合理子页面。
+
+### Exercise B — URL Audit
+
+检查至少 30 个 URL：
+
+- 是否可读？
+- 是否大小写统一？
+- 是否有无意义参数？
+- 是否存在重复 URL？
+- 是否符合业务页面结构？
+
+### Exercise C — Navigation Design
+
+制作桌面和移动端导航：
+
+- Header。
+- Mega Menu。
+- Footer。
+- Contextual Links。
+
+确认重要页面能够通过正常链接访问。
+
+### Exercise D — Breadcrumb Implementation
+
+选择：
+
+- 一个产品分类页。
+- 一个产品详情页。
+- 一个技术指南。
+
+分别设计可见 Breadcrumb 和 `BreadcrumbList` JSON-LD。
+
+### Exercise E — Pagination Testing
+
+设计一个包含 100 个产品的分类页。
+
+比较：
+
+- Traditional Pagination。
+- Load More。
+- Infinite Scroll。
+
+说明用户体验、页面性能和搜索引擎发现内容的差异。
+
+### Exercise F — Orphan Page Audit
+
+使用 Screaming Frog：
+
+1. 从首页开始抓取。
+2. 导入 XML Sitemap。
+3. 对比 Crawl 和 Sitemap URL。
+4. 找出没有内部链接路径的页面。
+5. 分类处理重要页面、废弃页面和测试页面。
+
+### Exercise G — Final Deliverables
+
+```text
+site-hierarchy.md
+url-structure-policy.md
+navigation-map.yaml
+breadcrumb-map.yaml
+pagination-spec.md
+orphan-page-audit.yaml
+site-architecture-audit.md
+redirect-map.csv
+```
+
+---
+
+## PART 12 — Knowledge Check｜知识测试
+
+#### Q1. Site Hierarchy 的主要作用是什么？
+
+A. 增加关键词密度  
+B. 组织网站内容和页面关系  
+C. 自动增加外链  
+D. 自动提升排名
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. Google 对 URL 结构的建议是什么？
+
+A. 尽可能使用随机数字  
+B. 使用可读、简洁、有意义的 URL  
+C. 每个 URL 都必须包含关键词  
+D. 所有页面都必须有五层目录
+
+**查看答案**
+
+**答案：B。**
+
+#### Q3. 哪种链接最适合用于正常的 HTML 导航？
+
+A. `<a href="/products/">Products</a>`  
+B. 只有 onclick 的 div  
+C. 没有 URL 的按钮  
+D. 图片文件名
+
+**查看答案**
+
+**答案：A。**
+
+#### Q4. Breadcrumbs 的主要作用是什么？
+
+A. 显示当前页面在网站层级中的位置  
+B. 自动创建 Sitemap  
+C. 自动创建所有内部链接  
+D. 替代 Header Navigation
+
+**查看答案**
+
+**答案：A。**
+
+#### Q5. Google 目前是否使用 `rel="next"` 和 `rel="prev"` 识别分页？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。**
+
+#### Q6. Orphan Page 是什么？
+
+A. 没有 Title 的页面  
+B. 没有其他网站页面通过内部链接指向的页面  
+C. 没有图片的页面  
+D. 没有外链的页面
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. Sitemap 中存在的 URL 一定不是孤立页面吗？
+
+A. 是  
+B. 否，Sitemap 中的页面仍可能没有内部链接
+
+**查看答案**
+
+**答案：B。**
+
+---
+
+## PART 13 — Key Takeaways｜本课总结
+
+截图中的六个模块：
+
+1. **Site Hierarchy：** 网站页面的逻辑层级。
+2. **URL Structure：** 稳定、清晰、可读的 URL 设计。
+3. **Internal Navigation：** 用户和搜索引擎发现页面的内部导航系统。
+4. **Breadcrumbs：** 显示页面在网站层级中的位置。
+5. **Pagination：** 将大型内容列表拆分成可访问的分页页面。
+6. **Orphan Pages：** 识别缺少内部链接路径的页面。
+
+本课最重要的结论：
+
+**网站架构不是简单地把 URL 排列整齐，而是让每个重要页面都拥有明确的位置、合理的访问路径和清晰的页面关系。**
+
+---
+
+## 14. Official & Recommended Resources｜官方与优秀参考资料
+
+### A. Google Search Central — Official
+
+1. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)  
+   网站组织、目录、重复内容和内部链接。
+
+2. [Help Google Understand Your Ecommerce Website Structure](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)  
+   电商导航、分类、子分类和产品页面发现。
+
+3. [URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)  
+   URL 命名、参数、大小写和可抓取结构。
+
+4. [Breadcrumb Structured Data](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)  
+   BreadcrumbList 结构化数据。
+
+5. [Pagination and Incremental Page Loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)  
+   分页、Load More、Infinite Scroll 与抓取。
+
+6. [Google Search Essentials](https://developers.google.com/search/docs/essentials)  
+   搜索基础要求与可抓取链接原则。
+
+### B. Excellent Industry Guides
+
+7. [Screaming Frog — How to Find Orphan Pages](https://www.screamingfrog.co.uk/seo-spider/tutorials/find-orphan-pages/)  
+   孤立页面的发现方法和爬虫审计。
+
+8. [Ahrefs — Internal Links for SEO](https://ahrefs.com/blog/internal-links-for-seo/)  
+   内部链接分析与优化机会。
+
+9. [Ahrefs — How to Find and Fix Orphan Pages](https://ahrefs.com/blog/orphan-pages/)  
+   孤立页面排查与处理。
+
+10. [Search Engine Land — Orphan Pages Guide](https://searchengineland.com/guide/orphan-pages)  
+    孤立页面定义、形成原因和审计思路。
+
+---
+
+## 15. Next Lesson｜下一课
+
+完成 Site Architecture 后，建议继续进入：
+
+### SEO Foundations 08B — Crawling｜搜索引擎抓取
+
+建议学习：
+
+1. Googlebot：Google 爬虫。
+2. Crawl Discovery：页面发现。
+3. Crawl Budget：抓取预算。
+4. robots.txt：爬虫访问规则。
+5. Crawlability：可抓取性。
+6. Crawl Depth：抓取深度。
+7. HTTP Status Codes：HTTP 状态码。
+8. Redirects：重定向。
+9. XML Sitemap：网站地图。
+10. Log File Analysis：服务器日志分析。
+
+**实践目标：** 使用 Screaming Frog 和 Google Search Console，对轮毂 B2B 和饰品 B2C 两个网站分别进行一次技术 SEO 抓取审计。
+
+把网站从“页面设计完成”推进到“搜索引擎能够有效发现和访问页面”。
+
+至此，Keyword Research 阶段已经完成，Technical SEO 正式开始。

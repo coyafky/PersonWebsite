@@ -1,0 +1,55 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="820" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="搜索引擎的一条流水线：从公开网页到搜索结果" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="n1" value="公开网页　发现来源：内部链接 · 外部链接 · Sitemap" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="64" width="470" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="n2" value="&lt;b&gt;抓取 Crawling&lt;/b&gt;&lt;br&gt;Googlebot 请求页面，服务器返回 HTTP 状态码" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="146" width="470" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="f2" value="&lt;b&gt;卡在这里&lt;/b&gt;&lt;br&gt;robots.txt 拦截&lt;br&gt;5xx · 超时 · 登录墙" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=13;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="750" y="146" width="180" height="78" as="geometry" />
+    </mxCell>
+    <mxCell id="n3" value="&lt;b&gt;处理与渲染&lt;/b&gt;　执行 JavaScript，生成可读页面" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="244" width="470" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="n4" value="&lt;b&gt;索引 Indexing&lt;/b&gt;&lt;br&gt;解析内容 · 去重 · 选 canonical · 决定是否收录" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="334" width="470" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="f4" value="&lt;b&gt;不进索引&lt;/b&gt;&lt;br&gt;noindex · 重复页&lt;br&gt;内容没有独立价值" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=13;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="750" y="334" width="180" height="78" as="geometry" />
+    </mxCell>
+    <mxCell id="n5" value="&lt;b&gt;用户发起搜索&lt;/b&gt;　Google 从索引库里挑结果，不会重抓全网" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="440" width="470" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="n6" value="&lt;b&gt;排名 Ranking&lt;/b&gt;&lt;br&gt;相关性 · 内容质量 · 链接 · 位置与语言 · 查询上下文" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="532" width="470" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="n7" value="&lt;b&gt;SERP 搜索结果页&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="230" y="638" width="470" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="org" value="&lt;b&gt;自然结果 Organic&lt;/b&gt;&lt;br&gt;靠 SEO 持续积累" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="110" y="716" width="330" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="paid" value="&lt;b&gt;付费广告 Paid&lt;/b&gt;&lt;br&gt;Google Ads 竞价决定，不属于自然排名" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="490" y="716" width="330" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="n1" target="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="n2" target="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="n3" target="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="n4" target="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e5" edge="1" parent="1" source="n5" target="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e6" edge="1" parent="1" source="n6" target="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e7" edge="1" parent="1" source="n7" target="org" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e8" edge="1" parent="1" source="n7" target="paid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="ef2" value="" edge="1" parent="1" source="n2" target="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#d93d2b;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="ef4" value="" edge="1" parent="1" source="n4" target="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#d93d2b;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

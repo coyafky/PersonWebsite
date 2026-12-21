@@ -1,0 +1,409 @@
+---
+title: "搜索引擎是怎么工作的：从抓取、索引到 SERP、自然搜索与付费搜索"
+date: "2026-12-17"
+summary: "网站上线三周，Search Console 曝光是零；另一个站每天几百访问，却几乎没询盘。两个问题看起来都像「SEO 没做好」，其实卡在不同的阶段。这篇把抓取、索引、排名、SERP、自然搜索与付费搜索六个模块串成一条流水线，并给出一张按关卡排查的检查单。"
+tags:
+  - "SEO"
+  - "搜索引擎"
+  - "SERP"
+status: draft
+lang: zh
+series: "SEO 基础"
+seriesOrder: 2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "A site goes live and gets zero impressions in Search Console for three weeks; another gets hundreds of visits a day but almost no inquiries. Both look like 'SEO is not working', yet they stall at different stages. This piece lines up crawling, indexing, ranking, SERP, organic search and paid search into one pipeline, then gives a troubleshooting checklist by stage."
+---
+
+网站上线三周，Search Console 里的曝光数是零。另一个站每天有几百个访问，却几乎没收到询盘。
+
+两个老板都说「SEO 没做好」。但这是两个完全不同的问题：**一个卡在页面还没被收录，一个卡在流量没有变成生意。**
+
+在动手改标题、堆关键词之前，得先弄明白搜索引擎到底做了哪几步，以及每一步在哪里会失手。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO 基础课程的第二讲。操作规则以 Google Search Central 与 Google Ads 官方帮助文档为准；代码示例里的域名和产品都是演示用的占位内容。
+</Callout>
+
+## 一句话总结
+
+> 被抓取不等于被索引，被索引不等于有排名，有排名不等于有点击，有点击不等于有询盘。SEO 排查的第一步永远是定位：问题卡在哪一关。
+
+## 一、一张流水线图：六个模块的位置
+
+Google 不会在用户搜索时临时去打开全网的网页。它先用自动化系统发现网页、抓取内容、处理后存入一个庞大的索引库，等用户发起搜索，再从索引里挑出结果。
+
+把整个过程画出来，是一条七段的流水线：
+
+![搜索引擎流水线架构图：公开网页经抓取、处理与渲染、索引后，用户发起搜索，由排名系统在 SERP 中展示自然结果与付费广告](/images/blog/2026-12-17-seo-search-engine-basics/05-search-pipeline.webp)
+
+图：公开网页经抓取、渲染、索引，用户搜索时再由排名系统在 SERP 上展示。付费广告由 Google Ads 竞价决定，不属于自然排名。
+
+这张图是帮助理解的概念图，不是 Google 内部系统的完整架构。尤其是最后一步：**付费广告和自然搜索结果走的是两套独立系统。**
+
+前三个阶段最容易被混为一谈：
+
+| 阶段 | 核心问题 | 主要任务 |
+| --- | --- | --- |
+| 抓取（Crawling） | Google 能否发现并访问页面 | 发现 URL、请求网页、处理响应 |
+| 索引（Indexing） | Google 能否理解并选择收录 | 解析内容、处理重复页、建立索引 |
+| 排名（Ranking） | 页面是否适合某个查询 | 按相关性、质量和上下文排序 |
+
+一个页面可能处在这些状态里的任意一种：被发现但没抓取、抓了没索引、索引了没排名、有排名但没人点、有人点但没询盘。
+
+**每一层都有可能掉下去，而且每一层的药方完全不同。** 看到没流量就改标题，等于还没诊断就吃药。
+
+## 二、抓取：Googlebot 是怎么找到页面的
+
+抓取（Crawling）是搜索引擎用自动化程序发现和访问网页的过程。Google 最知名的爬虫叫 Googlebot。它不是真人，也不是普通浏览器账号。
+
+一次抓取大致是这五步：
+
+1. Google 从已知 URL、站点链接、Sitemap 等来源发现页面。
+2. Googlebot 向服务器发起请求。
+3. 服务器返回 HTTP 响应。
+4. Googlebot 按响应处理重定向、错误和内容。
+5. 抓到的信息进入后续处理流程。
+
+Googlebot 访问过页面，不代表页面会被收录；它也可能过阵子再来，看看内容变没变。参考 [Google 官方关于网页抓取的说明](https://developers.google.com/crawling/docs/about-crawling) 和 [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works)。
+
+### Google 从哪发现网页
+
+**内部链接。** 首页链到分类页，分类页链到详情页和文章，爬虫顺着链接走。要用标准的 HTML 链接：
+
+```html
+<a href="/products/17-inch-alloy-wheels/">
+  Explore 17 Inch Alloy Wheels
+</a>
+```
+
+别只依赖点击事件。写法见 [Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)。
+
+**外部链接。** 行业协会、合作伙伴、行业媒体、真实客户案例的引用，都能把 Googlebot 带到你的页面。不要买链接或制造垃圾外链。
+
+**XML Sitemap。** 一份交给搜索引擎的 URL 清单。它帮 Google 知道有哪些重要页面、哪些刚更新，但**提交不等于抓取，更不等于收录**。`lastmod` 要写真实的实质更新时间，别每天机械刷新。参见 [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
+
+### robots.txt：控制能不能来抓
+
+`robots.txt` 放在网站根目录，向遵守规则的爬虫声明哪些路径不希望被抓取：
+
+```txt
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+常用指令有四个：`User-agent` 指定适用的爬虫，`Disallow` 声明不希望抓取的路径，`Allow` 在特定情况下放行，`Sitemap` 声明站点地图地址。
+
+最容易犯的错：**把 robots.txt 当成 noindex 用。** robots.txt 管的是能不能抓，`noindex` 管的是能不能进索引。爬虫被拦在门外，就读不到页面里的 `noindex`。详见 [robots.txt 介绍](https://developers.google.com/search/docs/crawling-indexing/robots/intro) 和 [noindex 的用法](https://developers.google.com/search/docs/crawling-indexing/block-indexing)。
+
+### HTTP 状态码：服务器怎么回应
+
+| 状态码 | 含义 | SEO 处理思路 |
+| --- | --- | --- |
+| 200 | 请求成功 | 再检查页面有没有可索引内容 |
+| 301 | 永久重定向 | 确认目标 URL 正确 |
+| 302 | 临时重定向 | 确认是否真的只是临时跳转 |
+| 404 | 页面不存在 | 修掉错链，或确认已删除 |
+| 410 | 页面已永久删除 | 确认应保持删除状态 |
+| 403 | 禁止访问 | 检查权限与服务器规则 |
+| 5xx | 服务器错误 | 查服务器稳定性 |
+
+注意，返回 200 也不保证被收录，还要看内容和质量。基础要求见 [Google Search technical requirements](https://developers.google.com/search/docs/essentials/technical)。
+
+### 抓取预算与 JavaScript
+
+抓取预算（Crawl Budget）是 Googlebot 在一段时间内愿意抓取的 URL 数量。对绝大多数中小企业网站，**不用过度焦虑抓取预算**。更该优先修的是：内部链接混乱、大量无价值 URL、筛选参数制造重复页、服务器慢或不稳、重要页面没有内链。只有百万级 URL 或高频更新的站，才需要系统管理，见 [大型站点抓取预算指南](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)。
+
+用 Next.js、React、Vue 的站，还要看渲染。Google 能执行 JavaScript，但不是所有写法都没风险：核心正文要在渲染后存在，链接要能被抓取，关键元数据要正确输出，别让核心内容要等用户点击才加载，也别让客户端脚本在渲染后覆盖 canonical 或 robots。Next.js 优先考虑 SSR 或 SSG，用 Search Console 的 URL Inspection 检查实际渲染结果。参见 [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)。
+
+## 三、索引：被抓住了，为什么不收录
+
+索引（Indexing）是搜索引擎分析抓到的网页，决定是否收进搜索索引。用户搜索时，Google 是从索引里找，而不是重抓全网。
+
+抓取和索引是两回事：
+
+| 抓取 | 索引 |
+| --- | --- |
+| 访问页面 | 解析和组织页面信息 |
+| 获取页面资源 | 理解页面主要内容 |
+| 处理 HTTP 响应 | 识别重复内容与 canonical |
+| 发现更新 | 决定是否进入索引 |
+
+索引阶段，Google 要理解页面的主要内容、标题结构、图片资源、页面之间的关系、重复或相似页面、页面语言、canonical、robots 等指令。这是便于理解的概括，不是内部算法清单。
+
+### 能被索引的基本条件
+
+1. Googlebot 能访问页面。
+2. 页面正常返回成功状态。
+3. 页面有可索引的内容。
+4. 页面没有有效的 `noindex` 限制。
+5. 没有其他阻止处理的技术问题。
+
+满足这些只代表有了基本资格，不等于一定收录。
+
+### Meta Robots：上线前最容易忘的一处
+
+```html
+<meta name="robots" content="noindex">
+```
+
+这条指令要求搜索引擎不要把页面放进索引。允许索引通常不需要额外声明，`index, follow` 是默认行为。
+
+开发阶段经常有人加上 `noindex, nofollow` 防止测试页被收录，**上线后忘了删**。结果首页、产品页、文章页一个都进不去。上线前要逐个检查：首页、分类页、详情页、解决方案页、博客、About 和 Contact。
+
+### Canonical 与 hreflang
+
+同一组内容有多个网址，用 canonical 告诉 Google 哪个是主版本：
+
+```html
+<link rel="canonical" href="https://example.com/products/wheels/" />
+```
+
+`?sort=price`、`?sort=popular`、`?utm_source=...` 这类网址都该指向同一个规范地址。canonical 是提示，不是命令，Google 可能选别的网址。常见规范化信号包括重定向、`rel="canonical"`、Sitemap、内部链接一致性和内容相似度。别拿 canonical 当隐藏页面的工具，它也不能替代本该做的 301。参考 [How to specify a canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) 与 [What is canonicalization?](https://developers.google.com/search/docs/crawling-indexing/canonicalization)。
+
+面向多国市场的站，用 hreflang 声明各语言和地区版本：
+
+```html
+<link rel="alternate" hreflang="en-us" href="https://example.com/en-us/products/alloy-wheels/" />
+<link rel="alternate" hreflang="de-de" href="https://example.com/de-de/products/alloy-wheels/" />
+```
+
+各版本要互相声明，各自配正确的 canonical，语言与地区代码要用有效格式。**只复制英文内容、换个 URL，不算本地化。** 参见 [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)。
+
+### Sitemap 与索引的关系
+
+Sitemap 帮 Google 发现 URL，不强制收录。只放想被收录的规范页：首页、分类、产品、内容页。404、重定向、`noindex` 页、后台页、站内搜索结果页、大量重复参数页，都不要放进去。
+
+### 用 Search Console 检查索引状态
+
+**URL Inspection（网址检查）**：输入完整 URL，看 Google 有没有发现它、最近一次抓取情况、允不允许抓取和索引、Google 选了哪个 canonical、有没有索引问题。
+
+**Page Indexing Report（页面索引报告）**：看全站哪些页面没被收录。常见状态有 `Discovered — currently not indexed`、`Crawled — currently not indexed`、`Excluded by noindex tag`、`Blocked by robots.txt`、`Duplicate without user-selected canonical`、`Alternate page with proper canonical tag`、404、5xx。报告名称会随产品更新变化，以账户里看到的为准。
+
+**Request Indexing（请求重新抓取）**：页面更新后可以手动请求。但它不保证马上抓取，不保证收录，重复提交也不会带来排名优势。参考 [Page indexing report 官方说明](https://support.google.com/webmasters/answer/7440203)。
+
+## 四、排名：不是关键词密度
+
+排名（Ranking）是用户发起查询后，Google 从索引里挑出并组织相关结果的过程。它要考虑相关性、内容质量、可靠性、用户位置、语言、设备、查询上下文、时效性，以及页面之间的链接关系。
+
+**不存在一个公开、固定、适用于所有关键词的简单公式。** 参见 [Google 排名系统指南](https://developers.google.com/search/docs/ranking/ranking-systems-guide)。
+
+### 相关性：页面得真的回答这个查询
+
+过去很多人盯着关键词密度，把同一句话反复堆在页面上。这只是数字，不是答案。
+
+比如用户搜 `17 inch alloy wheels for SUV`。一个真正相关的页面应该让人看到：17 英寸的产品、适配车型、轮毂宽度、PCD、ET、中心孔、载荷等参数，以及下一步能做什么。标题里写着 17 英寸，页面上却没有产品和参数，就不算匹配。
+
+### 内容质量与 E-E-A-T
+
+好内容要准确、清晰、有原创信息、有专业经验、有上下文、能回答用户问题、有必要的来源。
+
+轮毂 B2B 站不能只写「专业、高品质、价格有竞争力」这类空话。更有价值的是真实的制造工艺、产品规格、检测能力、项目经验和质控流程。
+
+这里绕不开 E-E-A-T：经验（Experience）、专业性（Expertise）、权威性（Authoritativeness）、可信度（Trustworthiness）。**它不是能直接加到网页上的排名分数**，而是 Google 质量评估框架里判断内容质量的思路。轮毂站展示真实参数、工艺流程、检测和案例；饰品站写清材料、镀层、护理、尺寸和退换货政策。参考 [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)。
+
+### 链接、页面级和站点级信号
+
+Google 的排名系统包含链接分析，PageRank 是其中经典的一种。内部链接帮 Google 发现页面、理解主题关系；外部链接靠有价值的内容和真实合作自然获得。买链接和批量垃圾外链不是长期策略。
+
+Google 官方说明，排名系统主要以页面为单位工作，也会用站点层面的信号和分类系统。这意味着：一个网站有高质量页面，不代表所有页面都排得靠前；一个页面表现差，也不代表全站都没戏。
+
+### 需要认识的排名系统
+
+| 系统 | 大致作用 |
+| --- | --- |
+| BERT | 理解词语组合的含义 |
+| Neural Matching | 理解查询和页面里的概念关系 |
+| RankBrain | 理解词语与概念的联系 |
+| Passage Ranking | 理解页面里具体段落的相关性 |
+| Link Analysis / PageRank | 分析页面之间的链接关系 |
+| Freshness Systems | 时效性查询下展示较新内容 |
+| Reviews System | 识别有深度的评价内容 |
+| Spam Detection | 识别违反垃圾内容政策的行为 |
+
+这些不是逐项打分的 SEO 清单，系统也在持续演进。别把某个历史算法名当成今天的完整排名机制。
+
+## 五、SERP：搜索结果页不只是蓝色链接
+
+SERP 是 Search Engine Results Page，也就是搜索结果页面。现在的 SERP 可能同时出现：付费广告、自然文字结果、精选摘要、图片、视频、购物、本地结果、知识面板、AI Overviews，以及其他视觉元素。
+
+具体展示什么，取决于查询、国家、语言、设备和 Google 当时的搜索体验。官方视觉元素说明见 [Visual Elements Gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)。
+
+### 一条普通结果由什么组成
+
+它可能包含来源信息、标题链接（Title Link）、摘要（Snippet）、面包屑路径、网站图标和子链接（Sitelinks）。
+
+**Title Link** 通常参考页面 `<title>`，也可能参考页面里其他标题和链接文字。建议每个重要页面写一个准确、清晰的标题：
+
+```text
+不推荐：Alloy Wheels | Alloy Wheels | Best Alloy Wheels
+更清晰：OEM Alloy Wheels Manufacturer | Custom Wheel Solutions
+```
+
+Google 可能根据页面内容重写展示标题，所以 `<title>` 和最终展示不一定逐字一致。
+
+**Snippet** 是搜索结果的摘要，Google 可能从正文提取，也可能用 `<meta name="description">`。它要清楚说明页面价值，不是堆关键词：
+
+```html
+<meta name="description" content="Explore OEM alloy wheel solutions, custom specifications, manufacturing capabilities and quality control for global buyers." />
+```
+
+### SERP Features 一览
+
+- **精选摘要（Featured Snippet）**：从页面提取一段直接回答问题的内容，有段落、列表、表格三种常见形式。适合 What is PCD、How to measure wheel offset 这类问题，但没有结构能保证拿到。
+- **People Also Ask**：展示用户会继续问的问题，可以用来扩展 FAQ 和文章子主题，但别为覆盖它去堆无意义的问答。
+- **图片结果**：对视觉产品尤其重要。关注主图质量、文件名、Alt Text、图片与正文的相关性。
+- **视频结果**：适合产品展示、工艺介绍、安装教程和工厂介绍。
+- **购物结果（Shopping）**：面向有直接购买需求的查询，涉及 Merchant Center、商品 Feed、价格与库存，规则以当前政策为准。
+- **本地结果（Local Pack）**：面向本地意图的查询，真实有实体门店的企业可研究 Google Business Profile，别造虚假地址。
+- **知识面板（Knowledge Panel）**：展示 Google 识别到的实体信息。结构化数据能帮忙，但不能保证获得。
+- **AI Overviews**：部分查询里的 AI 生成结果。该做的还是抓取、索引、原创有用的内容、清晰结构和可信来源，没有哪种展示形式是流量捷径。
+
+### 怎么做一次 SERP 分析
+
+研究重要关键词时，按这个顺序看：确定国家和语言 → 用目标市场的搜索环境检查 → 记录自然结果和广告 → 记下页面类型、标题、摘要和 SERP Features → 判断搜索意图 → 决定自己的页面怎么竞争。
+
+```yaml
+keyword: "OEM alloy wheels manufacturer"
+country: "United States"
+language: "English"
+device: "Desktop"
+
+serp:
+  organic_results_reviewed: 10
+  features: ["Text Results", "Images", "People Also Ask"]
+
+intent:
+  primary: "Commercial"
+  secondary: "Transactional"
+
+page_decision:
+  action: "Create or optimize manufacturer landing page"
+  primary_cta: "Request a Quote"
+```
+
+上面的 YAML 只是记录模板，不是真实调查结果。
+
+## 六、自然搜索与付费搜索：两套系统
+
+### 先分清 Organic 和 Paid
+
+自然搜索（Organic Search）是用户从非付费结果点击进入网站的流量。付费搜索（Paid Search）是通过搜索广告平台购买广告展示，最常见的是 Google Ads 搜索广告。
+
+| 维度 | 自然搜索（Organic） | 付费搜索（Paid） |
+| --- | --- | --- |
+| 主要方式 | SEO | 搜索广告 |
+| 是否为排名付费 | 不为自然排名付费 | 按竞价模式付费 |
+| 排名机制 | 自然排名系统 | 广告竞价系统 |
+| 时间特点 | 需要持续积累 | 广告通过审核后即可投放 |
+| 停止投入后 | 已有内容可能继续带来流量 | 广告流量通常停止 |
+| 核心资产 | 内容、技术、品牌、链接、体验 | 账户、素材、预算、关键词、落地页 |
+
+**Google 不接受付费让网页在自然搜索结果里排得更高。** 两者是独立的系统。
+
+### SEO 的四个方向
+
+- **技术 SEO**：抓取、索引、canonical、Sitemap、robots、JavaScript SEO、站点架构、Core Web Vitals、移动可用性。
+- **页面 SEO**：Title、Meta Description、H1/H2、URL、图片 Alt、内链、内容结构、搜索意图、结构化数据。
+- **内容 SEO**：关键词研究、主题集群、内容规划、博客策略、产品内容、对比内容、内容更新。
+- **站外 SEO**：外链、数字公关、行业提及、合作、品牌权威。
+
+这四块一起起作用，SEO 不等于写文章或买外链。
+
+### 自然搜索看哪些指标
+
+Search Console 里最常用的是曝光（Impressions）、点击（Clicks）、点击率（CTR）和平均排名（Average Position）。
+
+点击率的算法是点击除以曝光：
+
+```text
+曝光 10,000 次，点击 300 次
+CTR = 300 ÷ 10,000 × 100% = 3%
+```
+
+平均排名是统计意义上的平均值，不等于你手动搜索时看到的固定名次。分析时按查询、页面、国家、设备、搜索外观和搜索类型拆开看。参考 [Performance report](https://support.google.com/webmasters/answer/7576553) 和 [Impressions, position, and clicks](https://support.google.com/webmasters/answer/7042828)。
+
+别忘了：**自然流量不等于业务结果。** 一篇《What is wheel PCD》可能带来大量信息型流量，但用户还要继续看适配指南、访问产品页和 OEM 页面、提交询盘，销售还要判断客户资格。只盯流量会看错账。
+
+### 付费搜索：Google Ads 的几个核心概念
+
+广告账户的层级通常是：账户 → 广告系列（Campaign）→ 广告组（Ad Group）→ 关键词与广告素材。系列负责目标、预算、出价策略、地区、语言、网络和转化目标；广告组把相关的关键词、广告和落地页放一起。
+
+关键词匹配类型有广泛匹配（Broad）、词组匹配（Phrase）和完全匹配（Exact）。匹配类型不等于只匹配完全相同的字，Google Ads 也会用语义和其他匹配机制。否定关键词（Negative Keywords）用来排除不想触发的搜索，比如轮毂 B2B 可以排除 free、used、repair、jobs、DIY，具体要看真实搜索词和业务目标。
+
+广告能不能展示、排在什么位置，由广告排名（Ad Rank）决定，它考虑出价、广告与落地页质量、排名门槛、竞价竞争、搜索上下文，以及附加资源和格式的预期影响。所以**出价最高不一定排最前**。参见 [About Ad Rank](https://support.google.com/google-ads/answer/1722122)。
+
+质量得分（Quality Score）是 1–10 分的诊断工具，看预期点击率、广告相关性和落地页体验。官方明确说它不是广告拍卖的直接输入变量，别为了刷 10 分忽略真实业务结果。参见 [About Quality Score](https://support.google.com/google-ads/answer/6167118)。
+
+几个常用的账要会算：
+
+| 指标 | 公式 | 例子 |
+| --- | --- | --- |
+| CPC | 广告花费 ÷ 点击 | 花 $300 得 150 次点击，CPC 是 $2 |
+| CPA | 广告花费 ÷ 转化 | 花 $600 得 12 个合格询盘，CPA 是 $50 |
+| ROAS | 归因收入 ÷ 广告花费 | 花 $1,000 带来 $4,000，ROAS 是 4 |
+
+算 CPA 时，转化要用合格询盘，不是按钮点击。算 ROAS 时，利润还要扣掉产品成本、履约、平台费用和退货。
+
+B2B 和 B2C 的广告目标不同：饰品 B2C 看购买、加购、结账、收入和 ROAS，落地页要给图、价格、材料、尺寸、配送和退货政策；轮毂 B2B 看合格询盘、RFQ、索样和销售机会，落地页要展示产品范围、工艺、OEM/ODM、质控、规格、案例和询盘入口。**B2B 不该把所有表单提交都算有效客户**，要由销售分级。
+
+两者也不是互相替代：自然搜索适合长期内容和品牌积累，付费搜索适合快速测试关键词需求、推高商业意图产品。广告的搜索词报告可以给 SEO 关键词研究提供线索，但广告数据不能证明自然排名效果。
+
+## 七、问题卡在哪一关：按顺序排查
+
+看到没流量，先别改标题。按下面这张图对号入座：
+
+![搜索问题排查漏斗：从搜不到、抓了没收录、收录没排名、有曝光点击低到有流量没询盘，分别对应抓取、索引、相关性、展示和转化五项检查](/images/blog/2026-12-17-seo-search-engine-basics/06-troubleshooting-funnel.webp)
+
+图：五种症状对应五个检查方向。先定位卡在哪一关，再改那一步。
+
+展开成检查步骤就是：
+
+1. **网站上线搜不到**：网站公开可访问吗？首页返回 200 吗？robots.txt 拦了 Googlebot 吗？页面有 `noindex` 吗？Sitemap 对吗？Search Console 验证了吗？URL Inspection 能看到页面吗？
+2. **抓取了没收录**：检查有没有意外 `noindex`、是不是重复页、内容有没有独立价值、canonical 选得对不对。
+3. **收录了没排名**：看页面是否真的匹配搜索意图，内容质量和链接关系是否够，站点整体主题是否清晰。
+4. **有曝光点击低**：看 Title Link 和 Snippet 写得清不清楚，是否与页面实际内容一致，SERP 上有没有别的元素抢走注意力。
+5. **有流量没询盘**：看落地页能不能接住，导航和 CTA 顺不顺，询盘是否被及时分级跟进。优化到合格询盘、订单和收入，才算闭环。
+
+比如本站就有一个现成的对照：草稿文章只允许在开发环境的 `/labs/drafts` 预览，生产环境返回 404；已发布文章才有规范地址。**如果拿草稿页去问「为什么搜不到」，答案不是关键词，是它根本不该被收录。** 排查时要先分清 URL 的角色。
+
+## 八、常见误区
+
+- 提交 Sitemap 就一定收录。Sitemap 只帮发现。
+- robots.txt 能阻止页面进索引。它只管抓取，要用 `noindex`。
+- 被抓取就等于被收录。这是两个阶段。
+- 被收录就一定有排名。还要匹配查询。
+- 排名第一就一定有流量。标题、摘要和设备都会影响点击。
+- 付费广告能提升自然排名。Google 不接受付费提升自然排名。
+- Quality Score 就是竞价公式。它只是诊断工具。
+- 只看流量，不看业务质量。询盘、订单和收入才是终点。
+
+## 九、参考资料
+
+### Google Search Central 官方文档
+
+- [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works)
+- [Things to know about Google's web crawling](https://developers.google.com/crawling/docs/about-crawling)
+- [Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- [Block Search indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Google Search technical requirements](https://developers.google.com/search/docs/essentials/technical)
+- [Large site owner's guide to managing your crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [What is canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)、[How to specify a canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/ranking/ranking-systems-guide)
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Visual Elements Gallery of Google Search](https://developers.google.com/search/docs/appearance/visual-elements-gallery)
+- [Search Console Performance report](https://support.google.com/webmasters/answer/7576553)、[Impressions, position, and clicks](https://support.google.com/webmasters/answer/7042828)、[Page indexing report](https://support.google.com/webmasters/answer/7440203)
+- [Next.js Metadata and SEO](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+
+### Google Ads 官方帮助
+
+- [About Ad Rank](https://support.google.com/google-ads/answer/1722122)
+- [About Quality Score for Search campaigns](https://support.google.com/google-ads/answer/6167118)

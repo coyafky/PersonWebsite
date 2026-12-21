@@ -31,9 +31,7 @@ export function GalleryEntry({ entry }: { entry: GalleryEntryView }) {
         {entry.tags.length > 0 ? (
           <ul className="gallery-entry-tags" aria-label="标签">
             {entry.tags.map((tag) => (
-              <li key={tag}>
-                <Link href={`/tags/${encodeURIComponent(tag)}`}>{tag}</Link>
-              </li>
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
         ) : null}

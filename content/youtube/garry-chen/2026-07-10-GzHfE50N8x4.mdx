@@ -1,0 +1,185 @@
+---
+title: 从模型限制理解 Agent 系统
+date: '2026-07-10'
+summary: Agent 不是模型单独完成任务，而是模型与上下文、工具、权限、编排和反馈共同工作。本文用风险分层和一个业务功能案例，说明何时保持轻量，何时必须增加测试、评估和人工检查。
+status: published
+topic: engineering
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=GzHfE50N8x4'
+videoId: GzHfE50N8x4
+duration: '15:58'
+sourceFile: 2026-07-10 Google 的 AI 开课：vibe coding 只是光谱的一端.md
+tags:
+  - agentic-engineering
+  - harness
+  - context
+  - 软件工程
+originalTitle: Google 的 AI 开课：vibe coding 只是光谱的一端
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+“让模型写代码”只是 Agent 系统的一部分。真正决定结果的，还有它看见哪些资料、能调用哪些工具、可以修改什么、怎样验证，以及失败后谁来接管。
+
+这期视频用一条从 vibe coding 到 agentic engineering 的光谱，讨论如何给模型补上工程结构。重点不是选择一个时髦标签，而是根据任务风险决定需要多少规格、验证、权限和反馈。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Google Cloud 的 Agent 架构组件说明](https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components)、[Google Cloud 的 AI Agent 核心概念](https://cloud.google.com/resources/core-concepts-ai-agents) 和 [生产级 Agent 指南](https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents) 重组。视频中的课程页数、排行榜、分数和成本案例属于特定实验或视频转述，不能当作普遍性能承诺。
+</Callout>
+
+## Agent 是模型加运行环境
+
+可以先把 Agent 拆成几层：
+
+- **目标与约束**：用户要完成什么，哪些事不能做；
+- **模型**：理解任务、规划步骤和生成决策；
+- **Context**：领域知识、当前状态、示例和工具结果；
+- **Tools**：检索、执行和连接外部系统；
+- **Harness**：权限、编排、Hooks、沙箱和观测；
+- **Feedback**：测试、评估、日志和人工审核。
+
+Google Cloud 也把模型、grounding、tools、data architecture、orchestration 和 runtime 作为 Agent 系统的核心组成。模型负责推理，但它不能替代其他层。
+
+![Agent 系统分层：目标与约束进入模型，模型结合 Context 和 Tools 行动，再由 Harness 管理权限与编排，Feedback 验证后形成可回滚交付](/images/youtube/garry-chen/2026-07-10-GzHfE50N8x4/01-agent-system-layers.webp)
+
+图注：Agent 的能力来自模型和运行环境共同作用，交付结果必须可验证、可回滚。
+
+## Vibe coding 到 Agentic engineering 是一条光谱
+
+可以用三个问题判断当前工作处在哪个位置：
+
+1. **意图是否规格化？** 是一句随口描述，还是有输入、输出、边界和优先级的规格？
+2. **结果是否可验证？** 是看起来能运行，还是有测试、CI、评估集或人工检查？
+3. **错误是否有边界？** 是把错误贴回去继续试，还是规定允许改什么、最多尝试几轮？
+
+周末做一个一次性原型，可以接受较轻的结构。涉及支付、权限、客户数据或生产发布时，验证和权限就不能只靠模型自觉。
+
+这不是“Vibe coding 错、工程化对”的道德判断，而是风险和结构的匹配问题。
+
+## Context 有六种，不是一个大文本框
+
+视频把 Context 拆成六类：
+
+- `instructions`：角色、任务和边界；
+- `knowledge`：领域资料和事实依据；
+- `memory`：当前状态和已经确认的决定；
+- `examples`：期望输出的示例；
+- `tools`：可调用工具的定义；
+- `guardrails`：必须阻止的动作和安全条件。
+
+还要区分静态和动态内容。系统规则、项目入口和基础安全边界通常是静态输入，适合稳定管理。检索结果、工具输出和临时 Skill 则是动态输入，应该按任务需要加载。
+
+静态内容更可靠，但每轮都可能有成本。动态内容更灵活，但会有“该取的没取到”的风险。这个边界应该像代码一样被 review，而不是随意堆到一个超长 Prompt 里。
+
+## Agent 出错时，先别急着换模型
+
+一个结果错误，可能来自不同层：
+
+| 现象 | 优先检查 |
+| --- | --- |
+| 找不到内部资料 | Context、检索和权限 |
+| 调错工具 | Tool 描述、路由和参数约束 |
+| 越过业务边界 | Guardrail、审批和 Harness |
+| 结果看似对但不稳定 | Tests、Evals 和示例 |
+| 每次都重复同一错误 | Rules、Skill、文档或反馈回路 |
+
+视频中的核心判断是，模型只是 Agent 系统的一部分。换更大的模型有时能掩盖配置缺口，但也可能让问题更贵、更难定位。
+
+## 案例：把“写一个接口”变成可交付任务
+
+假设要增加一个“自然语言录入客户线索”的接口。轻量 Prompt 可能只写：
+
+```text
+请写一个接口，把销售的自然语言转成客户线索并保存。
+```
+
+这个要求没有说明字段、追问、确认、权限和测试。更可交付的 Agent 规格要拆开：
+
+### 目标
+
+从一条销售消息中提取客户名称、联系方式、需求和来源，生成待确认草稿。
+
+### 边界
+
+缺少必填字段时先追问。没有销售确认不能写入真实表。不能修改数据库结构，也不能使用旧报价补造客户信息。
+
+### 工具
+
+读取字段定义、查询已有客户、写入草稿表、运行接口测试和查看日志。
+
+### 验证
+
+测试完整输入、缺字段输入、重复客户、拒绝确认和接口超时。每个测试都要检查最终数据和工具调用轨迹。
+
+这样，Agent 的工作不再是“生成一段代码”，而是完成一个有规格、有权限、有测试和有反馈的任务。
+
+## Tests 和 Evals 负责不同问题
+
+Tests 更适合检查确定性行为：字段格式、状态码、权限阻断、数据库写入和边界条件。
+
+Evals 更适合检查非确定性表现：是否选对工具、是否抓到关键事实、回答是否符合标准、路径是否合理。
+
+两者都不是一次性工作。模型、工具和资料变化后，旧评估可能变得过于容易，全部通过也不代表它仍然有效。
+
+评估还要避免“球员兼裁判”。让同一个 Agent 生成结果再自己宣布合格，容易漏掉系统性错误。可以让独立检查步骤、规则脚本或人工在关键节点复核。
+
+## Conductor 和 Orchestrator
+
+视频用两个角色描述人的工作方式：
+
+- **Conductor**：人在 IDE 里持续观察和干预，适合复杂逻辑、棘手调试和陌生代码库；
+- **Orchestrator**：人先定义目标，Agent 自己推进，人在阶段节点 review，适合规格清楚的任务。
+
+这不是人员职称，而是运行模式。一个高风险数据库迁移可以全程由 Conductor 监督，一个有固定测试的文档转换任务则可以用 Orchestrator 模式。
+
+![Agent 工程选择：根据任务风险规格化目标，选择 Tests、Evals 或人审，再决定 Conductor 或 Orchestrator 模式；失败后修复规则、工具或 Context 并重跑](/images/youtube/garry-chen/2026-07-10-GzHfE50N8x4/02-agent-risk-to-structure.webp)
+
+图注：原型可以保持轻量，高风险交付需要更明确的规格、验证、权限和反馈回路。
+
+## 失败后，把错误写回系统
+
+Agent 出错后修好代码，不代表系统变好了。更有价值的复盘问题是：
+
+- 缺的是工具，还是工具描述不清？
+- 缺的是资料，还是检索条件不完整？
+- 规则太模糊，还是权限边界不存在？
+- 测试没覆盖，还是评估标准不可执行？
+- 这次修复能否阻止同类错误下次再发生？
+
+把答案写回 `AGENTS.md`、Skill、测试、CI、工具 schema 或权限配置，错误才会从一次成本变成环境资产。
+
+## 按风险逐步增加结构
+
+不要一开始就搭多 Agent、长记忆和复杂编排。可以按这条路径推进：
+
+1. 先写清目标、输入、输出和不能做的事；
+2. 为确定性规则加测试；
+3. 为开放式质量加评估或人工复核；
+4. 把重复错误写回文档、Skill 或工具边界；
+5. 只有单 Agent 的能力边界确实成为瓶颈时，才拆分并行 Agent。
+
+结构的价值不是看起来复杂，而是让失败更容易定位，让交付更容易复现。
+
+## 这期视频最值得带走的判断
+
+Agent 不是“更聪明的聊天框”。它是模型、Context、Tools、Harness 和 Feedback 组合成的工作系统。
+
+选择工程复杂度时，先看任务风险，再决定需要多少规格、测试、评估、权限和人审。原型可以轻，生产交付不能把关键边界留给模型猜。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频以 Google 的 AI 开发课程为背景，讨论 vibe coding、structured AI-assisted coding 和 agentic engineering 的光谱，并把 Context 拆成 instructions、knowledge、memory、examples、tools 和 guardrails。
+
+视频还提到模型与 Harness 的关系、Terminal Bench 与 LangChain 的实验，以及 Conductor 和 Orchestrator 两种工作方式。实验名次、分数和课程规模属于视频转述，本文没有把它们当作普遍性能结论。
+
+客户线索录入是解释用的假设案例，不代表真实项目已经上线。文中的测试、评估和权限设计是可迁移的工程方法，不是某个平台的唯一实现。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Google 的 AI 开课：vibe coding 只是光谱的一端](https://www.youtube.com/watch?v=GzHfE50N8x4)
+- [Google Cloud：Choose your agentic AI architecture components](https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components)
+- [Google Cloud：Core concepts of AI agents](https://cloud.google.com/resources/core-concepts-ai-agents)
+- [Google Cloud：A dev's guide to production-ready AI agents](https://cloud.google.com/blog/products/ai-machine-learning/a-devs-guide-to-production-ready-ai-agents)

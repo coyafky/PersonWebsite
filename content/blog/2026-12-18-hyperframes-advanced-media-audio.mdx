@@ -1,0 +1,42 @@
+---
+title: "HyperFrames 高级媒体与音频制作：从素材入库到交付 QA"
+date: "2026-12-18"
+summary: "组织视频、图片、字体、旁白、音乐和音效，理解音频时间线、混音、编码、FFmpeg 和交付检查，建立可追踪的媒体工程。"
+tags:
+  - "HyperFrames"
+  - "音频制作"
+  - "FFmpeg"
+  - "媒体工程"
+status: draft
+lang: zh
+series: "HyperFrames 视频工程与创作"
+seriesOrder: 7
+domains: [creative-production]
+format: playbook
+englishSummary: "Organize media, audio timelines, mixing, encoding, FFmpeg and delivery QA into a traceable HyperFrames production workflow."
+---
+<Callout type="info" title="HyperFrames 不是完整 DAW">复杂降噪、EQ、压缩和母带处理可以在专业音频工具完成，再把处理后的音频纳入视频工程。HyperFrames 负责程序化视频时间线与交付协作。</Callout>
+
+## 媒体工程从入库开始
+
+素材需要记录来源、版本、授权和用途。建议把 reference、assets、analysis、project、previews、renders 和 reports 分开。视频、图片、音频、字体和图形也要分目录管理。
+
+```mermaid
+flowchart LR
+  A[Source] --> B[Ingest]
+  B --> C[Probe]
+  C --> D[Organize]
+  D --> E[Process]
+  E --> F[Compose]
+  F --> G[Deliver]
+```
+
+图：素材先被识别和整理，再进入处理、编排和交付。
+
+## 音频时间线要能被解释
+
+旁白决定信息节奏，音乐建立连续性，音效强调动作。每一轨都应标明进入、退出、音量和用途。不要让声音只靠感觉混在一起。
+
+## 交付前做三类 QA
+
+先监听开头、中段和结尾，再检查波形、媒体参数、字幕同步、画面安全区、编码、时长和文件可播放性。预览能播放不等于交付规格正确。

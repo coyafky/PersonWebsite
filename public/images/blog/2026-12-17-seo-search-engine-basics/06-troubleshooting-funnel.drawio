@@ -1,0 +1,50 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="560" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="搜不到的时候：先判断问题卡在哪一关" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" value="网站上线，搜不到" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="76" width="220" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" value="&lt;b&gt;查抓取&lt;/b&gt;　网站公开可访问吗？首页返回 200 吗？robots.txt 拦了吗？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="300" y="76" width="630" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="s2" value="抓取了，但没收录" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="160" width="220" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" value="&lt;b&gt;查索引&lt;/b&gt;　有 noindex 吗？是重复页吗？内容有独立价值吗？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="300" y="160" width="630" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="s3" value="收录了，但没排名" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="244" width="220" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" value="&lt;b&gt;查相关性&lt;/b&gt;　页面匹配搜索意图吗？内容质量和链接够吗？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="300" y="244" width="630" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="s4" value="有曝光，点击率低" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="328" width="220" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="a4" value="&lt;b&gt;查展示&lt;/b&gt;　Title Link 和 Snippet 写得清楚、对得上吗？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="300" y="328" width="630" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="s5" value="有流量，没询盘" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="412" width="220" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="a5" value="&lt;b&gt;查转化&lt;/b&gt;　落地页接得住吗？询盘有人分级跟进吗？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+      <mxGeometry x="300" y="412" width="630" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="note" value="先定位卡在哪一关，再改那一步。没流量就改标题、堆关键词，往往改错了地方" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="30" y="490" width="900" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="s1" target="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="s2" target="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="s3" target="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="s4" target="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e5" edge="1" parent="1" source="s5" target="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

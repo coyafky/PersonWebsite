@@ -1,0 +1,1781 @@
+---
+title: "结构化数据与 Schema 基础：Schema.org、JSON-LD 与实体识别"
+date: "2026-12-18"
+summary: "从 Schema.org 词汇、JSON-LD、实体识别、属性选择、Google 结构化数据规范到标记验证，建立适用于 Next.js、轮毂 B2B 和饰品 B2C/B2B 网站的结构化数据知识体系。"
+tags:
+  - "SEO"
+  - "结构化数据"
+  - "Schema.org"
+  - "JSON-LD"
+status: draft
+cover: "/images/blog/2026-12-18-schema-fundamentals-structured-data-json-ld/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 15
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Structured data fundamentals: Schema.org vocabulary, JSON-LD, entity identification, property selection, Google structured data guidelines and markup validation."
+---
+
+
+
+> **本课目标：理解 Schema.org 如何描述实体、JSON-LD 如何表达实体关系、如何选择正确属性，以及怎样按照 Google 的规范完成结构化数据验证。**
+
+本课依据路线图截图，包含六个知识点：
+
+1. Schema Vocabulary — Schema 词汇体系。
+2. JSON-LD — 结构化数据表达方式。
+3. Entity Identification — 实体识别与实体消歧。
+4. Property Selection — 属性选择与字段设计。
+5. Structured Data Guidelines — 结构化数据规范。
+6. Markup Validation — 标记验证。
+
+本课会使用轮毂 B2B、饰品 B2C/B2B 和 Next.js 网站作为实践场景。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 15 讲「Structured Data」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-schema-fundamentals-structured-data-json-ld/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+## 00. Structured Data Fundamentals｜结构化数据基础
+
+### 00.1 What Is Structured Data?
+
+Structured Data（结构化数据）是以标准化格式提供网页信息，并对页面内容进行分类和描述的数据。
+
+普通 HTML 页面主要组织和展示内容：
+
+```html
+<h1>17x7.5 Flow Formed Alloy Wheel</h1>
+<p>Diameter: 17 inches</p>
+<p>PCD: 5x114.3</p>
+<p>Offset: ET40</p>
+```
+
+这些内容对用户可读，但搜索引擎还需要识别：
+- 这是什么类型的对象？
+- 哪一段文字是产品名称？
+- 哪个字段是产品品牌？
+- 哪些数值是产品规格？
+- 这个产品属于哪个品牌？
+- 哪个组织发布了这个页面？
+
+Structured Data 使用明确的类型和属性表达这些含义。
+
+Google 对结构化数据的解释：
+https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+
+### 00.2 Three Concepts You Must Distinguish
+
+| Concept | 中文 | 作用 |
+|---|---|---|
+| Schema.org | 结构化数据词汇体系 | 定义 Type、Property 和相关语义 |
+| JSON-LD | JSON for Linked Data | 表达实体、属性和关系的一种格式 |
+| Google Structured Data | Google 搜索结构化数据规范 | 规定 Google 支持哪些搜索展示及其资格要求 |
+
+它们不是同一个概念：
+
+- Schema.org 定义“可以怎样描述一个对象”。
+- JSON-LD 定义“怎样用 JSON 表达这些描述”。
+- Google 文档定义“Google 搜索如何支持和处理这些标记”。
+
+### 00.3 What Structured Data Can and Cannot Do
+
+结构化数据可以：
+- 帮助搜索引擎理解页面内容；
+- 描述人物、组织、产品、文章和其他实体；
+- 表达实体之间的关系；
+- 让符合条件的页面有资格参与特定 Rich Results；
+- 为搜索引擎提供更明确的页面语义线索。
+
+结构化数据不能保证：
+- 页面排名上升；
+- 页面一定获得 Rich Results；
+- 网站一定获得 Knowledge Panel；
+- Google 一定使用每一个属性；
+- 搜索结果一定按照开发者预期展示。
+
+Google 明确指出，即使标记通过 Rich Results Test，也不保证最终出现在搜索结果中。
+
+---
+
+## PART 01 — Schema Vocabulary｜Schema 词汇体系
+
+### 01. What Is Schema.org?
+
+Schema.org 是由多个搜索与技术生态参与推动的共享结构化数据词汇体系，用于描述网页中的人物、组织、产品、文章、地点、事件和其他对象。
+
+官方网站：
+https://schema.org/
+
+Schema.org 主要由以下概念构成：
+
+| Concept | 中文 | 示例 |
+|---|---|---|
+| Type | 实体类型 | Organization |
+| Property | 实体属性 | name |
+| Value | 属性值 | ABC Wheels |
+| Data Type | 数据类型 | Text、URL、Number |
+| Enumeration | 枚举值 | InStock |
+| Relationship | 实体关系 | author、brand、publisher |
+
+Schema.org 词汇是开放且持续发展的。其 Type 具有层级关系，Property 用来描述实体的特征或与其他实体的关系。
+
+### 01.1 Type — 实体类型
+
+Type 表示当前描述的对象属于哪一类。
+
+常见 Type：
+
+| Type | 含义 | 使用场景 |
+|---|---|---|
+| Thing | 最基础的实体类型 | 其他类型的上层概念 |
+| Organization | 组织 | 企业、机构 |
+| Corporation | 公司 | 公司组织 |
+| Person | 个人 | 作者、员工、专家 |
+| Brand | 品牌 | 产品品牌 |
+| Product | 产品 | 商品、产品目录 |
+| Offer | 报价 | 产品交易条件 |
+| Article | 文章 | 新闻或专业文章 |
+| BlogPosting | 博客文章 | 博客内容 |
+| WebSite | 网站 | 网站整体 |
+| WebPage | 网页 | 单个网页 |
+| BreadcrumbList | 面包屑列表 | 页面层级导航 |
+| LocalBusiness | 本地企业 | 有实际本地经营场所的企业 |
+| ImageObject | 图片对象 | 图片元数据 |
+| VideoObject | 视频对象 | 视频内容 |
+
+Schema.org Type 不等于 Google Rich Result 类型。某个 Schema.org Type 存在，并不意味着 Google 为它提供独立的富媒体搜索展示。
+
+### 01.2 Property — 属性
+
+Property 描述实体具备什么特征，或者与其他实体有什么关系。
+
+Organization：
+
+```text
+Organization
+├── name
+├── url
+├── logo
+├── description
+├── email
+├── telephone
+├── address
+├── contactPoint
+└── sameAs
+```
+
+Product：
+
+```text
+Product
+├── name
+├── description
+├── image
+├── sku
+├── brand
+├── category
+├── offers
+├── review
+├── aggregateRating
+└── additionalProperty
+```
+
+Article：
+
+```text
+Article
+├── headline
+├── author
+├── publisher
+├── datePublished
+├── dateModified
+├── image
+└── mainEntityOfPage
+```
+
+### 01.3 Data Types — 数据类型
+
+Property 的值需要符合相应的数据类型。
+
+| Data Type | 示例 |
+|---|---|
+| Text | `"ABC Wheels"` |
+| URL | `"https://example.com"` |
+| Number | `17.5` |
+| Boolean | `true` |
+| Date | `"2026-12-15"` |
+| DateTime | `"2026-12-15T10:00:00+08:00"` |
+| Structured Object | 一个嵌套 JSON-LD 对象 |
+
+不要把所有内容都当成普通字符串。例如价格应使用数字，URL 应使用有效 URL，日期应使用合适的日期格式。
+
+### 01.4 Schema Type Hierarchy — 类型继承
+
+简化示意：
+
+```text
+Thing
+├── Organization
+│   ├── Corporation
+│   └── LocalBusiness
+│
+├── Person
+│
+├── Product
+│
+├── Place
+│
+└── CreativeWork
+    ├── Article
+    │   └── BlogPosting
+    ├── WebPage
+    └── Book
+```
+
+子类型通常继承父类型的相关语义和属性，但并不意味着所有继承属性都适合当前业务。
+
+### 01.5 Schema.org vs Google Supported Structured Data
+
+必须区分：
+
+1. Schema.org Vocabulary：广泛的语义描述词汇。
+2. Google Supported Structured Data：Google 文档明确支持的搜索功能类型。
+3. Rich Result Eligibility：某个页面是否满足具体增强搜索结果的要求。
+
+例如：
+- `Product` 是 Schema.org 类型；
+- Google 为特定产品页面支持 Product Snippets 和 Merchant Listings；
+- 是否符合资格还取决于页面性质、数据完整性和具体政策。
+
+官方目录：
+https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+
+### 01.6 Practical Exercise
+
+在 Schema.org 中查找以下 Type：
+
+- Organization
+- Person
+- Product
+- Brand
+- Offer
+- Article
+- BlogPosting
+- WebPage
+- WebSite
+- BreadcrumbList
+- LocalBusiness
+- ImageObject
+
+对每个 Type 记录：
+- 定义；
+- 父类型；
+- 常见属性；
+- 属性的数据类型；
+- 业务应用场景；
+- 是否存在 Google 对应的搜索展示功能。
+
+---
+
+## PART 02 — JSON-LD｜结构化数据表达方式
+
+### 02. What Is JSON-LD?
+
+JSON-LD 全称为 JavaScript Object Notation for Linked Data。
+
+它使用 JSON 表达结构化数据，并通过上下文、类型、标识符和关系描述实体。
+
+Google 支持三种主要结构化数据格式：
+
+| Format | 特点 |
+|---|---|
+| JSON-LD | 独立 JSON 数据块 |
+| Microdata | 在 HTML 元素中嵌入属性 |
+| RDFa | 使用 HTML 属性表达语义 |
+
+Google 在条件允许时推荐使用 JSON-LD，因为它更容易维护，也不需要将语义标记分散到 HTML 元素中。
+
+官方资料：
+https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+
+### 02.1 Basic JSON-LD Structure
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "ABC Wheels",
+  "url": "https://example.com",
+  "description": "Automotive wheel solutions provider"
+}
+```
+
+四个核心字段：
+
+| Field | Meaning |
+|---|---|
+| `@context` | 使用哪套词汇体系 |
+| `@type` | 当前对象属于什么类型 |
+| `@id` | 当前实体的标识符 |
+| `name` | 实体名称 |
+
+### 02.2 @context
+
+```json
+"@context": "https://schema.org"
+```
+
+它告诉解析器，当前 JSON-LD 使用 Schema.org 词汇。
+
+### 02.3 @type
+
+```json
+"@type": "Organization"
+```
+
+它定义当前对象的类型。
+
+同一个页面可以包含多个不同 Type 的实体。
+
+### 02.4 @id
+
+```json
+"@id": "https://example.com/#organization"
+```
+
+`@id` 用来给实体提供标识符。网站可以为同一个实体设计稳定的 ID，并在不同 JSON-LD 节点中引用它。
+
+注意：`@id` 应当保持稳定，不要在每次部署时随机变化。
+
+### 02.5 @graph — Connecting Multiple Entities
+
+真实网站通常不只有一个实体。
+
+首页可能同时描述：
+- Organization；
+- WebSite；
+- WebPage；
+- ImageObject。
+
+可以使用 `@graph` 将多个节点组织在同一个 JSON-LD 数据块中。
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#organization",
+      "name": "ABC Wheels",
+      "url": "https://example.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "name": "ABC Wheels",
+      "url": "https://example.com",
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/#webpage",
+      "url": "https://example.com/",
+      "name": "ABC Wheels Official Website",
+      "isPartOf": {
+        "@id": "https://example.com/#website"
+      },
+      "about": {
+        "@id": "https://example.com/#organization"
+      }
+    }
+  ]
+}
+```
+
+这里的关系：
+
+- WebSite 的 publisher 指向 Organization。
+- WebPage 的 isPartOf 指向 WebSite。
+- WebPage 的 about 指向 Organization。
+
+这样可以减少重复描述，并明确不同实体之间的关系。
+
+### 02.6 JSON-LD vs Microdata vs RDFa
+
+#### JSON-LD
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ABC Wheels"
+}
+</script>
+```
+
+优点：
+- 数据与页面 HTML 分离；
+- 容易生成；
+- 容易维护；
+- 适合模板化页面；
+- 适合 Next.js 和现代 CMS。
+
+#### Microdata
+
+Microdata 将语义属性直接放入 HTML：
+
+```html
+<div itemscope itemtype="https://schema.org/Organization">
+  <span itemprop="name">ABC Wheels</span>
+</div>
+```
+
+#### RDFa
+
+RDFa 使用 HTML 属性表达语义：
+
+```html
+<div vocab="https://schema.org/" typeof="Organization">
+  <span property="name">ABC Wheels</span>
+</div>
+```
+
+本项目默认优先选择 JSON-LD。
+
+### 02.7 Next.js JSON-LD Implementation
+
+对于 Next.js 网站，可以通过服务端生成 JSON-LD，并放入对应页面的 HTML 中。
+
+```tsx
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  name: "ABC Wheels",
+  url: "https://example.com"
+};
+
+export function OrganizationJsonLd() {
+  const jsonLd = JSON.stringify(organizationJsonLd);
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: jsonLd.replace(/</g, "\\u003c")
+      }}
+    />
+  );
+}
+```
+
+实现注意事项：
+
+1. 结构化数据必须来源于真实的业务数据。
+2. 对动态内容进行安全序列化。
+3. 不要将未经处理的用户输入直接插入 script 内容。
+4. 不要在多个组件中重复输出互相冲突的 Organization。
+5. 页面级 Schema 应与对应页面内容一致。
+6. 电商价格、库存等动态字段应与页面展示和实际业务数据同步。
+
+Google 可以处理 JavaScript 动态生成的结构化数据，但对于价格和库存变化频繁的 Product 数据，Google 建议优先考虑在初始 HTML 中提供标记，以提高购物数据抓取的可靠性。
+
+官方资料：
+https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript
+
+---
+
+## PART 03 — Entity Identification｜实体识别与实体消歧
+
+### 03. What Is an Entity?
+
+Entity（实体）是我们希望搜索引擎理解的具体对象。
+
+例如：
+
+| Entity | Example |
+|---|---|
+| Organization | ABC Wheels Ltd. |
+| Person | 产品工程师 John |
+| Brand | ABC Wheels |
+| Product | Model AW-1701 |
+| Website | example.com |
+| Article | Wheel Offset Guide |
+
+Entity 不等于 Keyword。
+
+`alloy wheel manufacturer` 是一个搜索短语；`ABC Wheels Ltd.` 是一个具体组织实体。
+
+### 03.1 Entity Definition
+
+第一步是明确实体是什么。
+
+例如：
+- 企业法人；
+- 品牌；
+- 合作工厂；
+- 产品；
+- 作者；
+- 网站；
+- 文章。
+
+不要把不同主体混为一谈。
+
+对于供应链业务，需要尤其区分：
+- Website Owner；
+- Legal Organization；
+- Brand Owner；
+- Manufacturing Partner；
+- Product Manufacturer；
+- Distributor / Exporter。
+
+### 03.2 Entity Disambiguation
+
+Entity Disambiguation（实体消歧）是区分名称相似或相同的不同实体。
+
+例如，互联网中可能有多个名为 ABC Wheels 的公司。
+
+只提供：
+
+```json
+{
+  "@type": "Organization",
+  "name": "ABC Wheels"
+}
+```
+
+不一定足以完整区分组织。
+
+可以根据真实情况补充：
+- 官方网站；
+- 正式企业名称；
+- 官方 Logo；
+- 官方社交账号；
+- 地址；
+- 企业识别信息；
+- 联系信息。
+
+不要为了区分实体而编造企业地址或注册编号。
+
+### 03.3 @id vs sameAs
+
+| Property | Purpose |
+|---|---|
+| `@id` | 为当前数据图中的实体提供稳定标识符 |
+| `sameAs` | 指向明确识别同一实体的外部资料页面 |
+
+示例：
+
+```json
+{
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "ABC Wheels",
+  "sameAs": [
+    "https://www.linkedin.com/company/example/",
+    "https://www.facebook.com/example/"
+  ]
+}
+```
+
+只有确实属于同一组织的官方资料页，才应当作为 sameAs。
+
+合作伙伴、竞争对手、经销商和客户页面不能随意放入 sameAs。
+
+### 03.4 Entity Relationships
+
+```text
+Organization
+    |
+    +---- Brand
+    |
+    +---- WebSite
+    |
+    +---- Person
+    |       |
+    |       +---- Author
+    |       +---- Technical Reviewer
+    |
+    +---- Product
+    |       |
+    |       +---- Product Specifications
+    |
+    +---- Article
+            |
+            +---- Author
+            +---- Publisher
+            +---- About Product
+```
+
+Entity Relationships 的价值在于：搜索引擎不仅能够看到独立对象，也能理解它们之间的语义关系。
+
+### 03.5 Entity Graph Example
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#organization",
+      "name": "ABC Wheels",
+      "url": "https://example.com"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://example.com/#brand",
+      "name": "ABC Wheels"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://example.com/wheels/aw-1701/#product",
+      "name": "AW-1701 Alloy Wheel",
+      "brand": {
+        "@id": "https://example.com/#brand"
+      }
+    }
+  ]
+}
+```
+
+这只是一个关系示意。真实部署时，应确保 Organization、Brand 和 Product 的实际归属关系准确。
+
+---
+
+## PART 04 — Property Selection｜属性选择与字段设计
+
+### 04. What Is a Property?
+
+Property 是用于描述实体特征或实体关系的属性。
+
+例如：
+
+```text
+Organization
+├── name
+├── url
+├── logo
+├── address
+├── email
+└── sameAs
+```
+
+```text
+Product
+├── name
+├── description
+├── image
+├── sku
+├── brand
+├── category
+├── offers
+└── additionalProperty
+```
+
+### 04.1 Required vs Recommended vs Optional
+
+必须区分：
+
+- Required：特定 Google 搜索功能要求的字段。
+- Recommended：Google 推荐提供的字段。
+- Optional：Schema.org 允许使用，但不一定适合当前页面的字段。
+
+不要将 Schema.org 所有属性都添加到每一个页面。
+
+Google 的建议是优先提供完整、准确、相关的属性，而不是堆砌大量不完整或错误的数据。
+
+### 04.2 Property Selection Workflow
+
+```text
+Identify Page Purpose
+        |
+        v
+Identify Main Entity
+        |
+        v
+Choose Most Specific Type
+        |
+        v
+Check Schema.org Properties
+        |
+        v
+Check Google Feature Requirements
+        |
+        v
+Select Relevant Properties
+        |
+        v
+Verify Against Visible Content
+        |
+        v
+Generate JSON-LD
+```
+
+### 04.3 Organization Property Selection
+
+常用字段：
+
+| Property | Meaning |
+|---|---|
+| `name` | 组织名称 |
+| `legalName` | 法定名称 |
+| `url` | 官方网站 |
+| `logo` | Logo |
+| `description` | 组织简介 |
+| `sameAs` | 官方外部身份资料 |
+| `address` | 地址 |
+| `telephone` | 电话 |
+| `email` | 邮箱 |
+| `contactPoint` | 联系方式 |
+| `foundingDate` | 成立日期（真实时） |
+
+Google Organization 指南：
+https://developers.google.com/search/docs/appearance/structured-data/organization
+
+### 04.4 Article Property Selection
+
+常用字段：
+
+| Property | Meaning |
+|---|---|
+| `headline` | 文章标题 |
+| `author` | 作者 |
+| `publisher` | 发布机构 |
+| `datePublished` | 首次发布时间 |
+| `dateModified` | 修改时间 |
+| `image` | 文章图片 |
+| `mainEntityOfPage` | 文章对应的主页面 |
+
+Google Article 指南：
+https://developers.google.com/search/docs/appearance/structured-data/article
+
+### 04.5 Product Property Selection
+
+常用字段：
+
+| Property | Meaning |
+|---|---|
+| `name` | 产品名称 |
+| `description` | 产品描述 |
+| `image` | 产品图片 |
+| `sku` | 内部库存单位 |
+| `mpn` | 制造商零件编号（适用时） |
+| `brand` | 产品品牌 |
+| `category` | 产品类别 |
+| `offers` | 真实商业报价 |
+| `additionalProperty` | 扩展产品规格 |
+
+### 04.6 Alloy Wheels Product Example
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/wheels/aw-1701/#product",
+  "name": "17x7.5 Flow Formed Alloy Wheel",
+  "description": "17-inch alloy wheel for automotive aftermarket applications.",
+  "image": [
+    "https://example.com/images/aw-1701.jpg"
+  ],
+  "sku": "AW-1701",
+  "brand": {
+    "@type": "Brand",
+    "name": "ABC Wheels"
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Diameter",
+      "value": "17 inches"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Width",
+      "value": "7.5 inches"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "PCD",
+      "value": "5x114.3"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Offset",
+      "value": "ET40"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Center Bore",
+      "value": "73.1 mm"
+    }
+  ]
+}
+```
+
+这里使用 `additionalProperty` 描述轮毂特有规格。
+
+注意：
+- 不要把 PCD、ET、CB 错误映射为价格或库存字段。
+- 不要虚构 Offer、价格、库存或评价。
+- 如果页面只是 B2B 询价目录，不代表它符合 Google Merchant Listings 的购买条件。
+- Schema.org 的语义标记和 Google 某种 Rich Result 的资格需要分别判断。
+
+### 04.7 Jewelry Product Example
+
+对于可以直接购买的饰品商品，可以根据真实商品数据建立 Product 和 Offer。
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/products/gold-hoop-earrings/#product",
+  "name": "Gold Plated Hoop Earrings",
+  "image": [
+    "https://example.com/images/gold-hoop-earrings.jpg"
+  ],
+  "description": "Gold plated hoop earrings.",
+  "sku": "JE-001",
+  "brand": {
+    "@type": "Brand",
+    "name": "Example Jewelry"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/products/gold-hoop-earrings/",
+    "priceCurrency": "USD",
+    "price": 29.99,
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+```
+
+示例价格、品牌、SKU 和库存均为演示数据，实际部署必须来自真实商品系统。
+
+### 04.8 B2B Catalog vs B2C Merchant Page
+
+这是两个非常重要的场景区别：
+
+#### B2B Catalog Page
+
+特点：
+- 展示产品；
+- 提供技术规格；
+- 支持询价；
+- 未必公开售价；
+- 未必支持在线购买。
+
+可以使用适合页面内容的 Schema.org 描述产品实体，但不能为了获得购物展示而虚构 Offer、价格和库存。
+
+#### B2C Merchant Product Page
+
+特点：
+- 用户可以购买；
+- 有真实价格；
+- 有实际库存状态；
+- 有配送和退货政策；
+- 商品变体和购买路径清楚。
+
+可以进一步研究 Product、Offer、Merchant Listings 的具体要求。
+
+Google Product Documentation：
+- https://developers.google.com/search/docs/appearance/structured-data/product
+- https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+
+---
+
+## PART 05 — Structured Data Guidelines｜结构化数据规范
+
+### 05. Core Google Guidelines
+
+Google 结构化数据规范需要从技术和内容两个层面理解。
+
+#### Technical Requirements
+
+1. 使用 Google 支持的格式。
+2. 页面必须能够被 Google 抓取。
+3. 标记必须使用正确的数据结构。
+4. 页面需要包含适用功能要求的字段。
+5. 图片必须可访问、可抓取。
+6. 结构化数据应放在它所描述的页面上。
+
+#### Content and Quality Requirements
+
+1. 标记内容必须真实。
+2. 标记内容必须与页面可见内容一致。
+3. 不允许虚构评价和评分。
+4. 不允许冒充企业或个人。
+5. 不允许标记与页面主题无关的信息。
+6. 重要信息需要保持更新。
+7. 不允许使用结构化数据误导用户。
+
+官方规范：
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+### 05.1 Common Errors
+
+| Error | Example | Corrective Action |
+|---|---|---|
+| Fake Data | 虚构五星评价 | 删除虚假评分 |
+| Hidden Content | 标记用户看不到的信息 | 使标记与可见内容一致 |
+| Wrong Entity | 把合作工厂标记为自有公司 | 分离组织实体 |
+| Wrong Property | 把尺寸放进价格字段 | 选择正确属性 |
+| Stale Data | 价格和库存未更新 | 使用真实数据源 |
+| Duplicate Conflict | 多个插件生成不同组织信息 | 统一 Schema 生成入口 |
+| Unsupported Feature | 使用不受 Google 支持的类型期待 Rich Result | 区分词汇有效性与搜索展示资格 |
+
+### 05.2 Structured Data and Ranking
+
+添加 Schema 不等于直接获得排名提升。
+
+它可以帮助搜索引擎理解页面，并让符合条件的页面有资格参与特定增强搜索展示。
+
+Google 明确指出，即使 Rich Results Test 通过，也不保证最终展示增强结果。
+
+### 05.3 Ownership and Supply Chain Accuracy
+
+对于多工厂合作的轮毂业务，需要明确区分：
+
+- Website Owner；
+- Legal Organization；
+- Brand Owner；
+- Manufacturing Partner；
+- Product Manufacturer；
+- Distributor / Exporter。
+
+不能因为企业与某工厂合作，就把工厂的设备、地址、证书和法人信息直接写成网站所有者的属性。
+
+对于饰品业务，也需要区分：
+- 品牌方；
+- 产品设计方；
+- 制造商；
+- 材料供应商；
+- 零售商。
+
+### 05.4 Duplicate Markup and Conflict Prevention
+
+常见冲突：
+- Shopify 主题已经生成 Product Schema；
+- SEO App 再次生成 Product Schema；
+- 自定义代码又输出一份 Product；
+- 多套 Organization 的名称和 URL 不一致。
+
+解决方法：
+1. 先审计现有 Schema 来源。
+2. 选择唯一的主生成机制。
+3. 允许确实适用的多个实体存在，但统一实体 ID。
+4. 避免同一实体被重复描述成互相冲突的对象。
+5. 发布后验证实际 HTML。
+
+---
+
+## PART 06 — Markup Validation｜标记验证
+
+### 06. Three Main Validation Tools
+
+#### A. Google Rich Results Test
+
+URL:
+https://search.google.com/test/rich-results
+
+用途：
+- 检查 Google 支持的 Rich Results；
+- 发现相关结构化数据问题；
+- 检查页面是否满足对应搜索功能的技术要求；
+- 在适用情况下预览增强结果。
+
+#### B. Schema Markup Validator
+
+URL:
+https://validator.schema.org/
+
+用途：
+- 检查更广泛的 Schema.org 词汇；
+- 检查 Type 和 Property；
+- 检查 JSON-LD、Microdata 和 RDFa 标记；
+- 发现 Schema 语义和解析问题。
+
+#### C. Google Search Console URL Inspection
+
+URL:
+https://search.google.com/search-console
+
+用途：
+- 检查 Google 实际抓取的线上页面；
+- 查看索引状态；
+- 查看 Google 识别的结构化数据；
+- 检查适用的增强功能报告。
+
+### 06.1 Validation Tool Comparison
+
+| Tool | Validation Scope |
+|---|---|
+| Schema Markup Validator | Schema.org 词汇与标记结构 |
+| Rich Results Test | Google 支持的增强搜索结果资格 |
+| URL Inspection | Google 实际看到的线上页面 |
+| Search Console Reports | 已发现的结构化数据问题和状态 |
+
+这几个工具不能互相替代。
+
+### 06.2 Standard Validation Workflow
+
+```text
+Identify Page Type
+       |
+       v
+Choose Schema Type
+       |
+       v
+Select Properties
+       |
+       v
+Generate JSON-LD
+       |
+       v
+Schema Markup Validator
+       |
+       v
+Google Rich Results Test
+       |
+       v
+Deploy to Staging / Production
+       |
+       v
+URL Inspection
+       |
+       v
+Search Console Monitoring
+```
+
+### 06.3 Errors vs Warnings
+
+需要区分：
+- Error：可能导致对应 Rich Result 不符合资格，必须优先处理。
+- Warning：通常表示推荐字段或质量方面存在不足，需要结合官方文档判断。
+- Non-supported Type：可能是 Schema.org 有效类型，但不是 Google 支持的 Rich Result。
+- Manual Action：严重违反结构化数据规范时，可能失去 Rich Result 资格。
+
+结构化数据相关的 Manual Action 不等于网页排名处罚；Google 文档说明，结构化数据 Manual Action 会影响增强搜索结果资格，但不影响 Google 网页搜索排名。
+
+### 06.4 Validation Checklist
+
+- [ ] JSON 语法正确。
+- [ ] `@context` 正确。
+- [ ] `@type` 适用。
+- [ ] `@id` 稳定。
+- [ ] Property 名称正确。
+- [ ] Value 类型正确。
+- [ ] URL 可访问。
+- [ ] 图片可以被抓取。
+- [ ] 数据与页面可见内容一致。
+- [ ] 没有虚假价格或评价。
+- [ ] 没有重复冲突的实体。
+- [ ] Rich Results Test 已检查。
+- [ ] Schema Markup Validator 已检查。
+- [ ] 线上 URL Inspection 已检查。
+- [ ] Search Console 后续状态已记录。
+
+---
+
+## PART 07 — Real Website Schema Architecture｜网站结构化数据架构
+
+### 07.1 Schema Architecture for a B2B Alloy Wheels Website
+
+建议的页面映射：
+
+| Page Type | Main Schema |
+|---|---|
+| Homepage | Organization、WebSite、WebPage |
+| About | Organization、AboutPage |
+| Team / Author | Person、ProfilePage（按页面适用） |
+| Product Detail | Product |
+| Category | CollectionPage、ItemList（适用时） |
+| Blog Article | Article / BlogPosting |
+| Breadcrumb | BreadcrumbList |
+| Contact | ContactPage、Organization |
+| Factory / Partner | Organization 或相关实体，必须准确区分主体 |
+
+B2B 轮毂网站重点：
+- 产品规格真实；
+- 合作工厂归属清晰；
+- 企业和品牌实体分离；
+- 产品页面与询价业务一致；
+- 不虚构电商 Offer。
+
+### 07.2 Schema Architecture for Jewelry B2C Shopify
+
+| Page Type | Main Schema |
+|---|---|
+| Homepage | Organization、WebSite、WebPage |
+| Product | Product、Offer |
+| Product Variant | Product Variant / ProductGroup（按适用情况） |
+| Collection | CollectionPage、ItemList（适用时） |
+| Blog | Article / BlogPosting |
+| Author | Person |
+| Breadcrumb | BreadcrumbList |
+| Contact | Organization、ContactPage |
+| Store Location | LocalBusiness（有真实适用场所时） |
+
+Shopify 需要特别检查主题和 App 是否已经生成结构化数据，避免重复输出。
+
+### 07.3 Schema Architecture for Next.js
+
+推荐建立独立模块：
+
+```text
+src/
+├── lib/
+│   └── seo/
+│       ├── metadata.ts
+│       ├── canonical.ts
+│       ├── schema/
+│       │   ├── index.ts
+│       │   ├── organization.ts
+│       │   ├── website.ts
+│       │   ├── webpage.ts
+│       │   ├── product.ts
+│       │   ├── article.ts
+│       │   ├── person.ts
+│       │   ├── breadcrumb.ts
+│       │   └── types.ts
+│       └── jsonld.ts
+│
+├── components/
+│   └── seo/
+│       └── JsonLd.tsx
+│
+└── app/
+    ├── layout.tsx
+    ├── page.tsx
+    ├── products/
+    ├── categories/
+    ├── blog/
+    └── about/
+```
+
+开发原则：
+1. 使用统一 JSON-LD 输出组件。
+2. 从 CMS / Product 数据源读取数据。
+3. 不在每个页面手写重复 Organization。
+4. 统一 `@id` 规则。
+5. 页面 Schema 由页面类型决定。
+6. 产品价格和库存使用真实数据。
+7. Schema 与可见页面内容保持一致。
+8. 为关键页面建立自动化验证。
+
+---
+
+## PART 08 — Structured Data Templates｜结构化数据模板
+
+### 08.1 Organization Template
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "Example Company",
+  "legalName": "Example Company Limited",
+  "url": "https://example.com",
+  "logo": "https://example.com/logo.png",
+  "description": "A verified company description.",
+  "sameAs": [
+    "https://www.linkedin.com/company/example/"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "sales@example.com"
+  }
+}
+```
+
+### 08.2 Article Template
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://example.com/blog/example/#article",
+  "headline": "Understanding Alloy Wheel Offset",
+  "description": "A technical guide to wheel offset.",
+  "image": "https://example.com/images/article.jpg",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Person",
+    "@id": "https://example.com/authors/author-name/#person",
+    "name": "Real Author Name",
+    "url": "https://example.com/authors/author-name/"
+  },
+  "publisher": {
+    "@id": "https://example.com/#organization"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://example.com/blog/example/"
+  }
+}
+```
+
+### 08.3 BreadcrumbList Template
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wheels",
+      "item": "https://example.com/wheels/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AW-1701"
+    }
+  ]
+}
+```
+
+Google Breadcrumb 文档：
+https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+
+### 08.4 Product Template
+
+使用前必须根据真实商品数据、页面类型和 Google Product 指南调整，不应直接复制演示数据上线。
+
+---
+
+## PART 09 — Practical Tools｜实践工具
+
+| Tool | URL | Purpose |
+|---|---|---|
+| Schema.org | https://schema.org/ | 查找 Type 和 Property |
+| Schema Markup Validator | https://validator.schema.org/ | 验证 Schema.org 标记 |
+| Rich Results Test | https://search.google.com/test/rich-results | 验证 Google Rich Results |
+| Search Console | https://search.google.com/search-console | 线上页面检查 |
+| Schema.org Full Hierarchy | https://schema.org/docs/full_tree.html | 类型继承关系 |
+| Google Search Gallery | https://developers.google.com/search/docs/appearance/structured-data/search-gallery | Google 支持的结构化数据类型 |
+
+---
+
+## PART 10 — Case Practice｜真实业务实战
+
+### Project A — Alloy Wheels B2B
+
+目标：为轮毂独立站建立结构化数据架构。
+
+#### Required Deliverables
+
+1. Homepage Organization JSON-LD。
+2. WebSite / WebPage JSON-LD。
+3. Product Detail JSON-LD。
+4. Product Specifications Mapping。
+5. Article / BlogPosting JSON-LD。
+6. Person / Author JSON-LD。
+7. BreadcrumbList JSON-LD。
+8. Schema Page Mapping。
+9. Validation Report。
+10. Schema Conflict Audit。
+
+#### Special Requirements
+
+- 明确外贸主体与合作工厂的区别；
+- 不把合作工厂标记为网站所有者；
+- 不虚构 Offer、价格、库存和评价；
+- PCD、ET、CB、载荷等规格使用准确的语义字段；
+- 不将 Schema 有效性等同于 Google Rich Result 资格。
+
+### Project B — Jewelry B2C Shopify
+
+目标：为饰品 Shopify 网站建立商品结构化数据规范。
+
+#### Required Deliverables
+
+1. Organization Schema。
+2. WebSite Schema。
+3. Product Schema。
+4. Offer Schema。
+5. Product Variant Schema Research。
+6. Article Schema。
+7. BreadcrumbList Schema。
+8. Existing Theme / App Schema Audit。
+9. Duplicate Markup Report。
+10. Rich Results Validation Report。
+
+#### Special Requirements
+
+- 价格和库存必须真实；
+- 商品变体需要正确映射；
+- 不虚构评分；
+- 检查主题和插件生成的 Schema；
+- 不重复生成冲突的 Product 节点。
+
+---
+
+## PART 11 — AI Agent Execution Prompt｜本地 Agent 实施提示词
+
+### 11.1 Schema Research and Audit Agent
+
+```text
+ROLE
+
+You are a Technical SEO and Structured Data Engineer.
+
+OBJECTIVE
+
+Audit and design a structured data architecture for
+a real business website.
+
+BUSINESS CONTEXT
+
+The target website may be:
+1. Alloy Wheels B2B.
+2. Jewelry B2C Shopify.
+3. Jewelry B2B.
+
+Do not assume all websites have the same business model.
+
+PHASE 1 — WEBSITE AUDIT
+
+1. Crawl the website.
+2. Identify page types.
+3. Inspect existing JSON-LD.
+4. Inspect Microdata and RDFa.
+5. Identify Schema generated by themes and plugins.
+6. Detect duplicate and conflicting entities.
+7. Record source URLs.
+
+PHASE 2 — ENTITY MODEL
+
+Identify:
+- Organization
+- Brand
+- Person
+- Product
+- WebSite
+- WebPage
+- Article
+- BreadcrumbList
+- LocalBusiness where applicable
+
+Distinguish legal entities, brands, manufacturers,
+suppliers, distributors and partners.
+
+Never merge unrelated entities.
+
+PHASE 3 — SCHEMA VOCABULARY
+
+For each page:
+1. Identify the main entity.
+2. Select the most specific suitable Schema.org Type.
+3. Check inherited properties.
+4. Check property domain and expected value type.
+5. Review the official Schema.org definition.
+6. Record the source URL.
+
+PHASE 4 — GOOGLE ELIGIBILITY
+
+1. Check Google-supported structured data types.
+2. Read the specific feature requirements.
+3. Distinguish required and recommended properties.
+4. Identify whether the page can qualify for a Rich Result.
+5. Never promise Rich Result appearance.
+
+PHASE 5 — JSON-LD ARCHITECTURE
+
+1. Define stable @id conventions.
+2. Define Organization identity.
+3. Define WebSite and WebPage relationships.
+4. Define Product mapping.
+5. Define Article and Person relationships.
+6. Define BreadcrumbList.
+7. Use @graph where appropriate.
+8. Avoid conflicting duplicate entities.
+
+PHASE 6 — DATA VALIDATION
+
+Check:
+- JSON syntax
+- @context
+- @type
+- @id
+- Property names
+- Value types
+- URL accessibility
+- Image accessibility
+- Visible content consistency
+- Required Google properties
+- Duplicate markup
+- Outdated product information
+
+Use:
+- Schema Markup Validator
+- Google Rich Results Test
+- Google Search Console URL Inspection
+
+PHASE 7 — IMPLEMENTATION
+
+For Next.js:
+- Create reusable JSON-LD components.
+- Use typed data models.
+- Read from CMS or product data sources.
+- Use server-rendered output where appropriate.
+- Prevent unsafe JSON serialization.
+- Avoid duplicate organization nodes.
+
+For Shopify:
+- Audit theme and app generated Schema.
+- Avoid duplicate Product output.
+- Map real variant, price and availability data.
+- Do not overwrite valid existing markup blindly.
+
+PHASE 8 — DELIVERABLES
+
+Produce:
+
+1. schema-audit.md
+2. entity-inventory.yaml
+3. schema-page-mapping.yaml
+4. schema-vocabulary-reference.md
+5. organization-schema.json
+6. website-schema.json
+7. product-schema-examples.json
+8. article-schema-example.json
+9. breadcrumb-schema-example.json
+10. validation-report.md
+11. implementation-plan.md
+12. human-approval-list.md
+
+Every finding must include:
+- Page URL
+- Schema Type
+- Property
+- Current Value
+- Expected Value
+- Source
+- Validation Result
+- Risk
+- Recommended Action
+
+HUMAN APPROVAL
+
+Require approval before publishing structured data
+that contains legal identity, manufacturer ownership,
+certifications, prices, stock, ratings or customer reviews.
+
+Never invent business identity, product data,
+author identity, certifications, reviews or prices.
+```
+
+---
+
+## PART 12 — Knowledge Check｜课后考试
+
+#### Q1. Schema.org 是什么？
+
+A. Google 排名算法。  
+B. 结构化数据共享词汇体系。  
+C. JSON 编程语言。  
+D. 网站分析工具。
+
+#### Q2. JSON-LD 的作用是什么？
+
+A. 压缩网页图片。  
+B. 表达实体、属性和关系。  
+C. 自动提高网站速度。  
+D. 创建 Sitemap。
+
+#### Q3. `@type` 的作用是什么？
+
+A. 设置网页语言。  
+B. 声明当前实体的类型。  
+C. 指定页面 URL。  
+D. 设置网页标题。
+
+#### Q4. `@id` 主要用于什么？
+
+A. 随机生成页面 ID。  
+B. 为实体提供稳定标识符。  
+C. 设置产品价格。  
+D. 设置图片 Alt。
+
+#### Q5. `sameAs` 应该指向什么？
+
+A. 任意相关网站。  
+B. 竞争对手网站。  
+C. 能够识别同一实体的外部资料。  
+D. 所有友情链接。
+
+#### Q6. Schema.org 存在一个 Type 是否意味着 Google 支持对应 Rich Result？
+
+A. 是。  
+B. 否，需要检查 Google 支持的功能及资格要求。
+
+#### Q7. 轮毂 PCD、ET、CB 适合如何描述？
+
+A. 全部写进价格字段。  
+B. 根据真实规格使用适当的属性，例如 `additionalProperty` 和 `PropertyValue`。  
+C. 写进作者字段。  
+D. 不需要标记。
+
+#### Q8. Rich Results Test 通过是否保证 Google 展示增强结果？
+
+A. 保证。  
+B. 不保证。
+
+#### Q9. Schema Markup Validator 和 Rich Results Test 的区别是什么？
+
+A. 完全相同。  
+B. 前者检查更广泛的 Schema.org 标记，后者检查 Google 支持的 Rich Results。  
+C. 前者检查网站流量。  
+D. 后者只检查网页速度。
+
+#### Q10. 多工厂轮毂供应链网站应如何处理企业实体？
+
+A. 所有合作工厂都标记成网站所有者。  
+B. 只填写品牌名。  
+C. 准确区分企业、品牌、制造商和合作伙伴。  
+D. 使用虚构企业信息。
+
+---
+
+## PART 13 — Graduation Practice｜毕业实践
+
+### Graduation Project A — Alloy Wheels B2B
+
+完成轮毂独立站的结构化数据架构。
+
+必须交付：
+
+- Homepage Organization JSON-LD；
+- WebSite / WebPage JSON-LD；
+- Product JSON-LD；
+- Wheel Specifications Mapping；
+- Article / BlogPosting JSON-LD；
+- Author / Person JSON-LD；
+- BreadcrumbList JSON-LD；
+- Entity Relationship Diagram；
+- Schema Validation Report；
+- Next.js Implementation Plan。
+
+### Graduation Project B — Jewelry B2C Shopify
+
+完成饰品 Shopify 网站的结构化数据架构。
+
+必须交付：
+
+- Organization JSON-LD；
+- Product JSON-LD；
+- Offer JSON-LD；
+- Product Variant Mapping；
+- Article JSON-LD；
+- BreadcrumbList JSON-LD；
+- Theme / App Schema Audit；
+- Duplicate Schema Report；
+- Rich Results Validation Report；
+- Implementation Checklist。
+
+### Acceptance Criteria
+
+- [ ] Schema Type 选择正确。
+- [ ] 属性与实体匹配。
+- [ ] JSON-LD 语法正确。
+- [ ] 实体 ID 稳定。
+- [ ] 组织和品牌关系准确。
+- [ ] 页面可见内容与 Schema 一致。
+- [ ] 没有虚构价格、库存和评价。
+- [ ] 没有冲突的重复标记。
+- [ ] Schema Markup Validator 检查通过。
+- [ ] Rich Results Test 检查完成。
+- [ ] 线上 URL Inspection 已完成。
+- [ ] 验证结果有记录。
+
+---
+
+## PART 14 — Official Learning Resources｜官方学习资料
+
+### Schema.org
+
+#### 01. Schema.org — Schemas
+
+https://schema.org/docs/schemas.html
+
+学习：
+- Types；
+- Properties；
+- Type Hierarchy；
+- Data Types；
+- Schema Vocabulary。
+
+#### 02. Schema.org — Documentation
+
+https://schema.org/docs/documents.html
+
+学习：
+- Getting Started；
+- Data Model；
+- Developer Documentation；
+- Style Guide。
+
+### Google Search Central
+
+#### 03. Introduction to Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+
+学习：
+- Structured Data Fundamentals；
+- JSON-LD；
+- Microdata；
+- RDFa；
+- Rich Results。
+
+#### 04. General Structured Data Guidelines
+
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+学习：
+- Technical Guidelines；
+- Quality Guidelines；
+- Content Consistency；
+- Spam Policies。
+
+#### 05. Generate Structured Data with JavaScript
+
+https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript
+
+学习：
+- Dynamic JSON-LD；
+- JavaScript Rendering；
+- Google Tag Manager；
+- Custom JavaScript。
+
+#### 06. Organization Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/organization
+
+学习：
+- Organization；
+- Legal Name；
+- Logo；
+- SameAs；
+- ContactPoint。
+
+#### 07. Product Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/product
+
+学习：
+- Product Snippets；
+- Merchant Listings；
+- Offer；
+- Product Variants。
+
+#### 08. Article Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/article
+
+学习：
+- Article；
+- BlogPosting；
+- Author；
+- Publisher；
+- DatePublished。
+
+#### 09. Breadcrumb Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+
+学习：
+- BreadcrumbList；
+- ListItem；
+- Position；
+- Item。
+
+#### 10. Local Business Structured Data
+
+https://developers.google.com/search/docs/appearance/structured-data/local-business
+
+学习：
+- LocalBusiness；
+- Address；
+- Opening Hours；
+- Business Information。
+
+### Validation Tools
+
+#### 11. Rich Results Test
+
+https://search.google.com/test/rich-results
+
+#### 12. Schema Markup Validator
+
+https://validator.schema.org/
+
+#### 13. Google Search Console
+
+https://search.google.com/search-console
+
+---
+
+## 15. Key Takeaways｜本课总结
+
+本课建立了六项核心能力：
+
+1. **Schema Vocabulary：** 理解 Type、Property、Data Type 和类型继承。
+2. **JSON-LD：** 使用 JSON-LD 表达实体及关系，理解 `@context`、`@type`、`@id` 和 `@graph`。
+3. **Entity Identification：** 区分企业、品牌、人物、产品和其他实体。
+4. **Property Selection：** 根据页面目的、实体类型和 Google 功能要求选择属性。
+5. **Structured Data Guidelines：** 保证真实、准确、可见、一致和合规。
+6. **Markup Validation：** 使用 Schema Validator、Rich Results Test 和 URL Inspection 建立验证闭环。
+
+**最重要的原则：不要为了 SEO 堆砌 Schema，而是用准确的结构化数据表达网站真实存在的实体、属性和关系。**
+
+---
+
+## 16. Next Learning Direction｜下一课预告
+
+下一阶段可以继续进入：
+
+**Structured Data Implementation — Schema Types & Page Mapping**
+
+建议学习：
+
+1. Organization Schema；
+2. WebSite / WebPage Schema；
+3. Person Schema；
+4. Article / BlogPosting Schema；
+5. Product / Offer Schema；
+6. Product Variant Schema；
+7. BreadcrumbList；
+8. LocalBusiness；
+9. Schema Graph Architecture；
+10. Next.js JSON-LD Implementation；
+11. Shopify Schema Audit；
+12. Automated Structured Data Testing。
+
+**实践目标：** 为轮毂 B2B 独立站和饰品 Shopify B2C 网站分别建立一套可复用、可验证、可持续维护的 Schema Architecture。

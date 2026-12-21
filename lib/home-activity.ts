@@ -146,7 +146,7 @@ export async function getRecentActivity(limit = 7): Promise<ActivityItem[]> {
         id: `gallery:${item.slug}`,
         kind: "gallery",
         title: item.title,
-        href: "/gallery",
+        href: `/gallery/${item.slug}`,
         date: item.updated ?? item.date,
         dateKind: item.updated ? "updated" : "published",
         summary: item.prompt,

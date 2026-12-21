@@ -1,0 +1,124 @@
+---
+title: "GEO 怎么衡量：测量、实验与治理"
+date: "2026-12-17"
+summary: "老板问「上个月 GEO 做得怎么样」，回答「AI 里被提到好几次了」——没有基线、没有对照、没和询盘挂钩，这只是一句感觉。GEO 需要一套测量系统：分层指标、固定 Prompt 集、重复测试、平台官方报表、内容实验和治理制度，缺一个都会变成自说自话。"
+tags:
+  - "GEO"
+  - "效果测量"
+  - "内容实验"
+status: draft
+lang: zh
+series: "GEO 实战"
+seriesOrder: 7
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "When the boss asks how GEO did last month, 'AI mentioned us a few times' is just a feeling unless you have a baseline, comparisons and a link to inquiries. GEO needs a measurement system: layered metrics, a fixed prompt set, repeated testing, platform reports, content experiments and governance."
+---
+
+老板问：「上个月 GEO 做得怎么样？」
+
+团队回答：「ChatGPT 里被提到好几次了。」
+
+听起来有进展。但既没有基线，也没有对照，更没和询盘挂钩。**换一个 Prompt、换一天再问，答案可能完全不同。** 这只是一句感觉，不是测量。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 GEO 课程「Measurement, Experimentation & Governance」讲义。官方产品与报告名称整理自 Google、Bing、GA4 的公开文档，界面和报表字段会随平台更新。
+</Callout>
+
+## 一句话总结
+
+> 别把提及、引用、流量、询盘合成一个「GEO 分数」。分层测、固定 Prompt、重复测、留变更日志，才能知道哪一步真的有用。
+
+## 一、四层指标别混成一个分数
+
+| 层次 | 指标 | 它在回答什么 |
+| --- | --- | --- |
+| 答案层 | 品牌提及率、答案出现率 | AI 答案里有没有你 |
+| 引用层 | 引用频率、引用份额 | 有没有把你列作来源 |
+| 来源层 | 来源归属、引荐流量 | 用户能不能顺着链接找到你 |
+| 商业层 | 合格询盘、样品申请、订单 | 有没有变成生意 |
+
+几个基本定义先说清：
+
+- **品牌提及（Brand Mentions）**：AI 答案里出现你品牌名的次数或比例。
+- **引用频率（Citation Frequency）**：你的页面被列为来源的次数。
+- **答案出现率（Answer Presence）**：在一组固定 Prompt 中，你出现的比例。
+- **品牌声量份额（Share of Voice）**：你的提及或引用，占同类问题里所有品牌合计的份额；要和竞品一起算。
+- **来源归属（Source Attribution）**：引用链接是否指向你的域名和正确页面。
+
+**别合成一个「GEO Score」。** 一个分数看着好看，但出了问题不知道修哪一层。
+
+## 二、三个数据来源，分工不同
+
+![GEO 测量架构图：固定 Prompt 集在多个 AI 平台重复测试，记录提及与引用；同时对照 Search Console、Bing AI Performance、GA4 与 CRM，汇总成分层报告和优化决策](/images/blog/2026-12-17-geo-measurement-experimentation/01-geo-measurement-system.webp)
+
+图：手工 Prompt Benchmark、平台官方报表、自有业务数据三路汇合，才能支撑分层报告和决策。
+
+1. **平台官方报表**：Google Search Console 的生成式 AI 表现报告、Bing Webmaster Tools 的 AI Performance、GA4 的引荐流量。它们的数据口径统一，适合看趋势。
+2. **手工 Prompt Benchmark**：固定一组问题，在 ChatGPT、Perplexity、Google AI、Copilot 上重复问，记录原始答案和来源。它看的是「答案具体长什么样」。
+3. **自有业务数据**：CRM 里的询盘、销售记录、网站日志。用来判断 AI 带来的访问有没有价值。
+
+Google 的 [Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) 和 Bing 的 [AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) 都还在演进中，报表缺的字段就要靠手工测试补。
+
+## 三、先建基线：Prompt 集、重复测、竞品对照
+
+### 设计 Prompt 测试集
+
+按意图分层，每层覆盖有代表性的问法：
+
+| 层级 | Prompt 例子 |
+| --- | --- |
+| 信息型 | 锻造轮毂和铸造轮毂有什么区别？ |
+| 商业调研 | OEM 合金轮毂供应商怎么筛？ |
+| 交易型 | 小批量定制锻造轮毂找谁报价？ |
+| 品牌型 | Example Wheels 怎么样？ |
+
+每个 Prompt 记清平台、地区、语言、日期。**真实用户口吻优先**，别写只有自己会问的广告词。
+
+### 重复测试与竞品对照
+
+AI 回答有随机性，同一天问两次都可能不一样。固定频次（比如每月一次）重复测，看趋势不看单次。同时记录竞品有没有被提到、被谁引用，算自己的存在感和声量份额。
+
+### 和转化挂钩
+
+在 GA4 里看 AI 平台引荐流量，在询盘表单里加「从哪里了解到我们」一项。**转化指标看合格询盘，不是表单提交量。**
+
+## 四、内容实验和页面级测试
+
+一次只改一个变量：
+
+- 首段是否直接给答案
+- 标题是否改成问题式
+- 是否加入参数对比表
+- 是否补充作者资质与第一手数据
+- 内部链接是否指向核心页
+
+设好基线，给 2–4 周观察期，对照同类页面或改前数据，再下结论。别三天没动静就推倒重来。
+
+页面级测试包含索引验证：改完内容后，确认页面被重新抓取、索引，没有意外 `noindex`。可以用 Search Console 的 URL Inspection 或 [请求重新抓取](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)。
+
+**变更日志**不能省：日期、页面、改了哪个变量、假设、观察指标、结果。没有它，结果变好变坏都说不清原因。
+
+## 五、治理：把一次性项目变成周期
+
+一条完整的优化闭环是：诊断可见性差距 → 排优先级 → 更新内容 → 验证抓取与索引 → 测量结果 → 迭代策略。
+
+每个阶段要有人负责。用 RACI 写清谁负责、谁批准、谁被咨询、谁被告知。政策和标准要落纸：什么内容能发、多久复核、数据怎么留痕、变更如何审批。参考 [NIST AI RMF Playbook](https://airc.nist.gov/airmf-resources/playbook/) 对治理与测量的分层思路。
+
+## 六、常见坑
+
+- 只看单次答案截图就汇报。
+- 没记 Prompt、日期、平台，过两周没法复现。
+- 把 AI 引荐流量和直接访问混在一起。
+- 一个「GEO 分数」包打天下。
+- 改了内容不记变更日志，也没验证索引。
+
+## 参考资料
+
+- [Google：Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
+- [Google：Search Console AI 平台数据（Search Console API）](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)
+- [Google：Ask Google to recrawl your URLs](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+- [Google：Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Bing Webmaster Tools：AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+- [Google Analytics Help](https://support.google.com/analytics/answer/11080067)、[GA4 单元数据](https://support.google.com/analytics/answer/12923437)
+- [NIST AI RMF Playbook](https://airc.nist.gov/airmf-resources/playbook/)、[NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)

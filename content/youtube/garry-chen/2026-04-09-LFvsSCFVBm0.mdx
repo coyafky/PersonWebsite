@@ -1,0 +1,115 @@
+---
+title: Managed Agents 的运行环境与责任
+date: '2026-04-09'
+summary: Anthropic 的 Managed Agents 把思考、执行环境与事件日志拆成 Brain、Hands、Session 三层，中断后可恢复。本文整理它的用法、架构、价格与限制，比较 Managed Agents、Claude Code、OpenClaw、n8n 的定位，并给出一份 to B 产品迁移评估案例。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=LFvsSCFVBm0'
+videoId: LFvsSCFVBm0
+duration: '13:13'
+sourceFile: 2026-04-09 Anthropic Managed Agents：杀死 1000 家 startup 了吗.md
+tags:
+  - Managed-Agents
+  - 托管
+  - agent 基础设施
+  - Agent 架构
+originalTitle: Anthropic Managed Agents：杀死 1000 家 startup 了吗
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+X 上有人说“Anthropic killed 1000 agent startups”，还有人说“一整批 YC 直接收摊”。视频作者看完功能后给了个更冷静的判断：愿景很大，但目前还是 MVP。
+
+它到底是什么？一句话：**Agent 托管服务。** 你定义逻辑——system prompt、工具、权限；Anthropic 在云端开一个 sandbox 容器跑它。不碰 server、不碰 Docker、不处理认证。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Managed Agents](https://www.anthropic.com/research/managed-agents)、[Anthropic：Agent tool overview](https://platform.claude.com/docs/en/agents-and-tools/agent-tool/overview)、[Anthropic：Building agents with the Claude Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk) 和 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 重组。价格、限制、功能与“十到十五分钟配好”等描述属于视频记录时的信息，产品会变化，以当前官方文档与报价为准。
+</Callout>
+
+## 五步用法与三层架构
+
+视频描述的接入流程大约五步：
+
+1. 用自然语言描述你要什么 Agent，它生成 prompt 与工具配置；
+2. 建 environment（sandbox），限定网络访问范围；
+3. 在 credential vault 里用 OAuth 一键连接 Google、Notion、GitHub；
+4. 开 session 测试，看每次 API 调用的 token 与耗时；
+5. 拿一个 API endpoint 接进你的产品。
+
+对有点技术背景的人，整套配下来十到十五分钟。架构上来自 Anthropic 工程团队的拆法是 **Brain / Hands / Session**：
+
+![Managed Agents 的三层架构：Brain 无状态负责思考、Hands 是 sandbox 与 MCP 工具、Session 是 append-only 事件日志，任一层崩了可从日志恢复](/images/youtube/garry-chen/2026-04-09-LFvsSCFVBm0/01-managed-agents-arch.webp)
+
+图注：Brain 负责思考、无状态，挂了换一个；Hands 是执行环境，坏了换一个；Session 是 append-only 事件日志，记录所有发生过的事，任一层崩了都能从日志恢复。
+
+他们把这个思路叫 From Pets to Cattle：以前所有东西塞在一个容器里，像宠物，挂了全挂；拆开之后每层可替换，像工厂里的牲畜。
+
+## 价格与限制
+
+视频记录时的计费方式是：session 活动时间每小时 8 美元，闲置不算（等你回复、等工具返回时不计费），再加标准 token 费；web search 每千次 4 美元。
+
+限制也很明显：
+
+- 没有 cron job，做不了定时触发；
+- 全文字界面，没有可视化流程；
+- 要懂 system prompt、MCP、environment 这些概念，对小白偏复杂。
+
+## 和现有工具怎么比
+
+![Managed Agents 与现有工具的定位：Managed Agents、Claude Code、OpenClaw、n8n / Make，以及价格、限制与保留意见](/images/youtube/garry-chen/2026-04-09-LFvsSCFVBm0/02-managed-vs-others.webp)
+
+图注：托管服务减少的是基础设施工作；任务、数据、工具和验收规则仍然要自己提供。
+
+| 需求 | 更合适的工具 |
+| --- | --- |
+| 把 Agent 嵌进自己的产品、给用户用 | Managed Agents：托管、隔离、API 直连 |
+| 开发者日常写代码 | Claude Code：能读写整个文件系统，随时介入 |
+| always-on 的个人助手（如 Telegram 里随时问） | OpenClaw 等：heartbeat 与 messaging 内建 |
+| no-code 触发式自动化 | n8n 或 Make |
+
+作者也承认取舍：OpenClaw 功能更丰富，但自架 server 会挂、数据可能丢；Managed Agents 稳定性更好，但功能少。
+
+## 假设案例：to B 客服 Agent 的迁移评估
+
+假设你在做一个面向企业客户的客服 Agent，正在评估要不要从自建迁到 Managed Agents，可以这样列一张表：
+
+| 评估项 | 托管前自己负责 | 迁到 Managed Agents 后 |
+| --- | --- | --- |
+| 运行环境 | 服务器、Docker、沙盒、认证 | 交给平台 sandbox 与 environment 配置 |
+| 会话恢复 | 自己写状态存储与恢复逻辑 | Session 事件日志，断了可从日志恢复 |
+| 工具接入 | 自己管 OAuth、凭证 vault、MCP 服务 | credential vault OAuth 一键连接、MCP 工具 |
+| 业务逻辑 | system prompt、工具定义、权限规则 | **仍然由你定义** |
+| 数据与验收 | 数据来源、评测、人工接管 | **仍然由你负责** |
+| 退出条件 | — | 数据导出方式、日志归属、迁移回自建的成本 |
+
+关键判断：托管减少的是基础设施工作，不是业务责任。如果客服任务经常需要定时触发（当前没有 cron job）或需要可视化编排，就可能要保留自己的调度层，或者暂缓迁移。
+
+## 保留意见
+
+“杀死一千家 startup”把两件事混了：Managed Agents 抢的是“帮企业托管 Agent 运行时”这块基础设施，不是“替你写好 Agent 逻辑”的应用层。前者确实会被平台吃掉，后者反而因为部署变简单而更多。
+
+真正的信号是 Anthropic 的商业模式在往下走：从卖模型，到卖运行环境。
+
+保留意见：8 美元/小时的 session 费对长跑任务不便宜，而且“闲置不计费”的边界要看实际实现；另外没有 cron 意味着它当时还不能替代定时工作流，作者说这是 MVP 版本的判断是合理的。
+
+## 一句话
+
+如果你在做 to B 的 Agent 产品，可以认真评估；如果你只是自己用，Claude Code 加一台常开的机器，目前更划算。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从“Anthropic killed 1000 agent startups”的讨论切入，判断 Managed Agents 愿景大但目前仍是 MVP；介绍它是 Agent 托管服务：用户定义 system prompt、工具与权限，平台在云端 sandbox 运行；用法五步为自然语言描述、建 environment、credential vault OAuth、开 session 测试并查看 token/耗时、接 API endpoint；架构来自 Anthropic 工程文章，分 Brain（无状态思考）、Hands（sandbox + MCP 工具）与 Session（append-only 事件日志），任一层崩了可从日志恢复，称为 From Pets to Cattle；视频记录时价格是 session 活动时间每小时 8 美元（闲置不计）加 token 费、web search 每千次 4 美元，限制是没有 cron job、纯文字界面、概念门槛；比较了 Managed Agents 与 Claude Code、OpenClaw、n8n / Make 的定位。作者保留意见指出“杀死 1000 家 startup”混淆基础设施层与应用层，并提醒长跑任务成本、闲置计费边界与 MVP 限制。
+
+价格、限制、功能与体验来自视频转述与当时版本，未在本文独立核验。“to B 客服 Agent 迁移评估”表格是本文补充的假设案例，用于演示怎样列清托管范围、自留责任与退出条件。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Anthropic Managed Agents：杀死 1000 家 startup 了吗](https://www.youtube.com/watch?v=LFvsSCFVBm0)
+- [Anthropic：Managed Agents](https://www.anthropic.com/research/managed-agents)
+- [Anthropic：Agent tool overview](https://platform.claude.com/docs/en/agents-and-tools/agent-tool/overview)
+- [Anthropic：Building agents with the Claude Agent SDK](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)

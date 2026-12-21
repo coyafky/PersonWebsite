@@ -1,0 +1,306 @@
+---
+title: "客户 100 天没下单，怎样判断该不该催补货"
+date: "2026-12-19"
+summary: "从历史订单间隔估算复购窗口，再结合库存、售后、回款和客户贡献，安排一次有用的回访。"
+tags: ["外贸 + AI", "客户经营", "复购", "CRM"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 11
+englishSummary: "Estimate reorder windows and check stock, service issues and contribution before reaching out."
+---
+
+## 先看这家客户自己的节奏
+
+某客户过去四次下单间隔为 72、88、95 和 85 天。合计 340 天，平均 85 天。上次若在 3 月 1 日采购，5 月 25 日前后可以安排一次库存确认。
+
+到第 100 天还没收到新单，系统先创建回访任务。上一批是否买得特别多？旺季是否推迟？退换货有没有处理完？这些问题会改变销售该说的第一句话。
+
+## 大客户值得投入多少服务
+
+课件用一组简化数字估算客户终身价值（CLV）。每单贡献 1,200 美元，每年 3 单，预计合作 3 年。扣除获客 500 美元和全期服务 600 美元，估算结果为 9,700 美元。
+
+这笔账假设订单频率稳定，也没折现。估算前先确认每单贡献是否已经扣过服务费。分层时还要看毛利、回款、索赔和潜力。即使销售额相同，频繁返工也会改变服务安排。
+
+## 让回访从上次遗留的问题开始
+
+参照 [Salesforce 的客户关系管理说明](https://www.salesforce.com/crm/what-is-crm/) 把订单、服务记录和联系人放到同一客户档案里。若上次轮毂补货遇到包装破损，先确认改进后的包装是否有效。若饰品某个颜色卖得快，再询问是否需要调整混款比例。
+
+AI 可以按到期窗口生成提醒，附上最近一次沟通和未结事项。销售确认实际需求后，再考虑补货、搭配销售或升级款。记录客户希望下次联系的时间，避免重复催促。
+
+## 实操练习
+
+挑 5～10 个脱敏账户，算出有足够历史记录的客户的采购间隔。给新客户保留未知。把回访分成库存确认、售后处理和需求访谈三类，为每项指定负责人。
+
+**自测**　一个客户过去每 80–90 天采购一次，但最近 100 天没有下单。AI 应该如何处理？
+
+- A. 直接标记为流失客户
+- B. 结合库存、季节、沟通和订单历史，创建需求确认任务
+- C. 自动发送降价邮件
+
+<Accordion title="查看答案与理由">
+
+选 B。采购周期只是一个信号。应该结合库存、季节性、沟通记录、客户业务变化和历史订单，安排一次有价值的需求确认，而不是直接判定流失或自动降价。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 11 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="复购信号">
+
+| 信号 | 说明 | 可采取的动作 |
+| --- | --- | --- |
+| Purchase Interval | 客户过去订单之间的平均间隔。 | 接近典型采购周期时提醒销售核实需求。 |
+| Order Volume | 采购数量和订单频率变化。 | 识别补货、扩量或采购放缓。 |
+| Seasonality | 旺季、节假日或行业采购周期。 | 提前确认备货和生产时间。 |
+| Stock / Demand Signal | 客户公开提及库存、项目或销售增长。 | 开展需求确认，不把公开信息当作确定订单。 |
+| Engagement | 客户近期询价、查看目录或回复邮件。 | 判断是否出现新的采购兴趣。 |
+| Product Lifecycle | 产品更新、车型适配或款式换季。 | 推荐替代款、升级款或新系列。 |
+
+</Accordion>
+
+<Accordion title="最近购买、频率与金额">
+
+| 维度 | 英文 | 衡量内容 |
+| --- | --- | --- |
+| 最近一次购买 | Recency | 距离最近一次成交有多久？ |
+| 购买频率 | Frequency | 在指定周期内购买了多少次？ |
+| 购买金额 | Monetary | 在指定周期内贡献了多少销售额或利润？ |
+
+</Accordion>
+
+<Accordion title="客户分层">
+
+| 分层 | 建议策略 |
+| --- | --- |
+| Strategic / A | 重点账户计划、定期业务回顾、跨部门协同和高优先级响应。 |
+| Growth / B | 制定成长目标，识别新产品、扩大采购和关键联系人。 |
+| Developing / C | 标准化内容触达、产品推荐和阶段性需求确认。 |
+| Low Activity / D | 低成本维护，先确认需求是否仍然存在，再决定投入。 |
+
+</Accordion>
+
+<Accordion title="流失风险">
+
+| 信号 | 可能原因 | 建议核实 |
+| --- | --- | --- |
+| Order Gap Increased | 采购周期延长或需求下降。 | 客户库存、市场销售和采购计划。 |
+| Order Volume Decline | 客户缩减采购或供应份额变化。 | 产品表现、竞争报价和客户经营变化。 |
+| Low Engagement | 联系人变化、优先级下降或沟通不匹配。 | 关键联系人是否仍在岗、渠道是否有效。 |
+| Repeated Complaints | 质量或交付问题损害信任。 | 问题是否解决、CAPA 是否有效。 |
+| Payment Delays | 现金流或信用风险上升。 | 应收账款、付款承诺和信用政策。 |
+| Competitor Signals | 客户正在测试或扩大其他供应商。 | 客户是否公开披露、是否主动提及替代方案。 |
+
+</Accordion>
+
+<Accordion title="回访节奏">
+
+| 触达时机 | 沟通目标 | 可提供的价值 |
+| --- | --- | --- |
+| 交付后 | 确认收货、使用和质量反馈。 | 交付资料、使用支持、问题处理。 |
+| 预计复购窗口前 | 核实库存和采购计划。 | 可用库存、生产交期、补货方案。 |
+| 新品或季节节点 | 识别新需求。 | 新品目录、趋势信息、匹配产品。 |
+| 质量问题关闭后 | 确认改善效果和信任恢复。 | 检验报告、CAPA 结果和预防措施。 |
+| 季度 / 半年度回顾 | 回顾合作表现和下一阶段计划。 | 订单表现、交付质量、成本优化和产品路线图。 |
+
+</Accordion>
+
+<Accordion title="复购周期、客户价值与风险评估">
+
+```text
+Estimated Annual Contribution
+= Average Order Contribution × Orders per Year
+
+Simple CLV Estimate
+= Annual Contribution × Expected Relationship Years
+  - Acquisition Cost
+  - Estimated Service / Retention Cost
+
+Example:
+Average contribution per order: USD 1,200
+Orders per year: 3
+Expected relationship: 3 years
+Acquisition cost: USD 500
+Service cost over relationship: USD 600
+
+Estimated CLV
+= 1,200 × 3 × 3 - 500 - 600
+= USD 9,700
+```
+
+```text
+Historical order intervals (days):
+72, 88, 95, 85
+
+Average interval:
+(72 + 88 + 95 + 85) / 4 = 85 days
+
+If last order date = 1 March:
+Expected next-order window ≈ 25 May
+
+This is a follow-up signal, NOT a guaranteed purchase date.
+```
+
+```text
+Illustrative Account Score (100 points)
+
+Revenue / Profit Contribution     25
+Purchase Frequency & Recency      20
+Future Market Potential           20
+Payment & Credit Reliability      15
+Strategic Product Fit             10
+Engagement & Relationship          5
+Service / Claim Burden              5
+
+Total                             100
+```
+
+```text
+Risk Level = f(
+  purchase interval deviation,
+  order volume trend,
+  engagement trend,
+  unresolved claims,
+  payment risk,
+  verified competitor / sourcing signals
+)
+
+LOW:
+Normal buying rhythm and active communication.
+
+MEDIUM:
+One or more negative signals; salesperson should verify.
+
+HIGH:
+Multiple sustained negative signals or critical unresolved issue;
+escalate to account owner and create a recovery plan.
+```
+
+```text
+Account
+  account_id
+  company_name
+  website
+  country
+  business_type
+  industry
+  account_owner
+  segment
+  account_score
+  lifecycle_stage
+
+Contact
+  contact_id
+  account_id
+  name
+  role
+  email
+  phone
+  preferred_channel
+  consent_or_contact_status
+
+Opportunity
+  opportunity_id
+  account_id
+  product_interest
+  estimated_value
+  expected_close_date
+  stage
+  next_action
+
+Order
+  order_id
+  account_id
+  order_date
+  product_lines
+  order_value
+  contribution_margin
+  payment_status
+  delivery_status
+
+Interaction
+  interaction_id
+  account_id
+  contact_id
+  channel
+  date
+  topic
+  outcome
+  next_step
+
+AfterSalesCase
+  case_id
+  account_id
+  order_id
+  issue_type
+  status
+  resolution
+
+AccountPlan
+  plan_id
+  account_id
+  goals
+  growth_opportunities
+  risks
+  review_date
+  action_owner
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: B2B Customer Retention & Account Management Agent
+
+OBJECTIVE:
+Maintain accurate customer accounts, identify retention and
+growth opportunities, and recommend evidence-based next actions.
+
+INPUTS:
+- CRM account and contact records
+- historical inquiries, quotations and orders
+- product/SKU and supplier records
+- order values, contribution margins and payment history
+- delivery, after-sales and claim records
+- authorized customer communications and interaction logs
+
+PROCESS:
+1. Build or update the account profile and stakeholder map.
+2. Link contacts, opportunities, orders and after-sales cases.
+3. Calculate purchase recency, frequency and monetary metrics.
+4. Estimate typical purchase intervals where enough history exists.
+5. Identify potential repeat-purchase windows, not guaranteed orders.
+6. Assess account value, growth potential and service/payment risks.
+7. Detect churn signals and cite supporting evidence.
+8. Identify relevant cross-sell and upsell candidates with fit rationale.
+9. Prepare an account plan with goals, owner and review date.
+10. Recommend customer touchpoints based on context and preferences.
+11. Draft personalized follow-up messages for human review.
+12. Record outcomes and update the next-action date.
+13. Explain data gaps, confidence and assumptions.
+
+GUARDRAILS:
+- Never invent customer needs, purchase intent or financial data.
+- Do not infer churn from silence alone.
+- Do not treat revenue as profit or CLV as guaranteed future value.
+- Respect contact preferences, opt-outs and applicable privacy rules.
+- Do not send external messages or change commercial terms without approval.
+- Keep evidence references and change history for material updates.
+
+OUTPUT:
+Account summary, lifecycle stage, RFM metrics, value/segment assessment,
+repeat-purchase window, churn signals, growth opportunities,
+account plan, follow-up draft and next-action queue.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 11 课，Customer Retention & Account Management。
+- [Salesforce 的客户关系管理说明](https://www.salesforce.com/crm/what-is-crm/)

@@ -29,16 +29,24 @@ export function PersonalHero({
           把想法做成<span className="home-hero-accent">项目。</span>
         </h1>
         <p className="home-hero-lede">
-          关注 AI 应用与数字化工作流。
+          关注 AI 应用、外贸业务与数字化工作流。
           <br />
-          这里是我的知识花园与实践档案。
+          这里记录学习、实践和视觉实验。
         </p>
         <div className="home-hero-actions">
-          <Link className="button primary" href="/columns">
-            按专栏读我的文章 <span aria-hidden="true">→</span>
+          <Link
+            className="button primary"
+            href="#home-pathways"
+            data-home-cta="explore"
+          >
+            选择内容入口 <span aria-hidden="true">↓</span>
           </Link>
-          <Link className="button secondary" href="/projects">
-            查看项目案例
+          <Link
+            className="button secondary"
+            href="/projects"
+            data-home-cta="projects"
+          >
+            看项目案例 <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>

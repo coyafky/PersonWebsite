@@ -3,6 +3,8 @@
 > 项目级 CLAUDE.md — Claude Code 打开这个项目时自动加载。
 > 写清楚项目是什么、用什么技术、怎么组织的，让 Claude Code 不需要每次重新探索。
 
+> **Pstack 工作流入口**：开工先读 `00_Cockpit/00_Home.md`，待办看 `00_Cockpit/PLAN.md`，改动记入 `00_Cockpit/LOG.md`，踩坑进 `00_Cockpit/GOTCHAS.md`。项目级 Skills 在 `.claude/skills/`（`.agents/skills/` 有软链，Pi 裸斜杠别名在 `.pi/prompts/`），入口命令是 `/poteto-mode`。验收统一跑 `verify-personalwebsite`，原始截图与报告写入 `02_Evidence/screenshots/<run-id>/` 且不入库；提交/验收边界见 `docs/agent/verification-workflow.md`。
+
 ---
 
 ## 一句话描述

@@ -1,0 +1,23 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+<root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1200" height="760" as="geometry" /></mxCell>
+<mxCell id="title" value="Harness：模型之外的交付环境" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="28" width="1120" height="42" as="geometry" /></mxCell>
+<mxCell id="sub" value="Harness 不是模型本身，而是让 Agent 能工作、受约束并得到反馈的外围系统。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=13;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="72" width="1120" height="30" as="geometry" /></mxCell>
+<mxCell id="a" value="Tools
+能调用什么？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e7eef7;strokeColor=#476b99;strokeWidth=1.5;fontSize=14;fontColor=#294d75;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="50" y="160" width="205" height="100" as="geometry" /></mxCell>
+<mxCell id="b" value="Context
+当前知道什么？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="285" y="160" width="205" height="100" as="geometry" /></mxCell>
+<mxCell id="c" value="Memory
+下一轮记得什么？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="520" y="160" width="205" height="100" as="geometry" /></mxCell>
+<mxCell id="d" value="Constraints
+什么不能做？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=14;fontColor=#8f2418;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="755" y="160" width="205" height="100" as="geometry" /></mxCell>
+<mxCell id="e" value="Feedback
+怎么知道做对？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="990" y="160" width="170" height="100" as="geometry" /></mxCell>
+<mxCell id="f" value="Harness
+把能力、信息、边界和验收接成执行环境" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="260" y="375" width="680" height="105" as="geometry" /></mxCell>
+<mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.08;entryY=0;" edge="1" parent="1" source="a" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.28;entryY=0;" edge="1" parent="1" source="b" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.48;entryY=0;" edge="1" parent="1" source="c" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.68;entryY=0;" edge="1" parent="1" source="d" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.88;entryY=0;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root></mxGraphModel>

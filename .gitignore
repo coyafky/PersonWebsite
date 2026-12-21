@@ -41,3 +41,15 @@ content/inbox/
 
 # 本地 npm 代理配置（含本机端口，不入库）
 .npmrc
+
+# Pstack 驾驶舱 / Obsidian
+.obsidian/
+02_Evidence/screenshots/*
+!02_Evidence/screenshots/.gitkeep
+
+# Python 验证脚本产物
+__pycache__/
+*.py[cod]
+
+# 本地 Claude Code 覆盖配置（项目级 settings.json 仍受跟踪）
+.claude/settings.local.json

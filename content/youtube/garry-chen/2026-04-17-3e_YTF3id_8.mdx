@@ -1,0 +1,106 @@
+---
+title: 模型升级后怎样重新评估工作流
+date: '2026-04-17'
+summary: 升级新模型前，作者最关心的是“过去两周的降智解决了没”。本文整理 AMD 工程师对近 7000 次对话的观察、降智可能来自算力收紧的归因、新版本的努力级别与字面指令变化，并给出一份升级前后可复用的工作流复盘案例。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=3e_YTF3id_8'
+videoId: 3e_YTF3id_8
+duration: '13:13'
+sourceFile: 2026-04-17 Opus 4.7 出了，但降智的根因是算力.md
+tags:
+  - Opus 4.7
+  - 算力
+  - 模型评测
+  - 模型升级
+originalTitle: Opus 4.7 出了，但降智的根因是算力
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+发布前一晚，作者最关心的不是新能力，是“过去两周的降智解决了没”。他自己那两周也用得很躁——思考不周全，甚至回他韩文。
+
+他把体感变化说得很准确：以前像会通灵的合作者，简单描述目标，它自己去看文件、串逻辑、找盲点；那两周变成普通同事，挑简单的做，重要 context 看都不看就乱改。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)、[Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)、[Claude Code：Costs](https://code.claude.com/docs/en/costs)、[Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 和 [OpenAI：Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) 重组。视频涉及的模型版本、跑分、AMD 工程师的对话分析、tokenizer 倍数、价格与功能均来自转述与当时版本，本文没有独立核验。
+</Callout>
+
+## 不是错觉：先分清三种原因
+
+![体感变差先分清三种原因：能力退步、行为改变与服务条件变化；AMD 对话数据、新版本变化与升级前须知](/images/youtube/garry-chen/2026-04-17-3e_YTF3id_8/01-degraded-or-changed.webp)
+
+图注：单点数据缺官方确认，但把模型能力当成会波动的变量而不是常量，是更稳妥的预期管理。
+
+体感变差可能是三件不同的事：
+
+| 原因 | 表现 | 怎么确认 |
+| --- | --- | --- |
+| 能力退步 | 同一任务真的做不出来，benchmark 全面下滑 | 固定任务前后对比 |
+| 行为改变 | 不推测你没提的需求，指令更字面 | 看规则与输出风格变化 |
+| 服务条件变化 | 算力紧、配额收紧、限流 | 看推理深度、打断率与默认 effort |
+
+视频引用一位 AMD 工程师对近 7000 次 Claude Code 对话的分析：平均推理字符从 2200 掉到 600（减少 73%）；不读文件直接动手改的比例从 6% 飙到 33.7%；用户不得不打断模型防止它搞砸的频率多了 12 倍；“simplest”这个词出现频率涨了近 3 倍。
+
+作者转述的归因是算力：增长太快、训练支出相对少，于是尖峰限流、配额收紧、推理深度下修都出现。所以“降智”不一定是模型变笨，而是被戴上了手铐。
+
+## 新版本给了什么
+
+视频提到 4.7 带来几个变化：
+
+- **`xhigh`**：介于 high 与 max 之间的努力级别；
+- **`ultrareview`**：独立的 code review 功能，丢一个 PR 进去让它找 bug 与设计问题；
+- **指令更字面**：官方说 takes instructions literally，你说改这个变量，它只改这个变量。
+
+跑分也被转述：GDPval 1753（上一代 1619、GPT-5.4 1674）；Document & reasoning 从 57.1 跳到 80.6。Hex 的 CTO 有一句总结：low-effort 的 4.7 大致等于 medium-effort 的 4.6。
+
+升级前要知道三件事：
+
+1. **token 更贵**：新 tokenizer 让同样输入算成 1–1.35 倍 token，单价没涨，账单会涨；
+2. **指令更字面**：以前帮你补位的机灵会消失，可能被误以为变笨；
+3. **定价没变**：视频记录时输入每百万 5 美元、输出 25 美元。
+
+视频作者的实测有点无感：xhigh 体验和上一代 max 差不多，不差，但没有“一上手就知道不一样”。他的解释是：**benchmark 测上限，日常工作流测平均值。**
+
+## 假设案例：给自己的工作流做一次升级复盘
+
+假设你要从 4.6 升到 4.7，或者刚感觉“最近变差了”，可以这样复盘：
+
+1. **固定任务**：挑三件每周都做的真实任务，比如“按站点规范写一篇草稿”“重构一个组件”“整理一份访谈稿”；
+2. **记录基线**：升级前各跑两轮，记录正确性、完整度、改稿次数、耗时、实际 token 与费用；
+3. **同条件重跑**：升级后用同样输入、工具、effort 各跑两轮，不要临时加技巧；
+4. **定位原因**：如果同样任务做不到 → 能力；如果做到但风格更干、只改点名范围 → 行为；如果思考变浅、经常被打断 → 看 effort 与配额；
+5. **调整再测**：先调 effort 或把 prompt 写清楚，再比较一次；仍不行再考虑换模型或加 review。
+
+![模型升级后的复盘清单：固定任务、记录基线、同条件重跑、定位原因，以及先检查两件事、保留意见和你能握住的东西](/images/youtube/garry-chen/2026-04-17-3e_YTF3id_8/02-reeval-workflow.webp)
+
+图注：升级前后用同一组任务和同一套记录维度比较，才能分清是模型退化、行为改变还是服务条件变化。
+
+## 保留意见
+
+AMD 那组数据是单点分析，样本和口径没有公开；把降智完全归因算力也缺官方确认。但“改动前不读文件的比例升三倍”这个指标本身，比情绪化抱怨更有说服力。
+
+## 一个提醒
+
+升级后如果觉得变差，先检查两件事：你的 prompt 是不是默认它会脑补？你的 effort 是不是还停在旧设置？很多时候不是模型退化，是默认值换了。
+
+模型能力是会波动的变量，不是常量；你能握住的只有把提示词写清楚、把 context 放对位置，这些在任何模型版本下都有效。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从发布前一夜“过去两周的降智解决了没”讲起，记录作者体感变化；引用 AMD 工程师对近 7000 次对话的分析（推理字符 2200→600、不读文件就改比例 6%→33.7%、打断频率多 12 倍、“simplest”频率涨近 3 倍），并转述算力/配额收紧的归因；介绍 4.7 的 xhigh、ultrareview、字面指令与跑分（GDPval、Document & reasoning），提醒新 tokenizer 多算 1–1.35 倍 token、单价未变但账单会涨；作者实测 xhigh 与上一代 max 差不多，指出 benchmark 测上限、日常工作流测平均值，并给出升级后先检查 prompt 与 effort 的建议。
+
+模型版本、跑分、AMD 分析与产品功能来自视频转述，未在本文独立核验。“工作流升级复盘”是本文补充的假设案例，用于演示固定任务、基线与同条件重跑如何帮助定位原因。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Opus 4.7 出了，但降智的根因是算力](https://www.youtube.com/watch?v=3e_YTF3id_8)
+- [Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
+- [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Claude Code：Costs](https://code.claude.com/docs/en/costs)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)
+- [OpenAI：Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)

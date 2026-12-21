@@ -1,0 +1,24 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+<root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1200" height="760" as="geometry" /></mxCell>
+<mxCell id="title" value="Skills：按需加载一套可复用的方法" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="28" width="1120" height="42" as="geometry" /></mxCell>
+<mxCell id="sub" value="Skill 的价值在触发时机、方法论和验收边界，而不只是保存一段 Prompt。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=13;fontColor=#2d2d2d;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="72" width="1120" height="30" as="geometry" /></mxCell>
+<mxCell id="a" value="任务出现
+用户说法 / 项目目标" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e7eef7;strokeColor=#476b99;strokeWidth=1.5;fontSize=14;fontColor=#294d75;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="55" y="175" width="210" height="100" as="geometry" /></mxCell>
+<mxCell id="b" value="匹配 description
+该用哪一个 Skill？" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="300" y="175" width="210" height="100" as="geometry" /></mxCell>
+<mxCell id="c" value="读取 SKILL.md
+只加载命中的方法" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="545" y="175" width="210" height="100" as="geometry" /></mxCell>
+<mxCell id="d" value="按需读取
+references / scripts" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="790" y="175" width="210" height="100" as="geometry" /></mxCell>
+<mxCell id="e" value="执行与验收
+输出 + 检查结果" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="1035" y="175" width="130" height="100" as="geometry" /></mxCell>
+<mxCell id="f" value="渐进披露
+不是把所有 SOP 常驻上下文" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="290" y="375" width="590" height="95" as="geometry" /></mxCell>
+<mxCell id="g" value="MCP 提供能力
+Skill 提供方法与边界" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fff1d6;strokeColor=#f39c12;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1"><mxGeometry x="620" y="510" width="360" height="82" as="geometry" /></mxCell>
+<mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="d" target="e"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root></mxGraphModel>

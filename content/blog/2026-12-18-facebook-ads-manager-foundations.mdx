@@ -1,0 +1,46 @@
+---
+title: "Meta Ads Manager 入门：从 Campaign 结构到可测量投放"
+date: "2026-12-18"
+summary: "理解 Campaign、Ad Set、Ad 的层级，配置受众、预算、素材、Pixel 或 Conversions API，并分别为饰品 B2C 和轮毂 B2B 设计测试路径。"
+tags: ["Facebook广告", "Meta Ads Manager", "Pixel", "广告投放"]
+status: draft
+lang: zh
+series: "Facebook 海外营销"
+seriesOrder: 6
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "An Ads Manager foundation covering campaign structure, audiences, budgets, creative testing and measurement for B2C and B2B."
+---
+
+<Callout type="warning" title="先配置数据，再加预算">广告目标、事件、受众和落地页没有对齐时，增加预算只会放大不确定性。</Callout>
+
+## Campaign、Ad Set 和 Ad 是三层结构
+
+Campaign 决定更高层的营销目标。Ad Set 负责受众、预算、排期和版位。Ad 负责图片、视频、文案和 CTA。理解这三层，才能知道一次改动影响了什么。
+
+```mermaid
+flowchart TD
+  A[Campaign 目标] --> B[Ad Set 受众与预算]
+  B --> C[Ad 素材与文案]
+  C --> D[落地页或 Messenger]
+  D --> E[事件与线索]
+  E --> F[报告与下一轮测试]
+```
+
+图：广告投放从目标开始，经过受众与素材，最后回到事件和报告。
+
+## 先选真实业务目标
+
+饰品 B2C 可以关注商品浏览、加购和购买。轮毂 B2B 更适合关注消息、表单、报价请求和合格询盘。不要为了指标好看，把所有业务都设成流量或互动。
+
+## 受众与素材要一起设计
+
+冷受众需要清楚的产品价值和场景。再营销受众可以承接看过视频、访问过页面或发起过消息的人。相似受众、客户名单和网站事件都要确认来源、授权和数据质量。
+
+## Pixel 与 Conversions API 的职责
+
+Pixel 和 Conversions API 都是数据连接方式。它们帮助记录页面或服务器上的业务事件，但不能替代清晰的事件命名、去重、同意管理和测试。上线前用 Events Manager 检查事件是否触发、参数是否合理、重复是否被正确处理。
+
+## 预算测试要保持可解释
+
+一次只改变一个主要变量，例如素材角度、受众或 CTA。记录花费、曝光、点击、消息、表单、CPL、CPA、ROAS 和合格询盘。B2B 不应只用低价 CPL 评判广告，线索质量和后续成交同样重要。

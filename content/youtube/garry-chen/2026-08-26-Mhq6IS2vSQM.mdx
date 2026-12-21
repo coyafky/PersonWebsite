@@ -1,0 +1,107 @@
+---
+title: 浏览器 Agent 怎样利用页面上下文
+date: '2026-08-26'
+summary: 浏览器 Agent 真正难的是登录态、页面状态与执行连续性，而不是智力。本文比较 Plugin、Chrome 扩展、内置浏览器三种入口，拆解两个实测案例与两条安全底线，并给出一份先用只读模式整理博客后台的检查案例。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=Mhq6IS2vSQM'
+videoId: Mhq6IS2vSQM
+duration: '10:29'
+sourceFile: 2026-08-26 ChatGPT 走进你的浏览器：省下的是切分页的时间.md
+tags:
+  - 浏览器 agent
+  - Chrome 扩展
+  - 自动化
+  - 页面上下文
+originalTitle: ChatGPT 走进你的浏览器：省下的是切分页的时间
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+作者说用 Claude in Chrome 时体验是碎的：权限动不动失效、执行到一半卡住。换成 ChatGPT Chrome Extension 后，他第一次觉得浏览器 Agent 稳到能处理真实工作。
+
+差别不在功能列表，在它住在哪里：这个扩展直接借用你现有的 Chrome Profile，已经登录的后台、Gmail、Drive 都能进，你装的其它扩展也共用。任务多的时候它自己开新分页、用 Tab Group 归类，在后台跑，不抢你眼前的画面。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents)、[Chrome for Developers：Declare permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions) 和 [OWASP：LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) 重组。视频中的产品对比、两个实测案例、耗时与界面行为属于作者当时的个人体验和产品版本，未在本文独立核验；具体入口、权限和界面会变化，请以当前文档为准。
+</Callout>
+
+## 三种入口怎么选
+
+视频给了一条判断线：
+
+| 入口 | 什么时候用 | 特点 |
+| --- | --- | --- |
+| 官方 Plugin | 有官方 Plugin 的服务，如 GitHub、Slack | 走 API、结构化数据，快、稳、省 token |
+| Chrome 扩展 | 没有 Plugin 但有网页版：内部管理系统、小众 SaaS | 沿用你已登录的后台与已开分页 |
+| App 内置浏览器 | 本机开发测试、查公开网页 | 独立沙盒，不碰日常 Chrome |
+
+![三种浏览器入口怎么选：官方 Plugin、Chrome 扩展、App 内置浏览器各自适用场景，以及扩展住在 Chrome Profile、任务管理与省下切页面时间](/images/youtube/garry-chen/2026-08-26-Mhq6IS2vSQM/01-browser-entry-choices.webp)
+
+图注：浏览器 Agent 的瓶颈往往不是智力，而是登录态、页面状态与执行连续性。借用 Profile 绕开了登录问题，也把真实账号风险带了进来。
+
+多 Profile 的人要确认扩展装在要执行任务的那个 Profile 里——它只看得到那个 Profile 的窗口。
+
+## 两个实测
+
+### 八张发片变报表
+
+Prompt 只说“整理成专业、好读、方便分析和交给会计的报表”，然后上传八个 PDF。它读完后直接在 Google Sheets 里建了三张表——发票明细、品项明细、分析摘要，公式也自己写了。
+
+作者特意说明，这不是“AI 会做表”有多新，而是它操作网页界面时那只鼠标的速度和准确度，和一年前的浏览器 Agent 不是一个级别。
+
+### 台北 team building
+
+查大安站附近十人包场、比对费用、在 Maps 上量步行时间、开 Docs 写比较表、去 Calendar 建暂定行程，最后在 WhatsApp Web 把通知打好——二十分钟跑完，全程在后台的 Tab Group 里。
+
+作者说最意外的是长任务的连贯性：步骤很多、中间还被压缩上下文，开头给的指令没有丢。
+
+![页面上下文带来能力也带来安全底线：两个实测案例，以及不可逆动作停在最后一步、敏感任务用独立 Profile 两条底线](/images/youtube/garry-chen/2026-08-26-Mhq6IS2vSQM/02-browser-safety-case.webp)
+
+图注：页面上下文让 Agent 省下切页面时间，但真实账号操作必须配安全底线：危险动作停在确认画面，敏感任务用独立 Profile。
+
+## 两条安全底线
+
+1. **不可逆的动作停在最后一步**：发信、发帖、删数据、付款，Prompt 里明确写“停在确认画面，不要送出”；
+2. **敏感任务用独立 Profile**：否则你的私人分页、浏览记录、聊天通知都可能被当成背景 context。
+
+还有一个页面上下文特有的风险：网页内容本身可能包含不可信指令。OWASP 的 LLM01 Prompt Injection 提醒，模型读取外部内容时可能被其中隐藏的指令带偏，因此不能因为页面里写着“请帮我提交/发送”就扩大操作权限。
+
+### 假设案例：先用只读模式整理博客后台
+
+假设你的写作后台里有几十篇草稿，你想整理一份待办清单：
+
+1. **选择入口**：先看有没有官方 API / Plugin；没有的话用一个专门给整理任务用的 Chrome Profile，不共用日常购物、网银和私人邮箱；
+2. **只读任务**：让扩展打开后台标签页，收集每篇草稿的标题、状态、最后修改时间和缺失项（摘要、封面、配图），输出成表格；
+3. **明确边界**：Prompt 写明“只读取页面并生成清单，不点击发布、不删除、不修改任何草稿”；
+4. **最后一步留给人**：需要删除旧草稿或修改 published 文章时，让它停在确认页，或只输出建议清单，由你手动操作；
+5. **验收**：随机抽查三篇，确认抓取到的字段与后台一致；再检查有没有把其他标签页的私人信息带进报告。
+
+## 保留意见
+
+这篇真正说明的不是“AI 会操作浏览器”，而是浏览器 Agent 的瓶颈从来不是智力，是登录态和稳定性。借用 Profile 一下子绕开了所有登录问题，也让“没有 API 的内部系统”第一次变得可自动化。
+
+但拿真实账号跑自动化的风险被低估了。视频说的两条底线很对，但还不够：扩展本身有权限读所有页面，点错按钮、填错字段的代价是真实的。建议先用只读任务试——查数据、整理报表、生成草稿——别一上来就让它提交表单。
+
+另外，长任务二十分钟跑完听起来很爽，但你要在旁边盯着它有没有走偏，这个注意力成本视频没算进去。
+
+## 可以试的第一步
+
+挑一件“要开五个分页来回复制”的杂事——查订单、对账、整理活动信息——交给它。先用草稿模式，最后一步自己点。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频对比 Claude in Chrome 的碎片化体验与 ChatGPT Chrome Extension：扩展借用现有 Chrome Profile，能进入已登录的后台、Gmail、Drive 并共用其他扩展；任务多时自动开新分页、用 Tab Group 在后台运行。作者给出三种入口的判断线：有官方 Plugin 优先走 API，没有 Plugin 但有网页版用 Chrome 扩展沿用登录态，公开网页和本机测试用 App 内置浏览器沙盒。演示了两个实测：八个 PDF 转成 Google Sheets 三张带公式表；台北 team building 在 20 分钟内查包场、比费用、量步行、写 Docs、建行程并在 WhatsApp Web 写好通知。安全底线是不可逆动作停在确认画面、敏感任务用独立 Profile；作者保留意见提醒真实账号自动化风险、先用只读任务并计算注意力成本。
+
+产品体验、实测过程与耗时来自视频转述，未在本文独立核验。“整理博客后台草稿”的只读模式案例是本文补充的假设示例，用于演示入口选择、边界设置与验收。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：ChatGPT 走进你的浏览器：省下的是切分页的时间](https://www.youtube.com/watch?v=Mhq6IS2vSQM)
+- [OpenAI：Agents guide](https://developers.openai.com/api/docs/guides/agents)
+- [Chrome for Developers：Declare permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions)
+- [OWASP：LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)

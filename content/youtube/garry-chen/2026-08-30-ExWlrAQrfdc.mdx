@@ -1,0 +1,106 @@
+---
+title: 凭证泄露后怎样缩小影响范围
+date: '2026-08-30'
+summary: 托管平台数据库被攻破、环境变量里的 API Key 外泄时，处置顺序错了中间任何一步都白做。本文整理撤销、封顶、缩小爆炸半径三步，区分速率限制与硬性花费上限，附六项自检和一份 API Key 泄露后 60 分钟的演练案例。
+status: published
+topic: engineering
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=ExWlrAQrfdc'
+videoId: ExWlrAQrfdc
+duration: '5:50'
+sourceFile: 2026-08-30 平台泄露之后的三件事：撤销、封顶、缩小爆炸半径.md
+tags:
+  - 密钥泄露
+  - 成本上限
+  - 最小权限
+  - AI 安全
+originalTitle: 平台泄露之后的三件事：撤销、封顶、缩小爆炸半径
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+视频提到托管平台 Zeabur 的数据库被攻破，用户放在环境变量里的 API Key、数据库密码外泄。作者本人也在名单里：一个项目的 OpenAI Key 被盗刷了一两百美元。
+
+他的处置顺序值得直接抄：**先撤销，再封顶，最后缩小爆炸半径。** 顺序错了，中间任何一步都白做。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [OWASP：Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)、[OpenAI：Best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)、[Google Cloud：API keys](https://docs.cloud.google.com/docs/authentication/api-keys) 和 [OWASP：LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) 重组。平台事件、被泄露的凭证范围与一两百美元损失来自视频转述，未在本文独立核实；不同平台的撤销、限额与提醒方式各不相同。
+</Callout>
+
+## 第一步：撤销，不是重建
+
+最容易犯的错是“建了新 Key 就以为没事”。旧 Key 不撤销，攻击者照样能用——所以第一步必须是到各平台后台手动撤销，第二步才生成新 Key，第三步更新环境变量并重新部署。
+
+盘查范围要按“曾经暴露过”算，而不是“邮件里提到过”。视频作者的清单包括 Anthropic、Gemini、OpenRouter、数据库密码，全部换一遍。
+
+## 第二步：封顶
+
+很多人只设了 rate limit，以为安全了。两者管的不是一件事：
+
+- **速率限制**：限制单位时间请求数，防瞬间刷爆；慢速高频调用可以绕开它；
+- **硬性花费上限（hard spend limit）**：达到金额就直接停用，防的是账单爆掉。
+
+第三件事是关掉 Auto Recharge，改用预算警报——余额见底自动续费，等于替攻击者续杯。建议设 80% 用度提醒，必要时把单次储值金额压到最低。
+
+## 第三步：缩小爆炸半径
+
+Blast Radius 指的是：一旦出事，最坏波及多大范围。配套做法是每个项目、每套环境用独立 Key，每把只给刚好够用的权限。测试环境翻车，不会连带生产。
+
+现实难点视频没展开：独立 Key 意味着更多凭证要管理，小团队很容易退回“一把 Key 走天下”。可行的折中是至少按环境拆两把，并记录创建日期、用途和撤销入口。
+
+![凭证泄露后的顺序：先撤销、再封顶、最后缩小爆炸半径，以及速率限制与花费上限的区别、盘查范围和现实难点](/images/youtube/garry-chen/2026-08-30-ExWlrAQrfdc/01-leak-response-order.webp)
+
+图注：顺序错了中间任何一步都白做。如果只做一件事，去各平台开硬性花费上限——它不能阻止泄露，但能把代价从无限变成有限。
+
+## 六项自检
+
+视频最后给了六个可以现在检查的问题：
+
+1. 旧 Key 有没有定期更换？
+2. 速率限制查过没有？
+3. 花费上限设了没有？
+4. 自动储值还开着吗？
+5. 开发与生产环境分开了吗？
+6. Key 的权限是不是给太大？
+
+![六项自检与一次假设演练：API Key 泄露后的 60 分钟，分止损、盘查与封顶、缩小半径三个阶段](/images/youtube/garry-chen/2026-08-30-ExWlrAQrfdc/02-leak-checklist-case.webp)
+
+图注：把撤销、封顶、隔离做成固定顺序，平时就演练一次轮换，真出事时才知道去哪里点什么。
+
+## 假设案例：API Key 泄露后的 60 分钟
+
+假设你收到平台通知：某个项目的环境变量可能已暴露。可以按这样一条时间线处理：
+
+- **0–10 分钟：止损**
+  - 到各平台后台撤销所有可能暴露的 Key，而不是只撤销邮件点名的那一把；
+  - 生成新 Key，更新环境变量并重新部署，确认旧 Key 已失效；
+  - 关闭 Auto Recharge，防止被继续扣费。
+- **10–30 分钟：盘查与封顶**
+  - 按“曾经暴露过”换遍 API Key、数据库密码和 Webhook Secret；
+  - 设置硬性花费上限与 80% 用度提醒；
+  - 检查账单与异常调用日志，必要时联系平台申诉或冻结。
+- **30–60 分钟：缩小半径**
+  - 把开发、测试、生产拆成独立 Key，各只给最小权限；
+  - 记录每把 Key 的创建日期、用途、存放位置与撤销入口；
+  - 演练一次轮换流程，确认下次能在十分钟内完成撤销与重部署。
+
+## 如果只做一件
+
+去各平台的 API 控制台设硬性花费上限，并关掉自动储值。它不能阻止泄露，但能把一次泄露的代价从“无限”变成“有限”。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从托管平台 Zeabur 数据库被攻破、环境变量中的 API Key 与数据库密码外泄讲起，作者本人一个 OpenAI Key 被刷一两百美元；给出处置顺序：先撤销（旧 Key 必须后台手动撤销，再建新 Key、更新环境变量并重新部署；盘查按“曾经暴露过”算，覆盖 Anthropic、Gemini、OpenRouter、数据库密码），再封顶（区分 rate limit 与 hard spend limit，关闭 Auto Recharge，设 80% 提醒并压低单次储值），最后缩小爆炸半径（按项目/环境独立 Key、最小权限，至少按环境拆两把并记录用途与撤销入口）；最后给出六项自检与“只做一件就先开硬性花费上限”的建议。
+
+平台事件、凭证范围与损失金额来自视频转述，未独立核实；不同平台的限额与撤销机制不同。“API Key 泄露后的 60 分钟”时间线是本文补充的假设演练案例，用于演示如何把三步处置落成可执行清单。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：平台泄露之后的三件事：撤销、封顶、缩小爆炸半径](https://www.youtube.com/watch?v=ExWlrAQrfdc)
+- [OWASP：Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- [OpenAI：Best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
+- [Google Cloud：API keys](https://docs.cloud.google.com/docs/authentication/api-keys)
+- [OWASP：LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)

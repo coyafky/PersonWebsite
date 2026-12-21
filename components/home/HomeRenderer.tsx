@@ -5,6 +5,7 @@ import { FeaturedWriting } from "./sections/FeaturedWriting";
 import { LabPreview } from "./sections/LabPreview";
 import { LatestActivity } from "./sections/LatestActivity";
 import { LearningIndex } from "./sections/LearningIndex";
+import { HomePathways } from "./sections/HomePathways";
 import { PersonalHero } from "./sections/PersonalHero";
 import type { HomeData } from "@/lib/home-view-model";
 
@@ -38,6 +39,8 @@ function renderSection(id: SectionId, data: HomeData) {
           topTopic={data.topics[0] ?? null}
         />
       );
+    case "pathways":
+      return <HomePathways key="pathways" pathways={data.pathways} />;
     case "activity":
       return <LatestActivity key="activity" items={data.activity} />;
     case "learning":

@@ -1,0 +1,40 @@
+---
+title: "UI/UX 网格、布局与间距：建立页面秩序和响应式结构"
+date: "2026-12-18"
+summary: "掌握容器、列、间距、留白、邻近关系和 4pt/8pt 间距系统，让页面在不同屏幕上保持清晰和一致。"
+tags:
+  - "UI/UX"
+  - "网格布局"
+  - "间距系统"
+  - "响应式设计"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 3
+domains: [creative-production]
+format: tutorial
+englishSummary: "Use grids, containers, spacing, whitespace and proximity to create clear, consistent and responsive layouts."
+---
+<Callout type="info" title="网格是指导工具">12 列网格和 4pt/8pt 间距系统提供可重复的秩序，但它们不是每个页面都必须机械遵守的硬规则。</Callout>
+
+## 网格由哪些部分组成
+
+容器、列、间距和外边距共同决定布局。列数只是参数之一，容器宽度和列间距同样影响内容密度与阅读节奏。
+
+## 留白和邻近关系
+
+留白不是空缺，而是帮助用户区分信息组的结构。相关内容应靠近，不同任务之间需要明确间隔。间距系统可以减少逐个调整像素的决策，让相似页面保持一致。
+
+```mermaid
+flowchart LR
+  A[Container] --> B[Columns]
+  B --> C[Gutters]
+  C --> D[Content Groups]
+  D --> E[Responsive Reflow]
+```
+
+图：布局秩序从容器和列开始，最终要在不同宽度下重新组织内容。
+
+## 响应式时不要只缩小
+
+桌面布局到移动端可能需要改变列数、内容顺序、导航形式和图片裁切。断点应依据内容开始拥挤的宽度设置，而不是依据设备品牌名称。

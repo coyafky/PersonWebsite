@@ -1,0 +1,1671 @@
+---
+title: "搜索增强展示：Product、Article、LocalBusiness、Event 与 Breadcrumb 标记"
+date: "2026-12-18"
+summary: "系统学习 Google Product、Article、LocalBusiness、Event、Breadcrumb、Review 搜索展示资格，以及结构化数据的持续监测、更新、验证和维护 SOP。"
+tags:
+  - "SEO"
+  - "结构化数据"
+  - "富结果"
+  - "Search Features"
+status: draft
+cover: "/images/blog/2026-12-18-search-features-markup-maintenance/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 16
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Search features and markup maintenance: Product, Article, LocalBusiness, Event, Breadcrumb and Review rich results, plus ongoing monitoring and maintenance SOPs."
+---
+
+
+
+> 本课承接 Schema Fundamentals，从结构化数据的定义与编写，进入 Google 搜索结果展示资格、业务场景映射和持续维护。
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-search-features-markup-maintenance/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 本课路线图
+
+截图中的结构是：
+
+#### Search Features — 搜索结果增强展示
+
+1. Product results — 产品搜索结果。
+2. Article results — 文章搜索结果。
+3. Local business results — 本地商家结果。
+4. Event results — 活动搜索结果。
+5. Breadcrumb results — 面包屑搜索结果。
+6. Review eligibility — 评价展示资格。
+
+#### Markup Maintenance — 结构化数据维护
+
+持续监测、数据更新、问题修复、验证和回归检查。
+
+> 术语说明：这六个子模块是路线图的学习分类，并不意味着 Google 将它们全部归为同一种 Rich Result。Product、Event、Breadcrumb、Review 等有各自的搜索功能和资格要求；Article 与 LocalBusiness 结构化数据也有各自的内容理解和搜索展示场景。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 16 讲「Structured Data」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 00. Search Features Fundamentals｜搜索展示基础
+
+### 00.1 What Are Search Features?
+
+Search Features 指 Google 搜索结果中超出普通蓝色标题、摘要和 URL 的各种增强展示或特殊搜索体验。
+
+例如：
+- 产品价格、库存和购物信息；
+- 文章标题、图片、作者和日期；
+- 本地商家的营业时间、地址和商家信息；
+- 活动日期、地点和活动详情；
+- 面包屑导航；
+- 特定内容类型的评价摘要。
+
+结构化数据是帮助 Google 理解页面内容的一种方式，但不是所有 Search Features 的唯一来源，也不是展示保证。
+
+### 00.2 Three Levels You Must Distinguish
+
+| Level | Meaning | Example |
+|---|---|---|
+| Schema validity | Schema 语法和词汇使用是否有效 | JSON-LD 能否正确解析 |
+| Search feature eligibility | 页面是否符合 Google 某项展示功能的要求 | Product 是否满足 Merchant Listing 条件 |
+| Actual display | Google 是否最终决定展示 | 搜索结果是否显示价格或星级 |
+
+通过验证不代表一定展示。Google 会综合页面质量、内容、设备、地区、查询和其他因素决定展示方式。
+
+### 00.3 Structured Data Is Not a Ranking Shortcut
+
+不要把结构化数据理解为：
+- 自动提高排名；
+- 自动增加点击率；
+- 自动获得星级；
+- 自动进入购物结果；
+- 自动进入 Google News 或 Top Stories。
+
+正确理解：结构化数据帮助搜索引擎理解页面，并让符合要求的内容有资格参与某些增强展示。
+
+官方总指南：
+https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+
+---
+
+## PART 01 — Product Results｜产品搜索结果
+
+### 01. Product Search Features
+
+Product 结构化数据可以让 Google 更好地理解产品页面，并在符合条件时用于购物相关搜索体验。
+
+Google 的产品结构化数据主要有两类：
+
+1. Product Snippets — 产品摘要。
+2. Merchant Listings — 商家商品展示。
+
+官方文档：
+- https://developers.google.com/search/docs/appearance/structured-data/product
+- https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+
+### 01.1 Product Snippets vs Merchant Listings
+
+| Dimension | Product Snippets | Merchant Listings |
+|---|---|---|
+| 中文 | 产品摘要 | 商家商品展示 |
+| Typical page | 产品介绍、产品评测等 | 商家直接销售商品的页面 |
+| Main entity | Product | Product + Offer |
+| Purchase required | 不要求页面一定可直接购买 | 页面必须允许用户向该商家购买 |
+| Price | 视适用标记而定 | 可展示真实价格 |
+| Availability | 视适用标记而定 | 可展示真实库存状态 |
+| Shipping / returns | 不是核心重点 | 支持更多购物信息 |
+| Review data | 可按规则提供 | 可按规则提供 |
+
+重要区别：
+
+- Product Snippets 适用于符合要求的产品页面，例如产品介绍或评测页面。
+- Merchant Listings 面向用户可以直接向页面所属商家购买商品的场景。
+- 仅仅链接到其他商家销售产品的页面，不符合 Merchant Listings 的直接销售条件。
+- Google 的 Product rich results 主要针对单个产品页面或同一产品的多个变体，不应把普通商品分类页当作单一 Product 页面。
+
+### 01.2 Product Page Requirements
+
+产品页面需要做到：
+
+1. 页面明确描述一个具体产品或同一产品的变体。
+2. Product 名称与页面可见名称一致。
+3. 产品图片真实且可访问。
+4. SKU、品牌和商品信息准确。
+5. Offer、价格和库存必须与真实交易数据一致。
+6. 评价和评分必须是真实、可见且符合 Google 规则的数据。
+7. 产品变体需要按照 Google 对 Product Variants 的规范建模。
+
+### 01.3 Product Schema Example — Jewelry B2C
+
+下面是演示数据，不得直接作为真实商品信息上线：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/products/gold-hoop-earrings/#product",
+  "name": "Gold Plated Hoop Earrings",
+  "image": [
+    "https://example.com/images/gold-hoop-earrings.jpg"
+  ],
+  "description": "Gold plated hoop earrings.",
+  "sku": "JE-001",
+  "brand": {
+    "@type": "Brand",
+    "name": "Example Jewelry"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/products/gold-hoop-earrings/",
+    "priceCurrency": "USD",
+    "price": 29.99,
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+```
+
+上线前必须确认：
+- 当前页面确实销售该商品；
+- 价格与用户看到的价格一致；
+- 币种正确；
+- 库存状态准确；
+- SKU 和变体对应正确；
+- 页面能够被 Google 抓取；
+- 主题或 App 没有输出冲突的 Product Schema。
+
+### 01.4 Product Variant Mapping — 商品变体
+
+饰品常见变体：
+- Color：Gold / Silver / Rose Gold；
+- Size：不同尺寸；
+- Material：不同材质；
+- Finish：不同表面处理。
+
+必须先确认 Shopify 的商品变体模型和 URL 策略，再决定如何描述 ProductGroup、Product 和 variant。
+
+不要将同一商品的不同颜色误认为完全无关的商品，也不要让一个 Product 节点描述页面上根本不存在的变体。
+
+Google Product Variant 文档：
+https://developers.google.com/search/docs/appearance/structured-data/product-variants
+
+### 01.5 Merchant Listings — 商家商品展示
+
+Merchant Listings 可使用更多与购物相关的信息，例如：
+- 价格；
+- 库存；
+- 配送；
+- 退货政策；
+- 商品变体；
+- 商家信息。
+
+关键原则：数据必须来自真实的商品和交易系统。
+
+对于 Shopify，建议把 Product Schema 与以下数据源对应：
+- Product；
+- Variant；
+- SKU；
+- Price；
+- Compare-at Price（如适用）；
+- Inventory；
+- Availability；
+- Shipping；
+- Return Policy。
+
+不要将促销价、原价和实际成交价格混淆。
+
+### 01.6 Alloy Wheels B2B — 轮毂产品目录
+
+轮毂产品示例：
+
+- Model：AW-1701；
+- Diameter：17 inches；
+- Width：7.5 inches；
+- PCD：5x114.3；
+- Offset：ET40；
+- Center Bore：73.1 mm。
+
+可以使用 Product 描述真实产品，并用 `additionalProperty` 和 `PropertyValue` 表达轮毂规格。
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/wheels/aw-1701/#product",
+  "name": "17x7.5 Flow Formed Alloy Wheel",
+  "description": "17-inch flow formed alloy wheel for automotive aftermarket applications.",
+  "image": [
+    "https://example.com/images/aw-1701.jpg"
+  ],
+  "sku": "AW-1701",
+  "brand": {
+    "@type": "Brand",
+    "name": "ABC Wheels"
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Diameter",
+      "value": "17 inches"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Width",
+      "value": "7.5 inches"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "PCD",
+      "value": "5x114.3"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Offset",
+      "value": "ET40"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Center Bore",
+      "value": "73.1 mm"
+    }
+  ]
+}
+```
+
+对于询价型 B2B 产品目录：
+- 可以使用 Product 描述产品实体；
+- 可以使用 additionalProperty 表达技术规格；
+- 没有真实公开价格时不要编造 Offer；
+- 没有真实库存数据时不要写 InStock；
+- 不能因为有 Product Schema 就声称符合 Merchant Listings 资格；
+- 如果页面不能直接向网站商家购买，不符合 Merchant Listings 的核心业务条件。
+
+### 01.7 B2B vs B2C Implementation Decision
+
+| Business | Recommended focus |
+|---|---|
+| Jewelry B2C Shopify | Product、Offer、Variant、Merchant Listings |
+| Alloy Wheels B2B | Product、Brand、Technical Properties、真实询价信息 |
+| Jewelry B2B Catalog | Product、Material、Size、Finish、Specification |
+| Editorial Review Site | Product + Review（真实编辑评测） |
+
+---
+
+## PART 02 — Article Results｜文章搜索结果
+
+### 02. Article Structured Data
+
+Google 支持以下 Article 类型：
+- Article；
+- NewsArticle；
+- BlogPosting。
+
+Article 结构化数据可以帮助 Google 理解：
+- 文章标题；
+- 作者；
+- 图片；
+- 发布时间；
+- 修改时间；
+- 内容类型。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/article
+
+### 02.1 Does Article Schema Guarantee Top Stories?
+
+不保证。
+
+Google 明确说明，添加 Article 标记不是获得 Google News Top Stories 等功能资格的必要条件。
+
+Article Schema 的作用是更明确地描述文章，而不是保证进入新闻展示。
+
+### 02.2 Recommended Properties
+
+| Property | Purpose |
+|---|---|
+| `headline` | 文章标题 |
+| `author` | 作者 |
+| `author.name` | 作者姓名 |
+| `author.url` | 作者身份页面 |
+| `datePublished` | 首次发布时间 |
+| `dateModified` | 修改时间 |
+| `image` | 文章代表图片 |
+| `publisher` | 发布机构 |
+| `mainEntityOfPage` | 文章所属主页面 |
+
+Google 的 Article 文档没有设置通用必填字段列表，而是建议提供适用于页面的推荐属性。
+
+### 02.3 BlogPosting Example — SEO Knowledge Blog
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://example.com/blog/wheel-offset-guide/#article",
+  "headline": "Understanding Alloy Wheel Offset",
+  "description": "A technical guide to wheel offset and fitment.",
+  "image": [
+    "https://example.com/images/wheel-offset-guide.jpg"
+  ],
+  "datePublished": "2026-12-15T09:00:00+08:00",
+  "dateModified": "2026-12-15T09:00:00+08:00",
+  "author": {
+    "@type": "Person",
+    "@id": "https://example.com/authors/technical-editor/#person",
+    "name": "Technical Editor",
+    "url": "https://example.com/authors/technical-editor/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "Example Wheels"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://example.com/blog/wheel-offset-guide/"
+  }
+}
+```
+
+示例中的作者、日期和企业信息均需替换为真实数据。
+
+### 02.4 Author Best Practices
+
+- 使用真实作者姓名；
+- 作者页面能够识别作者；
+- 作者 URL 指向真实个人资料；
+- 文章实际由该作者创作或承担相应责任；
+- 多位作者可以使用数组；
+- 技术审阅者应与作者区分；
+- 不要虚构专家头衔和工作经历。
+
+### 02.5 Article Image Guidelines
+
+建议提供：
+- 清晰的代表图片；
+- 可抓取的图片 URL；
+- 与文章内容相符的图片；
+- 合适的图片比例和尺寸；
+- 多种尺寸的图片版本（适用时）。
+
+不要把 Logo、装饰背景或与文章无关的图片冒充文章主图。
+
+### 02.6 MDX + Next.js Blog Implementation
+
+对于使用 Next.js + MDX 的博客系统，建议在 Frontmatter 中保存文章元数据：
+
+```yaml
+---
+title: "Understanding Alloy Wheel Offset"
+description: "A technical guide to wheel offset."
+datePublished: "2026-12-15"
+dateModified: "2026-12-15"
+author:
+  name: "Technical Editor"
+  url: "/authors/technical-editor/"
+image: "/images/wheel-offset-guide.jpg"
+---
+```
+
+由统一的 Article Schema Builder 读取 Frontmatter，并生成 JSON-LD。
+
+注意：
+- `datePublished` 不能因为重新部署就自动改变；
+- `dateModified` 只有在实质更新后才更新；
+- 作者必须真实；
+- 页面标题、文章正文、Frontmatter 和 JSON-LD 应保持一致。
+
+---
+
+## PART 03 — Local Business Results｜本地商家结果
+
+### 03. LocalBusiness Structured Data
+
+LocalBusiness 是 Schema.org 中用于描述本地企业的类型体系。
+
+Google 文档说明，本地商家搜索可能展示：
+- 商家知识面板；
+- 商家相关信息；
+- 营业时间；
+- 地址；
+- 部门信息；
+- 符合条件的本地商家搜索体验。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/local-business
+
+### 03.1 Common Properties
+
+| Property | Meaning |
+|---|---|
+| `name` | 商家名称 |
+| `image` | 商家图片 |
+| `url` | 官方页面 |
+| `telephone` | 电话 |
+| `address` | 实际地址 |
+| `geo` | 地理坐标 |
+| `openingHoursSpecification` | 营业时间 |
+| `priceRange` | 价格区间（适用时） |
+| `department` | 企业部门 |
+| `sameAs` | 官方身份资料 |
+
+### 03.2 LocalBusiness Example
+
+以下是虚构示例，不对应真实企业：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "@id": "https://example.com/#store",
+  "name": "Example Jewelry Store",
+  "url": "https://example.com",
+  "telephone": "+1-202-555-0100",
+  "image": [
+    "https://example.com/images/store-front.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "100 Example Street",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10001",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ]
+}
+```
+
+真实部署必须使用实际经营场所、真实联系方式和营业时间。
+
+### 03.3 LocalBusiness Is Not the Same as Organization
+
+| Organization | LocalBusiness |
+|---|---|
+| 描述组织主体 | 描述本地经营场所 |
+| 可以没有对外营业门店 | 适用于真实本地经营业务 |
+| 可用于企业官网 | 需要真实的本地商家信息 |
+| 可描述公司身份 | 可描述营业时间、地址等 |
+
+不是所有公司都应该使用 LocalBusiness。
+
+### 03.4 Important for Alloy Wheels B2B
+
+如果网站运营主体是外贸公司，合作工厂位于另一城市：
+
+- 不要将合作工厂地址标记成外贸公司的营业地址；
+- 不要虚构分公司；
+- 不要将合作工厂的电话写成自己企业的电话；
+- 不要将合作工厂的营业时间写成自己企业的营业时间；
+- 可以在页面中如实说明供应链合作关系，但实体归属必须清楚。
+
+如果公司有真实办公场所，可以根据实际业务和 Google 支持类型判断是否适合使用 Organization 或 LocalBusiness。
+
+### 03.5 Important for Jewelry Shopify
+
+纯线上商店不应该为了本地 SEO 随意添加 LocalBusiness。
+
+如果品牌有真实实体门店、展厅或符合类型定义的实际营业场所，才考虑对应的本地商家标记。
+
+LocalBusiness Schema 也不能替代 Google Business Profile 的管理。
+
+---
+
+## PART 04 — Event Results｜活动搜索结果
+
+### 04. Event Structured Data
+
+Event 结构化数据用于描述具体活动，帮助用户在 Google Search 和 Google Maps 等产品中发现活动。
+
+常见活动：
+- 行业展会；
+- 产品发布会；
+- 线下会议；
+- 演唱会；
+- 培训课程；
+- 公开讲座；
+- 线上活动（按 Google 规则支持的场景）。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/event
+
+### 04.1 Required Properties
+
+| Property | Meaning |
+|---|---|
+| `name` | 活动名称 |
+| `startDate` | 活动开始日期和时间 |
+| `location` | 活动地点 |
+| `location.name` | 场地名称 |
+| `location.address` | 场地地址 |
+
+推荐属性还包括：
+- `description`；
+- `endDate`；
+- `image`；
+- `eventStatus`；
+- `eventAttendanceMode`；
+- `offers`；
+- `organizer`；
+- `performer`（适用时）。
+
+### 04.2 Event Example — Automotive Exhibition
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "@id": "https://example.com/events/automotive-expo-2027/#event",
+  "name": "Automotive Aftermarket Expo 2027",
+  "description": "An automotive aftermarket industry exhibition.",
+  "startDate": "2027-05-10T09:00:00+08:00",
+  "endDate": "2027-05-12T18:00:00+08:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Example Convention Center",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "100 Exhibition Road",
+      "addressLocality": "Example City",
+      "addressCountry": "SG"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Example Organizer",
+    "url": "https://example.com"
+  }
+}
+```
+
+这是虚构示例。实际活动需要使用真实活动名称、时间、地点和组织者。
+
+### 04.3 Event Date and Time
+
+需要特别注意：
+- 使用 ISO 8601 日期时间格式；
+- 包含准确的时区；
+- 不要把活动发布时间当作活动开始时间；
+- 不要只填写年份或模糊日期；
+- 活动延期后更新数据；
+- 取消后更新 Event Status；
+- 多地点活动应按真实活动安排分别描述。
+
+### 04.4 Event Status
+
+常见状态：
+
+| Status | Meaning |
+|---|---|
+| `EventScheduled` | 正常计划举行 |
+| `EventPostponed` | 延期 |
+| `EventRescheduled` | 重新安排时间 |
+| `EventCancelled` | 已取消 |
+| `EventMovedOnline` | 转为线上举行 |
+
+不要在活动取消后仍然保持 EventScheduled。
+
+### 04.5 Business Applications
+
+对于轮毂 B2B：
+- 展会参展页面；
+- 行业技术研讨会；
+- 产品发布会；
+- OEM/ODM 线上说明会。
+
+对于饰品业务：
+- 新品发布会；
+- 线下快闪活动；
+- 设计师活动；
+- 线上直播活动（按实际资格和规则）。
+
+如果网站没有真实活动，就不需要为了 Schema 而制造 Event 页面。
+
+---
+
+## PART 05 — Breadcrumb Results｜面包屑搜索结果
+
+### 05. BreadcrumbList
+
+Breadcrumb 表示用户当前页面在网站层级中的位置。
+
+例如：
+
+```text
+Home
+  > Wheels
+      > Flow Formed Wheels
+          > AW-1701
+```
+
+Breadcrumb 的作用：
+- 让用户理解页面层级；
+- 帮助用户返回上一级内容；
+- 帮助搜索引擎理解页面在网站中的上下文；
+- 为符合条件的页面提供面包屑搜索展示资格。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+
+重要：Google 当前文档标明 Breadcrumb 搜索展示功能适用于桌面端的 Google Search。不要假设移动端一定显示相同的面包屑样式。
+
+### 05.1 BreadcrumbList Properties
+
+| Property | Meaning |
+|---|---|
+| `BreadcrumbList` | 面包屑列表 |
+| `itemListElement` | 列表项目 |
+| `ListItem` | 单个层级 |
+| `position` | 项目顺序 |
+| `name` | 层级名称 |
+| `item` | 对应页面 URL |
+
+Google 要求至少提供两个 ListItem。
+
+### 05.2 JSON-LD Example
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wheels",
+      "item": "https://example.com/wheels/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Flow Formed Wheels",
+      "item": "https://example.com/wheels/flow-formed/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "AW-1701"
+    }
+  ]
+}
+```
+
+### 05.3 Breadcrumb Should Reflect User Navigation
+
+Google 建议 Breadcrumb 表示用户在网站中的典型浏览路径，而不是机械复制 URL 结构。
+
+例如：
+
+URL：
+
+```text
+/products/category/17-inch/aw-1701
+```
+
+Breadcrumb 可以是：
+
+```text
+Home > Alloy Wheels > 17 Inch Wheels > AW-1701
+```
+
+不一定需要照抄 URL 的每一层。
+
+### 05.4 Next.js Dynamic Breadcrumb
+
+在 Next.js 中，建议从统一路由配置或 CMS 分类关系生成：
+
+```text
+Product
+  |
+  +-- Category
+  |
+  +-- Parent Category
+  |
+  +-- Home
+```
+
+不要让每个页面手工填写不同的面包屑逻辑。
+
+### 05.5 Shopify Breadcrumb
+
+Shopify 商品可能同时属于多个 Collection。
+
+需要先决定网站希望采用哪条主要用户路径：
+- Home > Jewelry > Earrings > Product；
+- Home > New Arrivals > Product。
+
+页面可见 Breadcrumb 和 JSON-LD 应保持一致。
+
+---
+
+## PART 06 — Review Eligibility｜评价展示资格
+
+### 06. Review Snippets
+
+Review Snippet 是 Google 搜索结果中可能展示的评价摘要，例如：
+- 星级；
+- 评分数值；
+- 评价信息；
+- 评价摘要。
+
+常见 Schema 类型：
+- Review；
+- Rating；
+- AggregateRating。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+
+### 06.1 Review vs AggregateRating
+
+| Type | Meaning |
+|---|---|
+| Review | 单条评价 |
+| Rating | 单条评分 |
+| AggregateRating | 多条评分的聚合结果 |
+
+示例：
+
+```json
+{
+  "@type": "AggregateRating",
+  "ratingValue": "4.7",
+  "reviewCount": "128",
+  "bestRating": "5",
+  "worstRating": "1"
+}
+```
+
+以上数据仅为演示。真实页面必须能够展示对应评价和评分依据。
+
+### 06.2 Review Snippet Eligibility
+
+Google 支持特定类型的评价摘要，例如：
+- Product；
+- Book；
+- Recipe；
+- Event；
+- SoftwareApplication；
+- Movie；
+- 其他官方文档列出的类型。
+
+不能因为 Schema.org 有 Review 类型，就认为任何网页都能展示星级。
+
+### 06.3 Self-serving Reviews
+
+这是非常重要的规则。
+
+如果一个 LocalBusiness 或 Organization 在自己控制的网站上发布关于自己的评价，即使评价来自第三方平台嵌入组件，也不符合 Google 对该企业自我评价星级展示的资格要求。
+
+例如：
+- 企业官网展示自己收集的五星评价；
+- 企业官网嵌入自己的 Google Business Profile 评价；
+- 企业在自己控制的页面上标记关于自己的 AggregateRating。
+
+这些做法不能用来获取该企业自己的 Review Snippet 星级展示。
+
+### 06.4 Product Review vs Business Review
+
+#### Product Review
+
+对于饰品商品：
+- 客户真实购买；
+- 客户真实评价；
+- 页面可见评价；
+- 评分真实；
+- AggregateRating 根据真实评价计算。
+
+满足具体要求时，可以研究 Product Review Markup。
+
+#### Business Review
+
+对于企业自身：
+- 不应把自己网站上的自我评价标记成可以获取星级的 Review Snippet；
+- 可以在页面展示真实客户反馈；
+- 可以使用评价改善用户体验；
+- 但不能把真实评价的存在等同于 Google 星级展示资格。
+
+### 06.5 Review Policy Checklist
+
+- [ ] 评价来自真实用户。
+- [ ] 评价内容在页面可见。
+- [ ] 评分与评价数量真实。
+- [ ] 没有伪造评价。
+- [ ] 没有从其他网站聚合评价冒充本站评价。
+- [ ] 没有以折扣或利益诱导不披露的评价。
+- [ ] 评价对应明确的商品或服务。
+- [ ] 没有违反 Self-serving Reviews 规则。
+- [ ] Schema 数据与页面实际内容一致。
+
+---
+
+## PART 07 — Markup Maintenance｜结构化数据维护
+
+### 07. What Is Markup Maintenance?
+
+结构化数据不是部署一次就结束的工作。
+
+网站会持续发生变化：
+- 商品价格变化；
+- 商品库存变化；
+- 产品下架；
+- 商品变体调整；
+- 作者信息更新；
+- 文章修改；
+- URL 变化；
+- 网站导航调整；
+- 企业信息变化；
+- Shopify Theme 或 App 更新；
+- Next.js 模板调整。
+
+这些变化都可能导致 Schema 与页面实际内容不一致。
+
+Markup Maintenance 的目标是让结构化数据长期保持：
+- Accurate；
+- Valid；
+- Consistent；
+- Accessible；
+- Up-to-date。
+
+### 07.1 Six Maintenance Responsibilities
+
+1. Schema Inventory：维护 Schema 清单。
+2. Data Synchronization：同步真实业务数据。
+3. Validation Monitoring：持续验证。
+4. Issue Resolution：修复错误。
+5. Regression Testing：防止版本更新造成回归。
+6. Documentation：保留维护记录。
+
+### 07.2 Schema Inventory
+
+建议建立统一的 YAML 清单：
+
+```yaml
+site:
+  domain: https://example.com
+  platform: nextjs
+  owner: technical-seo
+
+schema_inventory:
+  - page_type: homepage
+    schema_types:
+      - Organization
+      - WebSite
+      - WebPage
+    source: src/lib/seo/schema/organization.ts
+    validation: passed
+
+  - page_type: product_detail
+    schema_types:
+      - Product
+      - BreadcrumbList
+    source: src/lib/seo/schema/product.ts
+    validation: pending
+
+  - page_type: blog_article
+    schema_types:
+      - BlogPosting
+      - BreadcrumbList
+    source: src/lib/seo/schema/article.ts
+    validation: passed
+```
+
+这只是管理模板，实际状态应通过审计和验证填写。
+
+### 07.3 Data Synchronization
+
+重点数据：
+
+| Schema Data | Source of Truth |
+|---|---|
+| Product Name | Product CMS / Shopify |
+| SKU | Product Database |
+| Price | Shopify / Commerce System |
+| Availability | Inventory System |
+| Product Image | Product Media Library |
+| Article Date | CMS |
+| Author | Author Database |
+| Business Address | Verified Company Record |
+| Event Date | Event Management Record |
+| Review Count | Genuine Review Database |
+
+核心原则：Schema 不应该成为另一套手工维护的业务数据库。
+
+### 07.4 Search Console Monitoring
+
+Google Search Console 提供 Rich Result Reports，用于检查 Google 发现的结构化数据及其有效性。
+
+报告可以帮助：
+- 查看有效和无效项目数量；
+- 查看关键问题；
+- 查看非关键问题；
+- 检查修复是否生效；
+- 跟踪结构化数据变化。
+
+注意：
+- 报告不是网站所有检测项目的完整列表；
+- 报告中的数量代表结构化数据项目，不一定等于页面数量；
+- 如果报告没有列出某个 URL，可以使用 URL Inspection 单独检查；
+- 只有 Google 发现支持的 Rich Result 标记时，相关报告才会出现。
+
+官方文档：
+https://support.google.com/webmasters/answer/7552505
+
+### 07.5 Fix Structured Data Issues
+
+推荐工作流：
+
+```text
+Search Console Report
+        |
+        v
+Identify Affected URLs
+        |
+        v
+Classify the Issue
+        |
+        v
+Check Template or Data Source
+        |
+        v
+Fix the Root Cause
+        |
+        v
+Deploy the Correction
+        |
+        v
+Test Live URL
+        |
+        v
+Validate Fix
+        |
+        v
+Monitor Validation Status
+```
+
+Google 建议：
+1. 打开对应 Rich Result Report。
+2. 点击问题查看受影响 URL。
+3. 优先处理同一类 URL 的共同问题。
+4. 如果问题来自模板，修复模板并覆盖相关页面。
+5. 部署后使用 URL Inspection 测试线上页面。
+6. 确认修复后使用 Validate Fix。
+
+官方说明：
+https://support.google.com/webmasters/answer/13300208
+
+### 07.6 Validation Can Take Time
+
+Google 的 Search Console 修复验证可能需要两周或更长时间，具体取决于抓取频率。
+
+常见状态：
+
+| State | Meaning |
+|---|---|
+| Not Started | 尚未开始验证 |
+| Started | 验证进行中 |
+| Looking Good | 当前检查样本通过 |
+| Passed | 已知问题全部解决 |
+| Failed | 仍有页面存在问题 |
+| N/A | 问题已解决，没有发起验证 |
+
+不要在提交 Validate Fix 后立刻认定 Google 已完成所有页面的重新检查。
+
+### 07.7 Sitemap and Recrawling
+
+当重要结构化数据发生变化时：
+- 确保 Sitemap 中的 URL 正确；
+- 对重要页面检查 URL Inspection；
+- 必要时请求重新抓取；
+- 不要反复提交相同 URL 试图强制加速；
+- 等待 Google 重新抓取和处理。
+
+Sitemap 不能保证即时索引，但可以帮助 Google 发现和处理更新。
+
+### 07.8 Recommended Maintenance Schedule
+
+以下是建议的内部运营节奏，并非 Google 强制规定。
+
+| Frequency | Tasks |
+|---|---|
+| Daily | 检查商品价格、库存等高频数据同步 |
+| Weekly | 检查新产品、新文章和关键页面 |
+| Monthly | 复核 Search Console Rich Result Reports |
+| After deployment | 运行 Schema Regression Tests |
+| After theme/app update | 审计重复和冲突 Schema |
+| After URL migration | 检查 Canonical、Breadcrumb 和 Sitemap |
+| After policy changes | 复核对应 Google 官方资格要求 |
+
+### 07.9 Markup Change Log
+
+建议每次重要变更保留记录：
+
+```yaml
+change:
+  id: schema-2026-001
+  date: "2026-12-15"
+  operator: technical-seo
+  page_type: product_detail
+  schema_type:
+    - Product
+    - Offer
+  reason: inventory_mapping_update
+  affected_urls:
+    - https://example.com/products/item-001/
+  validation:
+    schema_validator: passed
+    rich_results_test: passed
+    url_inspection: pending
+  deployment:
+    status: deployed
+  notes:
+    - availability mapping updated
+```
+
+---
+
+## PART 08 — Business Implementation｜两类业务的落地方案
+
+### 08.1 Alloy Wheels B2B
+
+| Page | Schema / Feature | Priority |
+|---|---|---|
+| Homepage | Organization / WebSite / WebPage | P0 |
+| Product Detail | Product | P0 |
+| Product Detail | BreadcrumbList | P0 |
+| Blog | BlogPosting | P0 |
+| Author | Person | P1 |
+| Company Profile | Organization / AboutPage | P1 |
+| Exhibition Page | Event（有真实活动时） | P2 |
+| Local Office | LocalBusiness（有真实营业场所时） | Conditional |
+| Product Reviews | Review（真实且符合资格时） | Conditional |
+
+#### B2B Acceptance Rules
+
+- 不虚构产品价格；
+- 不虚构库存；
+- 不将合作工厂误标为网站主体；
+- 不把询价页面伪装成直接购买页面；
+- 产品规格来自真实产品数据；
+- Event 只用于真实活动；
+- LocalBusiness 只用于真实适用的本地经营场所。
+
+### 08.2 Jewelry B2C Shopify
+
+| Page | Schema / Feature | Priority |
+|---|---|---|
+| Homepage | Organization / WebSite | P0 |
+| Product | Product / Offer | P0 |
+| Product Variant | ProductGroup / Product | P1 |
+| Product Reviews | Review / AggregateRating | Conditional |
+| Collection | CollectionPage / ItemList（适用时） | P1 |
+| Blog | BlogPosting | P1 |
+| Breadcrumb | BreadcrumbList | P0 |
+| Physical Store | LocalBusiness（有真实门店时） | Conditional |
+| Event | Event（有真实活动时） | Conditional |
+
+#### Shopify Acceptance Rules
+
+- 审计 Theme 自带 Schema；
+- 审计 SEO Apps 输出；
+- 避免重复 Product 节点；
+- 价格、库存与 Shopify 同步；
+- 评价必须真实；
+- 变体 URL 和 canonical 策略清晰；
+- 不要让 App 和自定义代码产生冲突。
+
+---
+
+## PART 09 — Technical SEO Workflow｜自动化验证与质量控制
+
+### 09.1 Validation Layers
+
+建议建立四层验证：
+
+#### Layer 1 — Code Validation
+
+- JSON 语法；
+- JSON-LD 结构；
+- `@context`；
+- `@type`；
+- Property 类型；
+- URL 格式。
+
+#### Layer 2 — Schema Validation
+
+- Schema.org Type；
+- Property；
+- Expected Value Type；
+- Entity Relationships；
+- @id consistency。
+
+#### Layer 3 — Google Eligibility
+
+- Google Supported Type；
+- Required Properties；
+- Recommended Properties；
+- Content Guidelines；
+- Search Feature Eligibility。
+
+#### Layer 4 — Live Search Validation
+
+- Googlebot 可访问；
+- 页面未被 noindex 阻止；
+- 实际 HTML 含正确 Schema；
+- URL Inspection 正常；
+- Search Console 报告正常。
+
+### 09.2 Automated Test Cases
+
+建议开发以下测试：
+
+```text
+tests/
+└── seo/
+    ├── schema/
+    │   ├── organization.test.ts
+    │   ├── product.test.ts
+    │   ├── article.test.ts
+    │   ├── breadcrumb.test.ts
+    │   ├── event.test.ts
+    │   └── review.test.ts
+    │
+    ├── data-integrity/
+    │   ├── product-price.test.ts
+    │   ├── product-stock.test.ts
+    │   ├── product-variant.test.ts
+    │   ├── author-identity.test.ts
+    │   └── event-date.test.ts
+    │
+    └── regression/
+        ├── duplicate-schema.test.ts
+        ├── missing-schema.test.ts
+        └── canonical-consistency.test.ts
+```
+
+测试重点：
+- Product 价格是否与真实数据一致；
+- 库存状态是否正确；
+- Article 作者是否存在；
+- Article 日期是否合理；
+- Breadcrumb URL 是否正确；
+- Event 时间是否有效；
+- 是否出现重复 Organization；
+- 是否出现冲突 Product。
+
+---
+
+## PART 10 — AI Agent Execution Prompt｜交给 Cindy / Codex 的执行提示词
+
+```text
+ROLE
+
+You are a Senior Technical SEO Engineer specializing in
+Google Structured Data, Schema.org, JSON-LD, Next.js,
+Shopify and Search Console monitoring.
+
+PROJECT
+
+Audit and maintain the structured data implementation
+of the target website.
+
+BUSINESS TYPES
+
+A. Alloy Wheels B2B website.
+B. Jewelry B2C Shopify website.
+
+Do not assume these two websites share the same
+commercial model or structured data eligibility.
+
+PHASE 1 — INVENTORY
+
+1. Crawl all important page types.
+2. Detect JSON-LD, Microdata and RDFa.
+3. Identify existing Schema types.
+4. Detect theme-generated Schema.
+5. Detect plugin-generated Schema.
+6. Detect duplicate and conflicting nodes.
+7. Create a URL-to-Schema inventory.
+
+PHASE 2 — SEARCH FEATURE MAPPING
+
+Review these Google Search features:
+
+1. Product Snippets.
+2. Merchant Listings.
+3. Article.
+4. LocalBusiness.
+5. Event.
+6. Breadcrumb.
+7. Review Snippets.
+
+For each page, record:
+
+- URL
+- Page Type
+- Main Entity
+- Schema Type
+- Required Properties
+- Recommended Properties
+- Google Eligibility
+- Current Validation
+- Issues
+- Evidence URL
+
+Do not promise rich result display.
+
+PHASE 3 — BUSINESS LOGIC
+
+For Alloy Wheels B2B:
+
+- Distinguish the website owner from manufacturing partners.
+- Use Product for genuine product information.
+- Use additionalProperty for technical specifications.
+- Do not invent prices or stock.
+- Do not claim Merchant Listing eligibility for inquiry-only pages.
+- Use Event only for real events.
+- Use LocalBusiness only for an actual qualifying location.
+
+For Jewelry B2C Shopify:
+
+- Map Product and Offer to real Shopify data.
+- Check price and currency.
+- Check inventory and availability.
+- Check product variants.
+- Check review authenticity.
+- Audit theme and app generated markup.
+- Prevent duplicate Product markup.
+
+PHASE 4 — ARTICLE
+
+Check:
+
+- Article / BlogPosting type.
+- Headline.
+- Author.
+- Author URL.
+- Image.
+- DatePublished.
+- DateModified.
+- Publisher.
+- MainEntityOfPage.
+
+Ensure the author and date are real.
+Do not change publication dates simply because
+the page was redeployed.
+
+PHASE 5 — LOCAL BUSINESS
+
+Check:
+
+- Actual business identity.
+- Actual physical location.
+- Address.
+- Telephone.
+- Opening hours.
+- Geo coordinates.
+- Business type.
+
+Never use a partner factory address as the website
+owner's address unless the relationship and ownership
+are factually correct.
+
+PHASE 6 — EVENTS
+
+Check:
+
+- Event name.
+- Start date.
+- End date.
+- Time zone.
+- Location.
+- Address.
+- Event status.
+- Organizer.
+- Event page accessibility.
+
+Do not mark up expired or fictional events as scheduled.
+
+PHASE 7 — REVIEW ELIGIBILITY
+
+Check:
+
+- Review authenticity.
+- Visible review content.
+- Rating values.
+- Review count.
+- Aggregate calculation.
+- Self-serving review policy.
+- Product vs Organization review eligibility.
+
+Never generate fake reviews or ratings.
+
+PHASE 8 — MARKUP MAINTENANCE
+
+Create a recurring maintenance workflow:
+
+1. Check Search Console reports.
+2. Identify new invalid items.
+3. Group affected URLs by template.
+4. Find the root cause.
+5. Fix the template or source data.
+6. Run local validation.
+7. Deploy.
+8. Test live URLs.
+9. Submit Validate Fix where applicable.
+10. Record the outcome.
+
+PHASE 9 — AUTOMATED TESTS
+
+Build tests for:
+
+- JSON-LD syntax.
+- Missing required fields.
+- Duplicate entities.
+- Conflicting @id values.
+- Price mismatches.
+- Inventory mismatches.
+- Incorrect author references.
+- Invalid event dates.
+- Broken breadcrumb URLs.
+- Canonical inconsistencies.
+
+PHASE 10 — DELIVERABLES
+
+Produce:
+
+1. search-feature-mapping.md
+2. schema-inventory.yaml
+3. product-eligibility-audit.md
+4. article-schema-audit.md
+5. local-business-audit.md
+6. event-schema-audit.md
+7. review-eligibility-audit.md
+8. markup-maintenance-sop.md
+9. schema-validation-report.md
+10. schema-regression-test-plan.md
+11. implementation-roadmap.md
+12. human-approval-list.md
+
+HUMAN APPROVAL
+
+Require human approval for:
+
+- Business identity changes.
+- Manufacturer and supplier relationships.
+- Product price changes.
+- Inventory data mapping.
+- Review and rating data.
+- Event status changes.
+- Public deployment of major Schema changes.
+
+Do not deploy unverified business facts.
+Do not invent missing information.
+Do not equate valid Schema with ranking improvements.
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后考试
+
+### Multiple Choice
+
+#### Q1. Product Snippets 和 Merchant Listings 最大的区别是什么？
+
+A. 两者完全一样。  
+B. Merchant Listings 面向用户可以直接向商家购买商品的场景。  
+C. Product Snippets 只适用于线下门店。  
+D. Merchant Listings 不需要 Product。
+
+#### Q2. 轮毂 B2B 询价页面没有公开价格，应该怎么处理？
+
+A. 随便填写一个价格。  
+B. 伪造 Offer。  
+C. 使用真实 Product 信息描述产品，不虚构销售数据。  
+D. 将询价按钮当作库存。
+
+#### Q3. Article Schema 能保证进入 Top Stories 吗？
+
+A. 能。  
+B. 不能。
+
+#### Q4. LocalBusiness 适合什么场景？
+
+A. 任意线上商店。  
+B. 真实的本地经营场所。  
+C. 任意合作工厂。  
+D. 所有博客。
+
+#### Q5. Event 的核心时间属性是什么？
+
+A. datePublished。  
+B. startDate。  
+C. dateModified。  
+D. foundingDate。
+
+#### Q6. Google Breadcrumb 至少需要多少个 ListItem？
+
+A. 1。  
+B. 2。  
+C. 5。  
+D. 不需要 ListItem。
+
+#### Q7. 企业在自己控制的网站展示关于自己的五星评价，能否因此获得 Review Snippet 星级？
+
+A. 一定可以。  
+B. 不符合 Self-serving Reviews 的星级展示资格。
+
+#### Q8. Rich Results Test 通过是否意味着一定展示？
+
+A. 是。  
+B. 否。
+
+#### Q9. Search Console Validate Fix 提交后应该怎么做？
+
+A. 立即认为全部完成。  
+B. 继续监控 Google 的验证状态。  
+C. 删除所有 Schema。  
+D. 立即重新部署十次。
+
+#### Q10. Shopify 主题和 SEO App 都生成 Product Schema，应该怎么办？
+
+A. 不检查。  
+B. 保留所有冲突版本。  
+C. 审计来源、统一实体和输出机制。  
+D. 随机删除一个。
+
+---
+
+## PART 12 — Graduation Projects｜毕业实践
+
+### Project A — Alloy Wheels B2B
+
+交付：
+
+1. Product Schema Mapping；
+2. Product Snippets Eligibility Review；
+3. Article Schema；
+4. LocalBusiness Applicability Review；
+5. Event Schema（如有真实活动）；
+6. BreadcrumbList；
+7. Review Eligibility；
+8. Markup Maintenance SOP；
+9. Search Console Monitoring Plan；
+10. Automated Regression Tests。
+
+验收重点：
+- 产品信息真实；
+- B2B 商业模式准确；
+- 不虚构 Offer；
+- 不混淆合作工厂；
+- 文章作者真实；
+- Breadcrumb 与网站导航一致。
+
+### Project B — Jewelry B2C Shopify
+
+交付：
+
+1. Product / Offer；
+2. Merchant Listings Eligibility；
+3. Product Variant Mapping；
+4. Review Snippet Eligibility；
+5. BlogPosting；
+6. BreadcrumbList；
+7. LocalBusiness Applicability；
+8. Theme / App Schema Audit；
+9. Markup Maintenance SOP；
+10. Search Console Monitoring Report。
+
+验收重点：
+- 商品价格与 Shopify 一致；
+- 库存状态准确；
+- 变体映射正确；
+- 评价真实；
+- 无重复冲突 Schema；
+- 关键页面可以通过相应验证。
+
+---
+
+## PART 13 — Official Learning Resources｜Google 官方学习资料
+
+### Product Results
+
+1. Product Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/product
+
+2. Product Snippets  
+   https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+
+3. Merchant Listings  
+   https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+
+4. Product Variants  
+   https://developers.google.com/search/docs/appearance/structured-data/product-variants
+
+### Article Results
+
+5. Article Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/article
+
+### Local Business Results
+
+6. LocalBusiness Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/local-business
+
+### Event Results
+
+7. Event Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/event
+
+### Breadcrumb Results
+
+8. Breadcrumb Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+
+### Review Eligibility
+
+9. Review Snippet Structured Data  
+   https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+
+10. General Structured Data Guidelines  
+    https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+### Markup Maintenance
+
+11. Fix Structured Data Issues in Search Console  
+    https://support.google.com/webmasters/answer/13300208
+
+12. Rich Result Report Overview  
+    https://support.google.com/webmasters/answer/7552505
+
+13. URL Inspection Tool  
+    https://support.google.com/webmasters/answer/9012289
+
+14. Google Search Console  
+    https://search.google.com/search-console
+
+### Validation Tools
+
+15. Rich Results Test  
+    https://search.google.com/test/rich-results
+
+16. Schema Markup Validator  
+    https://validator.schema.org/
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+本课完成了从 Schema 编写到 Google 搜索展示和长期维护的连接。
+
+六个 Search Features 学习方向：
+
+1. Product Results：区分 Product Snippets 和 Merchant Listings。
+2. Article Results：理解文章元数据与 Article Schema。
+3. Local Business Results：准确描述真实本地经营主体。
+4. Event Results：用 Event 描述真实活动及时间地点。
+5. Breadcrumb Results：用 BreadcrumbList 描述网站层级。
+6. Review Eligibility：理解评价真实性和 Self-serving Reviews 规则。
+
+Markup Maintenance 则建立持续运营机制：
+
+- Schema Inventory；
+- Data Synchronization；
+- Search Console Monitoring；
+- Issue Resolution；
+- Validation；
+- Regression Testing；
+- Change Log。
+
+**本课的核心思想：结构化数据不是一次性开发任务，而是需要和 CMS、商品系统、内容系统、搜索控制台一起长期维护的技术资产。**
+
+---
+
+## 15. Next Learning Direction｜下一课预告
+
+下一阶段建议进入：
+
+**Schema Implementation & Advanced Structured Data Architecture**
+
+重点：
+
+1. Organization / Brand Entity Graph；
+2. ProductGroup / Product Variants；
+3. Offer / AggregateOffer；
+4. Article / Person / Author；
+5. Breadcrumb Automation；
+6. CMS-driven JSON-LD；
+7. Shopify Theme Schema Architecture；
+8. Next.js Server-rendered JSON-LD；
+9. Structured Data Testing in CI/CD；
+10. Search Console Monitoring Automation。
+
+实践目标：为轮毂 B2B 和饰品 B2C 两个网站建立真正可部署、可验证、可维护的 Structured Data System。

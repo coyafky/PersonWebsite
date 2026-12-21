@@ -5,6 +5,23 @@ It is the single authoritative engineering contract. `AGENT.md`, `CLAUDE.md` and
 `ALMA.md` are pointers, not parallel copies — if they disagree with this file, this
 file wins.
 
+## Pstack Workflow
+
+This repo also follows the pstack single-developer loop. Start from `00_Cockpit/00_Home.md` and keep `00_Cockpit/PLAN.md`, `LOG.md`, and `GOTCHAS.md` current.
+
+- Project skills live in `.claude/skills/`; `.agents/skills/` has matching symlinks for Pi/Codex, and `.pi/prompts/` provides bare slash aliases such as `/poteto-mode`.
+- Flow: `/recall` or `/ketchup` → `/reframe` / `/sharpen` / `/in-your-own-words` → `/poteto-mode` → `/blast-radius` or the project verify skill → commit and log → `/reflect` when lessons repeat.
+- Write feature specs in `01_Specs/features/<slug>.md` before large changes; keep local acceptance evidence in `02_Evidence/screenshots/<run-id>/` (ignored by git) and decisions in `00_Cockpit/decision-log.tsv` for long or unattended work.
+- Pstack heavy routes (`/arena`, `/swarm`, `/interrogate`) are installed; their light dependencies (`how`, `why`, `in-your-own-words`) are present too.
+
+## Verification
+
+- `verify-personalwebsite` is this project's browser proof skill: `.claude/skills/verify-personalwebsite/SKILL.md`. Run `python3 .claude/skills/verify-personalwebsite/scripts/verify.py launch`, then `doctor`, then `drive all --run-id <id>` (or one feature), and always finish with `cleanup`.
+- The maintained map is `.claude/skills/verify-personalwebsite/features/`. Update it when routes, selectors, or content contracts change, or run `/maintain-verification-skill`.
+- Raw proof (`02_Evidence/screenshots/<run-id>/`: PNG, TXT summaries, `report.json`) stays local. Only `02_Evidence/screenshots/.gitkeep` is tracked; never force-add screenshots or reports. Record the run id, command, result, and failures in `00_Cockpit/LOG.md`.
+- Never report a skipped path as verified through another path; a failed precondition is a failure. Local `next start` logs a known 404 for `/_vercel/insights/script.js` (Vercel Analytics is platform-injected).
+- Full workflow and commit boundaries: `docs/agent/verification-workflow.md`.
+
 ## Project Overview
 
 Personal website / knowledge garden for 冯科雅 (Coya Feng): a knowledge hub, a

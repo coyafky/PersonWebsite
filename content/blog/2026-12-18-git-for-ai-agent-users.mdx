@@ -1,0 +1,178 @@
+---
+title: "AI 时代的 Git 入门：给你的工作成果建立存档机制"
+date: "2026-12-18"
+summary: "当你开始让 AI 修改代码、编写文档、维护知识库或迭代 Skill 时，Git 值得尽早配置。你不需要成为程序员，也不必背下所有命令。这篇从「游戏存档」讲起，说清 Git、GitHub 和 Gitee 的区别，给出安装、初始化、AGENTS.md 维护规范、改错恢复和远程备份的步骤，以及 Cindy、独立站、Obsidian 等数字资产各自该怎么管。"
+tags:
+  - "Git"
+  - "GitHub"
+  - "Agent"
+  - "版本控制"
+  - "数字资产"
+status: draft
+lang: zh
+series: "AI 实践方法论"
+seriesOrder: 21
+domains: [ai-native]
+format: tutorial
+cover: /images/blog/2026-12-18-git-for-ai-agent-users/cover.webp
+coverAlt: 旧纸拼贴封面：文档纸页叠成一层层存档点，一份系着麻绳的包裹连着远程副本，站点人物指向最上层的存档点
+englishSummary: "Once you let AI edit code, documents, knowledge bases or skills, Git is worth setting up early. You do not need to be a programmer or memorize every command. Starting from the idea of a game save point, this piece explains the difference between Git, GitHub and Gitee, then walks through installation, initializing a repository, an AGENTS.md maintenance rule set, recovering from bad AI edits, remote backup, and how to manage assets like skills, sites, Obsidian notes and client data."
+---
+
+当你开始让 AI 修改代码、编写文档、维护知识库或迭代 Skill 时，有一个工具值得尽早配置：Git。
+
+你不需要成为程序员，也不需要背诵所有命令。真正需要掌握的是版本控制的基本思想，以及如何让 Agent 帮助你管理工作成果。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 Coya 的 Git 入门笔记，面向非程序员与 AI Agent 协作者。文中的教程链接指向 Git、GitHub 与 Gitee 的官方页面。文内的项目维护规范是示例，具体配置以各 Agent 工具的实际支持为准。
+</Callout>
+
+## 一、Git 就像游戏里的存档
+
+想象你正在打游戏，马上就要挑战一个难度很高的 Boss。为了避免失败后丢失进度，你会先保存一个存档点。
+
+Git 的 commit（提交）就是类似的机制：将项目中选定的文件状态记录为一个可以回顾的历史版本。
+
+如果 AI 修改了你的文章、Skill 或代码，而修改效果并不理想，只要原来的状态已经被 Git 记录，就有机会找回之前的版本。
+
+普通文件夹只展示文件的当前状态，而 Git 仓库还能够记录文件的历史变化。
+
+但 Git 并不会自动保存所有内容。未纳入版本控制并提交的文件不能保证恢复；本地仓库本身损坏或丢失，也可能导致历史无法找回。
+
+## 二、Git、GitHub 和 Gitee 的区别
+
+| 工具 | 定位 | 网络要求 |
+| --- | --- | --- |
+| Git | 本地版本控制工具 | 本地提交无需联网 |
+| GitHub | 远程 Git 仓库托管与协作 | 远程同步需要联网 |
+| Gitee | 远程 Git 仓库托管与协作 | 远程同步需要联网 |
+
+Git 本身是免费开源工具，可以完全在本地工作，不需要注册 GitHub 账号。
+
+只有希望将已经提交的版本同步到远程仓库或其他设备时，才需要配置远程服务。
+
+GitHub 和 Gitee 可以类比为具有版本历史的在线项目仓库，但并不是普通网盘。它们适合代码、Markdown 文档、提示词和工作流程，不适合无差别上传大型媒体文件和敏感数据。
+
+## 三、第一步：安装 Git
+
+Windows 用户可以通过 [Git 官方网站](https://git-scm.com/downloads) 下载安装程序。
+
+macOS 用户可以通过开发者命令行工具或已配置的包管理器安装 Git，也可以让有终端访问权限的本地 Agent 协助安装。
+
+给 Codex 或其他本地 Agent 的提示词：
+
+> 请检查当前电脑是否已安装 Git。如果尚未安装，请根据操作系统选择合适的安装方式，在需要管理员权限或人工确认时暂停。安装完成后执行 git --version，确认 Git 正常可用。
+
+验证命令：
+
+```bash
+git --version
+```
+
+普通网页聊天机器人不一定拥有安装本地软件的能力，需要使用具备相应权限的 Agent。
+
+## 四、第二步：初始化项目仓库
+
+安装 Git 并不会自动保护所有文件夹。你需要明确哪些项目需要启用版本控制，例如自定义 Skill 仓库、独立站项目或 Markdown 知识库。
+
+给 Agent 的提示词：
+
+> 请检查当前工作目录是否已经是 Git 仓库。如果不是，请确认项目根目录并初始化 Git。检查需要排除的临时文件、密钥和敏感资料，配置合适的 .gitignore，并在我确认初始文件范围后创建第一次提交。
+
+初始化命令：
+
+```bash
+git init
+```
+
+初始化之后，还需要纳入应当管理的文件并建立第一次提交，才能拥有可供回顾的初始存档。
+
+不要在整个电脑的用户目录中随意初始化一个庞大的仓库，应根据项目和数据权限划分边界。
+
+## 五、第三步：让 Agent 遵循版本控制规范
+
+在支持 AGENTS.md 的 Agent 中，可以通过项目级说明文件约定维护规则。不同 Agent 支持的文件名称和读取机制可能不同，应根据实际工具配置。
+
+下面是一份适合长期维护的简洁规范：
+
+```markdown
+# Project Maintenance
+
+- 修改前检查 Git 状态，保留用户已有的修改。
+- 只处理当前任务相关的文件。
+- 修改后检查差异并进行必要的验证。
+- 验证通过后，将本次相关文件创建为一次 Git commit。
+- 提交信息应简洁说明修改目的。
+- 不得提交密钥、密码、客户隐私及敏感数据。
+- 未经授权，不得覆盖历史、强制推送或删除用户文件。
+```
+
+相比每修改一个字符就提交，更合理的做法是按照完整、可验证的任务或逻辑变更创建提交。项目说明文件也不能保证 Agent 永远正确执行，仍需检查实际结果。
+
+## 六、当 AI 改错了，如何恢复
+
+假设 AI 修改了一份 Skill 文档，而最新版本反而比之前更差。
+
+这时不必重新描述整份文档，可以让 Agent 检查 Git 历史：
+
+> 请检查这个文件的 Git 提交历史，找出最近一次内容正确的版本。先比较当前版本与历史版本的差异，告诉我可以恢复哪些内容。在保留其他文件和未提交修改的前提下，恢复我确认的版本，并将恢复操作记录为新的提交。
+
+常用历史查看命令：
+
+```bash
+git status
+git log --oneline
+git diff
+```
+
+涉及恢复或覆盖时，应优先保留当前状态并确认范围。不要为了找回一个文件而将整个项目强制恢复到过去。
+
+## 七、第四步：建立远程备份
+
+本地 Git 可以解决历史版本的问题，却无法独立解决硬盘损坏、设备丢失或仓库被删除的问题。
+
+如果项目具有长期价值，可以创建私有远程仓库，将经过审核的提交同步至 GitHub 或 Gitee。
+
+![Git 存档流程图：项目文件经 Agent 修改、检查与验证后生成本地 commit 存档点，再推送到远程仓库供另一台设备恢复；改错了就查找历史版本，确认后恢复项目文件](/images/blog/2026-12-18-git-for-ai-agent-users/01-git-save-loop.webp)
+
+图：本地 commit 是存档点，远程推送是第二份保险。改错之后先比较差异、确认范围再恢复；未提交或未推送的内容不保证恢复。
+
+| 场景 | 本地 Git | 远程仓库 |
+| --- | --- | --- |
+| AI 改错文档 | 恢复已提交版本 | 获取已推送版本 |
+| 误删已提交文件 | 通常可以恢复 | 获取已推送版本 |
+| 电脑损坏或丢失 | 本地历史可能丢失 | 重新下载已推送历史 |
+| 未提交或未推送内容 | 不保证恢复 | 不保证恢复 |
+
+远程仓库的权限必须正确配置。客户资料、采购成本、账号凭据和个人信息等不应未经审核上传，即使仓库是私有的。
+
+## 八、对 COYA 工作系统的价值
+
+我们可以根据不同数字资产建立相对独立的管理方案。
+
+| 资产 | 推荐管理方式 |
+| --- | --- |
+| Cindy、Codex 自定义 Skills | 独立 Git 仓库 |
+| 独立站代码、配置与文章 | 按项目分别维护仓库 |
+| Obsidian 知识文档 | 根据隐私要求建立独立仓库 |
+| 客户资料和报价 | 受控数据存储与备份 |
+| 产品照片和视频素材 | 专门的媒体存储与备份 |
+
+尤其是在 Mac mini 与 MacBook Air 共同工作的环境中，远程 Git 仓库可以帮助两台电脑共享代码、Skills 和知识文档的版本历史。但应避免未经协调地同时修改同一份内容。
+
+## 结语
+
+Git 并不是程序员的专属工具，它也是非技术人员使用 AI 进行长期项目建设时的重要基础设施。
+
+Agent 越善于快速修改文件，我们就越需要知道修改了什么、为什么修改，以及怎样恢复。
+
+真正需要建立的习惯只有几个：按项目管理文件、保存经过验证的版本、明确修改范围，并对重要资产建立独立备份。
+
+> 让 AI 负责加速修改，让版本控制负责记录变化，让人工审核决定哪些成果值得保留。
+
+## 参考资料
+
+- [Git：官方下载](https://git-scm.com/downloads)
+- [Git：官方文档](https://git-scm.com/docs)
+- [GitHub Docs：About remote repositories](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)
+- [Gitee：帮助文档](https://gitee.com/help)

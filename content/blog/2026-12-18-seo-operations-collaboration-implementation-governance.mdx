@@ -1,0 +1,2519 @@
+---
+title: "SEO 运营：团队协作、技术实施、变更管理、风险与持续改进"
+date: "2026-12-18"
+summary: "系统学习 SEO 团队协作、技术实施、验收发布、SEO 标准、变更管理、风险控制、合规审查、事故响应与持续改进。结合 Google Search Central 官方文档、Next.js + Payload CMS，以及轮毂 B2B 和饰品 B2C 业务。"
+tags:
+  - "SEO"
+  - "运营"
+  - "协作"
+  - "变更管理"
+  - "治理"
+status: draft
+cover: "/images/blog/2026-12-18-seo-operations-collaboration-implementation-governance/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 进阶"
+seriesOrder: 3
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "SEO operations: team collaboration, technical implementation, launch acceptance, SEO standards, change management, risk control, compliance review, incident response and continuous improvement."
+---
+
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-seo-operations-collaboration-implementation-governance/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### Collaboration, Implementation & Governance｜协作、实施与治理
+
+> SEO 不应该停留在一份审计报告或一张关键词表里。真正成熟的 SEO 团队，需要把发现的问题转化为可分配、可实施、可验收、可追踪、可复盘的工作。
+
+本课对应 SEO Roadmap 中的 **SEO Operations**，围绕截图里的三个主模块展开：
+
+1. **Collaboration — 团队协作**
+2. **Implementation — 实施与交付**
+3. **Governance — 治理与持续改进**
+
+这三个模块解决三个不同的问题：
+
+- Collaboration：谁需要参与，如何协作和交接？
+- Implementation：具体改什么，如何开发、测试和上线？
+- Governance：谁制定规则，如何控制风险并持续改进？
+
+本课将结合 Google Search Central 官方资料、SEO 团队工作流参考文章，以及我们的 Next.js + Payload CMS 技术栈和轮毂 B2B / 饰品 B2C 业务。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程的「SEO Operations」模块讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+- 将 SEO 工作拆分为跨部门可执行的任务；
+- 理解 SEO、开发、内容、产品和管理人员之间的协作关系；
+- 编写 Developer-ready SEO Specifications；
+- 为 SEO 需求设置明确的 Acceptance Criteria；
+- 设计 Staging Validation、Release Planning 和 Post-release Checks；
+- 建立 SEO Standards 与 Change Management；
+- 识别技术变更、内容变更和迁移中的 SEO 风险；
+- 建立 SEO Incident Response 事故响应流程；
+- 通过 Search Console、日志、爬虫和业务数据监控结果；
+- 为本地 Agent 建立 SEO Operations SOP 和治理文件。
+
+---
+
+## PART 01 — SEO Operations Fundamentals｜SEO 运营基础
+
+### 1.1 What Is SEO Operations?
+
+SEO Operations 是把 SEO 策略转化为企业日常工作和技术交付的管理体系。
+
+SEO Strategy 主要回答：
+
+- 我们要获得哪些搜索流量？
+- 哪些关键词和页面优先？
+- 哪些技术问题需要解决？
+- 内容应该如何规划？
+
+SEO Operations 则回答：
+
+- 谁负责这项工作？
+- 需要哪些输入和资料？
+- 具体修改什么？
+- 如何判断完成？
+- 谁负责验收？
+- 如何发布？
+- 上线后如何监测？
+- 出现问题如何恢复？
+
+例如，SEO 审计发现产品详情页缺少规范的 Product Structured Data。
+
+单纯的审计报告可能只写：
+
+```text
+Issue:
+Product structured data is missing.
+
+Recommendation:
+Implement Product structured data.
+```
+
+但开发人员仍然不知道：
+
+- 哪些模板需要修改？
+- 哪些 Product 属性必须输出？
+- 数据从哪里读取？
+- 变体如何处理？
+- 哪些页面需要测试？
+- 如何判断实施成功？
+- 是否需要人工审批？
+
+真正可执行的 SEO Operations 任务应该包含这些信息。
+
+### 1.2 SEO Operations Is a Closed-loop System
+
+```text
+SEO Research / Audit
+        |
+        v
+Impact Assessment
+        |
+        v
+Prioritization
+        |
+        v
+Task Specification
+        |
+        v
+Cross-team Assignment
+        |
+        v
+Implementation
+        |
+        v
+Quality Assurance
+        |
+        v
+Staging Validation
+        |
+        v
+Release Approval
+        |
+        v
+Production Deployment
+        |
+        v
+Post-release Monitoring
+        |
+        v
+Learning & Improvement
+```
+
+一个任务只有完成实施、验证和记录，才算真正闭环。
+
+### 1.3 SEO Work Categories
+
+建议将 SEO 工作分成六类：
+
+| Workstream | Examples | Typical Owner |
+|---|---|---|
+| Technical SEO | Canonical、Robots、Sitemap、Rendering | Developer / Technical SEO |
+| Content SEO | Topic、Brief、Article、On-page | SEO / Editor |
+| Product SEO | Product Data、Listing、Category | Product / SEO |
+| International SEO | hreflang、Localized URLs | Developer / Localization |
+| Analytics | GSC、GA4、Conversion Tracking | SEO / Analyst |
+| Governance | Standards、Approval、Risk、Incident | SEO Lead / Project Owner |
+
+### 1.4 Important Distinction
+
+SEO Operations 并不意味着所有工作都必须由 SEO 专员亲自完成。
+
+SEO 专员可以负责定义问题和验收标准，开发人员负责技术实现，编辑负责内容，产品人员负责业务数据，管理人员负责资源和优先级。
+
+核心是：**责任明确，输入完整，交付可验证。**
+
+---
+
+## PART 02 — Collaboration｜团队协作
+
+截图中的 Collaboration 包含六个子模块：
+
+1. Developer Workflows
+2. Editorial Workflows
+3. Product Coordination
+4. Stakeholder Communication
+5. SEO Documentation
+6. Training and Enablement
+
+### 2.1 Developer Workflows｜开发协作流程
+
+#### What Is a Developer Workflow?
+
+Developer Workflow 是 SEO 需求从提出到开发、测试、发布的交接流程。
+
+SEO 与开发团队之间最常见的问题不是缺少建议，而是建议不够具体。
+
+例如：
+
+```text
+Bad SEO Request:
+Please improve the product page SEO.
+
+Developer Questions:
+- Which page?
+- Which component?
+- What should change?
+- What is the expected output?
+- How can I test it?
+- What must not be changed?
+```
+
+更好的方式是提供完整的开发任务说明。
+
+#### Developer-ready SEO Ticket
+
+```yaml
+ticket:
+  id: SEO-TECH-001
+  title: "Implement Product JSON-LD"
+
+  project: alloy_wheels_b2b
+  workstream: technical_seo
+  priority: P1
+
+  problem:
+    summary: "Product pages do not consistently output valid Product structured data."
+    evidence:
+      - "Representative product URL"
+      - "Rendered HTML inspection"
+      - "Rich Results Test result"
+
+  scope:
+    page_types:
+      - product_detail
+    affected_templates:
+      - ProductTemplate
+
+  requested_change:
+    - "Generate Product JSON-LD from validated product data."
+    - "Use the actual product name and available attributes."
+    - "Do not invent ratings, reviews, prices, or availability."
+
+  dependencies:
+    - "Product data model"
+    - "Variant model"
+    - "Canonical URL policy"
+
+  owner:
+    implementation: developer
+    review: technical_seo
+    approval: project_owner
+
+  acceptance_criteria:
+    - "Rendered JSON-LD is valid JSON."
+    - "Structured data describes visible page content."
+    - "No fabricated properties."
+    - "Canonical remains correct."
+    - "Representative URLs pass validation."
+
+  verification:
+    - "Inspect rendered HTML."
+    - "Run Rich Results Test where supported."
+    - "Check Search Console after deployment."
+
+  release:
+    staging_required: true
+    human_approval: true
+```
+
+#### Developer Handoff Rules
+
+每一个 SEO 开发任务至少应包含：
+
+1. Problem：问题是什么；
+2. Evidence：证据在哪里；
+3. Scope：影响哪些页面；
+4. Specification：需要怎样修改；
+5. Dependencies：依赖哪些系统或数据；
+6. Acceptance Criteria：如何判断完成；
+7. Verification：如何验证；
+8. Owner：谁负责；
+9. Reviewer：谁验收；
+10. Release Plan：如何发布。
+
+#### Technical Collaboration Tools
+
+| Tool | Use |
+|---|---|
+| GitHub Issues | 技术任务与缺陷管理 |
+| GitHub Pull Requests | 代码审查 |
+| GitHub Actions | 自动化测试 |
+| Vercel Preview Deployments | 预览环境验证 |
+| Google Search Console | 搜索抓取与索引监测 |
+| Screaming Frog | URL 批量检查 |
+| Rich Results Test | 结构化数据验证 |
+
+#### Google Official Developer Guidance
+
+Google 的开发者 SEO 指南强调：
+
+- 使用 Googlebot 可以抓取的链接；
+- 确保页面能够通过可发现页面中的链接访问；
+- 为 JavaScript 网站提供可访问的独立 URL；
+- 使用 Sitemap 辅助发现页面；
+- 检查 Google 实际看到的页面；
+- 确保页面主要内容以可理解的文本形式呈现。
+
+Official:
+https://developers.google.com/search/docs/fundamentals/get-started-developers
+
+---
+
+### 2.2 Editorial Workflows｜编辑协作流程
+
+Editorial Workflow 是内容从选题、研究、写作、审核到发布和维护的完整流程。
+
+#### Content Production Pipeline
+
+```text
+Topic Research
+      |
+      v
+Keyword & Search Intent Review
+      |
+      v
+Content Brief
+      |
+      v
+Subject Matter Research
+      |
+      v
+Draft Writing
+      |
+      v
+SEO Review
+      |
+      v
+Editorial Review
+      |
+      v
+Fact-checking
+      |
+      v
+Approval
+      |
+      v
+CMS Publishing
+      |
+      v
+Performance Monitoring
+      |
+      v
+Content Maintenance
+```
+
+#### Roles
+
+| Role | Responsibility |
+|---|---|
+| SEO Strategist | 搜索需求、关键词、页面定位 |
+| Content Editor | 结构、表达和编辑标准 |
+| Writer | 文章撰写 |
+| Subject Matter Expert | 专业事实核验 |
+| Designer | 图片、图表和视觉素材 |
+| Publisher | CMS 发布 |
+| SEO Reviewer | 技术与搜索优化验收 |
+
+一个人可以承担多个角色，但每个角色的职责仍然应该被明确记录。
+
+#### Content Brief Example
+
+```yaml
+content_brief:
+  id: CONTENT-001
+  title: "How to Choose Alloy Wheels by PCD and Offset"
+
+  page_type: educational_article
+  language: en
+  target_audience:
+    - wheel_distributors
+    - automotive_importers
+    - aftermarket_buyers
+
+  search:
+    primary_keyword: "alloy wheel PCD and offset"
+    secondary_keywords:
+      - "wheel bolt pattern"
+      - "wheel offset explained"
+    intent: informational
+
+  business_goal:
+    - educate_buyers
+    - support_product_discovery
+    - generate_qualified_inquiries
+
+  required_sections:
+    - "What is PCD?"
+    - "What is wheel offset?"
+    - "How to verify fitment?"
+    - "Common fitment mistakes"
+
+  factual_review:
+    subject_matter_expert: required
+    technical_data_source: required
+
+  seo:
+    title_review: required
+    internal_links: required
+    image_alt: required
+    canonical: required
+
+  publishing:
+    status: draft
+    editor_approval: required
+```
+
+#### Editorial Quality Standards
+
+- 不得编造技术参数；
+- 不得仅为关键词重复堆砌内容；
+- 必须满足页面对应的搜索意图；
+- 关键专业信息需要来源；
+- 使用准确的图片和 Alt Text；
+- 内容应有明确的作者、审核和更新时间记录；
+- 内容发布后需要检查链接、格式和页面渲染。
+
+Google 官方内容建议：
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+---
+
+### 2.3 Product Coordination｜产品协作
+
+SEO 不能只在网站上线之后才参与。
+
+产品团队在设计分类、商品属性、筛选功能和页面模板时，就需要考虑搜索需求。
+
+#### Product and SEO Collaboration
+
+例如，轮毂产品团队新增一个字段：
+
+```yaml
+product:
+  model: FH-1105
+  diameter: 17
+  width: 7.5
+  pcd:
+    - "5x100"
+    - "5x114.3"
+  offset: 40
+  center_bore: 73.1
+  finish: gloss_black
+```
+
+产品团队负责：
+
+- 数据是否真实；
+- 参数是否完整；
+- 产品状态是否正确；
+- 图片是否对应产品；
+- 哪些字段可以公开。
+
+SEO 团队负责：
+
+- 哪些字段适合展示；
+- 哪些字段可以形成筛选；
+- 哪些分类值得独立页面；
+- 页面如何匹配搜索需求；
+- 哪些 URL 可以进入 Sitemap。
+
+开发团队负责：
+
+- 数据模型；
+- URL 规则；
+- 页面渲染；
+- 筛选逻辑；
+- Canonical 和 Metadata；
+- 数据验证。
+
+#### Product Launch SEO Checklist
+
+```yaml
+product_launch:
+  product_data:
+    verified: false
+    required_attributes_complete: false
+    images_verified: false
+
+  seo:
+    keyword_mapping_complete: false
+    title_approved: false
+    description_approved: false
+    canonical_verified: false
+    internal_links_added: false
+
+  technical:
+    page_returns_200: false
+    mobile_rendering_verified: false
+    structured_data_checked: false
+
+  release:
+    seo_review: pending
+    product_owner_approval: pending
+    publish_status: draft
+```
+
+---
+
+### 2.4 Stakeholder Communication｜利益相关者沟通
+
+Stakeholder 包括：
+
+- Business Owner；
+- Marketing Manager；
+- SEO Lead；
+- Developer；
+- Product Manager；
+- Content Team；
+- Sales Team；
+- External Agency。
+
+不同角色关心的内容不同。
+
+| Stakeholder | What They Need |
+|---|---|
+| Owner | 收入、询盘、风险、预算 |
+| Marketing | 流量、品牌、获客成本 |
+| SEO | 排名、点击、索引、页面质量 |
+| Developer | 规格、依赖、测试、优先级 |
+| Product | 数据准确性、产品上线 |
+| Sales | 线索质量、客户需求 |
+
+#### Communication Principle
+
+不要只汇报：
+
+> 本周完成了 15 个 SEO 优化任务。
+
+应该汇报：
+
+- 解决了什么问题；
+- 影响哪些页面；
+- 是否已上线；
+- 是否通过验收；
+- 有什么风险；
+- 对业务指标有什么影响；
+- 下一步需要谁做什么。
+
+#### Weekly SEO Operations Report
+
+```yaml
+report:
+  period: "2026-W50"
+  project: alloy_wheels_b2b
+
+  completed:
+    - task: "Product metadata audit"
+      status: verified
+      affected_templates:
+        - ProductTemplate
+
+  in_progress:
+    - task: "Vehicle fitment URL architecture"
+      owner: developer
+      blocker: "Awaiting verified fitment dataset"
+
+  risks:
+    - issue: "Some fitment records are not verified"
+      severity: high
+      action: "Keep affected pages unpublished"
+
+  metrics:
+    organic_clicks: null
+    organic_impressions: null
+    qualified_inquiries: null
+
+  decisions_needed:
+    - "Approve fitment data verification workflow"
+
+  next_week:
+    - "Complete staging validation"
+    - "Review category page internal links"
+```
+
+不要填入没有测量的数据。未知数据应保留为 `null`，而不是由 Agent 猜测。
+
+---
+
+### 2.5 SEO Documentation｜SEO 文档体系
+
+SEO Documentation 是企业的长期数字资产。
+
+建议使用 Markdown + YAML 管理，而不是只依赖聊天记录或临时表格。
+
+#### Recommended Structure
+
+```text
+seo-operations/
+├── README.md
+│
+├── 01-strategy/
+│   ├── seo-objectives.md
+│   ├── keyword-map.yaml
+│   └── topic-map.yaml
+│
+├── 02-standards/
+│   ├── technical-seo-standards.md
+│   ├── content-standards.md
+│   ├── url-standards.md
+│   └── metadata-standards.md
+│
+├── 03-workflows/
+│   ├── developer-workflow.md
+│   ├── editorial-workflow.md
+│   ├── product-launch-workflow.md
+│   └── seo-release-workflow.md
+│
+├── 04-specifications/
+│   ├── technical-spec-template.yaml
+│   └── acceptance-criteria-template.yaml
+│
+├── 05-quality-assurance/
+│   ├── staging-checklist.md
+│   └── post-release-checklist.md
+│
+├── 06-governance/
+│   ├── change-management.md
+│   ├── risk-register.yaml
+│   ├── incident-response.md
+│   └── compliance-policy.md
+│
+├── 07-monitoring/
+│   ├── weekly-report.yaml
+│   ├── monthly-review.md
+│   └── incident-log.yaml
+│
+└── 08-training/
+    ├── seo-onboarding.md
+    └── team-training-plan.md
+```
+
+#### Documentation Rules
+
+每份正式规则文件建议包含：
+
+```yaml
+---
+title: "Technical SEO Standards"
+owner: "SEO Lead"
+status: "approved"
+version: "1.0"
+created_at: "2026-12-15"
+updated_at: "2026-12-15"
+review_cycle: "quarterly"
+scope:
+  - alloy_wheels_b2b
+  - jewelry_b2c
+---
+```
+
+建议记录：
+
+- 文件目的；
+- 适用项目；
+- 负责人；
+- 规则内容；
+- 示例；
+- 验收标准；
+- 变更历史；
+- 相关文档链接。
+
+---
+
+### 2.6 Training and Enablement｜培训与能力建设
+
+Training and Enablement 的目标不是让所有人都成为 SEO 专家，而是让每个岗位理解与自己工作相关的 SEO 规则。
+
+建议建立岗位课程：
+
+#### Developer Training
+
+- Crawlability；
+- Indexability；
+- Canonical；
+- Robots；
+- Sitemap；
+- Structured Data；
+- JavaScript SEO；
+- Core Web Vitals；
+- SEO Testing。
+
+#### Editorial Training
+
+- Search Intent；
+- Keyword Mapping；
+- Helpful Content；
+- Internal Linking；
+- Metadata；
+- Fact-checking；
+- Content Maintenance。
+
+#### Product Training
+
+- SEO-friendly URL；
+- Product Data Quality；
+- Category Structure；
+- Faceted Navigation；
+- Product Variants；
+- Product Launch SEO。
+
+#### Management Training
+
+- SEO Business Goals；
+- KPI；
+- Prioritization；
+- Risk Management；
+- Release Approval；
+- Incident Response；
+- ROI Evaluation。
+
+培训的验收不应该只是参加课程，而应该通过实际任务证明能够正确执行。
+
+---
+
+## PART 03 — Implementation｜SEO 实施与交付
+
+截图中的 Implementation 包含：
+
+1. Impact Assessment
+2. Recovery Planning
+3. Technical Specifications
+4. Acceptance Criteria
+5. Release Planning
+6. Quality Assurance
+7. Staging Validation
+8. Post-release Checks
+
+### 3.1 Impact Assessment｜影响评估
+
+在修改网站之前，首先需要了解这项变更会影响什么。
+
+#### Four Dimensions of Impact
+
+| Dimension | Questions |
+|---|---|
+| Search Impact | 是否影响抓取、索引、排名展示？ |
+| Business Impact | 是否影响询盘、销售、收入？ |
+| Technical Impact | 是否影响 URL、模板、数据库、渲染？ |
+| User Impact | 是否影响导航、表单、购买体验？ |
+
+#### Example: Changing Product URL Structure
+
+原 URL：
+
+```text
+/products/fh-1105/
+```
+
+新 URL：
+
+```text
+/wheels/fh-1105/
+```
+
+潜在影响：
+
+- Google 已收录 URL；
+- 外部反向链接；
+- 内部链接；
+- Canonical；
+- XML Sitemap；
+- Product Structured Data；
+- 广告落地页；
+- CRM 中保存的产品链接；
+- 历史客户邮件中的 URL。
+
+因此，不能仅仅因为新 URL 看起来更漂亮，就直接修改生产环境。
+
+#### Impact Assessment Template
+
+```yaml
+impact_assessment:
+  change_id: SEO-CHANGE-001
+  title: "Change product URL structure"
+
+  affected_systems:
+    - nextjs
+    - payload_cms
+    - sitemap
+    - redirects
+    - search_console
+
+  affected_page_types:
+    - product
+
+  potential_risks:
+    - organic_traffic_loss
+    - broken_internal_links
+    - redirect_errors
+    - canonical_mismatch
+    - external_link_loss
+
+  impact_level: high
+
+  baseline_required:
+    - current_url_inventory
+    - organic_clicks
+    - organic_impressions
+    - indexed_url_samples
+    - conversion_baseline
+
+  approval_required: true
+```
+
+---
+
+### 3.2 Recovery Planning｜恢复计划
+
+Recovery Planning 是在实施失败或上线后发生异常时，如何恢复正常状态。
+
+#### Why Recovery Planning Matters
+
+例如：
+
+- robots.txt 错误地禁止了整个网站；
+- 产品模板批量输出 noindex；
+- Canonical 指向错误域名；
+- Sitemap 生成了错误 URL；
+- Next.js 部署后大量页面返回 500；
+- URL 迁移后重定向不完整。
+
+这些问题可能影响大量页面。
+
+#### Recovery Plan Components
+
+1. Incident Detection：如何发现；
+2. Severity：影响等级；
+3. Rollback：如何回滚；
+4. Restore：如何恢复；
+5. Validation：如何确认修复；
+6. Communication：通知谁；
+7. Evidence：保留什么证据。
+
+#### Recovery Example
+
+```yaml
+recovery_plan:
+  incident: "Accidental sitewide noindex"
+
+  severity: critical
+
+  detection:
+    - "Template-level meta robots audit"
+    - "Search Console indexing changes"
+
+  immediate_actions:
+    - "Stop further deployment"
+    - "Identify affected release"
+    - "Notify SEO and engineering owners"
+
+  recovery:
+    - "Restore previous approved template"
+    - "Verify robots metadata"
+    - "Deploy corrective release"
+
+  validation:
+    - "Inspect representative live URLs"
+    - "Verify rendered HTML"
+    - "Run automated crawl checks"
+
+  communication:
+    owner: engineering_lead
+    notify:
+      - seo_lead
+      - business_owner
+
+  closure:
+    - "Record incident"
+    - "Document root cause"
+    - "Add regression test"
+```
+
+回滚代码不一定意味着 Google 搜索结果立即恢复。Google 需要重新抓取和处理页面，因此应同时监控后续状态。
+
+---
+
+### 3.3 Technical Specifications｜技术规格说明
+
+Technical Specification 是将 SEO 策略转化为开发人员可以直接执行的技术说明。
+
+#### Example: Product Page Technical Specification
+
+```yaml
+specification:
+  id: SEO-SPEC-001
+  title: "Product Detail SEO Template"
+
+  stack:
+    frontend: nextjs
+    cms: payload
+    database: postgresql
+
+  route:
+    pattern: "/products/{slug}/"
+
+  data_source:
+    collection: products
+
+  metadata:
+    title: dynamic
+    description: dynamic
+    canonical: self
+    robots: index_follow
+
+  rendering:
+    primary_content: server_rendered
+    product_specs: server_rendered
+    product_images: crawlable
+
+  structured_data:
+    format: JSON-LD
+    type: Product
+    source: validated_product_data
+
+  internal_links:
+    - category
+    - related_products
+    - relevant_solutions
+
+  error_handling:
+    unknown_product: 404
+    unpublished_product: according_to_publication_policy
+```
+
+#### Technical Specification Must Define
+
+- URL Pattern；
+- Data Source；
+- Rendering Method；
+- Metadata；
+- Canonical；
+- Robots；
+- Structured Data；
+- Internal Links；
+- HTTP Status；
+- Error Handling；
+- Performance Requirements；
+- Testing Method。
+
+Google 官方开发者指南：
+https://developers.google.com/search/docs/fundamentals/get-started-developers
+
+---
+
+### 3.4 Acceptance Criteria｜验收标准
+
+Acceptance Criteria 用来判断一个 SEO 任务是否真正完成。
+
+不能用：
+
+```text
+SEO optimization completed.
+```
+
+作为验收标准。
+
+应该使用可验证的条件。
+
+#### Example: Product JSON-LD
+
+```yaml
+acceptance_criteria:
+  task: "Implement Product structured data"
+
+  functional:
+    - "Product name matches visible page content."
+    - "Product URL is correct."
+    - "Product data is sourced from CMS."
+    - "Unavailable properties are not fabricated."
+
+  technical:
+    - "JSON-LD is valid JSON."
+    - "Canonical is correct."
+    - "Page returns HTTP 200."
+    - "Structured data is present in rendered output."
+
+  validation:
+    - "Representative product URLs are tested."
+    - "Rich Results Test is checked where applicable."
+    - "No critical validation errors remain."
+
+  approval:
+    technical_seo: required
+    developer: required
+```
+
+#### Good Acceptance Criteria Are
+
+- Specific；
+- Measurable；
+- Testable；
+- Relevant；
+- Unambiguous。
+
+#### Definition of Done
+
+建议把任务完成定义为：
+
+1. 开发已经完成；
+2. Code Review 已通过；
+3. 自动化测试已通过；
+4. Staging 已验证；
+5. SEO 验收已通过；
+6. Release 已获批准；
+7. 生产环境检查已完成；
+8. 文档和日志已更新。
+
+---
+
+### 3.5 Release Planning｜发布计划
+
+SEO 变更应该进入正式发布流程，而不是开发人员修改完代码就直接上线。
+
+#### Release Workflow
+
+```text
+Approved Specification
+        |
+        v
+Development Branch
+        |
+        v
+Pull Request
+        |
+        v
+Code Review
+        |
+        v
+Automated Tests
+        |
+        v
+Preview / Staging
+        |
+        v
+SEO Validation
+        |
+        v
+Release Approval
+        |
+        v
+Production Deployment
+        |
+        v
+Post-release Checks
+```
+
+#### Release Plan Example
+
+```yaml
+release:
+  id: SEO-RELEASE-001
+  change: "Product template SEO update"
+
+  environment:
+    development: complete
+    staging: pending
+    production: not_started
+
+  pre_release:
+    - "Backup current configuration"
+    - "Confirm robots rules"
+    - "Confirm canonical output"
+    - "Run template tests"
+    - "Prepare rollback version"
+
+  approvals:
+    developer: pending
+    seo_reviewer: pending
+    release_owner: pending
+
+  deployment:
+    strategy: controlled_release
+    human_approval: required
+
+  post_release:
+    - "Check HTTP status"
+    - "Inspect rendered HTML"
+    - "Check metadata"
+    - "Run representative crawl"
+```
+
+#### Release Timing
+
+对于影响大量页面的变更，建议：
+
+- 避免同时进行多个重大 SEO 改造；
+- 选择团队可以及时响应的发布窗口；
+- 提前准备回滚方案；
+- 记录发布日期和版本；
+- 发布后立即进行技术检查。
+
+---
+
+### 3.6 Quality Assurance｜质量保证
+
+QA 不等于简单检查页面有没有打开。
+
+SEO QA 至少应包含：
+
+#### Technical QA
+
+- HTTP Status；
+- Canonical；
+- Robots；
+- Sitemap；
+- Redirect；
+- Internal Links；
+- Structured Data；
+- Rendering；
+- Mobile；
+- Performance。
+
+#### Content QA
+
+- Title；
+- Meta Description；
+- H1；
+- Search Intent；
+- Factual Accuracy；
+- Duplicate Content；
+- Image Alt；
+- Internal Linking。
+
+#### Business QA
+
+- CTA；
+- Inquiry Form；
+- Product Information；
+- Contact Details；
+- Conversion Tracking；
+- Analytics Events。
+
+#### QA Checklist Example
+
+```yaml
+seo_qa:
+  page:
+    url: "https://example.com/products/sample/"
+    template: product
+
+  technical:
+    http_status: pass
+    canonical: pass
+    robots: pass
+    sitemap: pass
+    internal_links: pass
+    structured_data: pending
+
+  content:
+    title: pass
+    meta_description: pass
+    h1: pass
+    product_specs: pass
+    image_alt: pass
+
+  business:
+    inquiry_form: pass
+    tracking: pending
+
+  result:
+    status: not_approved
+```
+
+---
+
+### 3.7 Staging Validation｜预发布环境验证
+
+Staging 是正式上线之前用于验证变更的环境。
+
+例如：
+
+```text
+Production:
+https://example.com
+
+Preview:
+https://project-preview.vercel.app
+```
+
+需要注意：Preview 环境通常不应该被搜索引擎当成正式内容站点。
+
+常见方式包括：
+
+- 使用访问认证；
+- 通过适当的环境配置阻止索引；
+- 不将 Preview URL 放入正式 Sitemap；
+- 不在正式站点内部链接到 Preview；
+- 确认上线后生产环境没有遗留 noindex。
+
+#### Staging Validation Checklist
+
+- [ ] 页面能够正常访问；
+- [ ] 页面内容完整；
+- [ ] Title 和 Meta 正确；
+- [ ] Canonical 指向预期 URL；
+- [ ] Robots 配置符合环境策略；
+- [ ] Sitemap 不包含 Preview URL；
+- [ ] JSON-LD 与页面内容一致；
+- [ ] 内部链接正确；
+- [ ] 移动端正常；
+- [ ] 表单和 CTA 正常；
+- [ ] 没有严重 JavaScript 错误；
+- [ ] 代表性 URL 通过抽样测试。
+
+不要简单地把 Preview 环境中的 noindex 配置复制到 Production。
+
+---
+
+### 3.8 Post-release Checks｜上线后检查
+
+上线后需要确认真实生产环境的输出。
+
+#### Immediate Checks
+
+- HTTP Status；
+- Canonical；
+- Meta Robots；
+- Title / Description；
+- Internal Links；
+- Sitemap；
+- Structured Data；
+- Redirects；
+- Page Rendering；
+- Forms and Conversion Tracking。
+
+#### Monitoring Timeline
+
+建议内部采用以下监控节奏：
+
+| Time | Checks |
+|---|---|
+| Release 完成后 | 页面、状态码、Canonical、Robots |
+| 24 小时内 | 模板抽样、错误日志、关键功能 |
+| 7 天内 | Crawl Stats、索引异常、搜索数据初步变化 |
+| 2–4 周 | 页面表现、点击、转化和问题复盘 |
+
+这是建议的企业运营节奏，不代表 Google 保证在这些时间内完成重新抓取或索引。
+
+Google 官方说明，修复后的页面不会立即反映到 Search Console，通常需要等待 Google 重新抓取和处理。
+
+参考：
+https://developers.google.com/search/help/debug
+
+---
+
+## PART 04 — Governance｜SEO 治理
+
+截图中的 Governance 包含：
+
+1. SEO Standards
+2. Change Management
+3. Risk Controls
+4. Compliance Reviews
+5. Incident Response
+6. Continuous Improvement
+
+### 4.1 SEO Standards｜SEO 标准
+
+SEO Standards 是团队必须遵守的统一规则。
+
+建议制定六套标准：
+
+#### A. URL Standards
+
+- URL 命名规则；
+- 大小写规则；
+- Slug 规则；
+- 参数规则；
+- Canonical 规则；
+- Redirect 规则。
+
+#### B. Metadata Standards
+
+- Title 编写规范；
+- Meta Description 规范；
+- H1 规范；
+- Open Graph；
+- Canonical；
+- Robots Metadata。
+
+#### C. Content Standards
+
+- Search Intent；
+- 内容质量；
+- 来源引用；
+- 事实核验；
+- 内部链接；
+- 更新规则。
+
+#### D. Technical Standards
+
+- HTTP Status；
+- Robots；
+- Sitemap；
+- Rendering；
+- Structured Data；
+- Performance。
+
+#### E. International SEO Standards
+
+- Language URL；
+- hreflang；
+- Localized Metadata；
+- Canonical Consistency；
+- Translation QA。
+
+#### F. Analytics Standards
+
+- GSC；
+- GA4；
+- Conversion Events；
+- UTM；
+- Reporting；
+- Data Ownership。
+
+标准必须有版本号、负责人和适用范围。
+
+---
+
+### 4.2 Change Management｜变更管理
+
+网站的每次重大变化都可能影响 SEO。
+
+例如：
+
+- URL 修改；
+- 页面模板重构；
+- CMS 更换；
+- 域名迁移；
+- 多语言改造；
+- Robots 修改；
+- Canonical 修改；
+- Sitemap 生成逻辑修改；
+- 商品分类调整；
+- 大规模内容删除。
+
+#### Change Management Workflow
+
+```text
+Change Request
+      |
+      v
+Impact Assessment
+      |
+      v
+Risk Classification
+      |
+      v
+Technical Specification
+      |
+      v
+Approval
+      |
+      v
+Implementation
+      |
+      v
+QA & Staging
+      |
+      v
+Release
+      |
+      v
+Monitoring
+      |
+      v
+Change Closure
+```
+
+#### Change Request Template
+
+```yaml
+change_request:
+  id: SEO-CHANGE-002
+  title: "Update category URL architecture"
+
+  requester: seo_team
+  owner: engineering
+
+  reason:
+    - "Improve category hierarchy"
+    - "Standardize URL structure"
+
+  affected_areas:
+    - urls
+    - internal_links
+    - sitemap
+    - canonical
+    - redirects
+
+  risk: high
+
+  rollback_available: true
+  approval_required: true
+
+  status: proposed
+```
+
+#### Change Log
+
+所有重要变更都应该记录：
+
+- 修改内容；
+- 修改原因；
+- 负责人；
+- 审批人；
+- 修改时间；
+- 影响页面；
+- 发布版本；
+- 验证结果；
+- 后续表现。
+
+---
+
+### 4.3 Risk Controls｜风险控制
+
+SEO 风险控制的目标不是阻止所有修改，而是防止未经评估的修改造成大规模损失。
+
+#### Risk Classification
+
+| Level | Example | Required Action |
+|---|---|---|
+| Critical | 全站 noindex、域名解析错误 | 立即响应 |
+| High | 大规模 URL 迁移、Canonical 错误 | 审批与回滚计划 |
+| Medium | 分类模板调整、内部链接修改 | Staging QA |
+| Low | 单篇博客文字修订 | 常规检查 |
+
+#### Risk Scoring
+
+可以采用内部风险评估公式：
+
+```text
+Risk Score = Impact × Probability
+```
+
+例如：
+
+- Impact = 5；
+- Probability = 4；
+- Risk Score = 20。
+
+这是一种内部管理工具，不是 Google 使用的排名算法。
+
+#### Risk Register
+
+```yaml
+risks:
+  - id: SEO-RISK-001
+    issue: "Global noindex accidentally deployed"
+    impact: 5
+    probability: 2
+    score: 10
+    mitigation:
+      - "Automated robots metadata tests"
+      - "Release approval"
+      - "Production smoke tests"
+    owner: engineering_lead
+
+  - id: SEO-RISK-002
+    issue: "Incorrect canonical across product templates"
+    impact: 4
+    probability: 3
+    score: 12
+    mitigation:
+      - "Canonical regression tests"
+      - "Representative URL crawl"
+    owner: technical_seo
+```
+
+---
+
+### 4.4 Compliance Reviews｜合规审查
+
+SEO 合规不只是检查有没有关键词堆砌。
+
+需要同时考虑：
+
+#### Google Search Essentials
+
+- Technical Requirements；
+- Spam Policies；
+- Key Best Practices。
+
+Official:
+https://developers.google.com/search/docs/essentials
+
+#### Content Compliance
+
+- 不制造虚假评价；
+- 不伪造作者资历；
+- 不编造产品参数；
+- 不复制受版权保护的内容；
+- 不通过批量低价值内容操纵排名；
+- 不误导用户。
+
+#### Structured Data Compliance
+
+- 标记内容必须真实存在于页面；
+- 属性必须准确；
+- 不得虚构价格、库存或评价；
+- 遵守对应类型的结构化数据要求；
+- 定期检查错误和警告。
+
+Google 官方指出，结构化数据通过技术测试并不保证一定获得富媒体搜索结果展示；不符合质量指南的标记也可能失去富媒体结果资格。
+
+Official:
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+#### Business and Legal Compliance
+
+针对饰品业务，还应由负责人员审查：
+
+- 产品材质声明；
+- 电镀和成分描述；
+- 产品安全声明；
+- 评价真实性；
+- 广告与促销表述；
+- 隐私政策；
+- Cookie 与追踪设置。
+
+针对轮毂业务，还应审查：
+
+- PCD / ET / CB 参数；
+- 载荷数据；
+- 车型适配声明；
+- 测试和认证信息；
+- 制造能力和 OEM 声明；
+- 品牌合作及授权表述。
+
+SEO 团队不应自行替代法律、质量或产品专业人员作出合规结论。
+
+---
+
+### 4.5 Incident Response｜SEO 事故响应
+
+SEO Incident 是已经发生或正在发生、可能造成明显搜索或业务影响的异常。
+
+#### Common SEO Incidents
+
+| Incident | Potential Impact |
+|---|---|
+| Sitewide noindex | 页面无法正常进入索引 |
+| robots.txt misconfiguration | 重要页面无法抓取 |
+| Canonical error | 规范 URL 信号错误 |
+| Sitemap failure | URL 发现和提交异常 |
+| 500 errors | 页面访问和抓取失败 |
+| Mass redirects | 页面迁移信号错误 |
+| Rendering failure | 主要内容无法正常呈现 |
+| Analytics failure | 无法准确衡量转化 |
+
+#### Incident Severity
+
+**SEV-1 — Critical**
+
+例如：
+
+- 全站无法访问；
+- 全站错误 noindex；
+- 生产环境 robots.txt 阻止重要页面；
+- 大规模 5xx。
+
+处理原则：立即通知负责人、停止相关变更、恢复服务并验证。
+
+**SEV-2 — High**
+
+例如：
+
+- 产品模板大面积 Canonical 错误；
+- 重要分类页批量 404；
+- Sitemap 大面积生成错误。
+
+处理原则：优先修复，评估受影响页面和业务范围。
+
+**SEV-3 — Medium**
+
+例如：
+
+- 部分博客缺少 Metadata；
+- 少数页面内部链接错误。
+
+处理原则：进入优先级任务队列。
+
+#### Incident Response Workflow
+
+```text
+Detect
+  |
+  v
+Classify Severity
+  |
+  v
+Assign Incident Commander
+  |
+  v
+Contain the Problem
+  |
+  v
+Restore Normal Behavior
+  |
+  v
+Validate the Fix
+  |
+  v
+Monitor Recovery
+  |
+  v
+Root Cause Analysis
+  |
+  v
+Prevent Recurrence
+```
+
+#### Incident Report
+
+```yaml
+incident:
+  id: SEO-INCIDENT-001
+  title: "Production pages accidentally set to noindex"
+
+  severity: SEV-1
+  detected_at: null
+  resolved_at: null
+
+  affected_scope:
+    page_types:
+      - product
+      - category
+
+  symptoms:
+    - "Unexpected noindex in rendered HTML"
+
+  immediate_actions:
+    - "Stop deployment"
+    - "Restore approved configuration"
+    - "Verify representative URLs"
+
+  root_cause: pending
+
+  corrective_actions:
+    - "Add template-level automated tests"
+    - "Add production smoke test"
+
+  status: open
+```
+
+#### Post-Incident Review
+
+事故解决之后还要回答：
+
+1. 为什么发生？
+2. 为什么测试没有发现？
+3. 为什么监控没有及时报警？
+4. 哪些页面受到影响？
+5. 是否需要调整流程？
+6. 是否需要增加自动化测试？
+7. 谁负责后续改进？
+
+---
+
+### 4.6 Continuous Improvement｜持续改进
+
+SEO Governance 不是一次性制定文件，而是不断复盘和改进。
+
+建议使用 PDCA：
+
+```text
+PLAN
+  |
+  v
+DO
+  |
+  v
+CHECK
+  |
+  v
+ACT
+  |
+  +----------> PLAN
+```
+
+#### PLAN
+
+- 识别问题；
+- 设定目标；
+- 分配资源；
+- 设定验收指标。
+
+#### DO
+
+- 实施 SEO 任务；
+- 修改模板；
+- 发布内容；
+- 修复技术问题。
+
+#### CHECK
+
+- 检查抓取；
+- 检查索引；
+- 检查排名和点击；
+- 检查询盘和转化；
+- 对比实施前基线。
+
+#### ACT
+
+- 固化有效方法；
+- 修复失败方案；
+- 更新标准；
+- 改进自动化；
+- 更新培训材料。
+
+#### Monthly SEO Operations Review
+
+```yaml
+monthly_review:
+  project: alloy_wheels_b2b
+  month: "2026-12"
+
+  delivery:
+    tasks_completed: null
+    tasks_blocked: null
+    overdue_tasks: null
+
+  technical:
+    critical_errors: null
+    crawl_issues: null
+    indexing_issues: null
+    template_regressions: null
+
+  content:
+    pages_published: null
+    pages_updated: null
+    content_quality_issues: null
+
+  business:
+    organic_inquiries: null
+    qualified_leads: null
+    conversion_rate: null
+
+  lessons:
+    what_worked: []
+    what_failed: []
+    process_changes: []
+
+  next_month:
+    priorities: []
+```
+
+---
+
+## PART 05 — Real Workflow Examples｜优秀工作流参考
+
+本部分区分 Google 官方技术要求和第三方团队工作流实践。
+
+### Case 01 — SEO Workflow: From Research to Verification
+
+Reference:
+https://seolog.app/blog/how-to-build-an-seo-workflow
+
+这篇文章提供了一个实用的团队 SEO 工作流程：
+
+1. Research；
+2. Prioritize；
+3. Assign；
+4. Implement；
+5. Verify；
+6. Record；
+7. Monitor；
+8. Review；
+9. Report。
+
+值得学习的地方：
+
+- SEO 任务必须包含受影响 URL；
+- 需要记录证据；
+- 要指定 Owner 和 Reviewer；
+- 必须有 Acceptance Criteria；
+- 必须说明 Verification Method；
+- 任务关闭后还要留下历史记录。
+
+这与我们的 Markdown + YAML 知识库设计非常匹配。
+
+### Case 02 — Technical SEO Implementation Workflow
+
+Reference:
+https://blog.rabbitseo.com/seo-software-workflow-technical-seo-guide/
+
+这篇文章将技术 SEO 工作分成：
+
+1. Define Scope；
+2. Build Baseline；
+3. Review Architecture；
+4. Validate Page Signals；
+5. Prioritize Issues；
+6. Create Tickets；
+7. QA After Release；
+8. Report and Repeat。
+
+值得学习的地方：
+
+SEO 审计不能停留在问题列表，必须转化为开发任务、上线检查和持续报告。
+
+### Case 03 — Divide SEO Strategy, Code, and Approval
+
+Reference:
+https://netsujo.jp/en/blog/signal-seo-partnership-code-implementation
+
+这篇文章强调把以下职责分开：
+
+- Strategy；
+- Implementation-ready Specification；
+- Production Code；
+- Release Approval；
+- Post-release Verification。
+
+值得学习的地方：
+
+SEO 策略人员不一定需要亲自写代码，但必须把需求表达清楚；开发人员负责实现；发布审批和上线验证需要独立的责任人。
+
+### How to Evaluate These References
+
+这些文章是第三方工作流参考，不是 Google 官方规则，也不是经过统一标准审计的成功率证明。
+
+阅读时重点判断：
+
+- 流程是否完整；
+- 责任是否清晰；
+- 是否有证据；
+- 是否有验收标准；
+- 是否包含发布后监控；
+- 是否能适配自己的团队规模。
+
+---
+
+## PART 06 — Business Application｜轮毂与饰品业务实战
+
+### 6.1 Alloy Wheels B2B SEO Operations
+
+#### Example: New Wheel Product Launch
+
+业务背景：
+
+新增一款 17 × 7.5J 铝合金轮毂，需要发布到独立站。
+
+#### Cross-team Workflow
+
+```text
+Product Team
+  |
+  +-- Provide Verified Specifications
+  |
+  v
+SEO Team
+  |
+  +-- Keyword Mapping
+  +-- Product Page Brief
+  +-- Internal Linking
+  |
+  v
+Developer
+  |
+  +-- Payload Data Model
+  +-- Next.js Product Template
+  +-- Metadata / Canonical / Schema
+  |
+  v
+QA
+  |
+  +-- Product Data Validation
+  +-- Technical SEO Validation
+  +-- Mobile / CTA Validation
+  |
+  v
+Approval
+  |
+  v
+Publish
+  |
+  v
+Search Console Monitoring
+```
+
+#### Wheel Product Release Checklist
+
+```yaml
+wheel_product_release:
+  product:
+    model_number: "FH-1105"
+    dimensions: "17x7.5J"
+    offset: "ET40"
+    pcd:
+      - "5x100"
+      - "5x114.3"
+    center_bore: "73.1"
+
+  data_validation:
+    specifications_verified: false
+    load_rating_verified: false
+    product_images_verified: false
+
+  seo:
+    keyword_mapping: false
+    title: false
+    description: false
+    internal_links: false
+    canonical: false
+
+  development:
+    product_page: false
+    structured_data: false
+    responsive_layout: false
+
+  approval:
+    product_owner: pending
+    seo_reviewer: pending
+    release_owner: pending
+```
+
+以上参数是项目中的示例记录，正式发布前应与实际产品资料核对，不能把示例数据自动视为所有配置的适配结论。
+
+### 6.2 Jewelry B2C SEO Operations
+
+#### Example: New Jewelry Collection Launch
+
+业务背景：
+
+上线一个新的 Earrings Collection。
+
+涉及：
+
+- 产品资料；
+- 颜色和变体；
+- 商品图片；
+- 分类页面；
+- SEO 标题和描述；
+- 商品详情；
+- 促销信息；
+- 库存状态；
+- 购物和结账流程。
+
+#### Jewelry Release Workflow
+
+```text
+Product Selection
+      |
+      v
+Collection Strategy
+      |
+      v
+Keyword & Search Intent
+      |
+      v
+Product Data Preparation
+      |
+      v
+Collection Template
+      |
+      v
+SEO & Editorial Review
+      |
+      v
+Staging QA
+      |
+      v
+Product / Marketing Approval
+      |
+      v
+Publish
+      |
+      v
+Conversion & SEO Monitoring
+```
+
+#### Important Compliance Points
+
+- 商品材质描述真实；
+- 镀层说明准确；
+- 图片对应实际商品；
+- 评价必须真实；
+- 不编造产品认证；
+- 不使用不符合实际的库存和促销数据；
+- 追踪和隐私配置经过相应审核。
+
+---
+
+## PART 07 — RACI Matrix｜岗位责任矩阵
+
+RACI 是企业项目管理中常用的责任分配方法。
+
+- R = Responsible：实际执行；
+- A = Accountable：最终负责；
+- C = Consulted：需要咨询；
+- I = Informed：需要知会。
+
+示例：
+
+| Activity | SEO | Developer | Editor | Product | Owner |
+|---|---|---|---|---|---|
+| Keyword Research | R/A | I | C | C | I |
+| Technical Specification | R/A | C | I | C | I |
+| Code Implementation | C | R/A | I | C | I |
+| Content Writing | C | I | R/A | C | I |
+| Product Data Verification | C | I | I | R/A | I |
+| SEO QA | R/A | R | C | C | I |
+| Production Release | C | R | I | C | A |
+| Incident Response | R | R | I | C | A |
+| SEO Governance | R | C | C | C | A |
+
+注意：
+
+一个任务可以有多个 Responsible，但建议只有一个明确的 Accountable，避免责任模糊。
+
+实际团队需要根据人员规模和权限调整这张表。
+
+---
+
+## PART 08 — SEO Operations KPI｜运营指标
+
+SEO Operations 不应该只统计排名。
+
+建议将指标分为四组。
+
+### A. Delivery Metrics
+
+- Tasks Completed；
+- Tasks Overdue；
+- Implementation Lead Time；
+- QA Pass Rate；
+- Release Frequency；
+- Rework Rate。
+
+### B. Technical Metrics
+
+- Critical SEO Issues；
+- Crawl Errors；
+- Indexing Issues；
+- Canonical Errors；
+- Structured Data Errors；
+- Template Regression Count。
+
+### C. Search Metrics
+
+- Organic Clicks；
+- Impressions；
+- CTR；
+- Average Position；
+- Organic Landing Pages；
+- Search Query Performance。
+
+### D. Business Metrics
+
+- Organic Leads；
+- Qualified Inquiries；
+- Conversion Rate；
+- Revenue Attributed to Organic；
+- Cost per Qualified Lead；
+- Organic-assisted Conversions。
+
+#### Important
+
+不要把工作量当作最终业务成果。
+
+例如：
+
+- 发布了 20 篇文章，不等于产生了 20 个有效流量入口；
+- 修复了 100 个技术问题，不等于排名必然上涨；
+- 排名提高，不等于询盘一定增加。
+
+需要将 SEO 指标和实际业务目标连接起来。
+
+---
+
+## PART 09 — SEO Governance File Pack｜本地治理文件包
+
+建议把这一课的内容转化为长期可维护的文件体系：
+
+```text
+seo-operations/
+├── README.md
+│
+├── collaboration/
+│   ├── developer-workflow.md
+│   ├── editorial-workflow.md
+│   ├── product-coordination.md
+│   ├── stakeholder-communication.md
+│   ├── documentation-standards.md
+│   └── training-plan.md
+│
+├── implementation/
+│   ├── impact-assessment.yaml
+│   ├── recovery-plan.yaml
+│   ├── technical-spec-template.yaml
+│   ├── acceptance-criteria-template.yaml
+│   ├── release-plan.yaml
+│   ├── qa-checklist.yaml
+│   ├── staging-validation.yaml
+│   └── post-release-checklist.yaml
+│
+├── governance/
+│   ├── seo-standards.md
+│   ├── change-management.md
+│   ├── risk-register.yaml
+│   ├── compliance-review.md
+│   ├── incident-response.md
+│   └── continuous-improvement.md
+│
+├── reports/
+│   ├── weekly-operations-report.yaml
+│   ├── monthly-review.yaml
+│   └── incident-log.yaml
+│
+└── templates/
+    ├── seo-task-template.yaml
+    ├── content-brief-template.yaml
+    ├── developer-ticket-template.yaml
+    └── release-approval-template.yaml
+```
+
+### File Naming Convention
+
+推荐：
+
+```text
+YYYY-MM-DD-project-topic-owner.md
+```
+
+例如：
+
+```text
+2026-12-15-wheels-product-template-seo-SEO.md
+2026-12-15-jewelry-collection-launch-OPS.md
+```
+
+规则文件需要版本号和更新记录。
+
+---
+
+## PART 10 — Cindy / Codex Implementation Prompt
+
+下面的提示词可以交给本地 Cindy / Codex，让 Agent 为两个独立站建立 SEO Operations 治理系统。
+
+```text
+ROLE
+
+You are an SEO Operations Architect and Technical SEO Project Coordinator.
+
+Your responsibility is to create a maintainable SEO Operations
+system for two business websites:
+
+1. Alloy Wheels B2B Website
+2. Jewelry B2C Website
+
+TECH STACK
+
+- Next.js
+- Payload CMS
+- PostgreSQL
+- Vercel
+- GitHub
+- Markdown + YAML
+- Obsidian
+
+PRIMARY OBJECTIVE
+
+Build a complete workflow that converts SEO strategy and audit
+findings into assigned, implemented, tested, approved, released,
+and monitored work.
+
+PHASE 1 — DISCOVER CURRENT PROJECT
+
+Inspect:
+- repository structure
+- current SEO configuration
+- metadata implementation
+- sitemap generation
+- robots.txt
+- canonical rules
+- structured data
+- content publishing workflow
+- product data model
+- release workflow
+- existing documentation
+
+Do not assume a feature exists without verifying it.
+
+PHASE 2 — CREATE COLLABORATION SYSTEM
+
+Create:
+- developer-workflow.md
+- editorial-workflow.md
+- product-coordination.md
+- stakeholder-communication.md
+- training-plan.md
+
+Define:
+- roles
+- responsibilities
+- handoff requirements
+- required evidence
+- review requirements
+- approval boundaries
+
+PHASE 3 — CREATE IMPLEMENTATION SYSTEM
+
+Create:
+- impact-assessment.yaml
+- recovery-plan.yaml
+- technical-spec-template.yaml
+- acceptance-criteria-template.yaml
+- release-plan.yaml
+- qa-checklist.yaml
+- staging-validation.yaml
+- post-release-checklist.yaml
+
+Every technical SEO task must have:
+- problem statement
+- evidence
+- affected URLs
+- affected templates
+- requested change
+- dependencies
+- owner
+- reviewer
+- acceptance criteria
+- verification method
+- rollback plan when applicable
+
+PHASE 4 — CREATE GOVERNANCE SYSTEM
+
+Create:
+- seo-standards.md
+- change-management.md
+- risk-register.yaml
+- compliance-review.md
+- incident-response.md
+- continuous-improvement.md
+
+Define:
+- approved standards
+- change classification
+- approval rules
+- risk severity
+- incident severity
+- incident ownership
+- escalation
+- post-incident review
+
+PHASE 5 — CREATE PROJECT-SPECIFIC RULES
+
+Alloy Wheels:
+- product data validation
+- PCD / ET / CB specifications
+- vehicle fitment verification
+- category and product templates
+- OEM / ODM content standards
+
+Jewelry:
+- product and variant data
+- collection templates
+- image and alt-text standards
+- material and plating claims
+- product availability
+- conversion tracking
+
+Do not invent product facts or technical fitment data.
+
+PHASE 6 — AUTOMATION
+
+Identify suitable automation opportunities:
+- metadata regression tests
+- canonical validation
+- robots metadata checks
+- sitemap validation
+- broken link detection
+- structured data checks
+- deployment smoke tests
+- weekly Search Console reporting
+
+Separate:
+- automated checks
+- human review
+- production approval
+
+PHASE 7 — TESTING
+
+Create sample tasks and execute a dry run.
+
+Test:
+1. A product page metadata change.
+2. A product JSON-LD implementation.
+3. A new category page.
+4. A content publishing task.
+5. A URL migration change.
+6. An SEO incident simulation.
+
+Record evidence and test results.
+
+PHASE 8 — DELIVERABLES
+
+Create:
+
+seo-operations/
+├── README.md
+├── collaboration/
+├── implementation/
+├── governance/
+├── reports/
+├── templates/
+├── alloy-wheels/
+├── jewelry/
+└── change-log.md
+
+PHASE 9 — SAFETY
+
+Do not automatically:
+- modify production robots.txt
+- change canonical rules
+- publish content
+- redirect URL patterns
+- delete pages
+- deploy SEO configuration
+- modify tracking consent behavior
+
+Require human approval for production changes.
+
+FINAL REPORT
+
+Provide:
+1. Current workflow audit
+2. Missing governance documents
+3. Role and responsibility matrix
+4. Implementation workflow
+5. Risk and incident model
+6. Automation opportunities
+7. Testing results
+8. Remaining gaps
+9. Recommended next actions
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后考试
+
+1. SEO Strategy 和 SEO Operations 有什么区别？
+2. 为什么 SEO 建议不能只停留在审计报告中？
+3. Developer Workflow 应该包含哪些信息？
+4. Editorial Workflow 的主要阶段有哪些？
+5. Product Coordination 为什么需要 SEO 提前参与？
+6. Stakeholder Communication 应该如何区分不同角色的信息需求？
+7. 为什么 SEO Documentation 是企业数字资产？
+8. 什么是 Impact Assessment？
+9. 为什么重大 URL 修改必须提前评估？
+10. Recovery Planning 包含哪些内容？
+11. 什么是 Technical Specification？
+12. Acceptance Criteria 应该具备什么特征？
+13. Definition of Done 应该如何定义？
+14. 为什么要使用 Staging Environment？
+15. SEO QA 与普通 UI QA 有什么区别？
+16. 什么是 Change Management？
+17. SEO Risk Register 应该记录哪些信息？
+18. SEO Incident 和普通技术 Bug 有什么区别？
+19. 为什么事故解决后还需要 Root Cause Analysis？
+20. 如何利用 PDCA 建立 SEO Continuous Improvement？
+
+---
+
+## PART 12 — Graduation Project｜毕业实践
+
+### Project: Build an SEO Operations System
+
+为轮毂 B2B 和饰品 B2C 两个项目建立完整的 SEO Operations 系统。
+
+#### Deliverables
+
+```text
+SEO-Operations-Graduation/
+│
+├── Alloy-Wheels/
+│   ├── Collaboration/
+│   ├── Implementation/
+│   ├── Governance/
+│   └── Reports/
+│
+├── Jewelry/
+│   ├── Collaboration/
+│   ├── Implementation/
+│   ├── Governance/
+│   └── Reports/
+│
+└── Shared/
+    ├── RACI-Matrix.yaml
+    ├── SEO-Standards.md
+    ├── Risk-Register.yaml
+    ├── Incident-Response.md
+    └── Monthly-Review.yaml
+```
+
+#### Required Practical Exercises
+
+**Exercise 01 — Developer Handoff**
+
+创建一个真实 SEO 技术任务，并交给开发 Agent 实施。
+
+**Exercise 02 — Editorial Workflow**
+
+完成一篇文章从关键词研究到 CMS 发布的全过程。
+
+**Exercise 03 — Product Launch**
+
+为一个真实轮毂产品或饰品系列制定 SEO 发布流程。
+
+**Exercise 04 — Release Validation**
+
+在 Staging 环境验证 Canonical、Robots、Metadata 和 Structured Data。
+
+**Exercise 05 — Incident Simulation**
+
+模拟一次错误的全站 noindex 发布，完成发现、恢复、验证和复盘。
+
+#### Acceptance Criteria
+
+- 每项任务有明确 Owner；
+- 每项任务有完整 Specification；
+- 每项任务有 Acceptance Criteria；
+- 重大变更经过审批；
+- 发布前经过 Staging QA；
+- 发布后有验证证据；
+- 事故有恢复和复盘记录；
+- 治理文件有版本管理。
+
+---
+
+## PART 13 — Official Documentation & Further Reading
+
+### A. Google Search Central — Official
+
+#### Developer SEO
+
+1. [Get started with Search: A developer's guide](https://developers.google.com/search/docs/fundamentals/get-started-developers)
+2. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+3. [Fix Search-related JavaScript problems](https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript)
+4. [Debugging your pages](https://developers.google.com/search/help/debug)
+
+#### Search Console and Monitoring
+
+5. [Get started with Search Console](https://developers.google.com/search/docs/monitor-debug/search-console-start)
+6. [Search Console performance report](https://support.google.com/webmasters/answer/7576553)
+7. [Crawl Stats report](https://support.google.com/webmasters/answer/9679690)
+
+#### Structured Data and Compliance
+
+8. [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+9. [Generate structured data with JavaScript](https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript)
+10. [Fix structured data issues in Search Console](https://support.google.com/webmasters/answer/13300208)
+11. [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+12. [Google Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
+
+### B. Excellent Workflow Articles
+
+13. [How to Build a Real SEO Workflow for Teams and Agencies — SEOlog](https://seolog.app/blog/how-to-build-an-seo-workflow)
+14. [SEO Software Workflow: A Technical SEO Guide for Cleaner, Faster Execution — Rabbit SEO](https://blog.rabbitseo.com/seo-software-workflow-technical-seo-guide/)
+15. [How to Divide SEO Implementation Across Strategy, Code, and Approval — Netsujo](https://netsujo.jp/en/blog/signal-seo-partnership-code-implementation)
+
+#### How to Study
+
+先看 Google 官方资料，理解技术边界和验证方式；再看第三方工作流文章，理解团队如何组织任务、交接和验收。
+
+不要将第三方工作流文章误认为 Google 的强制规定。
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+| Module | Core Question |
+|---|---|
+| Collaboration | 谁负责，如何协作？ |
+| Implementation | 如何把 SEO 建议变成可验收的开发和内容任务？ |
+| Governance | 如何控制变更风险、合规和事故？ |
+
+最重要的工作闭环：
+
+**Plan → Assign → Specify → Implement → Test → Approve → Release → Monitor → Improve**
+
+SEO Operations 的成熟度，不取决于团队写了多少份 SEO 报告，而取决于团队能否持续、可靠地把 SEO 工作转化为业务成果。
+
+---
+
+## Next Lesson — SEO Operations Advanced
+
+建议下一课进一步进入：
+
+**SEO Automation & Operational Intelligence｜SEO 自动化与运营智能**
+
+学习方向：
+
+1. Automated SEO Audits；
+2. Scheduled Crawling；
+3. Search Console API；
+4. SEO Alerting；
+5. Metadata Regression Tests；
+6. Sitemap Monitoring；
+7. Content Workflow Automation；
+8. AI-assisted SEO QA；
+9. Agent-based SEO Operations；
+10. Human Approval and Audit Trails。
+
+毕业实践：让 Cindy / Codex 建立一个 SEO Operations Center，自动汇总技术问题、内容任务、发布状态和 Search Console 表现，但所有高风险生产变更仍由真人审批。

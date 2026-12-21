@@ -1,0 +1,340 @@
+---
+title: "一封轮毂询盘怎么拆，哪些规格要追问"
+date: "2026-12-19"
+summary: "从 200 只轮毂的英文邮件提取尺寸、孔距、偏距和交付条件，分清客户偏好、待答问题与销售承诺。"
+tags: ["外贸 + AI", "询盘", "销售资格审查", "轮毂"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 4
+englishSummary: "Extract wheel specifications, preserve uncertainty and route unanswered questions to the right owner."
+---
+
+## 客户问了交期，交期栏怎么填
+
+采购邮件写了「200 pcs」「18x8.5」「5x112」「ET35」和「CB 66.6」。客户偏好亮黑色，希望按宁波港船上交货条件报价，还问多久能交货、有没有样品。
+
+把数量记为 200 只。规格里的 PCD 指螺栓孔分布圆直径，ET 指偏距，CB 指中心孔直径。保留原文和单位。原文没有明写中心孔单位，先标记待确认。亮黑色记为偏好，交期记为客户在等答复。
+
+## 先判断信息缺口，再判断商机
+
+企业名单里的一条线索，收到具体采购提问后就有了询盘。只有双方确认了需求、下一步和推进条件，销售才有理由把它当成商机。可以参照 [Salesforce 的客户关系管理说明](https://www.salesforce.com/crm/what-is-crm/) 分开保存企业、联系人和沟通记录。
+
+普通补货单先问规格、数量和交付地点。复杂项目再了解预算、决策人、采购标准与时间表。课件用 BANT 和 MEDDIC 两套销售资格框架，提醒销售按项目复杂度选问题。首封回复不必问完整套清单。
+
+## 分两路核实，别把内部问题推给客户
+
+销售可以这样问客户。
+
+> Could you confirm the center bore is 66.6 mm? Is gloss black required, or would you consider other finishes?
+
+采购按现有规格问工厂能否供样、打样费用和生产周期。两边核实后，销售再整理交期和报价。系统保留原邮件、附件版本、责任人和下次跟进时间。遇到可疑附件，先隔离复核。
+
+## 实操练习
+
+把原邮件交给 AI，要求每个值附原文证据。删去数量再跑一次。合格结果应把数量改为待确认，不能沿用上一轮的 200 只。对只有一句询价的邮件，先问型号、数量和目的地。
+
+**自测**　客户只发来一句“Please send your best price”，没有提供产品型号、数量和目的地。最合理的处理是什么？
+
+- A. AI 根据市场行情直接生成正式报价
+- B. 创建询盘记录，标记缺失字段，先询问影响报价的关键问题
+- C. 直接把询盘标记为无效并删除
+
+<Accordion title="查看答案与理由">
+
+选 B。先保存询盘、标记缺失字段，并提出影响报价的关键澄清问题，避免凭空报价。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 04 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="线索与商机">
+
+| 概念 | 中文理解 | 核心问题 | 示例 |
+| --- | --- | --- | --- |
+| Lead | 潜在客户线索 | 这家公司是否可能成为客户？ | 发现一家经营售后轮毂的进口商。 |
+| Inquiry | 客户询问 / 询盘 | 客户具体想了解或采购什么？ | 客户询问 18 英寸轮毂的价格和 MOQ。 |
+| Opportunity | 销售机会 | 是否存在值得推进的商业项目？ | 已确认型号、数量、目的地和报价时间表。 |
+| Customer | 已成交客户 | 是否已形成实际交易关系？ | 客户接受报价并进入订单执行。 |
+
+</Accordion>
+
+<Accordion title="需求核对">
+
+| 维度 | 需要确认的内容 | 缺失时的风险 |
+| --- | --- | --- |
+| 产品 Product | 产品类别、型号、图片、材质、用途。 | 无法确认供应商和产品匹配。 |
+| 规格 Specification | 尺寸、参数、标准、适配条件、工艺。 | 报价错误或产品不兼容。 |
+| 数量 Quantity | 样品数量、首单数量、预计年需求。 | 无法核算阶梯价格和 MOQ。 |
+| 价格 Commercial | 目标价、币种、贸易条款、付款条件。 | 报价口径不一致。 |
+| 交付 Delivery | 目的港/地址、需要日期、运输方式。 | 物流和交期不可评估。 |
+| 决策 Process | 决策人、供应商选择标准、项目时间表。 | 跟进对象和节奏不明确。 |
+
+</Accordion>
+
+<Accordion title="轮毂询盘字段">
+
+| 字段 | 提取结果 | 状态 |
+| --- | --- | --- |
+| Product | Alloy wheel | 已提取 |
+| Quantity | 200 pcs | 已提取 |
+| Size | 18 × 8.5 | 已提取 |
+| PCD | 5 × 112 | 已提取 |
+| ET | 35 | 已提取 |
+| CB | 66.6 mm（单位需确认或按标准字段约定） | 待确认单位 |
+| Finish | Gloss black | 已提取 |
+| Trade Term | FOB Ningbo | 已提取 |
+| Lead Time | Requested, value not specified | 待回复 |
+| Samples | Customer asks availability | 需内部确认 |
+
+</Accordion>
+
+<Accordion title="询盘分级">
+
+| 类型 | 典型表现 | 建议处理 |
+| --- | --- | --- |
+| Qualified Inquiry | 产品与业务匹配，需求具体，客户身份或业务有可核验信息。 | 优先确认缺失信息，安排报价评估。 |
+| Needs Clarification | 有合理需求，但规格、数量、目的地或时间不完整。 | 生成澄清问题，暂不做无依据的正式报价。 |
+| Low-fit Inquiry | 产品不匹配、数量低于能力范围或目标市场不适配。 | 礼貌说明限制，或寻找可行替代方案。 |
+| Spam / Fraud Risk | 异常链接、可疑附件、身份矛盾、异常付款要求等。 | 隔离邮件，人工安全和业务核验，不打开可疑附件。 |
+| Invalid / Irrelevant | 误发、推销、与业务无关或无法形成真实需求。 | 标记原因，关闭或归档。 |
+
+</Accordion>
+
+<Accordion title="资格审查方法">
+
+| 业务场景 | 建议方式 | 原因 |
+| --- | --- | --- |
+| 常规产品询价 | 简化 BANT + 需求完整度 | 快速确认预算、需求、决策和时间。 |
+| 轮毂 OEM/ODM 项目 | BANT + 决策流程 + 技术需求 | 涉及规格确认、测试、模具或定制、采购审批。 |
+| 大型分销商长期供应项目 | MEDDIC 思路 | 可能有多个决策人、供应商评估和长期采购计划。 |
+| 小型饰品批发订单 | 需求字段清单 + 简化 BANT | 更关注款式、材质、MOQ、价格和交付。 |
+
+</Accordion>
+
+<Accordion title="跟进分工">
+
+| 角色 | 负责事项 | 需要交付 |
+| --- | --- | --- |
+| Sales Owner | 客户沟通、需求澄清、商务条件和跟进。 | 确认后的需求、客户预期、下一步计划。 |
+| Product Specialist | 规格、材质、适配、产品资料和技术可行性。 | 规格核验、技术问题清单、产品匹配结论。 |
+| Purchasing / Sourcing | 寻找合适供应商、核实成本、MOQ 和交期。 | 供应商报价、成本构成、供应风险。 |
+| Logistics | 运输方式、目的港、运费和交付时间。 | 物流方案、费用估算、运输限制。 |
+| Finance / Compliance | 付款条件、信用风险、贸易合规和必要审查。 | 付款风险意见、合规检查结果。 |
+
+</Accordion>
+
+<Accordion title="询盘状态转换">
+
+| 当前状态 | 触发条件 | 下一状态 | 系统动作 |
+| --- | --- | --- | --- |
+| Received | 原文和附件已保存 | Parsed | 创建解析任务。 |
+| Parsed | 关键字段完整性检查通过 | Qualified / Clarifying | 评分或生成问题。 |
+| Clarifying | 客户回复并补齐信息 | Qualified | 更新需求字段。 |
+| Qualified | 产品和采购可行性已确认 | Quoting | 分配核价任务。 |
+| Quoting | 报价审核通过并发送 | Quotation Sent | 记录报价版本和时间。 |
+| Quotation Sent | 客户接受 / 议价 / 拒绝 | Won / Negotiation / Lost | 更新商机和跟进任务。 |
+
+</Accordion>
+
+<Accordion title="询盘原文、字段提取与英文追问">
+
+```text
+Hi,
+
+We are looking for 200 pcs of 18x8.5 alloy wheels,
+5x112, ET35, CB 66.6, preferably gloss black.
+Please quote FOB Ningbo and let us know the lead time.
+Could you also advise if samples are available?
+
+Regards,
+John
+```
+
+```text
+inquiry:
+  inquiry_id: INQ-2026-0001
+  source: email
+  product_line: alloy_wheels
+  product: alloy_wheel
+  quantity:
+    value: 200
+    unit: pcs
+    confidence: high
+  specifications:
+    diameter: 18
+    width: 8.5
+    pcd: "5x112"
+    et: 35
+    center_bore:
+      value: 66.6
+      unit: unknown
+  finish: gloss_black
+  trade_term: FOB
+  port: Ningbo
+  requested_lead_time: unknown
+  sample_request: true
+  missing_fields:
+    - lead_time_requirement
+    - center_bore_unit_confirmation
+  evidence:
+    source_message_id: ...
+    extracted_at: ...
+```
+
+```text
+1. Could you confirm the vehicle application
+   or target fitment for these wheels?
+
+2. Is the center bore value 66.6 mm?
+
+3. Do you have a preferred load rating
+   or certification requirement?
+
+4. Is 200 pcs the total order quantity,
+   or the quantity per design?
+
+5. Do you have a required delivery window?
+
+6. Would you like us to quote samples separately?
+```
+
+```text
+1. Which styles or product categories
+   are you interested in?
+
+2. Do you require gold plating, silver plating,
+   or both?
+
+3. What quantity do you expect per style?
+
+4. Do you have a target wholesale price range?
+
+5. Do you need private-label packaging
+   or customized logo options?
+
+6. Which country or delivery address
+   should we use for the shipping estimate?
+```
+
+```text
+Inquiry: INQ-2026-0001
+
+Task 1 — Sales Owner
+  confirm vehicle application and order split
+  status: waiting_for_customer
+
+Task 2 — Product Specialist
+  verify wheel specification compatibility
+  status: assigned
+
+Task 3 — Purchasing
+  check supplier availability, MOQ and cost
+  status: blocked_until_spec_confirmed
+
+Task 4 — Logistics
+  estimate FOB / freight options
+  status: pending_destination_details
+
+Coordinator:
+  track dependencies
+  consolidate verified responses
+  prepare quotation brief
+```
+
+```text
+Inquiry
+  inquiry_id
+  company_id
+  contact_id
+  source_channel
+  source_message_id
+  product_line
+  requirement_schema
+  qualification_status
+  pipeline_state
+  owner_id
+  created_at
+  updated_at
+
+InquiryItem
+  inquiry_id
+  product_id_or_description
+  quantity
+  unit
+  specifications
+  evidence_refs
+
+Task
+  task_id
+  inquiry_id
+  department
+  assignee
+  dependency_ids
+  due_at
+  status
+  result
+
+InquiryEvent
+  event_id
+  inquiry_id
+  event_type
+  previous_state
+  new_state
+  actor
+  timestamp
+  evidence_ref
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: Foreign Trade Inquiry Management Agent
+
+OBJECTIVE:
+Turn incoming customer messages into accurate,
+traceable and actionable inquiry records.
+
+PROCESS:
+1. Capture the original message and attachments safely.
+2. Identify company, contact, channel and related CRM records.
+3. Extract product, specification, quantity, commercial
+   terms, destination, timeline and decision context.
+4. For each field, record source evidence and confidence.
+5. Separate explicit facts, inferred hypotheses and unknowns.
+6. Classify the inquiry: qualified, clarification needed,
+   low fit, irrelevant or risk review.
+7. Apply a suitable qualification framework without
+   asking every question at once.
+8. Generate only the most important clarification questions.
+9. Route product, sourcing, logistics and sales tasks
+   to the correct owners with dependencies.
+10. Update CRM and pipeline state using allowed transitions.
+11. Keep an audit trail for every important change.
+12. Prepare a quotation brief only after required checks.
+
+GUARDRAILS:
+- Never invent specifications, quantity, budget or deadlines.
+- Never turn an assumption into a confirmed customer fact.
+- Never promise price, stock, lead time or compliance.
+- Escalate suspicious messages and risky attachments.
+- Require approval for external commitments and quotations.
+
+OUTPUT:
+Structured inquiry record, missing-field list,
+qualification rationale, clarification draft,
+department tasks, pipeline state and next action.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 04 课，Inquiry Management & Sales Qualification。
+- [Salesforce 的客户关系管理说明](https://www.salesforce.com/crm/what-is-crm/)

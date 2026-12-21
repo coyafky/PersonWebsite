@@ -23,6 +23,7 @@ export default async function ColumnsPage() {
 
   return (
     <div className="page-shell">
+      <p><Link href="/youtube">YouTube 学习笔记 · 按博主和主题阅读视频笔记 →</Link></p>
       <CollectionList
         title="专栏"
         eyebrow="COLUMNS / BY TOPIC"

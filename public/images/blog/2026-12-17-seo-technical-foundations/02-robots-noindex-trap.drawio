@@ -1,0 +1,42 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="470" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="错法：robots.txt 拦抓取，页面上的 noindex 就读不到" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="a" value="&lt;b&gt;robots.txt&lt;/b&gt;&lt;br&gt;Disallow: /private-page/" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="84" width="195" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="b" value="&lt;b&gt;Googlebot 进不去&lt;/b&gt;&lt;br&gt;被 robots.txt 拒绝" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="265" y="84" width="195" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="c" value="&lt;b&gt;读不到页面上的&lt;/b&gt;&lt;br&gt;&lt;b&gt;noindex 标签&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="490" y="84" width="195" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="d" value="&lt;b&gt;结果&lt;/b&gt;&lt;br&gt;别人一链过来&lt;br&gt;URL 仍可能被索引" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=14;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="715" y="84" width="205" height="86" as="geometry" />
+    </mxCell>
+    <mxCell id="page" value="页面里写着&lt;br&gt;meta robots: noindex" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#8a6d3b;dashed=1;dashPattern=4 4;strokeWidth=1.5;fontSize=13;fontColor=#5a4a2a;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="465" y="238" width="245" height="68" as="geometry" />
+    </mxCell>
+    <mxCell id="ep" value="爬虫看不到这一层" edge="1" parent="1" source="page" target="c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#8a6d3b;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#5a4a2a;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ok" value="&lt;b&gt;正确做法&lt;/b&gt;　允许抓取 → 页面返回 noindex → 爬虫读到后把页面移出索引&lt;br&gt;或者：加密码保护 / 直接删掉内容" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="352" width="880" height="82" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="a" target="b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="b" target="c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="c" target="d" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

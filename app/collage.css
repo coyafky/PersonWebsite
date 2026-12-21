@@ -969,6 +969,80 @@ h2,
   border-top: 2px dashed rgba(45, 45, 45, 0.2);
 }
 
+/* ═══ 首页入口分流：四张带代表内容的纸片 ═══════════════════════════ */
+
+.home-pathway-card {
+  background-color: var(--color-cutout-paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  border: none;
+  clip-path: var(--torn-small);
+  box-shadow: var(--paper-lift-sm);
+  rotate: -1deg;
+  transition: rotate var(--transition-fast), translate var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.home-pathway-card:nth-child(2n) {
+  rotate: 1deg;
+}
+
+.home-pathway-card:nth-child(3n) {
+  rotate: -0.5deg;
+}
+
+.home-pathway-card:hover,
+.home-pathway-card:focus-visible {
+  rotate: 0deg;
+  translate: 0 -3px;
+  box-shadow: var(--paper-lift-hover);
+}
+
+.home-pathway-label {
+  padding: 3px 10px;
+  background: var(--color-clipping-orange);
+  clip-path: var(--cut-tag);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-pathway-international-trade .home-pathway-label,
+.home-pathway-writing .home-pathway-label {
+  background: var(--color-clipping-blue);
+  color: #fff;
+}
+
+.home-pathway-gallery .home-pathway-label {
+  background: var(--color-clipping-violet);
+  color: #fff;
+}
+
+.home-pathway-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.home-pathway-sample strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.home-pathway-action {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-clipping-red-text);
+}
+
+.home-pathway-card:focus-visible {
+  outline: 2px dashed var(--color-clipping-red);
+  outline-offset: -7px;
+}
+
 .panel-row {
   border-bottom: 1px dashed rgba(45, 45, 45, 0.2);
   font-family: var(--font-mono);

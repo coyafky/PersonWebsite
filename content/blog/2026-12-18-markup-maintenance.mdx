@@ -1,0 +1,1493 @@
+---
+title: "结构化数据维护：Schema 测试、富结果监控、错误修复与一致性"
+date: "2026-12-18"
+summary: "学习 Schema Testing、Rich Result Monitoring、Error Resolution、Content Consistency、Eligibility Checks 和 Documentation Updates，建立 Google Structured Data 的持续质量管理体系。"
+tags:
+  - "SEO"
+  - "结构化数据"
+  - "Schema 验证"
+  - "维护"
+status: draft
+cover: "/images/blog/2026-12-18-markup-maintenance/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 17
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Structured data maintenance and quality management: schema testing, rich result monitoring, error resolution, content consistency, eligibility checks and documentation."
+---
+
+
+
+> 本课承接 Search Features，重点不是继续增加 Schema 类型，而是建立一套可测试、可监控、可修复、可追踪、可交接的结构化数据质量管理机制。
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-markup-maintenance/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 本课路线图
+
+#### Markup Maintenance — 结构化数据维护
+
+1. Schema Testing — 结构化数据测试。
+2. Rich Result Monitoring — 富媒体搜索结果监控。
+3. Error Resolution — 错误排查与修复。
+4. Content Consistency — 页面内容一致性。
+5. Eligibility Checks — Google 搜索展示资格检查。
+6. Documentation Updates — 技术文档与维护记录更新。
+
+本课贯穿两个业务案例：
+
+- Alloy Wheels B2B：Next.js + CMS 的轮毂产品目录、技术文章、企业页面。
+- Jewelry B2C：Shopify 商品、变体、价格、库存、评价和博客。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 17 讲「Structured Data」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 00. Markup Maintenance Fundamentals｜结构化数据维护基础
+
+### 00.1 What Is Markup Maintenance?
+
+Markup Maintenance 是对网站结构化数据进行持续质量管理的过程。
+
+网站上线后，内容和业务数据都会变化：
+
+- 产品名称、SKU、图片和技术规格更新；
+- Shopify 商品价格、库存、变体发生变化；
+- 文章作者、发布时间和修改时间发生变化；
+- 网站 URL、Canonical、Breadcrumb 发生变化；
+- Theme、App、CMS 或 Next.js 模板发生更新；
+- Google 搜索功能的资格要求和政策发生变化。
+
+如果 JSON-LD 没有随实际内容更新，就可能出现错误、误导性标记或失去搜索增强展示资格。
+
+### 00.2 The Six Maintenance Dimensions
+
+| Module | Core question | Main deliverable |
+|---|---|---|
+| Schema Testing | 标记是否能正确解析和验证？ | 测试报告 |
+| Rich Result Monitoring | Google 发现了什么问题？ | 监控报告 |
+| Error Resolution | 如何定位并修复根因？ | 修复记录 |
+| Content Consistency | 标记是否与可见内容和业务数据一致？ | 一致性审计 |
+| Eligibility Checks | 页面是否符合具体搜索功能资格？ | 资格检查表 |
+| Documentation Updates | 变更是否被记录和交接？ | Schema 文档与变更日志 |
+
+### 00.3 Three Different Kinds of Correctness
+
+必须区分三个层次：
+
+1. Syntax correctness：JSON / JSON-LD 语法正确。
+2. Vocabulary correctness：Schema.org 类型、属性和关系使用正确。
+3. Google search feature eligibility：满足特定 Google 搜索展示功能的技术要求和内容政策。
+
+前两层通过，并不代表第三层一定通过。即使通过 Rich Results Test，也不代表 Google 一定展示增强结果。
+
+Google 明确指出，结构化数据只是让页面有资格参与某些搜索展示，并不保证实际展示。搜索结果还会受到查询、设备、地区和其他因素影响。
+
+官方资料：
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+---
+
+## PART 01 — Schema Testing｜结构化数据测试
+
+### 01.1 Why Schema Testing Matters
+
+开发人员生成 JSON-LD 后，不能只确认代码没有语法错误。
+
+常见问题包括：
+
+- JSON 语法错误；
+- `@context` 或 `@type` 错误；
+- Property 使用了错误的数据类型；
+- 必需属性缺失；
+- URL、图片或资源不可访问；
+- 页面输出了重复或冲突的实体；
+- Schema 描述了页面上不可见的内容；
+- 标记使用了 Google 不支持的搜索功能类型。
+
+因此，测试必须覆盖代码、Schema 词汇、Google 资格和真实线上页面。
+
+### 01.2 Four-Layer Testing Model
+
+```text
+Layer 1 — Syntax Validation
+        |
+        v
+Layer 2 — Schema.org Validation
+        |
+        v
+Layer 3 — Google Rich Result Eligibility
+        |
+        v
+Layer 4 — Live URL / Crawl Validation
+```
+
+#### Layer 1 — Syntax Validation
+
+检查：
+- JSON 是否可以解析；
+- 字符串、数组、对象是否闭合；
+- 逗号和引号是否正确；
+- JSON-LD 是否被正确输出；
+- 是否存在非法注释。
+
+JSON-LD 示例：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "17x7.5 Flow Formed Alloy Wheel"
+}
+```
+
+#### Layer 2 — Schema.org Validation
+
+使用 Schema Markup Validator 检查：
+- Type 是否存在；
+- Property 是否属于对应类型或其父类型；
+- Value Type 是否正确；
+- Entity Relationship 是否合理；
+- `@id` 是否正确；
+- 是否存在不规范的 Schema 词汇使用。
+
+工具：
+https://validator.schema.org/
+
+注意：Schema Markup Validator 检查通用 Schema.org 标记，不负责判断所有 Google 搜索增强展示资格。
+
+#### Layer 3 — Google Rich Results Test
+
+Google 官方工具：
+https://search.google.com/test/rich-results
+
+可以：
+- 测试公开 URL；
+- 测试代码片段；
+- 检测 Google 支持的富媒体结果类型；
+- 查看错误和警告；
+- 查看 Google 渲染后的相关源代码；
+- 选择 Smartphone 或 Desktop 测试用户代理。
+
+Rich Results Test 支持 JSON-LD、RDFa 和 Microdata。
+
+公开 URL 的页面资源必须能被匿名访问。被防火墙、密码或其他访问限制阻挡的资源可能无法测试。
+
+#### Layer 4 — Live URL Validation
+
+部署后，使用 Search Console URL Inspection 检查真实页面。
+
+需要关注：
+- Google 是否可以抓取；
+- Page fetch 是否成功；
+- 是否允许索引；
+- Google-selected canonical；
+- 页面已索引版本；
+- Live Test 结果；
+- 页面中的结构化数据问题。
+
+URL Inspection：
+https://support.google.com/webmasters/answer/12482179
+
+### 01.3 Testing Tools Comparison
+
+| Tool | Main purpose | What it does not guarantee |
+|---|---|---|
+| JSON Parser | 检查 JSON 语法 | 不验证 Google 资格 |
+| Schema Markup Validator | 检查 Schema.org 标记 | 不验证所有 Google Rich Results 要求 |
+| Rich Results Test | 检查 Google 支持的富媒体结果标记 | 不保证搜索结果实际展示 |
+| URL Inspection | 检查 Google 已知和实时 URL 状态 | 不等于完整的全站审计 |
+| Search Console Reports | 监控 Google 发现的支持类型及问题 | 不列出网站全部 Schema 项目 |
+
+### 01.4 Example — Incorrect Product Markup
+
+以下为故意构造的错误示例：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "17 Inch Alloy Wheel",
+  "offers": {
+    "@type": "Offer",
+    "price": "unknown",
+    "priceCurrency": "USD",
+    "availability": "InStock"
+  }
+}
+```
+
+需要检查：
+- `price` 是否为有效价格；
+- 价格是否与页面显示一致；
+- 库存状态是否真实；
+- 页面是否属于直接销售场景；
+- 页面是否满足具体 Google 搜索功能的资格要求。
+
+正确做法不是随便填一个价格，而是回到业务数据源，决定哪些属性应该输出，哪些属性应该省略。
+
+### 01.5 Testing Checklist
+
+- [ ] JSON-LD 能够解析。
+- [ ] Schema.org 类型和属性正确。
+- [ ] Google Rich Results Test 没有关键错误。
+- [ ] 警告已评估并记录。
+- [ ] URL 可以公开抓取。
+- [ ] 图片资源可以访问。
+- [ ] 页面可见内容与标记一致。
+- [ ] 没有重复或冲突实体。
+- [ ] 生产环境再次测试通过。
+- [ ] 测试结果已保存。
+
+---
+
+## PART 02 — Rich Result Monitoring｜富媒体搜索结果监控
+
+### 02.1 What Is Rich Result Monitoring?
+
+Rich Result Monitoring 是通过 Google Search Console 等工具，持续观察 Google 发现的结构化数据及其搜索增强展示状态。
+
+目标不是只看某次测试是否通过，而是回答：
+
+- Google 是否发现了我们的 Schema？
+- 有多少有效项目？
+- 有多少无效项目？
+- 哪些问题正在增加？
+- 最近的部署是否引入新问题？
+- 修复后 Google 是否确认问题已经消失？
+- 搜索增强展示的展示次数是否发生变化？
+
+### 02.2 Search Console Rich Result Reports
+
+官方文档：
+https://support.google.com/webmasters/answer/7552505
+
+Rich Result Reports 可以帮助：
+- 查看 Google 发现的有效和无效结构化数据项目；
+- 查看关键问题和非关键问题；
+- 查看受影响项目；
+- 跟踪部分搜索增强展示的变化；
+- 检查修复是否有效。
+
+重要限制：
+
+1. 报告不是网站所有结构化数据的完整清单。
+2. 报告展示的是用于质量评估的样本。
+3. 报告数字统计的是结构化数据项目，不一定等于 URL 数量。
+4. 只有 Google 发现受支持类型的标记后，相关报告才可能出现。
+5. 没有某个报告，不代表网站没有任何 Schema。
+
+未出现在报告中的 URL，可以使用 URL Inspection 单独检查。
+
+### 02.3 How to Read the Report
+
+#### Valid Items
+
+没有关键错误、可以参与对应搜索增强展示的项目。
+
+注意：Valid 不代表一定展示。
+
+#### Invalid Items
+
+存在阻止该结构化数据项目参与对应搜索增强展示的关键问题。
+
+#### Critical Issues
+
+导致项目无效的关键问题。
+
+#### Non-critical Issues
+
+不会使项目立即失去资格，但可能影响展示完整度或建议进一步完善的问题。
+
+### 02.4 Monitoring Workflow
+
+```text
+Google Search Console
+        |
+        v
+Open Rich Result Reports
+        |
+        v
+Review Valid / Invalid Items
+        |
+        v
+Identify Critical / Non-critical Issues
+        |
+        v
+Group Affected URLs by Template
+        |
+        v
+Compare with Previous Monitoring Period
+        |
+        v
+Create Fix Tasks
+        |
+        v
+Record Results
+```
+
+### 02.5 Monitoring Metrics
+
+| Metric | Meaning | How to use |
+|---|---|---|
+| Valid items | 有效结构化数据项目数 | 观察有效项目变化 |
+| Invalid items | 无效项目数 | 发现质量问题 |
+| Critical issues | 关键问题 | 优先修复 |
+| Non-critical issues | 非关键问题 | 评估改善 |
+| Affected URLs | 受影响页面 | 定位模板 |
+| Rich result impressions | 富媒体结果展示次数 | 观察搜索展示表现 |
+| Validation status | 修复验证状态 | 追踪闭环 |
+
+不要把 Valid Items 增加直接等同于 SEO 排名增长。
+
+### 02.6 Monitoring Cadence
+
+以下是建议的内部运营频率，并非 Google 强制要求。
+
+| Frequency | Monitoring task |
+|---|---|
+| Daily | 商品价格、库存等业务数据同步告警 |
+| Weekly | 检查新发布模板和重要页面 |
+| Monthly | 复盘 Rich Result Reports |
+| After deployment | 运行结构化数据回归测试 |
+| After theme/app updates | 检查重复和冲突标记 |
+| After URL migration | 检查 Canonical、Breadcrumb 和 Sitemap |
+
+### 02.7 Dashboard Example
+
+```yaml
+monitoring:
+  period: "2026-12"
+  site: "https://example.com"
+
+  reports:
+    product_snippets:
+      status: monitored
+      valid_items: null
+      invalid_items: null
+      critical_issues: []
+
+    merchant_listings:
+      status: not_applicable
+      reason: "B2B inquiry-only pages"
+
+    breadcrumbs:
+      status: monitored
+      valid_items: null
+      invalid_items: null
+
+  actions:
+    - id: SEO-001
+      issue: "Missing required property"
+      owner: technical-seo
+      status: open
+```
+
+`null` 表示尚未从真实 Search Console 数据获取，不得用虚构数字填充。
+
+---
+
+## PART 03 — Error Resolution｜错误排查与修复
+
+### 03.1 Error Resolution Is Root-Cause Analysis
+
+不要把错误修复理解成逐个页面手工改代码。
+
+如果 200 个产品页面出现同一种错误，根因可能是同一个 Product Schema 模板，而不是 200 个独立问题。
+
+正确的技术排查方式是：
+
+1. 确认问题类型；
+2. 收集受影响 URL；
+3. 找到共同模板；
+4. 检查业务数据源；
+5. 定位代码或数据映射；
+6. 修复根因；
+7. 测试代表性页面；
+8. 部署；
+9. 再次测试；
+10. 记录结果。
+
+### 03.2 Error Classification
+
+| Error class | Example | Investigation |
+|---|---|---|
+| Syntax | JSON 解析失败 | 检查生成代码 |
+| Vocabulary | 使用错误 Schema Type | 检查 Schema.org |
+| Missing property | 缺少特定功能要求的字段 | 对照 Google 指南 |
+| Invalid value | 日期、价格或 URL 格式错误 | 检查数据映射 |
+| Data mismatch | 标记价格与页面价格不同 | 检查 Source of Truth |
+| Crawl access | 页面或图片无法抓取 | 检查 robots、权限、HTTP |
+| Eligibility | 页面不满足展示政策 | 检查业务场景和内容 |
+| Duplicate markup | 多个系统输出冲突节点 | 检查 Theme、App、CMS |
+
+### 03.3 Error Resolution Flow
+
+```text
+Issue Detected
+      |
+      v
+Classify Error
+      |
+      v
+Collect Affected URLs
+      |
+      v
+Find Common Template / Data Source
+      |
+      v
+Identify Root Cause
+      |
+      v
+Propose Fix
+      |
+      v
+Local Test
+      |
+      v
+Deploy
+      |
+      v
+Live URL Test
+      |
+      v
+Validate Fix in Search Console
+      |
+      v
+Record Resolution
+```
+
+### 03.4 Google Official Fix Workflow
+
+Google 官方建议：
+
+1. 打开对应 Rich Result Report。
+2. 选择具体问题。
+3. 查看受影响页面。
+4. 优先处理同一种问题涉及的相关 URL。
+5. 如果是模板错误，修复模板。
+6. 部署修复。
+7. 确认页面没有被 robots.txt 或 noindex 阻止抓取。
+8. 使用 URL Inspection 的 Test Live URL 检查。
+9. 在问题详情页提交 Validate Fix。
+10. 跟踪验证结果。
+
+官方指南：
+https://support.google.com/webmasters/answer/13300208
+
+### 03.5 Validation States
+
+| Status | Meaning | Action |
+|---|---|---|
+| Not Started | 尚未开始验证 | 检查问题并提交验证 |
+| Started | 验证进行中 | 等待并监控 |
+| Looking Good | 已检查实例暂时通过 | 继续等待 |
+| Passed | 已知实例均已解决 | 记录完成 |
+| Failed | 仍有页面存在问题 | 检查失败 URL 后修复 |
+| N/A | 无需验证或已通过其他方式解决 | 根据情况记录 |
+
+Google 的验证可能需要两周或更长时间，取决于抓取频率。
+
+不要在验证未结束时反复提交 Validate Fix。失败后，应先检查失败 URL 和剩余实例，再重新开始验证。
+
+### 03.6 Example — Shopify Product Price Mismatch
+
+场景：
+
+- Shopify 商品价格：$34.99；
+- 页面可见价格：$34.99；
+- JSON-LD Offer Price：$29.99。
+
+可能原因：
+- 主题仍在读取旧价格字段；
+- Compare-at Price 被误当成实际价格；
+- App 输出了旧 Schema；
+- 变体价格没有同步；
+- 缓存未更新。
+
+修复步骤：
+
+1. 检查 Shopify Product / Variant 数据。
+2. 检查主题 Product Schema。
+3. 检查 SEO App 输出。
+4. 确认最终 HTML 中所有 Offer 节点。
+5. 统一价格来源。
+6. 清理冲突的重复输出。
+7. 使用 Rich Results Test 验证。
+8. 记录修复版本。
+
+### 03.7 Example — Next.js Article Author Error
+
+场景：
+
+文章页面有 Author Schema，但作者页面已经被删除。
+
+处理：
+
+1. 检查 CMS 中作者记录。
+2. 检查文章 Frontmatter。
+3. 检查 Author URL 是否有效。
+4. 确认 Person 的身份信息真实。
+5. 决定修复作者页面或更新引用。
+6. 重新构建并部署。
+7. 测试 Article / BlogPosting。
+8. 保存变更记录。
+
+---
+
+## PART 04 — Content Consistency｜页面内容一致性
+
+### 04.1 What Is Content Consistency?
+
+Content Consistency 是指结构化数据描述的内容必须与用户实际看到的页面内容、真实业务数据和页面主体保持一致。
+
+这是整个维护体系中非常重要的一部分。
+
+一个 JSON-LD 可以：
+- 语法正确；
+- Schema.org 验证通过；
+- Rich Results Test 没有关键错误；
+
+但如果它描述了页面中不存在的商品价格、评价、作者、地点或活动，仍然可能违反 Google 的内容质量要求。
+
+Google 官方要求，结构化数据必须代表页面主要内容，不能标记对用户不可见或具有误导性的内容。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+### 04.2 Four Sources of Truth
+
+| Data layer | Example | Role |
+|---|---|---|
+| Business database | Shopify / Product DB | 真实业务数据 |
+| CMS | Article / Author / Category | 内容管理 |
+| Rendered page | HTML / Visible UI | 用户实际看到的内容 |
+| JSON-LD | Structured Data | 搜索引擎可读取的结构化描述 |
+
+这四层必须建立明确的数据映射关系。
+
+### 04.3 Product Consistency Matrix
+
+以饰品 Shopify 商品为例：
+
+| Field | Shopify source | Visible page | JSON-LD |
+|---|---|---|---|
+| Product name | Product.title | 商品标题 | Product.name |
+| SKU | Variant.sku | 视页面展示 | Product.sku |
+| Price | Variant.price | 商品价格 | Offer.price |
+| Currency | Store currency | 价格货币 | Offer.priceCurrency |
+| Availability | Inventory | 库存状态 | Offer.availability |
+| Image | Product media | 商品图片 | Product.image |
+| Variant | Product options | 变体选择 | ProductGroup / Product |
+
+### 04.4 Content Consistency Rules
+
+#### Rule 1 — Name Consistency
+
+Schema 中的商品名称应准确反映页面上的商品。
+
+#### Rule 2 — Price Consistency
+
+Offer Price 必须与实际向用户展示的价格相符。
+
+#### Rule 3 — Availability Consistency
+
+不能在商品缺货时仍标记 InStock。
+
+#### Rule 4 — Review Consistency
+
+评分和评价数量必须来自真实、可见的评价数据。
+
+#### Rule 5 — Image Consistency
+
+不能用与当前商品无关的图片描述商品。
+
+#### Rule 6 — Author Consistency
+
+Article 作者必须与真实作者身份一致。
+
+#### Rule 7 — Event Consistency
+
+活动日期、地点和状态必须与实际活动信息一致。
+
+#### Rule 8 — Entity Consistency
+
+不能将合作工厂、经销商、品牌方和网站经营主体混为同一个实体。
+
+### 04.5 Alloy Wheels B2B Example
+
+真实产品数据：
+
+```yaml
+product:
+  model: "AW-1701"
+  diameter: "17 inches"
+  width: "7.5 inches"
+  pcd: "5x114.3"
+  offset: "ET40"
+  center_bore: "73.1 mm"
+  finish: "Gloss Black"
+  price: null
+  inventory: null
+  business_model: "inquiry"
+```
+
+对应原则：
+
+- Product 名称与页面一致；
+- 技术规格来自产品数据库；
+- 不虚构零售价格；
+- 不虚构库存；
+- 不把询价状态转换成 Offer；
+- 不把供应商或合作工厂的身份错误映射为网站主体。
+
+### 04.6 Consistency Audit
+
+```text
+Product Database
+      |
+      v
+CMS / Commerce Data
+      |
+      v
+Rendered HTML
+      |
+      v
+JSON-LD
+      |
+      v
+Automated Comparison
+      |
+      v
+Mismatch Report
+```
+
+建议对高频变化字段建立自动化检查：
+- Price；
+- Availability；
+- SKU；
+- Product URL；
+- Image URL；
+- Variant；
+- Review Count。
+
+---
+
+## PART 05 — Eligibility Checks｜搜索展示资格检查
+
+### 05.1 What Is Eligibility?
+
+Eligibility 是判断某个页面是否符合 Google 某项搜索增强展示功能的要求。
+
+需要区分：
+
+- Schema.org 支持某个类型；
+- Google Search 支持某种搜索展示；
+- 具体页面满足该功能的技术要求；
+- 具体页面满足内容政策；
+- Google 最终决定是否展示。
+
+这几个层次不能混为一谈。
+
+### 05.2 Eligibility Assessment Framework
+
+```text
+Is the Schema Type Supported by Google?
+                 |
+                 v
+Are Required Properties Present?
+                 |
+                 v
+Are Property Values Accurate?
+                 |
+                 v
+Does the Page Show the Same Content?
+                 |
+                 v
+Does the Page Follow Content Policies?
+                 |
+                 v
+Can Google Crawl the Page?
+                 |
+                 v
+Eligible for Consideration
+```
+
+最后一步的含义是有资格参与展示，不是保证实际展示。
+
+### 05.3 Five Eligibility Checks
+
+#### Check 1 — Supported Type
+
+Google 是否支持该类型对应的搜索展示？
+
+参考：
+https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+
+#### Check 2 — Required Properties
+
+是否满足具体搜索功能文档列出的必需属性？
+
+不能把 Schema.org 中所有属性都当成 Google 的必需属性，也不能把推荐属性当成必需属性。
+
+#### Check 3 — Visible Content
+
+标记内容是否能够在页面上被用户看到？
+
+#### Check 4 — Content Policies
+
+是否符合：
+- Google Search spam policies；
+- General Structured Data Guidelines；
+- 对应功能的专属要求；
+- 页面内容质量要求。
+
+#### Check 5 — Crawlability
+
+页面和相关资源是否能够被 Google 抓取？
+
+检查：
+- robots.txt；
+- noindex；
+- HTTP 状态；
+- 页面访问权限；
+- 图片资源；
+- Canonical；
+- 页面是否正常渲染。
+
+### 05.4 Business Eligibility Matrix
+
+| Page | Potential feature | Main condition |
+|---|---|---|
+| Jewelry product | Merchant Listings | 商家直接销售，商品数据真实 |
+| Jewelry product | Product Snippets | 符合产品摘要具体要求 |
+| Wheel inquiry page | Product entity | 产品信息真实；不等于 Merchant Listing |
+| Technical blog | Article | 内容与作者信息真实 |
+| Exhibition page | Event | 真实活动和有效信息 |
+| Company page | Organization | 企业实体信息准确 |
+| Physical store | LocalBusiness | 符合真实本地经营场所条件 |
+| Product review | Review Snippet | 类型和评价数据符合资格要求 |
+
+### 05.5 Common Eligibility Mistakes
+
+1. 认为所有 Schema.org 类型都支持 Google Rich Results。
+2. 认为 Rich Results Test 通过就一定展示。
+3. 给没有公开价格的询价商品虚构 Offer。
+4. 给没有实体门店的线上品牌随意添加 LocalBusiness。
+5. 在页面不可见的内容上添加结构化数据。
+6. 把企业自我评价当作可以获取星级的 Review Snippet。
+7. 忽略页面的 noindex 和 robots.txt 状态。
+8. 忽略 Google 对具体搜索功能的最新要求。
+
+---
+
+## PART 06 — Documentation Updates｜技术文档更新
+
+### 06.1 Why Documentation Matters
+
+结构化数据通常由多个系统共同生成：
+
+- Shopify Theme；
+- Shopify Apps；
+- Next.js Components；
+- CMS；
+- Product Database；
+- Review Platform；
+- SEO Plugins；
+- 第三方数据服务。
+
+如果没有文档，开发人员可能不知道：
+- 哪个模块生成 Product Schema；
+- 哪个系统负责 Offer；
+- 价格从哪里读取；
+- 是否存在重复输出；
+- 修改某个字段会影响哪些页面；
+- 谁负责验证和批准。
+
+Documentation Updates 的目标是让结构化数据成为可交接、可追踪、可维护的技术资产。
+
+### 06.2 Recommended Documentation Structure
+
+```text
+seo/
+└── structured-data/
+    ├── README.md
+    ├── schema-inventory.yaml
+    ├── architecture.md
+    │
+    ├── schemas/
+    │   ├── organization.md
+    │   ├── product.md
+    │   ├── article.md
+    │   ├── breadcrumb.md
+    │   ├── event.md
+    │   └── review.md
+    │
+    ├── data-mapping/
+    │   ├── shopify-product-mapping.md
+    │   ├── wheel-product-mapping.md
+    │   ├── article-frontmatter-mapping.md
+    │   └── entity-relationship-mapping.md
+    │
+    ├── testing/
+    │   ├── testing-sop.md
+    │   ├── test-cases.yaml
+    │   └── validation-reports/
+    │
+    ├── monitoring/
+    │   ├── search-console-monitoring.md
+    │   ├── monitoring-dashboard.yaml
+    │   └── issue-register.yaml
+    │
+    ├── maintenance/
+    │   ├── maintenance-sop.md
+    │   ├── error-resolution.md
+    │   ├── eligibility-checklist.md
+    │   └── changelog.md
+    │
+    └── decisions/
+        └── adr/
+```
+
+### 06.3 Schema Inventory
+
+建议用 YAML 记录：
+
+```yaml
+schema_inventory:
+  site: "https://example.com"
+  last_audited: "2026-12-15"
+
+  page_types:
+    - page_type: "product_detail"
+      schema_types:
+        - Product
+        - BreadcrumbList
+
+      source_of_truth:
+        - Product CMS
+        - Product Database
+
+      implementation:
+        file: "src/lib/seo/schema/product.ts"
+
+      validation:
+        json_syntax: passed
+        schema_validator: passed
+        rich_results_test: pending
+        live_url_inspection: pending
+
+      owner: "technical-seo"
+      status: "active"
+```
+
+以上是模板，不代表任何真实网站已经通过这些检查。
+
+### 06.4 Change Log
+
+每次 Schema 变更都应该记录：
+
+```yaml
+change:
+  id: "SCHEMA-2026-001"
+  date: "2026-12-15"
+  operator: "technical-seo"
+
+  change_type: "data_mapping"
+  affected_schema:
+    - Product
+    - Offer
+
+  affected_pages:
+    - "/products/item-001/"
+
+  reason: "Correct price source mapping"
+
+  validation:
+    local_test: passed
+    schema_validator: passed
+    rich_results_test: passed
+    live_url: pending
+
+  deployment:
+    status: deployed
+
+  approval:
+    required: true
+    approved_by: null
+```
+
+### 06.5 Documentation Update Triggers
+
+以下事件发生时，应更新文档：
+
+- 新增 Schema 类型；
+- 删除 Schema 类型；
+- 更改数据来源；
+- 修改 JSON-LD 生成器；
+- Shopify Theme 更新；
+- SEO App 更换；
+- Next.js 模板重构；
+- CMS 字段调整；
+- Google 官方资格要求发生变化；
+- 修复重大结构化数据问题。
+
+### 06.6 Documentation Review Checklist
+
+- [ ] Schema Inventory 是最新的。
+- [ ] 每种 Schema 有明确的数据来源。
+- [ ] 每个模板有对应负责人。
+- [ ] 测试结果有记录。
+- [ ] 重要问题有 Issue ID。
+- [ ] 变更记录包含日期和修改原因。
+- [ ] Google 官方文档链接可用。
+- [ ] 已记录未解决问题。
+- [ ] 已记录人工审批结果。
+- [ ] 文档与代码版本一致。
+
+---
+
+## PART 07 — Integrated Workflow｜六个模块如何形成闭环
+
+六个模块不是独立任务，而是一个持续运行的质量管理循环。
+
+```mermaid
+flowchart TD
+    A[Schema Implementation] --> B[Schema Testing]
+    B --> C[Eligibility Checks]
+    C --> D[Content Consistency Audit]
+    D --> E[Deploy]
+    E --> F[Rich Result Monitoring]
+    F --> G{Issue Detected?}
+    G -->|Yes| H[Error Resolution]
+    H --> B
+    G -->|No| I[Documentation Updates]
+    I --> J[Scheduled Review]
+    J --> B
+```
+
+### 07.1 Release Gate
+
+每次发布结构化数据变更前，建议设置以下检查：
+
+| Gate | Requirement |
+|---|---|
+| G1 | JSON-LD 语法通过 |
+| G2 | Schema.org 验证完成 |
+| G3 | Google 资格已评估 |
+| G4 | 页面内容一致性通过 |
+| G5 | 重复与冲突 Schema 检查通过 |
+| G6 | 测试结果已记录 |
+| G7 | 需要人工审批的事实已批准 |
+
+未通过必要 Gate 时，不应直接发布。
+
+### 07.2 Human-in-the-Loop
+
+以下内容必须由真人确认：
+
+- 企业主体和品牌关系；
+- 工厂与合作供应商关系；
+- 产品价格和库存映射；
+- 产品评价和评分；
+- 作者身份；
+- 活动状态和地点；
+- 商家地址与营业信息；
+- 可能影响搜索资格的重大政策判断。
+
+Agent 可以检测、分析、提出修复建议和运行测试，但不能自行编造事实。
+
+---
+
+## PART 08 — Business Practice｜两个业务的实践方案
+
+### 08.1 Alloy Wheels B2B
+
+#### Audit Scope
+
+- Product；
+- Organization；
+- BreadcrumbList；
+- Article / BlogPosting；
+- Person；
+- Event（有真实活动时）；
+- LocalBusiness（符合实际场景时）。
+
+#### Main Risks
+
+1. 产品技术规格错误。
+2. Product Offer 与询价模式冲突。
+3. 合作工厂和网站经营主体混淆。
+4. 技术文章作者信息不准确。
+5. 产品 URL 迁移后 Breadcrumb 未更新。
+6. 多个页面模板输出重复 Schema。
+
+#### Acceptance Criteria
+
+- 所有产品数据来自统一数据源；
+- 不虚构价格和库存；
+- 企业和供应商实体分离；
+- 文章作者信息真实；
+- 页面内容和 JSON-LD 一致；
+- 测试和变更记录可追溯。
+
+### 08.2 Jewelry B2C Shopify
+
+#### Audit Scope
+
+- Product；
+- Offer；
+- ProductGroup / Product Variants；
+- BreadcrumbList；
+- Review / AggregateRating；
+- BlogPosting；
+- Organization。
+
+#### Main Risks
+
+1. 商品价格与 Offer 不一致。
+2. Compare-at Price 被错误使用。
+3. 颜色和尺寸变体映射错误。
+4. 库存状态没有及时更新。
+5. Theme 与 App 重复生成 Product Schema。
+6. 评价数量与真实数据不一致。
+7. 商品删除后旧页面和 Schema 未同步处理。
+
+#### Acceptance Criteria
+
+- Product 和 Variant 数据映射准确；
+- 价格与库存实时来源清晰；
+- 评价真实；
+- 无冲突或重复标记；
+- 重要模板有自动化测试；
+- 每次主题升级都重新检查。
+
+---
+
+## PART 09 — Agent Implementation Prompt｜Cindy / Codex 执行提示词
+
+```text
+ROLE
+
+Act as a Senior Technical SEO QA Engineer.
+
+Your task is to build a maintainable Structured Data
+Testing and Maintenance System.
+
+BUSINESS CONTEXT
+
+We operate two separate website projects:
+
+A. Alloy Wheels B2B website:
+   Next.js + CMS + Product Database.
+
+B. Jewelry B2C website:
+   Shopify + Theme + Apps + Product Variants.
+
+Do not mix their business models or data sources.
+
+OBJECTIVE
+
+Implement the six Markup Maintenance modules:
+
+1. Schema Testing
+2. Rich Result Monitoring
+3. Error Resolution
+4. Content Consistency
+5. Eligibility Checks
+6. Documentation Updates
+
+PHASE 1 — DISCOVERY
+
+1. Inspect all existing page templates.
+2. Identify JSON-LD generators.
+3. Identify Shopify Theme and App markup.
+4. Identify CMS and product data sources.
+5. Detect duplicate Schema nodes.
+6. Create a page-type inventory.
+7. Map each Schema type to its source file.
+
+PHASE 2 — TESTING
+
+Build a validation pipeline:
+
+- JSON syntax validation.
+- Schema.org validation.
+- Google Rich Results Test.
+- Live URL validation.
+- Duplicate entity checks.
+- Required property checks.
+
+Never claim that a generic Schema validator
+proves Google rich result eligibility.
+
+PHASE 3 — MONITORING
+
+Create a Search Console monitoring SOP.
+
+Track:
+
+- Valid items.
+- Invalid items.
+- Critical issues.
+- Non-critical issues.
+- Affected URLs.
+- Validation states.
+- Rich result impressions where available.
+
+Do not invent Search Console data.
+
+If API integration is unavailable,
+produce a manual reporting workflow.
+
+PHASE 4 — ERROR RESOLUTION
+
+For every issue:
+
+1. Create an issue ID.
+2. Record the affected URLs.
+3. Identify the shared template.
+4. Identify the source data.
+5. Diagnose the root cause.
+6. Propose a fix.
+7. Run local tests.
+8. Request human approval if required.
+9. Deploy.
+10. Test live URLs.
+11. Record validation status.
+
+Fix root causes rather than manually patching
+large numbers of URLs.
+
+PHASE 5 — CONTENT CONSISTENCY
+
+For Jewelry Shopify, compare:
+
+- Product title.
+- Variant SKU.
+- Price.
+- Currency.
+- Availability.
+- Product image.
+- Review count.
+- Rating value.
+
+For Alloy Wheels B2B, compare:
+
+- Model number.
+- Diameter.
+- Width.
+- PCD.
+- ET.
+- Center Bore.
+- Finish.
+- Product image.
+- Commercial model.
+
+Do not create Offer values when the business
+does not provide a genuine applicable offer.
+
+PHASE 6 — ELIGIBILITY
+
+For every page type, record:
+
+- Google-supported feature.
+- Required properties.
+- Recommended properties.
+- Content policies.
+- Crawlability.
+- Visible content.
+- Eligibility status.
+- Evidence URL.
+
+Use current official Google documentation.
+
+Do not promise rich result display.
+
+PHASE 7 — DOCUMENTATION
+
+Create:
+
+1. schema-inventory.yaml
+2. schema-architecture.md
+3. testing-sop.md
+4. monitoring-sop.md
+5. error-resolution-sop.md
+6. content-consistency-matrix.md
+7. eligibility-checklist.md
+8. changelog.md
+9. issue-register.yaml
+10. validation-report.md
+
+PHASE 8 — AUTOMATION
+
+Where technically feasible, implement:
+
+- Unit tests.
+- Schema regression tests.
+- Product data consistency tests.
+- Duplicate Schema detection.
+- Build-time validation.
+- CI/CD release checks.
+
+Do not assume that a public Google testing
+interface provides an unrestricted automation API.
+Check supported integration methods before implementing.
+
+HUMAN APPROVAL
+
+Require human review for:
+
+- Business identity.
+- Brand ownership.
+- Factory relationships.
+- Product price.
+- Product availability.
+- Reviews and ratings.
+- Author identities.
+- Event details.
+- Local business information.
+
+FINAL REPORT
+
+Provide:
+
+- What was inspected.
+- What passed.
+- What failed.
+- What was not testable.
+- Root causes.
+- Fixes implemented.
+- Remaining risks.
+- Human approval requirements.
+- Next maintenance date.
+
+Never fabricate test results or claim a fix
+has been validated without evidence.
+```
+
+---
+
+## PART 10 — Knowledge Check｜课后考试
+
+### Multiple Choice
+
+#### Q1. Rich Results Test 和 Schema Markup Validator 的主要区别是什么？
+
+A. 两者完全相同。  
+B. 前者测试 Google 支持的富媒体结果，后者验证通用 Schema.org 标记。  
+C. 后者可以保证 Google 排名。  
+D. 前者只测试 HTML。
+
+#### Q2. Rich Results Test 通过是否意味着 Google 一定展示？
+
+A. 是。  
+B. 否。
+
+#### Q3. Search Console Rich Result Reports 中的数字代表什么？
+
+A. 网站总页面数。  
+B. 结构化数据项目数，不一定等于 URL 数量。  
+C. 总点击次数。  
+D. 总关键词数。
+
+#### Q4. 200 个产品 URL 出现相同 Schema 错误，应该优先做什么？
+
+A. 逐页手工修改。  
+B. 找到共同模板和数据源，修复根因。  
+C. 删除全部产品。  
+D. 忽略错误。
+
+#### Q5. 页面价格和 JSON-LD Offer Price 不一致，应该检查什么？
+
+A. 页面背景颜色。  
+B. 商品真实数据源、主题和 App 输出。  
+C. 网站 Logo。  
+D. 图片 Alt。
+
+#### Q6. 以下哪一项属于 Content Consistency？
+
+A. JSON-LD 中的库存状态与实际库存一致。  
+B. 任意增加关键词。  
+C. 隐藏评价但在 Schema 中标记。  
+D. 随机填写作者。
+
+#### Q7. Google Validate Fix 提交后应该怎么做？
+
+A. 立即认为全部修复。  
+B. 跟踪 Google 验证状态和失败 URL。  
+C. 立即删除 Sitemap。  
+D. 不再检查。
+
+#### Q8. Eligibility Checks 主要检查什么？
+
+A. 只检查 JSON 语法。  
+B. 检查支持类型、必需属性、内容政策和抓取条件。  
+C. 只检查网页颜色。  
+D. 只检查关键词密度。
+
+#### Q9. Documentation Updates 应该记录什么？
+
+A. 只有文章标题。  
+B. Schema 来源、负责人、测试、变更和修复结果。  
+C. 只有网站访问量。  
+D. 不需要版本记录。
+
+#### Q10. AI Agent 可以直接编造缺失的产品价格吗？
+
+A. 可以。  
+B. 不可以，必须使用真实业务数据或省略不适用属性。
+
+---
+
+## PART 11 — Graduation Projects｜毕业实践
+
+### Project A — Alloy Wheels B2B
+
+完成一次真实产品结构化数据质量审计：
+
+1. 选择 10 个产品详情页面。
+2. 检查 Product 和 BreadcrumbList。
+3. 检查 JSON-LD 语法。
+4. 检查 Schema.org 词汇。
+5. 检查 Google 搜索展示资格。
+6. 对照产品数据库核实技术规格。
+7. 检查重复 Schema。
+8. 形成错误清单。
+9. 修复至少一个真实问题。
+10. 输出维护报告。
+
+交付文件：
+
+```text
+alloy-wheels-schema-audit/
+├── schema-inventory.yaml
+├── product-consistency-matrix.md
+├── eligibility-report.md
+├── error-register.yaml
+├── validation-report.md
+└── maintenance-sop.md
+```
+
+### Project B — Jewelry B2C Shopify
+
+完成一次 Shopify 商品结构化数据质量审计：
+
+1. 选择 10 个商品页面。
+2. 检查 Product / Offer。
+3. 检查颜色和尺寸变体。
+4. 检查价格与库存。
+5. 检查 Review 数据。
+6. 检查 Theme 和 App 输出。
+7. 检查重复 Product Schema。
+8. 运行测试。
+9. 修复至少一个真实问题。
+10. 建立后续维护计划。
+
+交付文件：
+
+```text
+jewelry-shopify-schema-audit/
+├── schema-inventory.yaml
+├── product-data-mapping.md
+├── variant-consistency.md
+├── review-eligibility.md
+├── theme-app-audit.md
+├── validation-report.md
+└── maintenance-sop.md
+```
+
+---
+
+## PART 12 — Official Learning Resources｜Google 官方学习资料
+
+### Schema Testing
+
+1. Rich Results Test  
+   https://search.google.com/test/rich-results
+
+2. Schema Markup Validator  
+   https://validator.schema.org/
+
+3. Google Structured Data Documentation  
+   https://developers.google.com/search/docs/appearance/structured-data
+
+### Rich Result Monitoring
+
+4. Rich Result Report Overview  
+   https://support.google.com/webmasters/answer/7552505
+
+5. Google Search Console  
+   https://search.google.com/search-console
+
+### Error Resolution
+
+6. Fix Structured Data Issues  
+   https://support.google.com/webmasters/answer/13300208
+
+7. Validation Details  
+   https://support.google.com/webmasters/answer/9216203
+
+8. URL Inspection Tool  
+   https://support.google.com/webmasters/answer/12482179
+
+### Content Consistency and Eligibility
+
+9. General Structured Data Guidelines  
+   https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+10. Structured Data Search Gallery  
+    https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+
+11. Google Search Spam Policies  
+    https://developers.google.com/search/docs/essentials/spam-policies
+
+---
+
+## PART 13 — Key Takeaways｜本课总结
+
+本课建立了结构化数据的六个维护能力：
+
+| Module | Key capability |
+|---|---|
+| Schema Testing | 测试代码和标记 |
+| Rich Result Monitoring | 监控 Google 发现的问题 |
+| Error Resolution | 修复根因 |
+| Content Consistency | 保证数据真实一致 |
+| Eligibility Checks | 判断展示资格 |
+| Documentation Updates | 记录和维护技术资产 |
+
+**核心思想：Schema 不应该只是开发人员写在网页里的 JSON-LD，而应该成为有数据来源、有自动化测试、有监控、有负责人、有变更历史的技术系统。**
+
+---
+
+## PART 14 — Next Lesson｜下一阶段学习方向
+
+建议进入：
+
+**International SEO — 国际化 SEO 与多语言网站架构**
+
+重点：
+
+1. International SEO Fundamentals；
+2. Country Targeting；
+3. Language Targeting；
+4. Regional Targeting；
+5. URL Structures；
+6. ccTLD / Subdomain / Subdirectory；
+7. hreflang；
+8. x-default；
+9. Canonical & hreflang；
+10. International Sitemap；
+11. Geotargeting；
+12. Multilingual Content Management；
+13. International SEO Auditing；
+14. Next.js / Shopify Multilingual SEO。
+
+实践目标：为轮毂 B2B 和饰品 B2C 两个网站建立可持续维护的多语言 SEO 架构，正确处理语言版本、国家版本、Canonical、hreflang 和国际化内容。

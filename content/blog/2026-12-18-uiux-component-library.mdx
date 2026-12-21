@@ -1,0 +1,41 @@
+---
+title: "组件库怎么设计：从 Anatomy 到变体、状态和验收"
+date: "2026-12-18"
+summary: "理解 Component、Component Library 和 Design System 的区别，建立组件 Anatomy、Properties、Variants、States、Composition 和测试清单。"
+tags:
+  - "UI/UX"
+  - "组件库"
+  - "设计系统"
+  - "组件设计"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 10
+domains: [creative-production]
+format: tutorial
+englishSummary: "Design reusable UI components through anatomy, properties, variants, states, composition and testing."
+---
+<Callout type="info" title="组件库不等于设计系统">Component 是单个可复用单元，Component Library 是组件集合，Design System 还包括原则、Tokens、模式、文档和治理。</Callout>
+
+## 先拆解 Component Anatomy
+
+按钮可以拆成容器、标签、图标、尺寸、变体、状态和行为。输入框需要标签、提示、错误、成功、禁用和加载状态。拆解让设计师、开发者和 Agent 共享同一套语言。
+
+## 变体和状态要可控
+
+组件 API 应表达真正需要的差异。不要为每个页面的偶然变化增加一个变体。相同状态在不同组件中应保持一致的命名和行为。
+
+```mermaid
+flowchart LR
+  A[Component Anatomy] --> B[Properties]
+  B --> C[Variants]
+  C --> D[States]
+  D --> E[Composition]
+  E --> F[Documentation 与 Tests]
+```
+
+图：组件从结构拆解开始，经过属性、变体、状态和组合，最终进入文档与测试。
+
+## 组件进入库前要验收
+
+检查键盘操作、焦点、错误状态、不同文字长度、移动端尺寸、主题切换和真实数据。组件能渲染不等于组件可复用。

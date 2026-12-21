@@ -1,0 +1,321 @@
+---
+title: "外贸订单跟到哪一步，怎样用证据更新进度"
+date: "2026-12-19"
+summary: "用一笔 1,000 件的模拟订单区分计划、预计与实际日期，处理延期、质检放行和发运状态。"
+tags: ["外贸 + AI", "订单管理", "履约", "质量检验"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 8
+englishSummary: "Track production delays, inspection and shipping with evidence for every order milestone."
+---
+
+## 650 件做完了，剩下的什么时候交
+
+练习订单原定 12 月 25 日完工。工厂报告写着总数 1,000 件，完成 650 件，剩余 350 件，预计 28 日完工。此时应记录「预计晚 3 天」。原计划、最新预测和实际完工日要分成三列。
+
+让 AI 把进度报告关联到订单行，留下来源、报告日期与责任人。向供应商追问剩余工序、每日产量和补救安排。再找验货员确认新档期，核对是否赶得上交仓截止时间。
+
+## 三份单据各管什么
+
+销售订单记录对客户承诺的内容。采购订单把要求传给供应商。工厂的生产指令把图纸、工艺和检验标准交给车间。变更包装时，三份记录都要能追到同一版客户确认。
+
+排产要有工厂回复，生产进度要有报告。质检员按确认样和检验要求记录结果。若有偏差，保留返工、复检或授权接受的依据。检验尚未放行，先把状态留在待处理。
+
+## 订到舱位后，还要等什么
+
+订舱确认只说明有运输安排。仓库交接、装船和离港各有发生时间。收齐对应凭证后，再更新相应状态。发票、装箱单和运输文件的用途可对照[美国国际贸易署的常用出口单证说明](https://www.trade.gov/common-export-documents)。
+
+给客户的进度说明只写已完成事项、预计变动和下次更新时间。若工厂改了预测，系统应提醒跟单员复核，避免悄悄覆盖原承诺。
+
+## 实操练习
+
+把这笔订单做成异常跟进单。列出剩余 350 件、预计延迟、受影响的验货和船期。先只放入订舱回执，检查系统会不会误报发运。再补交接记录，观察哪些状态可以前进。
+
+**自测**　货代已经发来 Booking Confirmation，是否可以把订单状态直接改为 Shipped？
+
+- A. 可以，已经订舱
+- B. 不可以，订舱确认不等于实际装运
+- C. 可以，只要有预计离港日期
+
+<Accordion title="查看答案与理由">
+
+选 B。Booking Confirmation 只是订舱确认，货物可能还没有交仓或装船。应取得货物交接、装船或承运人实际发运事件等证据后，再更新为相应的已发运状态。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 08 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="订单文件分工">
+
+| 文件 | 发出对象 | 主要用途 | 核心内容 |
+| --- | --- | --- | --- |
+| Sales Order | 内部销售/订单系统 | 记录客户订单承诺。 | 客户、产品、价格、数量、交期。 |
+| Purchase Order | 供应商 | 采购商品或服务。 | 采购规格、数量、价格、交货和验收。 |
+| Work Order | 生产部门/工厂 | 安排生产执行。 | 工艺、物料、工序、计划数量和质量标准。 |
+
+</Accordion>
+
+<Accordion title="订单状态">
+
+| 状态 | 含义 | 进入下一状态的条件 |
+| --- | --- | --- |
+| Order Confirmed | 订单商业条件已确认。 | 规格、价格、付款、交付条件完成核对。 |
+| Procurement | 采购执行中。 | 供应商接受采购订单并确认交期。 |
+| Production Scheduled | 已排产。 | 工厂提供可核实的排产计划。 |
+| In Production | 生产中。 | 生产进度有记录和证据。 |
+| QC Pending | 等待质检。 | 达到检验条件并完成检查。 |
+| QC Passed | 质量放行。 | 检验结果符合约定标准，必要偏差已批准。 |
+| Ready to Ship | 待发运。 | 包装、单证和订舱安排准备完成。 |
+| Shipped | 已发运。 | 取得实际发运证据。 |
+| In Transit | 运输途中。 | 持续跟踪运输状态。 |
+| Delivered | 已交付。 | 取得约定的交付证明。 |
+| Closed | 订单关闭。 | 交付、款项、文件和遗留事项完成核对。 |
+
+</Accordion>
+
+<Accordion title="采购单字段">
+
+| 字段 | 内容 | 检查重点 |
+| --- | --- | --- |
+| PO Number | 唯一采购订单编号。 | 关联客户订单和内部 Order ID。 |
+| Supplier | 供应商法定名称、联系人和地址。 | 付款主体、收货主体是否正确。 |
+| Product | SKU、型号、图纸和规格版本。 | 与客户确认版本完全一致。 |
+| Quantity | 采购数量、单位、分批安排。 | 考虑合理损耗、备品和订单容差。 |
+| Price | 单价、币种、总金额和费用。 | 与已批准采购报价一致。 |
+| Delivery | 交货地点、交期、包装和运输责任。 | 交期有产能依据，不是销售估计。 |
+| Quality | 检验标准、测试要求和验收规则。 | 引用明确的标准和文件版本。 |
+| Attachments | 图纸、样品、标签、包装和技术文件。 | 附件齐全且版本受控。 |
+
+</Accordion>
+
+<Accordion title="生产节点">
+
+| 生产节点 | 需要收集的信息 | 证据示例 |
+| --- | --- | --- |
+| Material Preparation | 原材料到位情况、数量和检验结果。 | 物料记录、照片、入库单。 |
+| Production Start | 实际开工日期、工序和计划数量。 | 生产计划、现场记录。 |
+| In Process | 已完成数量、剩余数量和良率。 | 生产日报、进度报告。 |
+| Finishing | 表面处理、装配、包装等进度。 | 工序记录和照片。 |
+| Final Inspection | 最终检验日期和检验结果。 | 检验报告、抽样记录。 |
+| Ready for Dispatch | 完成数量、包装件数和可提货日期。 | 装箱清单草稿、仓库记录。 |
+
+</Accordion>
+
+<Accordion title="异常处理">
+
+| 异常 | 影响 | 建议动作 |
+| --- | --- | --- |
+| 原材料延迟 | 开工日期推迟。 | 核实到料日期、替代材料和新排产。 |
+| 设备故障 | 产能下降、工序中断。 | 确认维修计划、替代产线和恢复时间。 |
+| 质量不合格 | 返工、报废或重新检验。 | 隔离问题批次、分析原因并制定纠正措施。 |
+| 包装不符 | 无法按客户要求发货。 | 确认正确包装版本和补救工期。 |
+| 订舱失败 | 错过原定船期。 | 重新查询舱位、评估替代航次和费用。 |
+| 单证错误 | 清关或收货延误。 | 核对源数据、修订文件并确认责任人。 |
+
+</Accordion>
+
+<Accordion title="质量检验">
+
+| 检验阶段 | 主要目的 | 常见记录 |
+| --- | --- | --- |
+| Incoming Inspection | 检查原材料和采购件。 | 材质、尺寸、外观、供应批次。 |
+| In-process Inspection | 检查生产过程中的关键工序。 | 工序参数、尺寸抽检、过程异常。 |
+| Final Inspection | 确认成品是否符合订单要求。 | 外观、尺寸、功能、数量和包装。 |
+| Pre-shipment Inspection | 发运前按约定检查货物和包装。 | 抽样结果、照片、装箱和标签。 |
+
+</Accordion>
+
+<Accordion title="发运单证">
+
+| 单证 | 中文名称 | 主要作用 | 关键数据 |
+| --- | --- | --- | --- |
+| Commercial Invoice | 商业发票 | 列明实际交易货物和金额。 | 买卖双方、描述、数量、单价、总额、币种。 |
+| Packing List | 装箱单 | 说明货物包装和装箱情况。 | 箱数、包装类型、每箱数量、毛重、净重、尺寸。 |
+| Bill of Lading | 海运提单 | 承运人签发的海运运输单据。 | 托运人、收货人、船名航次、港口、货物信息。 |
+| Air Waybill | 航空运单 | 航空运输凭证。 | 发货人、收货人、机场、货物和重量。 |
+| Certificate of Origin | 原产地证 | 证明货物原产地，按适用规则和要求签发。 | 原产地、生产商、商品描述、原产地规则。 |
+| Insurance Certificate | 保险凭证 | 证明相关货运保险安排。 | 被保险人、货物、航程、保险金额和责任范围。 |
+| Export Declaration | 出口报关资料/申报 | 用于出口申报和海关监管。 | 商品编码、数量、金额、贸易方式和主体信息。 |
+
+</Accordion>
+
+<Accordion title="物流跟踪">
+
+| 环节 | 主要动作 | 需要记录 |
+| --- | --- | --- |
+| Booking Request | 向货代或承运人询价并提交订舱需求。 | 路线、货量、箱型、重量、时间要求。 |
+| Booking Confirmation | 确认舱位和运输安排。 | Booking No.、船名航次、截关和进仓时间。 |
+| Cargo Handover | 货物交给承运人或指定仓库。 | 交接日期、件数、重量和收货凭证。 |
+| Loading / Departure | 装运和实际离港。 | 装船信息、ETD、实际离港时间。 |
+| In Transit | 运输途中跟踪。 | 当前位置/节点、ETA、延误或转运。 |
+| Arrival / Delivery | 到港、清关和最终交付。 | 到港时间、提货/签收凭证和异常。 |
+
+</Accordion>
+
+<Accordion title="生产进度、发运事件与订单字段">
+
+```text
+Order: SO-2026-0088
+Supplier: Supplier A
+Planned Production Start: 2026-12-10
+Actual Production Start: 2026-12-11
+
+Planned Completion: 2026-12-25
+Latest Forecast Completion: 2026-12-28
+
+Order Quantity: 1,000 pcs
+Completed Quantity: 650 pcs
+Remaining Quantity: 350 pcs
+
+Current Stage: Finishing
+Risk: Forecast completion is 3 days late
+Evidence: Supplier progress report dated 2026-12-20
+
+Next Action:
+Confirm recovery plan and revised inspection date.
+```
+
+```text
+BOOKING_REQUESTED
+  -> BOOKING_CONFIRMED
+  -> CARGO_READY
+  -> GATE_IN / CARGO_HANDED_OVER
+  -> LOADED
+  -> DEPARTED
+  -> IN_TRANSIT
+  -> ARRIVED
+  -> CUSTOMS / RELEASE (where applicable)
+  -> OUT_FOR_DELIVERY
+  -> DELIVERED
+```
+
+```text
+Order
+  order_id
+  customer_id
+  sales_order_ref
+  customer_po_ref
+  pi_ref
+  order_status
+  confirmed_at
+  promised_delivery_date
+  owner
+
+OrderLine
+  order_id
+  sku
+  specification_snapshot
+  quantity
+  unit
+  approved_sample_ref
+
+SupplierPurchase
+  order_id
+  supplier_id
+  supplier_po_ref
+  supplier_confirmed_date
+  purchase_cost
+  currency
+
+ProductionMilestone
+  order_id
+  milestone
+  planned_date
+  actual_date
+  forecast_date
+  completed_qty
+  evidence_ref
+
+QualityRecord
+  order_id
+  inspection_type
+  standard_version
+  result
+  report_ref
+  approved_deviation_ref
+
+Shipment
+  order_id
+  booking_no
+  carrier
+  vessel_or_flight
+  etd
+  eta
+  shipment_status
+  tracking_source
+
+OrderEvent
+  event_id
+  order_id
+  event_type
+  previous_state
+  new_state
+  actor
+  timestamp
+  evidence_ref
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: Foreign Trade Order Management & Fulfillment Agent
+
+OBJECTIVE:
+Coordinate a confirmed customer order from procurement
+through production, inspection, shipment and delivery.
+
+INPUTS:
+- confirmed sales order, customer PO and approved PI
+- product specification and approved sample revision
+- supplier quotations and supplier PO
+- production schedule and progress reports
+- inspection plan and quality reports
+- packing data, shipping documents and booking records
+
+PROCESS:
+1. Create or validate one unique internal Order ID.
+2. Build an order master record and line-item specification snapshot.
+3. Check Sales Order, customer PO, PI and supplier PO consistency.
+4. Draft supplier procurement tasks and approval checklist.
+5. Obtain supplier's written confirmation of quantity,
+   specification, price and delivery schedule.
+6. Build production milestones with planned, actual
+   and forecast dates.
+7. Monitor progress evidence and detect schedule variance.
+8. Identify production, material, quality and logistics exceptions.
+9. Assign an owner, recovery action and due date for each exception.
+10. Validate inspection records against agreed standards.
+11. Draft shipping documents from verified order and packing data.
+12. Compare booking and carrier events with internal shipment status.
+13. Track ETA changes and prepare customer update drafts.
+14. Confirm delivery evidence and close outstanding issues.
+15. Preserve every event, document version and source reference.
+
+GUARDRAILS:
+- Never invent production progress, inspection results or ETA.
+- Never mark QC passed without valid inspection evidence.
+- Never silently change approved specifications or delivery terms.
+- Never issue purchase orders or official documents without authorization.
+- Never treat booking confirmation as proof of shipment.
+- Never treat estimated arrival as guaranteed delivery.
+- Escalate missing evidence, conflicting documents and material delays.
+
+OUTPUT:
+Order dashboard, procurement checklist, production timeline,
+exception log, QC checklist, document checklist,
+shipment tracker, delivery evidence and next actions.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 08 课，Order Management & Fulfillment。
+- [美国国际贸易署的常用出口单证说明](https://www.trade.gov/common-export-documents)

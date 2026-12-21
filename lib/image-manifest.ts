@@ -1029,6 +1029,16 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 1133,
     "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZ2DrADdBQxnlgAD+8OMODFaXwz9OzBacte5F/U9GgjtjGf7sbPkSfkl12RHj28hwAA=="
   },
+  "/images/blog/2026-12-14-https-certificate-chain-figure-preview/02-cert-chain-labelled.webp": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBACdASoYAA4APt1apkyopSOiMAgBEBuJaACdAYvW5rzVplezXYa/4xVwyAAA/u2oNHuMqTYvRXFtwYqPepP66UEEq/QOHHTDJp+1DVD54kONGSj7cEOVzFXgFAKimd+8yYdCR3VV2TZyJU9W6e9y0ShNwVOQ8Maf0BgxrCl7YqsRXiSGfDjbPALYZSRgmWSlDLY2+hlmePXtm+btFnjTY04WDrmPuPbLT3QRj/8+Bqc8CY3GiLtbRYnLQAAA"
+  },
+  "/images/blog/2026-12-14-https-certificate-chain-figure-preview/cert-chain.png": {
+    "width": 2143,
+    "height": 1345,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ACKbbAxls6ieQw+AAP7zyIz26z3tEWExVmghApAUu+FtQwW+11f6RkqAADbJRVmyNVznxy3/acoSNSum2w/00tXq1X1X7Si9LEhE9C8rANYAAA=="
+  },
   "/images/blog/2026-12-14-https-certificate-chain/cert-chain.png": {
     "width": 2143,
     "height": 1345,
@@ -1098,6 +1108,571 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "width": 1672,
     "height": 941,
     "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBfnBBmbROsz24O9O3gAAP7gx/wrqth8XjxUa9WxRtya829X8I76ToqOrspfE8x34ggUe6d84rhk7Iaig5aX6VzY96NkecnXWZfaFcWun30oBkpeGEZHuhphqMlVAAA="
+  },
+  "/images/blog/2026-12-17-geo-content-planning-answer-focused/01-topic-cluster.webp": {
+    "width": 1922,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZACdACHfLaobiTIAAAD+6t5p4tb0zy9iZ6uRSJ2IGNSqmESyCuBK5yvA6B3vYsSnxPxdhU3fXZIAAAA="
+  },
+  "/images/blog/2026-12-17-geo-content-quality-editorial-standards/01-editorial-review-flow.webp": {
+    "width": 1922,
+    "height": 1122,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYAA8APt1cqUyopSQiMAgBEBuJYgC7DBKwSghnihT9AAD+77OCkrZDNTuDu2rTfzol/KBiLqXjo1PcFTIAL9GrQa35J6PGHCYQGNkoxFjeIonhz8GqFAAA"
+  },
+  "/images/blog/2026-12-17-geo-generative-search-landscape/01-rag-pipeline.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJQBOgBDwI7hJ88HNaaAAA/urTPl0jPlZRslaVrmDoUmg5Mq9HYFE8TqDPG8DRFPJlNHgB/cEKAAAA"
+  },
+  "/images/blog/2026-12-17-geo-governance-advanced-practice/01-geo-governance-framework.webp": {
+    "width": 1922,
+    "height": 1122,
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA8APt1apkyopSOiMAgBEBuJYgCdEf/gPJD0N2OB/94AAAD+59c6Bp4SmGJJVFGuA2FaPgXTxnF+QG7nTrsqVYQkSP+wk2A+0VKg4FWNej/0+6I/3FzhLbztp/6X9NdzEQlHI/XywAAA"
+  },
+  "/images/blog/2026-12-17-geo-measurement-experimentation/01-geo-measurement-system.webp": {
+    "width": 1922,
+    "height": 1122,
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAwCdASoYAA8APt1apkyopSOiMAgBEBuJQBOgA9CczijoAAD+6y0c9K6DlcTl8Y6ewZy0OdxVOm7qwZqYl8s81ApY9OAM71Q3C7jcD9cVdG7vcKenK9xXPqvtCGmQAAA="
+  },
+  "/images/blog/2026-12-17-geo-optimization-deep-guide/01-geo-pipeline.webp": {
+    "width": 1922,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJYwCdACIj4itkwKYAAP7q0j4a/oC36CuHl2Th7+oE5br0Po0nSKYaJWr+v1hNGHPI32KAAAA="
+  },
+  "/images/blog/2026-12-17-geo-query-research/01-query-research-workflow.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoYAA4APt1cp0yopSOiMAgBEBuJYgCdMoEUdgY+/eOZ1g+6IAAAAP7q3Ot/zr/t3NIZGi7EpWAHml4AzK2wm8UoaXRr/x2aeL+PTpUf+YIeIA5YlL692Z0/8TBfSAAA"
+  },
+  "/images/blog/2026-12-17-geo-user-intent/01-intent-to-page.webp": {
+    "width": 1922,
+    "height": 954,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAAwAPt1apkyopSOiMAgBEBuJYgCw7CB/agVPwAD+xxovBS+R9CXjqMifIIAhqOuLNezw9NpBTXClQOwbtwqVp6yPf+cfAAA="
+  },
+  "/images/blog/2026-12-17-prompt-plan-agent-workflow/01-prompt-to-plan-loop.webp": {
+    "width": 1922,
+    "height": 1514,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoYABMAPt1cqE6opKOiMBgIARAbiWMAx+QQ3WC5i4qAAP7q5vsveinMYDBg+TaAm/a4XAwaJu1QoY1CErgC4N+XwAAAAA=="
+  },
+  "/images/blog/2026-12-17-seo-search-engine-basics/05-search-pipeline.webp": {
+    "width": 1922,
+    "height": 1642,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASoYABUAPt1cqU6opKOiMBgIARAbiWwArC/UgOjR6f3y/M1J6wgwuXMAAP7q5xS5An8z26FGdJV6XzO0MHtdZ8maAV75EjZ0kG9wY+qU+ZE9Q0wlZTaEiiYJEo6o69Ur7RPbyZPCdnkV8bb7Cf7IKsVuLeZAgiAaqAA="
+  },
+  "/images/blog/2026-12-17-seo-search-engine-basics/06-troubleshooting-funnel.webp": {
+    "width": 1922,
+    "height": 1122,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoYAA8APt1apkyopSOiMAgBEBuJZgC06CB/hZKlPN2loa8AAP7V3xO3DAL5hDbw8l0d2WRFh9GSA994fhC9xf8pcClR56sPmz0qNcqgFup05caQ1LKa9GoQ21LDv5QAAAA="
+  },
+  "/images/blog/2026-12-17-seo-technical-foundations/01-seo-four-gates.webp": {
+    "width": 1922,
+    "height": 1434,
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYABIAPt1kp1AopSMiqAqpEBuJYgCnFBBe8W1G5ixTvgAA/ufuQjrQbhszpuyw0lUTlnC6W3uPnqnLjJRcixR33v8KBl3krUDDlecR69e5ksHW44YrgxsEFhHw/XM0/ClUkQbRkLLBtvzNeqYHAAAA"
+  },
+  "/images/blog/2026-12-17-seo-technical-foundations/02-robots-noindex-trap.webp": {
+    "width": 1922,
+    "height": 942,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAgCdASoYAAwAPt1cpkyopSOiMAgBEBuJZQC7AC0kAAD+79Et2yMvTOssg8hsHz5by4A0OkCyg4LDZA3bJuIA"
+  },
+  "/images/blog/2026-12-17-seo-technical-foundations/03-entity-graph.webp": {
+    "width": 1922,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJQBOgBD3kUVWgAAD+6s42pcoWqLWKWcCJLwBXBUnVlaPnIPZCChTuOUHgWFBQR7F8VevxoPqDwAAA"
+  },
+  "/images/blog/2026-12-17-seo-technical-foundations/04-pagerank-link-equity.webp": {
+    "width": 1922,
+    "height": 942,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZgCdACKUpacXiDzGwAD+50UICeZS9+0Q8/4GESdjoO0eYMWPSexK+kjJdMpi/JYmQH4aLpX+Z0xZYgQ6b9XS3itrVrRmeYwSqlgAAAA="
+  },
+  "/images/blog/2026-12-17-seo-technical-foundations/05-link-domains.webp": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBACdASoYAA4APt1apkyopSOiMAgBEBuJZgCdMoAltBWrxZSM9ktnRjBaCAoAAP7WuVuD++tzwT/wWXsYqYqkGhkp9dwiUl6cZq3xvzk6mTCpF5vda+5LxOtNmk9K+L2YjyvNoqSTdVG6PaaEQXvVp9tEv8PaAUjeI9/ul1gcMuqbTzA4NtzX268WpExayKMirUvzDYd7JmTJtCLHo4LR7yguJ7t5u8OXekacyAv6wWsgAAA="
+  },
+  "/images/blog/2026-12-18-advanced-seo-action-planning/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHfBI9R0QAA/u/SFHJwB3+KAr7nLRgRbx3A8kD76w9CW2mwkJlnzQpk6086+AAA"
+  },
+  "/images/blog/2026-12-18-advanced-seo-action-planning/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFDH4GcT9Jj3Qt7BeM/fWkzMgAD+6yWw6lOnxRDEvpV1hgITgmxMxxvjkD2NAeGZIdLgjPMrVFkEkq32qD21xWAV+c6xVXSIeXotO/j5yR+WyyNfwONZtfAUtaSz6YoyUZn63xO4Xd1khORq6HoZPbiOBLTdeugc8PYiIjj5LV7HFqXi96fWRn1qhulMkCpkAA=="
+  },
+  "/images/blog/2026-12-18-advanced-seo-large-site-seo/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SCEz4PA3F/lgqUMtTNLPRcpameoxIxIMYN4veplubjBUgAA=="
+  },
+  "/images/blog/2026-12-18-advanced-seo-large-site-seo/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFDH4GcGPEeXi+s3GXoHDyUEAAD+6yWw6lOnxRDEvk+HdL1rihuR2gNvDSVtjwSk7gziNUf9okWQSSrfaoPbXFYBX5zrFVc/JSou3+yJvU/YAjDyKtnBJHZiMMQC4c1fgzwSdAx607Gp/d2jGZBGTdCGY1b6cyT7+kxPJ9hde414Ngn0AqrmOKUlJiMtjmr0AAAA"
+  },
+  "/images/blog/2026-12-18-audience-research/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SFHJwB3+FzmPe+rxLoNV8zsG+PhcUf1pDtEEa/P4RfT1SAAAA"
+  },
+  "/images/blog/2026-12-18-audience-research/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFEf5FkP8JjQThj913Tb0V3gAP7rJbDqU6fFEMS+lpRG0Vr4Vlbg/mdICL0t3HCi6sj7ELXEguLIJJVvtUHtrisAr851iqufkpUXb+8/DkYcQV1y4GXXqiZoiuI8E5fgzwVv5xtVkxSIWEjhf2pZ4sB9EtOcp0qWjps7N+H0VoZuqreVKzCrZRkqkpMRlsc1egAA"
+  },
+  "/images/blog/2026-12-18-brand-authority-brand-visibility-trust-reputation/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHgSyT4JAAA/u/VR433cW2ic6CeLa+bM6E55Gdg3x8LlOd8zBtz3axD94glYLbzr4AAAA=="
+  },
+  "/images/blog/2026-12-18-brand-authority-brand-visibility-trust-reputation/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFEeajgvxPT4d9gvGfvrSZmQAP7rJbDqU6fFEMS+lpRG3B2b7Pga1NB/RjAzoOq1f5bzGJxmwJ/XVfltIsJ86p+RADj/wem9a1fM5uvGF8sNS1mL3Rk+/G83bQHtXVC6YoyUZn63xO4Xd1khORq6HoZPbiOBLTdeugc8PYiIjj5LV7HFqXi96fWRn1qhulMkCpkAAAA="
+  },
+  "/images/blog/2026-12-18-business-goals/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SFHJwB3+FzmPe+rxLoNV8zsG+PhcUfwtwzeIFJOtPOvgAAA=="
+  },
+  "/images/blog/2026-12-18-business-goals/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASoYABgAPt1gpk6opaMiKA1REBuJQBUgAqADHFDH4GcT5+h2/KNTLpyvjUtwAP7rJbDqU6fFEMS+lXWGM/FjeX6r4Dbw0lbY7tHCnMRC5tqx76r8tpFhPnVPyIAcf+D03rWr5nN14wrDkEg+MCtgfqOgNV0y9Tqf2mKMlGZ+t8TuF3dZITkauh6GT24jgS03XroHPD2IiI4+S1exxal4ven1kZ9aobpTJAqZAAAA"
+  },
+  "/images/blog/2026-12-18-content-creation/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdADBhegAA/u/Y00pkpUHBCv97WsFxKuatJPiA41XzOwb4+Fxa7oMSr6yhMCKMWqyQAAA="
+  },
+  "/images/blog/2026-12-18-content-creation/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFEpV6BsXCt2J0/2SU/7IzgGAAD+6yWw6lOnxRDEvlFsg4F+nut7oqu7sS0ypdAB3BnEao/7RIsgklW+1Qe2uKwCvznWKq5+SlRdv60WYzlsPGanYY2ujUDnAQLYCS7TFGSjM+FtKOprm0KXnwIA5MrfsHXS6ENZ+p5ovBH2F17gX6x/f6+v+JVxTe/oVTI+wAAA"
+  },
+  "/images/blog/2026-12-18-content-maintenance/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdADBr/eQAAP7v2NNKZKVBkrVVMAyP++K4VeIDjVfM7Bvj4XJpoj0c4dF5fDbjBUgA"
+  },
+  "/images/blog/2026-12-18-content-maintenance/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFD1Cj4j/J6R8efj/OtkAAD+6yWw6lOnxRDEvk/a9hYQLyp1qmLCZLGOUNHBTrKVZSxt0LIJJVvtUHtrisAr851irFdgitkebLyqconimkWMdudbv9rhOeh1InrMxyvx0M7kUotouQAVWizJK49Zk9ToG+JUP3r/v+UwYN4+IfN+QHebxjDXsxnuQj7tXlrgAA=="
+  },
+  "/images/blog/2026-12-18-content-optimization/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI9R0QAA/u/SCEz4PA3GADPVn9YgpLIANgkD76w9CW6e80xwNu9GDtRNVkgA"
+  },
+  "/images/blog/2026-12-18-content-optimization/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoYABgAPt1kp1AopSMiqAqpEBuJQBUgAqADHFCwlRA7Msf/ElMz3BZwNZwA/uslsOpTp8UQxL5Ph3OKMTmAwHpUQIHTdLVHg4d40a/wo/REXDHZ6TqPiHu6AEsAzpVJO11U3GO/GODXjzHEFdQCWRlMNNJPyBI0pKAvd8K3ZyIxx+zJK5/NNrJdvtXzZ9OZJ9/G6S/9FaGboGNWioEc2QLxLuT2ke6csgAAAA=="
+  },
+  "/images/blog/2026-12-18-content-planning/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SCCvABUKA+40YvN08Ve2WONgM7yYtm7yBZQyg9YESva4ZwAAA"
+  },
+  "/images/blog/2026-12-18-content-planning/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYABgAPt1ipk8opaMiKA1REBuJQBZbAqADHFElb30hpZ3+3mYAAP7rJbDqU6fFEMS+UWyDgKgNIYTIpaVM4UaQi2/PhyKhcEyX+9iyCSaJ19XZINoAN1spdLzvXkNPYj6/+vyXAXhkW51u/2uE17aI2fELRK8+NdHwdPrTjarADQKbFio+wGPw+yqKLyHfxS+oexgmNwsuyt0mJ6yM+tX6PdOWQAAA"
+  },
+  "/images/blog/2026-12-18-crawling-and-indexing/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHfBI+gAAD+79IUcnAHf4oCvuctGBFvHcDyQPvrD0J/rcPdKihWYH8YRmEghClIAAA="
+  },
+  "/images/blog/2026-12-18-crawling-and-indexing/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoYABgAPt1kqlEopSOiqAgBEBuJQBYfAqADHFExf62jVrcWklrH0ZsKsWOwAAD+6yWw6lOnxRDEvpaURk0GKo2N/kWCDCOR17QGci6vf+FH7a6Lhjs9J1HxD3nACKx/4ykna6qbjIBHDF71RDAmvFy/lPqhBsghuu6tTOroh/stkoArp0+frPmBev9rOaey8YwJA99hde4aweRAx4CEZSrim6qgXqrOAAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/01-dsa-landscape.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJagCdMoR3Ff/gNojrARPm1gAA/urnxG6a3BBuRjpFJq5n0gUC82N02IGt5MFAiakpA/w8nGgIUC/6YrXMZIKzJRMvkX5unBssyhkv3gN5ybKu3ZKCauCJOZxLW3CVcAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/02-graph-algorithm-decision.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7Ef/gUIQGMWAA/u7xHzl/Gr/QeHKMvQ34bLlzRTf9W0lnJL+I+Axe76+7KHznzTIM5DuZEHBZCKglXalXCatseXsthJ9WmZINoAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/03-sorting-quadrant.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBdioQc/+A7twADmO/cGaeGQAP7q58sXKswo5QRhNWsBEg+Yf4SbPixFwEX/LKQYrCh5PXUhOXTWKA13iwi+0RVUEps75maFDMZBitPHuvmybpFQ42VpUAA="
+  },
+  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBQCdASoYABgAPt1orFEopaQiqAgBEBuJQBOgAif9eVU8KAVLAEXrP15qihqs+XVIAAD+1hX0fGN7dHHb8rkb0qkZssGJBOVgBLUVUyUmS44a4TuNagABTw2suH1yBNcm17Llkwi+JRWjdhrdK4dHqwt+dN6AXr2FEtK0mTOoT1bsosj77vuPsUV059++niFl8ELVjni3evbWpB/aKi1I/4NuHDAQ6zR3HqrrA4CZGlh4NglbTeK03Xu6pHMYLCqK8iI5nncxvyvtm/5x6Cl2ZjH8AAAA"
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/01-db-design-pipeline.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdEf/gPN48zSAA/uCJfX3ADh1jdOVUM0/W3vBWwYGPz+9jWVPtoEoI/TtCOTupnHheGPY+mxLGBNS3cRefjtGvsAAA"
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/02-three-schema.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdnKAAeJarJXslTosAA/ufuQoewKkn0ogTkmx2YQDBuBEi6FERnCAjAMYeDyN7P5uMUAAA="
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/03-transaction-concurrency.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBadBFFL6R0RKBzbsgAA/urc8Q0u2l5VPSTYzlvdW8L47t3Po+cur5Ekq+w4J4AORkwNV3B/B7YHZJADCd6cN9VqFiM/VIwBbyyijAygAA=="
+  },
+  "/images/blog/2026-12-18-database-systems-one-hour-guide/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASoYABgAPt1kp1AopSMiqAqpEBuJQBWGZfyzYXgLX2+gBC6dTWV5GdySuUBUJgvymcAA/t+CUZOX8WnYbxpuq8AVcfayiWD8a59x8ZVIrNtKl96ozHIp9MZtVCNR/6OSte7NamPKHStqxPeRj0+GNqDUjHJvxjg8lQ35yNI0+tLRB5FiD0SY4zBzcKXTYT2BSfYtaPkFazMVpI7uKPn94I6eAF35UnAm9f914SKtVTEnnre6XJDRnzJIKQDQyLQpESESh63cYeEnDluQbzfi6YcYuu9EW2vFoPlAGygAAAA="
+  },
+  "/images/blog/2026-12-18-git-for-ai-agent-users/01-git-save-loop.webp": {
+    "width": 1939,
+    "height": 1099,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJQBdhgjQGKym4dH7d/y2SMAAA/u2WwFSooW/77nB5+5PaMioPohW8bfoA/Ke2bUyeV3COY29yIQdToSwBygxgXNn9TUn8JxgUSHSnxQuQAA=="
+  },
+  "/images/blog/2026-12-18-git-for-ai-agent-users/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAAAwBgCdASoYABgAPt1kqE+opaOiKAqpEBuJQBOmcj9BGgOVQMM+JEmag/Z5PYfG3T3NH2DHXdQpoMgAAP5ogtPCa6TZdiAl2yBjKBeBfVPGKNxpNDi/SWh7FIVj6GC58ovRZUp0FT1u7Gy64mcGFtWqVjucFd7ZaBZ18bS1mkyHy4O4dAN/gjbh1KHwf4bQp0K1zs+Ljv9R+sI/XbWW8OiwDaqbOcXcS6cyqM/t/B8glrXMueR/XJDrFWhO8LdnP9OHQ456Riv819lpdH2v6i7dGtnRJFFrbsKuYRBrEp9LXI9f17djb6msyI3Z2ptpMWr2/p6xMYoAddwoAAA="
+  },
+  "/images/blog/2026-12-18-hooks-cron-webhook-feishu-inquiry/01-trigger-sources.webp": {
+    "width": 1939,
+    "height": 1099,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7Ef/gO+uHx5KiXy7rgAD+7abp+UQYK4gpsOFAZXRwcIZR/LypUGQSvb8Ptwq+RyKC7BQq7fOQSG7P+zE0ylTIIkrI9EKRZvHDuwWAAA=="
+  },
+  "/images/blog/2026-12-18-internal-linking/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJY2llRgAVBAAA/u/Y00pkpzPfZ6asTdteW5V34WI22KTPqlSchOxKfqZN0PD+ysm3c1JBJAA="
+  },
+  "/images/blog/2026-12-18-internal-linking/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoYABgAPt1gpk6opaMiKA1REBuJQBUgAqADHFDJpwzpKyUb7V3P2EoeTrdmAAD+6yWw6lOnxRDEvpZLWEEwMbLbkblLcU7hn0GyI1R/2iRZBJKt9qg9tcVgFfnOsVV0iHl6LT1wxO+BaiGBNeXgV9xLjKrTFGSjM/W+J3C7uskJyNXQ9DJ7cRwJabr10Dnh7EREcfJavY4tS8XvT6yM+tUN0pkgVMgA"
+  },
+  "/images/blog/2026-12-18-keyword-discovery/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SCCvABUJ0qz+sQUlkAGwSB99YehNU0LNvlA4exj4wqSAAAA=="
+  },
+  "/images/blog/2026-12-18-keyword-discovery/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFEliIRCLK6Y1zFtUC55bKgAAP7rJbDqU6fFEMS+lpDMVA0dE5c9NDQnLVHg4d40a/wo/bXFkEkq32qD21xWAV+c6xVXPyUqLt/2cv5YVrqAlT8JNk6AoN2dJ6uCUiydwvGGuPROZR4lRX+ouW09Mn7ncE95bOCtn0VoZuqreVKgRzZAvEu5PaR7pyyAAAA="
+  },
+  "/images/blog/2026-12-18-keyword-evaluation/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+f1wAA/u/SFHJwB3+FzmPe+rxLoNV8zsG+PhcUf1pDtEEa/P4RfT1SAAAA"
+  },
+  "/images/blog/2026-12-18-keyword-evaluation/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFEf5FkP8J3MckQixMyKeJgUAAD+6yWw6lOnxRDEvpaURtwmPFnF5ROGBNEljHLu0+w+SVYsB933iyCSVb7VB7a4rAK/OdYqrn5KVF2/u0TpMqD4abJ2LS8On7ensyXM+2o7E0FyACyagStpl58xQG12V6VnKxvAt4dtxcYgb5O72bR4Xc313pJ6+8xn4XXXQutgAAA="
+  },
+  "/images/blog/2026-12-18-keyword-mapping/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHgSXHjF+ggAP7v0hXkPpqt64KgQkxLFbbD2zK2LHetev5pgwRV9LWrpEfAAA=="
+  },
+  "/images/blog/2026-12-18-keyword-mapping/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASoYABgAPt1kp1AopSMiqAqpEBuJQBUgAqADHFEeajgCwnUc0V0bS377e/MAAP7rJbDqU6fFEMS+lpDM5gbM1jJawc9SDG+LWmavf+FH6Ii4Y7PSdR8Q93QAlgGdKpJ2uqm4x34yZleMPEFdt82BR0KGuIBdrfL5TeQx1cF4idgbIYjVocG2fmBwLlFCPUJp7LxjBa435O72bxva1dbuRv1BiMU3v6FUyPsAAAAA"
+  },
+  "/images/blog/2026-12-18-local-seo-local-presence-reputation-visibility/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+gAAD+79IUcnAHf4oCvuctGBFvHcDyQPvrD0J/rcPdTJuh4cn4wjMJBCFKQAA="
+  },
+  "/images/blog/2026-12-18-local-seo-local-presence-reputation-visibility/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoYABgAPt1kqlEopSOiqAgBEBuJQBYfAqADHFEgsrf1trDh7HMFeA1nbAAA/uslsOpTp8UQxL6WRphrErVgaNxsICGQDkde0BnIur3/hR+iLshMjdHPTskGrAH3KwECHcTgaRJs+3XM8K1jnGt5v4S8YLlcOIjTL+HgAeZ3CjZ5+NT+7tWjsBknhLRUT7UdHv43SX/orQzMLBwy8ZhZGUq4puqoF6qzgAAAAA=="
+  },
+  "/images/blog/2026-12-18-markup-maintenance/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdADBhegAA/u/Y00pkp0GyVqqmysFxKuatJPiA41XzOwb4+FxSMTmXk4dFOjbS6FKQAAA="
+  },
+  "/images/blog/2026-12-18-markup-maintenance/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADwBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFDoR/7cyV9ZZ498T9D9HgAA/uslsOpTp8UQxL6W7kwrjqEOsY36d5mdB03rXBQEP7cv1piyCSVb7VB7a4rAK/OdYqrpEPL0WnXVS9stMPXQv+XgXbrs2RPKbyGOrg81+Sv28A0CmxdLtSz8qAPoloVf00k93siqDipcYlsVe38PbOGvZjPchH3avLXAAAA="
+  },
+  "/images/blog/2026-12-18-page-elements/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdADBr/eQAAP7v2NNKZKdBsla2DjOQO3M+4hOvZyABsEgffWHoTsVz5Ha57weN7kivgAA="
+  },
+  "/images/blog/2026-12-18-page-elements/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoYABgAPt1kqlCopSOiqAgBEBuJQBUgAqADHFDMtdAf+LiJl/SydwFgpdIAAP7rJbDqU6fFEMS+lXWFChXlSPBXq7eo2j9zPXJ5v93oJBaZq+OBjVt0LIJJVvtUHtrisAr851iqukQ8vRbEdRutTC8fo1LZG6mE3taJJecqQVXGIk9kI6WPcchQvoC0jJuhDMddTmW0Vr4qf32F1YUbpZUqBHNkC8S7pA8+7VnAAAA="
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/01-rag-overview.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJZACdIDZDA30i5rUPCCsE01gA/uDE5sTWRXNX/MMBKViALcxF6J7UHwRSIUOZWgsxWiulCSTL+owBWQSOJEBv2rZc9IwQKjdHOAAA"
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/02-query-rewrite-context.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBOgBCuR9ESKIQDpMqD4oAD+4MTSFlWB0j3GmJZAFEjmVfhOM35Q9vnQSYEZRF9M7c9cn/f0/5xCScP9883FEq7RJ1nQIBmlwYAA"
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/03-rag-phases.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJYwC0+f/gWl7t9HeAAP7vcc1kH7Utucxv3saswW0iwTJV6rsX5AKYunQclo5HAeRsQl91nwfyOP1hphDlOzgAAAA="
+  },
+  "/images/blog/2026-12-18-rag-agent-knowledge-base/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAQBgCdASoYABgAPt1ipk6opaMiKA1REBuJZACsL9TK6jKxtRI2zTRewk91awrzCwVJhJ7NgYX7cgAA/uqY4DmRyUKapJy9wIJFqxOsv0hPfzJSqHW3flWhOY5Q5eHclPyUAfE9CmMvuy/FWbmUTaS8JGRuEy+dFp47GvxqKvNM2zm101fWtdGodSZGOh9wCKqQTIAt5w3Es1AF667yyY2oNARYpgfkVnHg2AaoJMum69SStFtt10neItpH59ovyoB3d0N/UOEQaOuJXkJTeEu2qYagmQ1LWMpLdMmok0zeYx8+TT5mbP/h7qP3t5pt0PxZlxX++8Z3OhbP+zhOkxTVTcEp/FxYNXP6dV/PRlUGy6i4kkAAAA=="
+  },
+  "/images/blog/2026-12-18-schema-fundamentals-structured-data-json-ld/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdADBr/eQAAP7v2NNKZKVBkrVVNlYLiVc1aSfEBxqvmdg3x8Lk00R6OcOi8vhtxgqQAAA="
+  },
+  "/images/blog/2026-12-18-schema-fundamentals-structured-data-json-ld/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFDEcD9iTOzDC7b8QAD+6yWw6lOnxRDEvpV1hQAuLAR2temFyBSEM3QdZSrKV9NdV+W0iwnzqn5EAOP/B6cAPAkGj+3Wa6b0qvyXAKYoPVMA6ppowk0fCP4G3x0M7kUotouQAtxyw1aHMh8HcgnVvH4RIViBJ3dTMg/Ol7y2DzYLnPFhL7zGe5CPu1eWuAA="
+  },
+  "/images/blog/2026-12-18-search-features-markup-maintenance/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACG6V9MFAAD+79IITPx452q/TbjdbQAtVIbbYpM+qVJyExg3lAJ4/vEErBbedfAA"
+  },
+  "/images/blog/2026-12-18-search-features-markup-maintenance/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoYABgAPt1ipU8opaMiKA1REBuJQBUgAqADHFDJpwzpGpqzARWprGSw52XEAP7rJbDqU6fFEMS+lktY2CATniH6vAFGZ6bmf8on+lwRnmVqiyCSVb7VB7a4rAK/OdYqrpEPL0WnUr1ruimpZGQzEd+686MeIajsTQXIAKrRZkldYXBPsMIKKEpPuFS38pgwbx8oQfWDzXxGXrn79JS4gA+oDCAAAA=="
+  },
+  "/images/blog/2026-12-18-seo-analytics-tools/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJY2llRgAVBAAA/u/Y00pkpMYwT/q3rBcR+6fvD5ruVtsPbMrYsd+g7meQOwr7KsbEHQm0KUgAAA=="
+  },
+  "/images/blog/2026-12-18-seo-analytics-tools/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFD1JJE8qgQgjwAeeMAA/uslsOpTp8UQxL6VaJLSAm7JRyig/M51/SxP5G8rOJZ3fu9bRcMdnpOo+Ie7oASwDOlUx6eaZL/sycJYv/r8lwCmKD1TAOqaaMJNHwj+Bt8dDO5FJ7LDtzd3WSE5Fa7tciE8NYS0KWTz3HsX/W+KlxiWxV7fvqh1kZ9aobpTJAqZAAAA"
+  },
+  "/images/blog/2026-12-18-seo-audit-areas/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHgSyT4A2wgAP7v1UeN93FtonOgni2vmzOhOeRnYN8fC4oFPTubYDBFdYt896LOAAA="
+  },
+  "/images/blog/2026-12-18-seo-audit-areas/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFD5fy2IDaxWTt+UamXTldl1fIAA/uslsOpTp8UQxL6VaIYxw07jI0cHLW8toI7C28rQp0kkbshMjdHPTskGJAIrH/jKSdrqpuMX7lt0tZi9+Yeuhf8vAr7iXGVWmKMlGZ+t8TuF3dZITkauh6GT24jgS03XroHPD128T0tuRFjvZ2ypPCywMZ7kI+7V5a4AAA=="
+  },
+  "/images/blog/2026-12-18-seo-audit-planning/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI9R0QAA/u/SFHJwB3+KAr7nLRgRbx3A8kD76w9CW2mwkJlnzQpk6086+AAA"
+  },
+  "/images/blog/2026-12-18-seo-audit-planning/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABgAPt1gpk6opaMiKA1REBuJQBUgAqADHFDJgfdnS/EioByBlafvFgBMAAD+6yWw6lOnxRDEvpV1hgIRKZnx2BYIEdkC4N9OjEgZKu6vjgY1bdCyCSVb7VB7a4rAK/OdYqrpEPL0Wn1ix5q7QV23zYFHQfqhEYX/gzym8hhJQGbhj1p2NT+7txPg7fI4NSEtGvQnI0GvaJ6XA57xLMV4ven1kZ9aobpTJAqZAAA="
+  },
+  "/images/blog/2026-12-18-seo-measurement-planning/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+ZWiAAAP7v0hRycAd/igK+5y0YEW8dwPJA++sPQkEy9ZMdDp/OjGecW+AA"
+  },
+  "/images/blog/2026-12-18-seo-measurement-planning/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFDPhA60xa9XTvy5RVYH781MGAD+6yWw6lOnxRDEvpV1hR9qBGz/dOeGfoTG0nS0XYoU6ymYu4SVvVfltIsJ86p+RADj/wem9a1fM5uu+uh7cyeG8U/aEu+fDYopbcA1GxoQ2WHbm7uskJyNXQ9DJ7cRwJabr10Dnh7EREcfJavY4tS8XvT6yM+tUN0pkgVMgAAA"
+  },
+  "/images/blog/2026-12-18-seo-operations-collaboration-implementation-governance/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJY2llRgAVBAAA/u/Y00pkpzPfZ6a0VguI/dP3h813K22HtmVsWO/MwN5Y3wf/sblrg44vokgAAA=="
+  },
+  "/images/blog/2026-12-18-seo-operations-collaboration-implementation-governance/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFD0/7E98aP93E1gSncaRlQS4AD+6yWw6lOnxRDEvpVolF5wb0VLDtX9PCr6mQ2y0I5f3QD5jatuhZBJKt9qg9tcVgFfnOsVVz8lKi7f2ClO2HmHkVbOCExW0orL0Ss1Gr4Q2WHbm7uskJyNXQ9C9RUtp6TGY23VqNkmK98nd7N5qUeThTZ+nQrZdye0j3TlkAAA"
+  },
+  "/images/blog/2026-12-18-seo-performance-analysis/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJYwCdACHfBI+gAAD+79IUcnAHf4oCvuctGBFvHcDyQPvrD0J/rcPdTJuh4cn4wjMJBCFKQAA="
+  },
+  "/images/blog/2026-12-18-seo-performance-analysis/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBQCdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFCu0NR/cu4TecgF1USEkslgAP7rJbDqU6fFEMS+lXWFNUP2FZT2gtGg+P6nVfZvgrGwZiIXNtWPfVfltIsJ86p+RADj/wem9a1fM5uu9EEGn9ZrOM7684vS5eBZMrvcA1Gr4RW0XIAKrRZkldYXBP1ICBFFCUn2Nt1WZpCLdLf5+1DuQMNq/yFbLuNKweLWoDAA"
+  },
+  "/images/blog/2026-12-18-seo-terminology/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJY2llRgAVBAAA/u/Y00pkpMYwT/q3rBcR+6fvD5ruVtsPbMrYsd+ZgbyOD7G2ORZz6uP1qQAAAA=="
+  },
+  "/images/blog/2026-12-18-seo-terminology/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFCu0NWH3fLQ50IXAAD+6yWw6lOnxRDEvpV1hTTsmmhdxlelMq1OmVpIlnMRC5tqy3W7ITI3Rz07JBiQCKx/4ylj9vPM+srt9C/+vyXAKYoPVMA6ppowk0fCP4G3x0M7kUotouQAxXyw1aHMh8HcgnVvH4Sh2vDjtfhjMpuxjsxY72mvTVUvvMZ7kI+7V5a4AA=="
+  },
+  "/images/blog/2026-12-18-shopify-course-learning-map/01-learning-path.webp": {
+    "width": 1406,
+    "height": 1054,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoYABIAPt1cpUyopSOiMAgBEBuJQBmf65A7oNigTf4Xm6Stj6zhOZAA/vAS/ztr8onni1QqjGuK//Kt9O50Tc0eLa59wuexPJM1llNVVutdwERlc/g/NXQLibsG2T858wymnpMLzx3/a5yOGx5D1hZxT8GQlxdeKzScwYMSAAA="
+  },
+  "/images/blog/2026-12-18-shopify-course-learning-map/02-tool-boundaries.webp": {
+    "width": 1362,
+    "height": 964,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYABEAPt1mrFEopSQiqAgBEBuJaQDJEBGKUArZcteRTcAA/vAZSuGhd51cMNfc2xrGLCrDUhRFqfuJgmTSiPuROMjGlDGZjVD5/lSlHL95I5IDomO20Vxa1TmWAAAA"
+  },
+  "/images/blog/2026-12-18-shopify-course-learning-map/03-delivery-gates.webp": {
+    "width": 1440,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwAwCdASoYABIAPt1mq1EopSOiqAgBEBuJZwAALnWR2bDToIAA/ueemosv6jHeghwGKRihOxaWLsv7J8fSE+2TlKvpt53GusKuu07XntBNOGtoehcwCUgHFTZ3hqRI0DYAAA=="
+  },
+  "/images/blog/2026-12-18-shopify-course-learning-map/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACQBQCdASoYABgAPt1kqE+opaOiKAqpEBuJZgCxHzAOAbSUhYBHIMysXeA+igL5+ROURMSoAAD+5xQmsLJwaT66zueAoEmY2VUJnENTTJAf8X7NsridUCZNwAfXM2YP9PG10L7Fyd65cuRR/RDVxRSYTSzXaYOgP4kHESkuPnliX8iTel3itdJR7nIwDIqw9WZrJIsmngu4wEA/09OiiCihBKn22+O10fXoD7zoWs6EpHbbvAwUNx4BCvM753V+R5gTfd9acJpo/+CufxTF7oM8iisqH4nAAAA="
+  },
+  "/images/blog/2026-12-18-site-architecture/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+gAAD+79IUcnAHf4oCvuctGBFvHcDyQPvrD0J/rcPdN+pq78YRmEghClIAAAA="
+  },
+  "/images/blog/2026-12-18-site-architecture/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFEf4Yk4U8IfV3GQP2MXMowOAAD+6yWw6lOnxRDEvpaURtFa+GunhMawDzwsPQ0GMwU7bU8ALFgPuZRcMdnpOo+Ie7oASwDOlUk5VYV7OUxyF87V/mTw3in7Qlr5K0nbuAJ4bk3yVEhQ1Ch0WEjhf2pZteJzxK0o+4GQ4jIfWHn36lbEsg3vZ52lFVezGfhdddC62AAAAA=="
+  },
+  "/images/blog/2026-12-18-site-performance/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdADBhegAA/u/VyLVf+vkLgNHBr1guJVzVpJ8QHGq+Z2DfHwuSG1Q4ifJZmdCRP11SAAA="
+  },
+  "/images/blog/2026-12-18-site-performance/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoYABgAPt1ipk6opaMiKA1REBuJQBUgAqADHFCYjbtzduC79Bu2gAD+6yWw6lOnxRDEvpV1hgYyFONM9BGkdmEU2i9kiVReQNgvqzpy3FMWQSSrfaoPbXFYBX5zrFWZvb/p2/brNdN6VX5LgFMUHql6vhiY3kLcA61J8dDO5FKLaLkAFVosySusLgn6kBAiihI1cffOJ57fJHOl7y2DzYLmrGaYjFN0MaeoD5pgAAA="
+  },
+  "/images/blog/2026-12-18-technical-diagnostics/01-seo-workflow.webp": {
+    "width": 2402,
+    "height": 1042,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJYwCdACHfBI+gAAD+79IUfWoqrrzPly3W0mnVpYzPSQPvrD0J/rcPdTJuh4cn4wjMJBCFKQAAAA=="
+  },
+  "/images/blog/2026-12-18-technical-diagnostics/cover.webp": {
+    "width": 1024,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoYABgAPt1iqE+opSOiKAqpEBuJQBUgAqADHFDH54HWwfXupedTJKf9o42bAAD+6yWw6lOnxRDEvk+HdLguwzfGqwv0EW6mtKICUpk/PM4QWQSSrfaoPbXFYBX5zrFVc/JSou3+zkn0TxBXXHX9nLq6HDObnT0fAE8Nyb4xsO3N3dZITkYSRO3yODUhIrti1LyXkLDf6K0M2fVv6mydqAJYGM/C666F1sAAAA=="
+  },
+  "/images/blog/2026-12-19-ai-foreign-trade-guide/01-course-map.webp": {
+    "width": 1462,
+    "height": 862,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYAA8APt1apkyopSOiMAgBEBuJZwC7ACHw1ginc9F+g4AA/urg8UJMTuyxGqpMYvIbETyYXY3PtDnfL/GABy31PLUMlfzXEXalOoJGDHyWekFMVFJULJSQsaooAAAA"
+  },
+  "/images/blog/2026-12-19-ai-foreign-trade-guide/02-inquiry-review.webp": {
+    "width": 1462,
+    "height": 1034,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoYABEAPt1kqE+opSOiKAqpEBuJZwC9WBEOL+2pW5WDAAD+6yz7as5D6u2f7VyCTATrCjOH2Cxlayg077HvAx2m9eLV5v0Mf4zgnyyMFRDVwwR5sDiNzBJ4WwlIAA=="
+  },
+  "/images/blog/2026-12-19-ai-foreign-trade-guide/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABQBQCdASoYABgAPt1orFCopaQiqAgBEBuJYgCdMoAlrwvUNd4nI1TzyvqFPg8DOiUpcOAA/up8eItvhoc0DdzTLLJHN6zfgazSf8gPULVtwHNbbTu+U/7xlWNUGK8iYRtQQvC8DNQojz6r8QhFfGchu3HVSgUl+z4rlGP6CxUb34i6z3leZXux+VVqSf1/fH2TKYr7z8wrt5bRbGsKCYCVmWlyVeKGkUX7MpyuJ93351uDMyz+/k/oZwWb+XMyulPgTXxX5AQBgy270CH6emXR65wY33oKU6adgyRXwAA="
+  },
+  "/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/01-alibaba-seo-geo-map.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoYAA4APt1apkyopSOiMAgBEBuJYgC0/Qg5/8B3m+Q1xf/aCErMl4AA/tW+V/0UQyfMEn6ZvPSECX+q2DqaeI9v++1nuYawHcyGkT1/aPLm3vdClRkzVIOy0yjFrqy+pxhnKja8CP5AjtkVAAA="
+  },
+  "/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/02-growth-loop.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJaACw7CK5+TVNcPE1oAD+1b5KciuJ6RPvQ+EEdLL5LyvCVIKKkv3luzoA46LwFtobCC+gJmczAJZbtsBeCfvEPYK8m0KGweQAv8AA"
+  },
+  "/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/03-90-day-roadmap.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoYAA4APt1cpkyopSOiMAgBEBuJagCdEf/gQH/a/JeVx+VBOiwAAP7VxbE8GsINf+HjP5pGtoImITVsYMH3W2xjWhNEqN9fsjaGq/5h3quK5XDyGCYNYG8+r+Q0jKJDHNVIgn4FEAA="
+  },
+  "/images/blog/2026-12-19-alibaba-com-seo-geo-roadmap/cover.webp": {
+    "width": 1254,
+    "height": 1254,
+    "blurDataURL": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAADQBQCdASoYABgAPt1mq1EopSOiqAgBEBuJYgCsEf/ngBi6Rwsa8z6yQTW3gcP5uiWN7Cg71+AAAP7fG4mjxvjaChwCXJaxuv5uTT3pfdO1baYUnPy06Vh6TXgUgnfy51xONtAGIPqfub4nVH8YwjdVU9hdV1aTSqv9bVbIWbwtxK4sF8uxnVcd2g9dODcSkhNF1y9zD9LXGwc3U/cDJWwom9TMgoI2PSejQgbGMdHupEJT/r5zhs9Da9rdPSTGmxI24QLGJ5Mihqc4zCFQQcOUFH5SUgCnAikSrCswHaZpngnMFnZkaKzpKEQgBXwGnBoAAA=="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-4d-decision-loop.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJZwDA3B5frcbPVHYAAP7zmsmV24FMhOSjjEDRapqz1WlwpVwwpFrSXapGUYGFQ5OZ7OoMQOU6CD//JbIAAA=="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-capability-boundaries.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwAwCdASoYAAYAPt1cpkyopSOiMAgBEBuJQBOgBDjt4sP+csgA/vTccrAoeAIaaOgQL/9+RUu4q4jG/V9bV33XxJ+ZwtocslhyrgVoUYR7GAAA"
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-colleague-capability-map.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAAYAPt1cpkyopSOiMAgBEBuJZwDA3B9EIEfdGmpsEAD+85rJleszIZIoYb9jn40s4fF30WsV3w9d78C3pLrSityxhYI6iU6MIHHZ43pQAA=="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-context-window-workbench.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJZwDA3B6W/Zc3poPcTEAA/vOayZXbgR5o0oN0+RFofmsMAgB+POebHkjPiz7x0Wem1mw/7PG9KAAA"
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-diagnosis-two-properties.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYAAYAPt1cp0yopSOiMAgBEBuJZwDA3B9RkJCkwcllAAD+85rJleszIZk+V/5FCNK3gC4csqkp/4d2hVFO+d1LKxxV6XbMBX1YG6ogQQlP/yWyAAA="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-failure-diagnosis.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAAYAPt1apkyopSOiMAgBEBuJQBOgBECBlT1rpYgGwAD+9NOo10tvRMAi+se+ok93AvmN6zUmfsSB+EiYMMZHX/Vpa9Hdrz5ROophHsYAAA=="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-fluency-4d-framework.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJQBOgBEQf8MeKApo4jIAA/vTcdn0qNd5vIF0eo0CvTM4YxKdVF4xoe19NOXU5/6odRJ+CkQNX72ngbhs9KIfAAAA="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-fluency-responsibility-chain.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJZwDA3B7HX3//cGT0vAAA/vOayZXrLHZx/UrPOupXm4kZ5SdEAxBDn/nCJw3SH4+1o/w6bPG9KAAA"
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-hallucination-citation.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAAYAPt1apkyopSOiMAgBEBuJZwDA3B6utF6R4b9DAAD+85rJlhn6oD59Y6MdRYDZbkoKWsPGVnhMSAdO0DV/K/0Sc61tML9wqamAAAA="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-next-token-context.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYAAYAPt1cpkyopSOiMAgBEBuJZwDA3B9FRLI7xrpeAAD+85rJlSSqogGoBeHg8i7IRXIspXt6uxEFDis+LJ/l6Z2hkUKMmj0KAAAA"
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-prompt-iteration-loop.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYAAYAPt1apkyopSOiMAgBEBuJZwDA3B9Bt5zqcyIYAAD+85rJlTdjHgctEpl3BY9K4ztqvVFhMQD2st+v90Rn4yuWf5bcabhU1MAA"
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/ai-risk-and-trust.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAAYAPt1cpkyopSOiMAgBEBuJQBOgBEE1WO8aUKkG6AD+9NOpAqXmiz1+OA4Eaxx4k6qLxjDJe3NIArYytwhl8UNHgwNgEbIRs/QAAAA="
+  },
+  "/images/blog/2026-12-21-ai-fluency-4d-framework-notes/generative-ai-pipeline.png": {
+    "width": 684,
+    "height": 153,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJQBOgBEPnO2RyVnDIAP703G0DSwK70csAZgOkiXGBsZCb0x+bcsZyoxi6rt3A3eBZsyVk87oE6imEexgAAA=="
   },
   "/images/blog/图片提示词/01-比例.png": {
     "width": 1448,
@@ -1244,71 +1819,521 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 1254,
     "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAQBgCdASoYABgAPt1mq1EopSOiqAgBEBuJQBftXlDAazUN2zEFAEZgL31VLOQ3qTdqwPF/wXx3rgAAyfyBMF6NBLNScfigonfHKiMw1SeNmCGIZY++vgjciO01ruycER8TBam+TIodCCZ/Nq07IHPa1jDqPw06CkNBSSut8ClTPDg5tfZJZuzra691qpw5jLMdaX5gEOyoXYzlX53EjIFE936wlGcdInvMMEd9R8ZRGNNCIAoNFKoBhhQtRrt8lPZqGEd9ECGtmtd0gTsqFjdpL8FvSyH50HfXNDj5ZfGWgBFDExYn2HFmgLvjj0VaoyS76e8Qvr6ImmTuomg123Z+dY29of65S7vlPCMQNIiBQsOOUAAAAA=="
   },
+  "/images/skills/ecommerce-product-page-production/ecommerce-product-page-execution.png": {
+    "width": 1600,
+    "height": 740,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYAAwAPt1apkyopSOiMAgBEBuJaQAAetFsCgAA/vDzE2aFREsFzd4WsH/yeuU70ScvFxcgzrUzd8TBIrO+VcxQpgAAAA=="
+  },
+  "/images/skills/ecommerce-product-page-production/ecommerce-product-page-execution.webp": {
+    "width": 1600,
+    "height": 740,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAwCdASoYAAwAPt1apkyopSOiMAgBEBuJaQAAetFsCgAA/vDzE2aFQ9/2Cr8i95CTAysPNEEnMDuCaZu+JgkVnfKuYofxAAA="
+  },
+  "/images/skills/ecommerce-product-page-production/ecommerce-product-page-file-roadmap.png": {
+    "width": 1500,
+    "height": 660,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJaQAAetHQUAAA/vDkQ+uu2RTD/2Xkpt1Ygb0XjIsY2zzBP8jDz64EvzZzO+4LxNmNMxLGXgA="
+  },
+  "/images/skills/ecommerce-product-page-production/ecommerce-product-page-file-roadmap.webp": {
+    "width": 1500,
+    "height": 660,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZwAAetD10bAA/vDkQ+uu2RTD/2Xkpt1Ygb0GEbSiH23n7asokP9E7Vz2p8oDpl4AAA=="
+  },
+  "/images/skills/hyperframes-collection/hyperframes-collection-execution.png": {
+    "width": 1680,
+    "height": 810,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJaVefAD3maY796GgAAP7wvWub0m2BEw/hykxB0eMQpRIbQuSFoptoCI+smwY0Tabpt2CvAbmQAA=="
+  },
+  "/images/skills/hyperframes-collection/hyperframes-collection-execution.webp": {
+    "width": 1680,
+    "height": 810,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAAwAPt1apkyopSOiMAgBEBuJaVefAD3mf2TdvftgAP7wvWtQSoQdebwSwRZMt6IedyFAmOOhn+GKvDqoIgE594c/Cve5kAA="
+  },
+  "/images/skills/hyperframes-collection/hyperframes-file-roadmap.png": {
+    "width": 1620,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAAsAPt1apkyopSOiMAgBEBuJZwAAW/CKMJ9dffjaVYAA/vAxEkbxhqrsPmseFr3UMcmLsM1OI8h2h78TWn+Cux31ACRwAAA="
+  },
+  "/images/skills/hyperframes-collection/hyperframes-file-roadmap.webp": {
+    "width": 1620,
+    "height": 720,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoYAAsAPt1cpkyopSOiMAgBEBuJZwAAW/CNJ6CC/KmrwAD+8DESTOETqq6YbfK55hb3nnXfTBXBat6y+FJlPuTEJDQ0IAAA"
+  },
+  "/images/skills/hyperframes-collection/hyperframes-skill-dependencies.png": {
+    "width": 1620,
+    "height": 890,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZxwAAAh6DOKAAP7wqlbp7Qh1opLaUszpdkYtOgzyEKq850v+t8ykefRrs9KAMW0ZjOMG3NESNKJzRM/AAA=="
+  },
+  "/images/skills/hyperframes-collection/hyperframes-skill-dependencies.webp": {
+    "width": 1620,
+    "height": 890,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAXK+NsKyHCvzUfgAA/vOp0YNAttuVVgur2RL71OavJCBavDKwGQO+fSvF2KrxITQ1g2ewlkQgAAA="
+  },
+  "/images/skills/marketingskills-collection/marketingskills-collection-architecture.png": {
+    "width": 1800,
+    "height": 1120,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoYAA8APt1apkyopSOiMAgBEBuJaQAAYfOegM0SlpHtmgAA/vOqCTsZLFL94P8d5AtSblVsKJwATEt433oAAA=="
+  },
+  "/images/skills/marketingskills-collection/marketingskills-collection-architecture.webp": {
+    "width": 1800,
+    "height": 1120,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoYAA8APt1cpkyopSOiMAgBEBuJaV/2ADb+xKAA/vDPdLzRUBfeI/SvUf9K+WpEDMgvER8UBbRHoEh/KOAAAA=="
+  },
+  "/images/skills/marketingskills-collection/marketingskills-dependency-map.png": {
+    "width": 1800,
+    "height": 1140,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZ2DrV5kTer2tssoAAP7wviyH32bXcaHwV22+8l8en3XnWVyI7Q8auRtTWRAA"
+  },
+  "/images/skills/marketingskills-collection/marketingskills-dependency-map.webp": {
+    "width": 1800,
+    "height": 1140,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZ2DrADb/X/e1oAD+8L4sh99m13Gh8FdtvxLy9muweeO3wdds46FIDa6outwA"
+  },
+  "/images/skills/marketingskills-collection/marketingskills-file-tools-roadmap.png": {
+    "width": 1800,
+    "height": 1050,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZwDE2CHfSfLPPeC3iR8AAP7wMZorem4VvtpK4bHbMIoG6aqf6CxuiPqLNrEocjB+x/AA"
+  },
+  "/images/skills/marketingskills-collection/marketingskills-file-tools-roadmap.webp": {
+    "width": 1800,
+    "height": 1050,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwDCgCHfSfLOpw6zQpgAAP7wMZorem4VvtpRG57n3IsQHRm39BY3RH1Fm1kB8JLGJsAA"
+  },
+  "/images/skills/marketingskills-collection/marketingskills-task-routing.png": {
+    "width": 1800,
+    "height": 1040,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetFOVIAAAP7wvv5jEedSN0R9guiMfVZVU1ih9Lb8YrARf9AIpi/xIuAhinbNVRk2AAA="
+  },
+  "/images/skills/marketingskills-collection/marketingskills-task-routing.webp": {
+    "width": 1800,
+    "height": 1040,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetGxihkCAAD+8L7+YxHnUjdEfYLojH1WVVNYofS3hOJmBLFAYgkmao64rdPoSU+usAA="
+  },
+  "/images/skills/seo-aeo-keyword-research/skill-execution-architecture.png": {
+    "width": 1600,
+    "height": 420,
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAwCdASoYAAcAPt1apkyopSOiMAgBEBuJZwAAetED0gAA/vECgmdbMwAMjXegAAA="
+  },
+  "/images/skills/seo-aeo-keyword-research/skill-execution-architecture.webp": {
+    "width": 1600,
+    "height": 420,
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAwCdASoYAAcAPt1apkyopSOiMAgBEBuJZwAAetED0gAA/vECgmdbMwAMjXegAAA="
+  },
+  "/images/skills/seo-aeo-keyword-research/skill-file-roadmap.png": {
+    "width": 1500,
+    "height": 650,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAgCdASoYAAsAPt1apkyopSOiMAgBEBuJZQAAeyAA/vDyQPnn9LAXaIcCer4n3AdMgjyACIloWAAA"
+  },
+  "/images/skills/seo-aeo-keyword-research/skill-file-roadmap.webp": {
+    "width": 1500,
+    "height": 650,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAgCdASoYAAsAPt1apkyopSOiMAgBEBuJZQAAeyAA/vDyQPnn9LAXaIcCer3NfBRr5dYAREtCwAAA"
+  },
+  "/images/skills/seo-audit/seo-audit-execution.png": {
+    "width": 1700,
+    "height": 940,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZ12AWs6TjZb8AAD+8L5tu31nW2dhQ6L8MaeMp46RJiygupOdY7HWtKyrUmAA"
+  },
+  "/images/skills/seo-audit/seo-audit-execution.webp": {
+    "width": 1700,
+    "height": 940,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAgCdASoYAA4APt1cpkyopSOiMAgBEBuJaWM+ADdYAAD+8L5tu37gfhGqkrm+ce7gL33D2gyTrUaKQzQHcMX8Ey6Y/sIAAAA="
+  },
+  "/images/skills/seo-audit/seo-audit-file-roadmap.png": {
+    "width": 1620,
+    "height": 820,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoYAA0APt1apkyopSOiMAgBEBuJZ1efWIeTjcwzOpAAAP7w0f6kBO7OT57IBYJ954MZUvqv6TDTYhk0Lerd57Kz+FakDkgz1AAAAA=="
+  },
+  "/images/skills/seo-audit/seo-audit-file-roadmap.webp": {
+    "width": 1620,
+    "height": 820,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoYAA0APt1apkyopSOiMAgBEBuJZ1efWIeTjcwzMc7YAAD+8NH+pATuzk+eyAWCfeeDGVL6r+kw02IZNCsqFZdFq42rA5IM9QAAAA=="
+  },
+  "/images/skills/seo-audit/seo-audit-reference-routing.png": {
+    "width": 1620,
+    "height": 920,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAW+lmWryEaH1YAP7wK/afe4ybznRtYffWWIK3rr5SfhbhMUAA"
+  },
+  "/images/skills/seo-audit/seo-audit-reference-routing.webp": {
+    "width": 1620,
+    "height": 920,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwDImCHfBLDxQxtOTgAA/vAr0ZguIbOdWz+k29hCfWfpaEftaR5j2AA="
+  },
+  "/images/youtube/garry-chen/2026-03-24-TiQOnrbVje0/01-prompt-six-blocks.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC06DKUAAD+8BYjIXG54k1YRVKljXSVZ4rUnnsgDBPDigjyXyLAAAA="
+  },
+  "/images/youtube/garry-chen/2026-03-24-TiQOnrbVje0/02-prompt-quality-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCw7C0kAAD+7/c7Gzw3OVV40DlSQ9ShpKZXPtEO4TWJIkoAAA=="
+  },
+  "/images/youtube/garry-chen/2026-03-28-ugKW_Dv37Bk/01-harness-five-questions.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCsMoAEZwtAAAD+7/fUrTZuck0+fDzP8iqMBKAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-03-28-ugKW_Dv37Bk/02-harness-feedback-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCnFC0kAAD+79gaors0NLS2qzVTmVIxMAAA"
+  },
+  "/images/youtube/garry-chen/2026-04-06-b8ZmokNWjw0/01-skill-progressive-disclosure.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQDCgDKUAAD+7/fUs7C86IuRR4hgZS3sAdUttwAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-04-06-b8ZmokNWjw0/02-skill-maintenance-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06C0kAAD+7/fSLbjzoi6Zx+R7zVkRBSUUAAA="
+  },
+  "/images/youtube/garry-chen/2026-04-08--cnAz897A_0/01-coding-agent-infra.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7CG/bRrewuv+/LUAAP7q5Wb3KP6hpmf2xCoaPv7qSs4Kxq3dqLEjE0sN5VjlQYAQlgI6GyMN31EiAAAA"
+  },
+  "/images/youtube/garry-chen/2026-04-08--cnAz897A_0/02-infra-minimum.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06DKUAAD+8BYlvf40NLS2hawHbJkturtIY0s13MyezMOvHGRxaGN3IlIAAAA="
+  },
+  "/images/youtube/garry-chen/2026-04-09-LFvsSCFVBm0/01-managed-agents-arch.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ADKKy2z2AAD+8BGkWkUNLT8gjP/jz4zHESZJ1bz+lpFvwCGn2CAer4DAAAA="
+  },
+  "/images/youtube/garry-chen/2026-04-09-LFvsSCFVBm0/02-managed-vs-others.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZWfkTsyVBAAA/u/zDWuXNQDI9/ZXinBPU31kA3eEhlEmj62N8HDr2td5QAAA"
+  },
+  "/images/youtube/garry-chen/2026-04-12-e6fdbYlUPZE/01-model-risk-scores.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQAAW4ahniYAAP7q3H49aiRewYxi6t725YR0X9eYM0fGRPkXPzbAEAA="
+  },
+  "/images/youtube/garry-chen/2026-04-12-e6fdbYlUPZE/02-release-decision.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsAC0H6H3AAAD+7/fUvQSbnJNpQ6m3yx0Xrm5AzP0RjqrLKmjkKvLk7Nb3WRY+K+jeAAA="
+  },
+  "/images/youtube/garry-chen/2026-04-14-FQ81w5UO9u8/01-processing-vs-thinking.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsACIftLXS0AAA/urlZuIfoeAbNlCGdtIG+FIbnSicoU4YDTX0LUAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-04-14-FQ81w5UO9u8/02-context-triage.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZWllU0AV8gAA/u/3xT1Nt1Cu4X5vFkpDX5RNXh7A+XP0eoGtdcVNmrcQHgAA"
+  },
+  "/images/youtube/garry-chen/2026-04-14-FQ81w5UO9u8/03-context-budget.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC06C0kAAD+7/fFhHqGlp+PgmGECL1TTuDxaV1KC0DyRWhj3os2PgA="
+  },
+  "/images/youtube/garry-chen/2026-04-17-3e_YTF3id_8/01-degraded-or-changed.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJY2fkRgATmgAA/u/31MNKozEUV14sbATWwVrW7DxiT4CN/ma1fQwtagvuAIFBTWrNNuAA"
+  },
+  "/images/youtube/garry-chen/2026-04-17-3e_YTF3id_8/02-reeval-workflow.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJYwCw7CG/jO67pXh222twAP7q3H8SB+MAMLVCO572AraY1SWgwn5EoT3mTXO6XfoWoAAA"
+  },
+  "/images/youtube/garry-chen/2026-04-19-MdZWB8eC83Q/01-old-prompt-debt.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQAAifQAAP7v8sKax/OiLoi5WBRInoZJtOVjWQncFlzyWtP0rM+tWUPMlCjeBOwAAA=="
+  },
+  "/images/youtube/garry-chen/2026-04-19-MdZWB8eC83Q/02-clean-system.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7DBsAAD+8BGsIfledE3bJuJtUY0u45DoxxKNXWaLmzKgNjvsNIl0mSBH6HgU4AAA"
+  },
+  "/images/youtube/garry-chen/2026-04-28-WOMdoiy9Qas/01-behavior-change.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC2yC0H4mXa3AAA/u/31Oq/IaWltcoMllA4Vtt6tQxDaRT665rUIZACEAAA"
+  },
+  "/images/youtube/garry-chen/2026-04-28-WOMdoiy9Qas/02-four-adjustments.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQDCgDKKwk8luAAA/u/31LwhTc5VXrPnUcnjD8Axx29WhN9DFmOz1zMN8x+uh8kRj/UAAAA="
+  },
+  "/images/youtube/garry-chen/2026-05-13-QHHTcYBEIEo/01-tool-matrix.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ACG5+/1IlznS2GzTGAAA/urcfxIXDT4k3HpYNsDORyqVpO6cuKC8NyBLTST1YMKr40NpcMQrgAA="
+  },
+  "/images/youtube/garry-chen/2026-05-13-QHHTcYBEIEo/02-three-questions.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC06CIj2EqggAD+6tx+PVOF6bea7fLW6KQbz4oX1Jo7+RFZ/qldRhSJSAAA"
+  },
+  "/images/youtube/garry-chen/2026-05-24-PpeCur6fEXc/01-long-task-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZWWd0AW2AYhAAP7v99SzqqzeeHDvghlH269Mt54pxXcnxUDXr6Phrfo9As0/aAA="
+  },
+  "/images/youtube/garry-chen/2026-05-24-PpeCur6fEXc/02-rubric-six-steps.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsAC0kAAD+8BYlvcUbmzSynzKMDLx0Me7h/7OEL30Ro2g8SZfC7UAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-05-31-Yzpx4Xaigms/01-planning-three-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7C0kAAD+7/fSLbjzoi4qH3diyNTHoUZpg3n8d0+jGMAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-05-31-Yzpx4Xaigms/02-planning-four-steps.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsACIftNK3uAAA/urcfxIJNOnzl4onq5TpQeFAmHItRdEK+Eo+vZvK8TZgAAA="
+  },
+  "/images/youtube/garry-chen/2026-06-07-4fpZhuJuIls/01-workflow-architecture.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06CIfxTO9AAD+6tx/Egk06ZEeuPZ+yHQVnGjO9HH4V2EwgaMYAAA="
+  },
+  "/images/youtube/garry-chen/2026-06-07-4fpZhuJuIls/02-workflow-decision.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7DKK2VHaAAD+7/MNZfNzkm3jRdQFLz/7Q/IVkgFMwGtlbbLdiY+AYAAA"
+  },
+  "/images/youtube/garry-chen/2026-06-11-KNP9Mr1rUQY/01-brief-five-fields.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQAAeyAA/vAP45PjzoZNwQc4mLXIgZYCrEL2sksm+CmOiFUAAA=="
+  },
+  "/images/youtube/garry-chen/2026-06-11-KNP9Mr1rUQY/02-four-stages.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZWd7S0eTmgAA/u/31LOszom7blVC0PrTNm6Qu308ADypFELF9/SbSsII+DDANB4AAA=="
+  },
+  "/images/youtube/garry-chen/2026-06-14-xFPiU5sit7g/01-codex-environment.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZWhwAD3wAAD+7/M8FPYXx6/cuVlq6edaeySmmB7PyUoGY16AooNlxXnYAA=="
+  },
+  "/images/youtube/garry-chen/2026-06-14-xFPiU5sit7g/02-codex-case.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsACIftKFKAAD+6uVm4h+h5qMHFN+qzSFy4UiaL+Jd4pVAAA=="
+  },
+  "/images/youtube/garry-chen/2026-07-01-kGYFSDd-ZVY/01-loop-cycle.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZWllS0eTmgAA/u/31LOt3OVV3E5iu0wHJRJsPKRqLW/jqtEMfJgA"
+  },
+  "/images/youtube/garry-chen/2026-07-01-kGYFSDd-ZVY/02-loop-relations.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZWhwU0ATmgAA/vAVjx+50g9kNQEzGbXfrN9ofT7rAlXrSntuOehfY202QOAA"
+  },
+  "/images/youtube/garry-chen/2026-07-07-5XeVLt9WejM/01-typed-vs-voice.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC7ADKUAAD+8BYl60pDc5JrSant5rLnNf0kCynC/62LK2TKuw5NBp4U4AAA"
+  },
+  "/images/youtube/garry-chen/2026-07-07-5XeVLt9WejM/02-voice-workflow.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZWhwUI8TmgAA/u/w0GjMTPdN2+pfsTJT3uNqeJJ19YcdF1t8O/oM7djojFrv7MAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-07-10-GzHfE50N8x4/01-agent-system-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZwC7ACG5xrCAAP7q5Wbosid1/0Uj124AHwAA"
+  },
+  "/images/youtube/garry-chen/2026-07-10-GzHfE50N8x4/02-agent-risk-to-structure.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZwC06C0kAAD+7/fFjdwhpafj2gLdiP9SNgeAAAA="
+  },
+  "/images/youtube/garry-chen/2026-07-22-aR97E7aKEgg/01-grill-me-flow.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZWapTsyVBAAA/u/31LOsRM907UfTTojepNSMnIkSK3OiCn3nAx7LsHdLPAAA"
+  },
+  "/images/youtube/garry-chen/2026-07-22-aR97E7aKEgg/02-two-routes.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC+SCIj1f2OF8AA/urcfxIMB0lnll19wZ6HjQV3ccNKEiIhR4AA"
+  },
+  "/images/youtube/garry-chen/2026-07-26-XTCP1qoa3cc/01-mcp-connection-boundary.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCsAC0kAAD+7/fSVe4NzkmoOk1iPrgykPYgAAA="
+  },
+  "/images/youtube/garry-chen/2026-07-26-XTCP1qoa3cc/02-mcp-safety-checklist.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZwCuHC0kAAD+7/fFjdwbnKq8II71EGAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-07-30-wj7mHCviMvs/01-rules-three-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZwC7ACFrxQ6m/gAA/urlZvXg4lYUAWiPJvw9opGA/cfLCzBoXtjn1G7aEUtfCIH+tQAA"
+  },
+  "/images/youtube/garry-chen/2026-07-30-wj7mHCviMvs/02-what-to-keep-or-delete.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQCsAC0kAAD+7/fudAV50RcxJO7PEiHV9aMvIzDwg8y0BMjnHQrwDhMicAAA"
+  },
+  "/images/youtube/garry-chen/2026-08-02-h7abDtqN9gs/01-spec-three-pillars.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7DKKy26Y4AD+7/fUs7C86Iuhrgz/fHRENNk6Q1KgYtLCleQBmMSAbgAA"
+  },
+  "/images/youtube/garry-chen/2026-08-02-h7abDtqN9gs/02-spec-review-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZWllTsyV8gAA/u/zDWWF+x5sPw6ziVE0xi4TfLrMlOvuEdzQlA/oAAA="
+  },
+  "/images/youtube/garry-chen/2026-08-16-rLNGSDYkK-w/01-hook-event-pipeline.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ADBsAAD+7/c7F3m5yTUM+oVNmNgSs+AA"
+  },
+  "/images/youtube/garry-chen/2026-08-16-rLNGSDYkK-w/02-hook-safety-gates.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAgCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCo9C0kAAD+7/fUs7C86Ju1aruoUhD4sbF/gCtaAAAA"
+  },
+  "/images/youtube/garry-chen/2026-08-19-d4329xvSDK4/01-context-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ACIj26+YwQAA/urce/+KtAulGF/dtG4EAAA="
+  },
+  "/images/youtube/garry-chen/2026-08-19-d4329xvSDK4/02-context-compaction-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC06CIftWV0AAD+6tx/Egk0of+/JHGUrS/+nAA="
+  },
+  "/images/youtube/garry-chen/2026-08-22-CKKJuFVMvXQ/01-graph-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZWi2S0eTmgAA/u/zNAwbdQr57p/lZJgL+JK5Uy1uul6PFWDxREkYGeAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-08-22-CKKJuFVMvXQ/02-travel-graph-case.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQC7ACG/iKqYAAD+6tx/EgfjAEIUxkH3KcWhtmaWMP7JKrG+skCVKLpWv2YKvf0YAA=="
+  },
+  "/images/youtube/garry-chen/2026-08-26-Mhq6IS2vSQM/01-browser-entry-choices.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJYwCsACG7pgnCAAD+6tx/EgfjHS/OVolvQWcI4HveJb7WuBWPj9DwcFU5dzKYvsPH5Dr8wAA="
+  },
+  "/images/youtube/garry-chen/2026-08-26-Mhq6IS2vSQM/02-browser-safety-case.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC2yDBsAAD+7/fHEVUvOibtvrvzUODSMkXa6Cs5l/4OFmmBNjYcGZPpR3zYAAA="
+  },
+  "/images/youtube/garry-chen/2026-08-29-t9WA-BkLUps/01-cia-security-map.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06CG/Qj9mWQAA/urlc2uw8bypnST6rTC5siObxvUCOgtF3OLQrYS5fhYA"
+  },
+  "/images/youtube/garry-chen/2026-08-29-t9WA-BkLUps/02-two-vulnerabilities.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCzgC0H3TOSgAD+7/fHJ7CBKGlpbWCtM55Nk5QtBGmCw0/Zqh1WcGLDBGx63YYh/AAA"
+  },
+  "/images/youtube/garry-chen/2026-08-30-ExWlrAQrfdc/01-leak-response-order.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7CHw32pFKYX4YdAAAP7q3H23vh5XaBdis5KlQCHmzAj5gdez99BXrsNLq2JQqmAA"
+  },
+  "/images/youtube/garry-chen/2026-08-30-ExWlrAQrfdc/02-leak-checklist-case.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06DKUAAD+7/M2+pm5yqvnMOp/OgeU1EC0UvdWH9SaPtVDD0AixlI5Nxr1AAA="
+  },
+  "/images/youtube/garry-chen/2026-09-02-Z-4AsgTYv2c/01-instruction-debt.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJYwAAidoFm1I4AAD+7/fUs7DA7b8xO+It2SezwOT4pEqibG0mOcAC2JTWyfYl1gA="
+  },
+  "/images/youtube/garry-chen/2026-09-02-Z-4AsgTYv2c/02-ablation-eval-loop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQAAXKOp0RgAAP7q3H8SCTTq+B4XkIJ+nskryaqUN3kFkSINj7d8uK87AAAA"
+  },
+  "/images/youtube/garry-chen/2026-09-08-UWdn0w-fbzQ/01-eval-three-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ACIj1gmkAAD+6tx/EglLM3jPuCR26cawVYtxZLUtXBzMecPRnuZKgAAA"
+  },
+  "/images/youtube/garry-chen/2026-09-08-UWdn0w-fbzQ/02-eval-rubric.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7C0kAAD+7/M8F8Ruck2foY2hMhN9fX3XY5Gk7xO+pAeAAA=="
+  },
+  "/images/youtube/garry-chen/2026-09-12-dwGn39M5oX8/01-auto-mode-data.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ADKUAAD+7/fUvQSbnJNoU1INgEU3C/7ntJQSdgDfVnKrOhuXyISvAAAA"
+  },
+  "/images/youtube/garry-chen/2026-09-12-dwGn39M5oX8/02-permission-boundary.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQC7ADKK3RuIAAD+7/fHEqybnKq8h4+lb5Dm8JXdd2lCrtZ93P+hyUoq5V5wAAA="
+  },
+  "/images/youtube/garry-chen/2026-10-03-xs6-p7fFYH8/01-effort-and-stop.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCo9CG7zHmgnUAA/urcfxIH4x1g95/aGNQJZMrtySkPnjYcSM+sWDefGp0TgAA="
+  },
+  "/images/youtube/garry-chen/2026-10-03-xs6-p7fFYH8/02-upgrade-cleanup.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZWhwAD3wAAD+7/fFjdb/TNERdo9uu97cLPyGdh4+dLSp+fRUwJQMAAA="
+  },
+  "/images/youtube/garry-chen/2026-10-22-29F96QJEf6o/01-claude-work-loop.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCsACG653XbAAD+6uVm4e4USrQewvmXMjG8je98DMPyvg5C7xJF+MAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-10-22-29F96QJEf6o/02-interview-case.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoYABAAPt1apkyopSOiMAgBEBuJZQCw7CG7P7QWwAAA/urlZuHoGSFUHp50jcuMO+JNElSUXJdbcAAA"
+  },
+  "/images/youtube/garry-chen/2026-10-28-YM-6-QhGHgI/01-rag-overview.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJZACdIDZDA30i5rUPCCsE01gA/uDE5sTWRXNX/MMBKViALcxF6J7UHwRSIUOZWgsxWiulCSTL+owBWQSOJEBv2rZc9IwQKjdHOAAA"
+  },
+  "/images/youtube/garry-chen/2026-10-28-YM-6-QhGHgI/02-rag-phases.webp": {
+    "width": 1922,
+    "height": 1082,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJYwC0+f/gWl7t9HeAAP7vcc1kH7Utucxv3saswW0iwTJV6rsX5AKYunQclo5HAeRsQl91nwfyOP1hphDlOzgAAAA="
+  },
+  "/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/01-memory-four-layers.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAwCdASoYABAAPt1apkyopSOiMAgBEBuJZ2R5U0ATmgAA/vAWP2oWe3LWicQ7uTI0EOy5Sv23SAluu7Y8TJouZKU2VhnVQb/EAA=="
+  },
+  "/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/02-memory-judge.webp": {
+    "width": 2402,
+    "height": 1522,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYABAAPt1cpkyopSOiMAgBEBuJZQCsAC0LfUdYNgAA/u/zO+Yrzoi5VSba4P+zyJBf0dWlfDWsft1kMaEkEgGuAwAAAA=="
+  },
+  "/images/youtube/garry-chen/2026-11-11-ZJkfmrbmuFg/03-memory-promotion.webp": {
+    "width": 1202,
+    "height": 762,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAgCdASoYABAAPt1apkyopSOiMAgBEBuJZQC06C0kAAD+7/euWwgdt+YmZmf1I2yphW1e2EBssbZUvbfgAAAA"
+  },
   "/logo-mark-512.png": {
     "width": 512,
     "height": 512,
     "blurDataURL": "data:image/webp;base64,UklGRj4CAABXRUJQVlA4WAoAAAAQAAAAFwAAFwAAQUxQSAgBAAABkLpt2/HJ8t+x7TbRnklq1tqott1sK3k32Y67ybbtNHivu/3e93f8JiImwAx83cpVNaFIuagLraPTQrBKN4fMGxIXghn8QvrYZkxYcMv7QJL6V8TtKw1morzQw6kgoj9JAiHgbIwvrQsJkADuxCZ6dj6VH9Cjas+CP0hIAgEnjDtq0yEJOQJPVbsSJnxBWDzv9he4zIjDBEoKmDnZeNNrbgEKhJuTtjd5TFb5ZxfYPm7Pq/A0HvjOSxCw7Snqa3FNWPi/vweLVz+Pu9rfPD7+BgHCgs5+TnPRBxaLlQV4vN84Y6+8kvDa+0f2hrtMXO0TIUBwumBTngkyJr9h0fr16+dV10SZgQZWUDggEAEAALAFAJ0BKhgAGAA+3WSoT6ilI6IoCqkQG4liDqgSXGuZWO0aCEA1ZwwKRUjfORX/oaqGEbmKAAD9z2BElWHfONanTRTXy2AgCXwKUtqhux2sBw0byNUi2ufFX4bHPeClvlRIFerzM89GZ544r+dcVlKpoNbC1M42odTdC8sf//6Z0j78bOIfGMYT8WuPqPfWmxFu40mr6Z9wZkjq5wt4C8AYVKicm66X6wCuDRJUXdu8/KtTJrss8ehrHdviZ3G0xBRDnHVSFK/RAvHuW609+lKZ68bW7gIxxr2t2tbk11vNYfEzF+pMJqznFZN3W+OCUlxM5ds3/Y/1tZxigHygfpBBsoRVxd/OhULWgBa8/gAA"
   }
-  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/01-dsa-landscape.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJagCdMoR3Ff/gNojrARPm1gAA/urnxG6a3BBuRjpFJq5n0gUC82N02IGt5MFAiakpA/w8nGgIUC/6YrXMZIKzJRMvkX5unBssyhkv3gN5ybKu3ZKCauCJOZxLW3CVcAA="
-  },
-  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/02-graph-algorithm-decision.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7Ef/gUIQGMWAA/u7xHzl/Gr/QeHKMvQ34bLlzRTf9W0lnJL+I+Axe76+7KHznzTIM5DuZEHBZCKglXalXCatseXsthJ9WmZINoAA="
-  },
-  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/03-sorting-quadrant.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBdioQc/+A7twADmO/cGaeGQAP7q58sXKswo5QRhNWsBEg+Yf4SbPixFwEX/LKQYrCh5PXUhOXTWKA13iwi+0RVUEps75maFDMZBitPHuvmybpFQ42VpUAA="
-  },
-  "/images/blog/2026-12-18-data-structures-algorithms-one-hour-guide/cover.webp": {
-    "width": 1254,
-    "height": 1254,
-    "blurDataURL": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBQCdASoYABgAPt1orFEopaQiqAgBEBuJQBOgAif9eVU8KAVLAEXrP15qihqs+XVIAAD+1hX0fGN7dHHb8rkb0qkZssGJBOVgBLUVUyUmS44a4TuNagABTw2suH1yBNcm17Llkwi+JRWjdhrdK4dHqwt+dN6AXr2FEtK0mTOoT1bsosj77vuPsUV059++niFl8ELVjni3evbWpB/aKi1I/4NuHDAQ6zR3HqrrA4CZGlh4NglbTeK03Xu6pHMYLCqK8iI5nncxvyvtm/5x6Cl2ZjH8AAAA"
-  },
-  "/images/blog/2026-12-18-database-systems-one-hour-guide/01-db-design-pipeline.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdEf/gPN48zSAA/uCJfX3ADh1jdOVUM0/W3vBWwYGPz+9jWVPtoEoI/TtCOTupnHheGPY+mxLGBNS3cRefjtGvsAAA"
-  },
-  "/images/blog/2026-12-18-database-systems-one-hour-guide/02-three-schema.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdnKAAeJarJXslTosAA/ufuQoewKkn0ogTkmx2YQDBuBEi6FERnCAjAMYeDyN7P5uMUAAA="
-  },
-  "/images/blog/2026-12-18-database-systems-one-hour-guide/03-transaction-concurrency.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBadBFFL6R0RKBzbsgAA/urc8Q0u2l5VPSTYzlvdW8L47t3Po+cur5Ekq+w4J4AORkwNV3B/B7YHZJADCd6cN9VqFiM/VIwBbyyijAygAA=="
-  },
-  "/images/blog/2026-12-18-database-systems-one-hour-guide/cover.webp": {
-    "width": 1254,
-    "height": 1254,
-    "blurDataURL": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASoYABgAPt1kp1AopSMiqAqpEBuJQBWGZfyzYXgLX2+gBC6dTWV5GdySuUBUJgvymcAA/t+CUZOX8WnYbxpuq8AVcfayiWD8a59x8ZVIrNtKl96ozHIp9MZtVCNR/6OSte7NamPKHStqxPeRj0+GNqDUjHJvxjg8lQ35yNI0+tLRB5FiD0SY4zBzcKXTYT2BSfYtaPkFazMVpI7uKPn94I6eAF35UnAm9f914SKtVTEnnre6XJDRnzJIKQDQyLQpESESh63cYeEnDluQbzfi6YcYuu9EW2vFoPlAGygAAAA="
-  },
-  "/images/blog/2026-12-18-rag-agent-knowledge-base/01-rag-overview.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA4APt1apkyopSOiMAgBEBuJZACdIDZDA30i5rUPCCsE01gA/uDE5sTWRXNX/MMBKViALcxF6J7UHwRSIUOZWgsxWiulCSTL+owBWQSOJEBv2rZc9IwQKjdHOAAA"
-  },
-  "/images/blog/2026-12-18-rag-agent-knowledge-base/02-query-rewrite-context.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA4APt1apkyopSOiMAgBEBuJQBOgBCuR9ESKIQDpMqD4oAD+4MTSFlWB0j3GmJZAFEjmVfhOM35Q9vnQSYEZRF9M7c9cn/f0/5xCScP9883FEq7RJ1nQIBmlwYAA"
-  },
-  "/images/blog/2026-12-18-rag-agent-knowledge-base/03-rag-phases.webp": {
-    "width": 1922,
-    "height": 1082,
-    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJYwC0+f/gWl7t9HeAAP7vcc1kH7Utucxv3saswW0iwTJV6rsX5AKYunQclo5HAeRsQl91nwfyOP1hphDlOzgAAAA="
-  },
-  "/images/blog/2026-12-18-rag-agent-knowledge-base/cover.webp": {
-    "width": 1254,
-    "height": 1254,
-    "blurDataURL": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAQBgCdASoYABgAPt1ipk6opaMiKA1REBuJZACsL9TK6jKxtRI2zTRewk91awrzCwVJhJ7NgYX7cgAA/uqY4DmRyUKapJy9wIJFqxOsv0hPfzJSqHW3flWhOY5Q5eHclPyUAfE9CmMvuy/FWbmUTaS8JGRuEy+dFp47GvxqKvNM2zm101fWtdGodSZGOh9wCKqQTIAt5w3Es1AF667yyY2oNARYpgfkVnHg2AaoJMum69SStFtt10neItpH59ovyoB3d0N/UOEQaOuJXkJTeEu2qYagmQ1LWMpLdMmok0zeYx8+TT5mbP/h7qP3t5pt0PxZlxX++8Z3OhbP+zhOkxTVTcEp/FxYNXP6dV/PRlUGy6i4kkAAAA=="
-  },
 };
 
 /** 拿不到元数据时返回 undefined —— 调用方据此退回无占位行为。 */

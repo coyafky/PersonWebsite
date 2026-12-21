@@ -1,0 +1,47 @@
+---
+title: "AI Skill 开发生命周期：先完成真实任务，再封装和迭代"
+date: "2026-12-18"
+summary: "从一次真实任务开始，把成功经验封装为 Skill，通过脱离上下文测试、Git 版本和 AGENTS.md 规则持续维护。"
+tags:
+  - "AI Agent"
+  - "Skill开发"
+  - "工作流"
+  - "软件工程"
+status: draft
+lang: zh
+series: "Agent 工程与工作流"
+seriesOrder: 2
+domains: [ai-native]
+format: tutorial
+englishSummary: "A practical AI Skill lifecycle from real task completion to packaging, isolated testing, versioning and long-term maintenance."
+---
+<Callout type="info" title="Skill 的起点是真实任务">不要先凭想象设计一个万能 Skill。先完成一次真实任务，观察哪些步骤稳定重复，再把经验封装。</Callout>
+
+## 六个阶段构成生命周期
+
+真实任务、成功经验封装、命名规范、脱离原始上下文测试、反馈迭代和 Git 版本管理，组成一个可重复的 Skill 生命周期。`AGENTS.md` 负责把长期维护规则放进项目入口。
+
+```mermaid
+flowchart LR
+  A[真实任务] --> B[提取重复步骤]
+  B --> C[封装 Skill]
+  C --> D[脱离上下文测试]
+  D --> E[反馈与修订]
+  E --> F[Git 版本]
+  F --> G[长期规则]
+  G --> A
+```
+
+图：Skill 是持续维护的工程资产，不是一次性的提示词。
+
+## 命名和边界要稳定
+
+Skill 名称应说明触发场景和产出。输入、输出、工具、权限、失败条件和验收标准都要写清楚。一个 Skill 只解决一类稳定问题，跨领域任务交给调度层组合。
+
+## 脱离原始上下文测试
+
+把 Skill 放到新的会话和新的样例中运行，检查它是否仍能找到输入、遵守边界、产出正确格式。只在原对话里成功，不能证明 Skill 已经可复用。
+
+## 版本不是装饰
+
+每次有效修改都用 Git 保存，记录改变了什么、为什么改变、验证了哪些样例。旧版本不是废品，而是故障时的回滚点。

@@ -1,0 +1,57 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="756" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="从模糊需求到可验证交付：一条带出口的循环" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="a" value="自然语言描述需求" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="64" width="420" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="b" value="AI 检查歧义" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="130" width="420" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="c" value="需求明确？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="375" y="196" width="170" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="d" value="提问与确认" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="690" y="208" width="210" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="e" value="制定实施计划：写成 plan.md" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="296" width="420" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="f" value="人工审核并修改 plan.md" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="372" width="420" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="g" value="授权 Agent 执行" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="444" width="420" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="h" value="按验收标准验证" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="516" width="420" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="i" value="符合预期？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="375" y="588" width="170" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="j" value="反馈与修订" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="690" y="600" width="210" height="54" as="geometry" />
+    </mxCell>
+    <mxCell id="k" value="交付与沉淀" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="688" width="420" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="e_ab" edge="1" parent="1" source="a" target="b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_bc" edge="1" parent="1" source="b" target="c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_cd" value="否" edge="1" parent="1" source="c" target="d" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=13;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_db" value="" edge="1" parent="1" source="d" target="b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="795" y="152"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_ce" value="是" edge="1" parent="1" source="c" target="e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=13;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_ef" edge="1" parent="1" source="e" target="f" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_fg" edge="1" parent="1" source="f" target="g" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_gh" edge="1" parent="1" source="g" target="h" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_hi" edge="1" parent="1" source="h" target="i" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_ij" value="否" edge="1" parent="1" source="i" target="j" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=13;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e_je" value="" edge="1" parent="1" source="j" target="e" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="795" y="323"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_ik" value="是" edge="1" parent="1" source="i" target="k" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=13;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,1789 @@
+---
+title: "内容维护：内容审计、更新计划、过期页面、合并与重定向"
+date: "2026-12-18"
+summary: "系统学习 Content Audits、Update Schedules、Outdated Page Reviews、Consolidation、Redirect Planning 与 Performance Tracking，建立基于 Google Search Central、Search Console 和 GA4 的网站内容维护 SOP。"
+tags:
+  - "SEO"
+  - "内容维护"
+  - "内容审计"
+  - "重定向"
+status: draft
+cover: "/images/blog/2026-12-18-content-maintenance/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 11.3
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Content maintenance for SEO: content audits, update schedules, outdated page reviews, consolidation, redirect planning and performance tracking."
+---
+
+
+
+> **本课核心：让已经发布的网站内容持续准确、有用、可访问，并且能够通过数据判断是否需要更新、整合、重定向或保留。**
+
+根据路线图截图，`Content Maintenance` 包含六个子模块：
+
+1. Content Audits — 内容审计。
+2. Update Schedules — 内容更新计划。
+3. Outdated Page Reviews — 过时页面检查。
+4. Consolidation — 内容整合。
+5. Redirect Planning — URL 重定向规划。
+6. Performance Tracking — 内容表现追踪。
+
+本课与前两课的关系：
+
+- **11A — Content Planning：** 决定生产什么内容。
+- **11B — Content Creation：** 如何研究、写作、审核和制作内容。
+- **11C — Content Maintenance：** 内容发布后，如何持续检查、更新、整合和衡量。
+
+内容维护不是机械地定期修改发布日期，也不是把没有流量的文章全部删除。它是一套以用户价值、业务目标、页面质量和数据证据为依据的持续管理流程。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-content-maintenance/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 00. Official Guidance vs Maintenance Framework｜官方原则与维护方法的边界
+
+本课会使用 Google Search Central 的官方指导作为技术和搜索基础，同时建立企业自己的内容维护制度。
+
+需要明确：
+
+- Google 建议创作者关注内容是否准确、可靠、原创、完整并以用户为中心。
+- Google 提供 URL 重定向、规范网址、站点迁移和 Search Console 监测等技术指导。
+- Google 并没有规定所有网站必须每 30 天更新一次内容。
+- Google 并没有规定内容审计必须采用某个固定评分公式。
+- 本课的审计评分、更新周期、优先级和审批机制属于企业运营框架，不是 Google 排名公式。
+
+官方参考：
+
+- [Google — Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google — How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google — Site Moves and Migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+- [Google — Search Console Performance Report](https://support.google.com/webmasters/answer/7576553)
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 11C 讲「Content Strategy」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Content Audits｜内容审计
+
+### 01. What Is a Content Audit?
+
+Content Audit 是对网站已有内容进行系统盘点、检查和评估的过程。
+
+它需要回答：
+
+1. 网站现在有多少个页面？
+2. 每个页面的主题和搜索意图是什么？
+3. 哪些页面有稳定的搜索流量？
+4. 哪些页面能够带来询盘、购买或其他业务结果？
+5. 哪些页面信息过时？
+6. 哪些页面内容重复或高度重叠？
+7. 哪些页面存在技术或内容质量问题？
+8. 哪些页面应该更新、整合、重定向、保留或移除？
+
+**Content Audit 不等于只检查文章语法，也不等于只看关键词排名。**
+
+它需要结合内容、SEO、技术状态和业务价值。
+
+### 1.1 Content Audit vs SEO Audit
+
+| 项目 | Content Audit | SEO Audit |
+|---|---|---|
+| 主要对象 | 网站内容和页面资产 | 整个网站的搜索表现与技术条件 |
+| 核心问题 | 内容是否有价值、准确、完整 | 搜索引擎能否发现、抓取、理解和展示网站 |
+| 典型检查 | 内容质量、重复、过时、意图 | Crawl、Indexing、Canonical、Speed、Structured Data |
+| 常见结果 | Update、Keep、Merge、Redirect、Remove | 技术修复清单和优化计划 |
+
+两者有交集，但不能互相替代。
+
+### 1.2 Build a Content Inventory｜建立内容清单
+
+审计前先建立网站 URL Inventory。
+
+建议每个 URL 至少记录：
+
+| Field | Description |
+|---|---|
+| URL | 页面地址 |
+| Page Type | 页面类型 |
+| Page Title | 页面标题 |
+| Primary Topic | 主要主题 |
+| Primary Keyword | 主要关键词 |
+| Search Intent | 搜索意图 |
+| Publish Date | 首次发布时间 |
+| Last Updated | 最近实质更新时间 |
+| Indexability | 是否允许索引 |
+| Clicks | Search Console 点击 |
+| Impressions | Search Console 展示 |
+| CTR | 点击率 |
+| Average Position | 平均排名位置 |
+| Organic Sessions | GA4 自然搜索会话 |
+| Conversions | 业务转化 |
+| Backlinks | 外部链接情况 |
+| Internal Links | 内部链接情况 |
+| Content Status | 当前内容状态 |
+| Recommended Action | 建议动作 |
+
+注意：并非每个字段都能从同一个工具直接取得。Search Console、GA4、CMS、爬虫和 CRM 的数据应分别记录来源与统计周期。
+
+### 1.3 Content Audit Dimensions｜内容审计维度
+
+#### A. Content Quality
+
+- 是否解决用户问题？
+- 是否提供原创价值？
+- 是否有明显事实错误？
+- 是否存在重复或空洞内容？
+- 是否有清晰的结构？
+- 是否有准确的图片和示例？
+
+#### B. Search Performance
+
+- 是否获得 Impressions？
+- 是否获得 Clicks？
+- 目标查询是否匹配页面主题？
+- CTR 是否值得进一步检查？
+- 展示量和点击量是否发生明显变化？
+
+#### C. Business Performance
+
+- 是否产生询盘？
+- 是否带来购买？
+- 是否帮助用户进入下一步？
+- 是否吸引目标客户，而不只是泛流量？
+
+#### D. Technical Status
+
+- HTTP 状态码是否正常？
+- 页面是否可索引？
+- Canonical 是否正确？
+- 是否存在重定向链？
+- 是否有 Broken Links？
+- Sitemap 是否包含正确 URL？
+
+#### E. Content Relationships
+
+- 是否有多个页面竞争相似查询？
+- 是否存在主题重叠？
+- 是否缺少重要内部链接？
+- 是否有孤立页面？
+- 是否应该整合为更完整的资源？
+
+### 1.4 Audit Action Categories｜审计后的处理方式
+
+每个页面应有明确的建议动作：
+
+| Action | 说明 | 适用情况 |
+|---|---|---|
+| Keep | 保留 | 内容仍然准确、有价值 |
+| Update | 更新 | 内容有价值，但部分信息需要修正 |
+| Improve | 深度优化 | 内容覆盖不足或体验较差 |
+| Consolidate | 整合 | 多个页面高度重叠，适合合并 |
+| Redirect | 重定向 | 旧 URL 已被有意义的新页面替代 |
+| Noindex | 不参与索引 | 有合理的站内用途，但不适合搜索索引 |
+| Remove | 移除 | 页面已无用途，且没有合适替代页面 |
+
+这些动作不能只根据流量决定。低流量页面可能是重要的产品、服务、品牌或客户支持页面。
+
+### 1.5 Content Audit Workflow
+
+```text
+Define Audit Scope
+       |
+       v
+Collect All URLs
+       |
+       v
+Enrich with SEO / Analytics / CMS Data
+       |
+       v
+Review Content Quality
+       |
+       v
+Check Technical Status
+       |
+       v
+Identify Overlap and Gaps
+       |
+       v
+Assign Recommended Action
+       |
+       v
+Prioritize Work
+       |
+       v
+Approve and Execute
+       |
+       v
+Measure Results
+```
+
+### 1.6 Content Audit YAML Template
+
+```yaml
+---
+audit_id: "AUDIT-WHEELS-2026-001"
+site: "alloy-wheels"
+audit_scope: "blog"
+period:
+  start: "2026-01-01"
+  end: "2026-12-15"
+data_sources:
+  - "Google Search Console"
+  - "Google Analytics 4"
+  - "CMS"
+  - "Website Crawler"
+status: "in_progress"
+owner: "SEO Team"
+---
+
+# Content Audit
+
+## URL
+https://example.com/blog/example-article/
+
+## Page Information
+page_type: "article"
+primary_topic: "Wheel Specifications"
+primary_keyword: "wheel offset"
+search_intent: "informational"
+
+## Performance
+gsc_clicks: null
+gsc_impressions: null
+gsc_ctr: null
+gsc_average_position: null
+ga4_organic_sessions: null
+conversions: null
+measurement_period: "last_12_months"
+
+## Quality Review
+accuracy: "pending"
+originality: "pending"
+completeness: "pending"
+search_intent_alignment: "pending"
+business_relevance: "pending"
+
+## Technical Review
+http_status: "pending"
+indexability: "pending"
+canonical: "pending"
+internal_links: "pending"
+
+## Recommendation
+action: "review"
+priority: "P2"
+reason: ""
+reviewer: ""
+approval_status: "pending"
+```
+
+示例中的数据字段使用 `null`，代表尚未从真实工具获取，不应由 AI 猜测填充。
+
+---
+
+## PART 02 — Update Schedules｜内容更新计划
+
+### 02. What Is an Update Schedule?
+
+Update Schedule 是为网站内容制定的检查和维护计划。
+
+它回答：
+
+- 哪些页面需要定期检查？
+- 哪些页面需要在特定事件发生时更新？
+- 多久检查一次？
+- 谁负责更新？
+- 更新需要什么证据？
+- 更新后如何验证？
+
+**更新周期应该由内容变化速度、业务风险和用户需求决定，而不是所有文章统一每月更新。**
+
+Google 的 SEO Starter Guide 鼓励创作者保持内容准确、及时和有用，但并没有要求通过改变日期来人为制造新鲜度。
+
+### 2.1 Three Types of Content Updates
+
+#### A. Scheduled Updates｜计划性更新
+
+适合：
+
+- 产品目录。
+- 年度行业报告。
+- 采购指南。
+- 经常变化的市场信息。
+- 定期维护的教程。
+
+#### B. Event-Triggered Updates｜事件触发更新
+
+发生以下情况时触发：
+
+- 产品规格发生变化。
+- 供应商更新材料或工艺。
+- 法规或标准发生变化。
+- 网站 URL 结构变化。
+- 业务流程变化。
+- 文章出现事实错误。
+- Search Console 出现值得调查的异常。
+
+#### C. Performance-Triggered Updates｜数据触发更新
+
+例如：
+
+- 重要页面点击持续下降。
+- 展示量明显变化。
+- 目标查询不再匹配页面内容。
+- 页面转化率下降。
+- 页面出现技术索引问题。
+
+注意：数据变化是调查信号，不是自动修改内容的充分理由。应先检查季节性、需求变化、SERP 变化、追踪配置和技术因素。
+
+### 2.2 Update Frequency by Content Type
+
+以下是企业可以采用的初始运营建议，不是 Google 规定的周期。
+
+| Content Type | Suggested Review Cadence | Trigger |
+|---|---|---|
+| Core Service Pages | 每季度检查 | 服务或能力变化 |
+| Product Pages | 每月或数据变更时 | 规格、库存、价格变化 |
+| Technical Guides | 每 6–12 个月检查 | 标准或技术资料变化 |
+| Buying Guides | 每 3–6 个月检查 | 产品和市场变化 |
+| Case Studies | 每 6–12 个月检查 | 新证据或授权变化 |
+| Evergreen Tutorials | 每 6–12 个月检查 | 流程或工具变化 |
+| Legal / Compliance Content | 按法规变化及时检查 | 官方更新 |
+
+高风险或变化频繁的信息应更频繁检查；稳定的常青内容不需要为了日历而频繁改写。
+
+### 2.3 Update Calendar
+
+```yaml
+update_schedule:
+  - content_id: "WHEEL-BLOG-001"
+    url: "/blog/wheel-offset-guide/"
+    page_type: "technical_guide"
+    owner: "SEO Content Team"
+    review_frequency: "6_months"
+    next_review: "2027-06-15"
+    event_triggers:
+      - "technical_specification_change"
+      - "verified_content_error"
+    reviewer: "Product Technical Reviewer"
+    status: "scheduled"
+
+  - content_id: "JEWELRY-GUIDE-001"
+    url: "/blogs/guides/ring-size-guide/"
+    page_type: "buying_guide"
+    owner: "Jewelry Content Team"
+    review_frequency: "6_months"
+    next_review: "2027-06-15"
+    event_triggers:
+      - "size_chart_change"
+      - "product_range_change"
+    status: "scheduled"
+```
+
+### 2.4 What Should Be Updated?
+
+优先检查：
+
+1. 错误的产品参数。
+2. 过期的标准和法规引用。
+3. 失效链接。
+4. 过时图片和截图。
+5. 不再适用的步骤。
+6. 不完整的用户问题解答。
+7. 过时的内部链接。
+8. 已变化的业务 CTA。
+9. 不再准确的作者或审核信息。
+10. 页面元数据和结构化数据。
+
+### 2.5 Substantive Update vs Cosmetic Update
+
+| Substantive Update | Cosmetic Update |
+|---|---|
+| 修正错误规格 | 只修改一个标点 |
+| 补充新证据 | 只替换几个同义词 |
+| 更新过时流程 | 只更换发布日期 |
+| 增加重要缺失章节 | 只改变标题顺序 |
+| 更新产品真实信息 | 只重复添加关键词 |
+
+只有实际发生了有意义的修改，才应按团队规则更新 `dateModified`。不能为了看起来新鲜而虚构更新日期。
+
+---
+
+## PART 03 — Outdated Page Reviews｜过时页面检查
+
+### 03. What Is an Outdated Page?
+
+Outdated Page 是页面中的信息已经不再准确、完整或适用于当前业务和用户需求的情况。
+
+过时不一定意味着发布日期很早。
+
+一篇五年前写的基础概念文章，可能仍然准确；一篇上个月发布的产品文章，也可能因为规格变化而已经过时。
+
+### 3.1 Six Types of Outdated Content
+
+#### A. Time-Sensitive Information
+
+例如：
+
+- 2024 Market Trends。
+- 2025 Industry Statistics。
+- Annual Reports。
+- Seasonal Promotions。
+
+#### B. Product Information
+
+例如：
+
+- 已停售产品。
+- 已变化的规格。
+- 旧版产品图片。
+- 不准确的变体信息。
+- 失效的产品链接。
+
+#### C. Technical Information
+
+例如：
+
+- 已变化的软件界面。
+- 旧版 API。
+- 已更新的技术标准。
+- 过时的操作步骤。
+
+#### D. Regulatory Information
+
+例如：
+
+- 旧版法规。
+- 已失效的合规要求。
+- 过时的认证流程。
+
+此类内容必须以适用地区的官方资料为依据，不能仅靠 AI 搜索摘要更新。
+
+#### E. Business Information
+
+例如：
+
+- 已停止的服务。
+- 旧的工厂能力说明。
+- 过期联系方式。
+- 旧的交付周期承诺。
+
+#### F. Search Intent Changes
+
+用户现在想要的答案可能与页面原来的内容不同。
+
+例如：
+
+原页面只介绍某项技术的定义，但搜索结果和客户需求已经转向实际选择、成本、性能和应用场景。
+
+这种情况应重新评估页面是否仍然满足用户任务，而不是机械地添加几段文字。
+
+### 3.2 Outdated Page Review Checklist
+
+```text
+Page Review
+    |
+    +-- Are the facts still correct?
+    |
+    +-- Are product specifications current?
+    |
+    +-- Are referenced standards current?
+    |
+    +-- Do external links still work?
+    |
+    +-- Are images still accurate?
+    |
+    +-- Does the page match current search intent?
+    |
+    +-- Is the CTA still valid?
+    |
+    +-- Does the page still serve a business purpose?
+    |
+    +-- Does it overlap with another page?
+```
+
+### 3.3 Review Decision
+
+| Finding | Recommended Action |
+|---|---|
+| 内容仍然准确 | Keep |
+| 少量信息需要修改 | Update |
+| 大部分内容过时 | Rewrite |
+| 多个页面重复 | Consolidate |
+| 旧页面被新页面取代 | Redirect |
+| 页面没有用途且无合适替代 | Remove / Return appropriate status |
+| 页面需要保留但不适合搜索索引 | Evaluate Noindex |
+
+不要仅凭发布日期或访问量低就判定页面过时。
+
+---
+
+## PART 04 — Consolidation｜内容整合
+
+### 04. What Is Content Consolidation?
+
+Content Consolidation 是把多个高度重叠、相互分散或内容薄弱的页面，重新组织成更完整、更有用的内容资产。
+
+目标是改善用户体验和网站内容组织，而不是简单减少 URL 数量。
+
+### 4.1 Why Consolidate Content?
+
+常见原因：
+
+- 多篇文章回答同一个问题。
+- 多个页面覆盖高度相似的关键词。
+- 每篇文章都只解释主题的一小部分。
+- 重要内容被分散在多个页面。
+- 用户需要反复跳转才能完成任务。
+- 内部链接和页面主题关系不清楚。
+
+### 4.2 Content Overlap vs Keyword Cannibalization
+
+两个概念相关，但不完全相同。
+
+**Content Overlap：** 两个页面的内容主题或覆盖范围高度重叠。
+
+**Keyword Cannibalization：** 多个页面在相似搜索需求中争夺展示机会，导致页面选择或排名表现不理想的一种常见 SEO 诊断说法。
+
+不能仅因为两个页面包含同一个关键词，就判断它们必须合并。
+
+应检查：
+
+- 搜索意图是否相同。
+- SERP 是否高度相似。
+- 页面目标是否不同。
+- 各自是否有独立业务价值。
+- 是否存在不同受众和不同使用场景。
+- Search Console 中哪些查询对应哪些 URL。
+
+### 4.3 Consolidation Example — Alloy Wheels
+
+假设网站有三个页面：
+
+```text
+/blog/what-is-wheel-offset/
+/blog/positive-vs-negative-offset/
+/blog/wheel-offset-guide/
+```
+
+三个页面内容都在解释 Offset，但结构不完整、覆盖重叠。
+
+整合后：
+
+```text
+/blog/wheel-offset-guide/
+
+H1: Complete Guide to Wheel Offset
+
+H2: What Is Wheel Offset?
+H2: Positive, Zero and Negative Offset
+H2: How Offset Affects Fitment
+H2: Offset and Inner Clearance
+H2: Offset and Outer Clearance
+H2: How to Check Your Vehicle Specifications
+H2: Common Fitment Mistakes
+H2: FAQ
+```
+
+如果确认两个旧页面没有独立保留价值，并且新页面确实承接其主题和用户需求，可以把旧 URL 重定向到新的综合指南。
+
+### 4.4 Consolidation Example — Jewelry
+
+原来有：
+
+```text
+/blog/ring-size-chart/
+/blog/how-to-measure-ring-size/
+/blog/us-ring-size-guide/
+```
+
+如果这些页面服务同一个主要需求，可以整合为：
+
+```text
+/blog/complete-ring-size-guide/
+```
+
+但如果某个页面服务不同国家尺码体系，且有独立搜索需求，就不应为了减少页面数量而强行合并。
+
+### 4.5 Consolidation Decision Matrix
+
+| Question | Yes | No |
+|---|---|---|
+| Search intent 相同吗？ | 继续评估 | 通常分别保留 |
+| 内容高度重叠吗？ | 考虑整合 | 通常分别保留 |
+| 页面有独立业务价值吗？ | 谨慎处理 | 可考虑合并 |
+| 目标页面能完整承接旧内容吗？ | 可以规划迁移 | 不应直接重定向 |
+| 旧页面有重要外部链接吗？ | 迁移时特别注意 | 仍需评估其他价值 |
+
+### 4.6 Consolidation Workflow
+
+```text
+Identify Overlapping Pages
+        |
+        v
+Compare Search Intent
+        |
+        v
+Compare Content and Business Value
+        |
+        v
+Choose Primary Destination
+        |
+        v
+Create a Better Consolidated Page
+        |
+        v
+Map Old URLs to New URL
+        |
+        v
+Implement Relevant Redirects
+        |
+        v
+Update Internal Links
+        |
+        v
+Update Sitemap and Canonical Signals
+        |
+        v
+Monitor Search and Business Performance
+```
+
+### 4.7 Important: Consolidation Is Not Deletion by Default
+
+整合前要保存：
+
+- 原 URL。
+- 原页面内容。
+- 原页面流量。
+- 原页面转化。
+- 外部链接情况。
+- 关键词和查询数据。
+- 最终迁移目标。
+
+不要把多个不相关页面全部重定向到首页。Google 提醒，不相关的批量重定向可能让用户困惑，并可能被识别为 Soft 404。只有存在相关的新页面或真正承接旧内容的整合页面时，才应该设置对应重定向。
+
+参考：
+
+https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+
+---
+
+## PART 05 — Redirect Planning｜重定向规划
+
+### 05. What Is a Redirect?
+
+Redirect 是当用户或搜索引擎访问某个 URL 时，服务器或页面将访问请求导向另一个 URL 的机制。
+
+例如：
+
+```text
+OLD URL
+/blog/old-wheel-guide/
+       |
+       v
+301 Redirect
+       |
+       v
+NEW URL
+/blog/complete-wheel-guide/
+```
+
+重定向常见于：
+
+- 页面 URL 改名。
+- 内容整合。
+- 网站改版。
+- 域名迁移。
+- HTTP 迁移到 HTTPS。
+- 删除旧页面并由新页面替代。
+
+### 5.1 Common Redirect Types
+
+| Code | Meaning | Typical Use |
+|---|---|---|
+| 301 | Moved Permanently | 永久迁移 |
+| 308 | Permanent Redirect | 永久迁移，保留请求方法 |
+| 302 | Found | 临时重定向 |
+| 307 | Temporary Redirect | 临时重定向，保留请求方法 |
+| 404 | Not Found | 请求的资源不存在 |
+| 410 | Gone | 资源已明确永久移除 |
+
+对于常规网页迁移，Google 推荐在技术允许时使用服务器端永久重定向，例如 301 或 308。
+
+临时重定向应在确实需要临时迁移时使用。
+
+### 5.2 301 vs 302
+
+#### 301 — Permanent Redirect
+
+表示 URL 已永久迁移。
+
+适合：
+
+- 旧文章合并到新文章。
+- 产品详情 URL 永久变更。
+- 网站域名迁移。
+- 永久更换页面路径。
+
+#### 302 — Temporary Redirect
+
+表示当前迁移是临时的。
+
+适合：
+
+- 临时活动入口。
+- 短期页面切换。
+- 有明确恢复计划的临时跳转。
+
+不能为了方便，把所有情况都使用 302。
+
+### 5.3 Redirect Planning Spreadsheet / YAML
+
+实际操作建议先建立 Redirect Map。
+
+```yaml
+redirects:
+  - redirect_id: "REDIR-001"
+    old_url: "/blog/what-is-wheel-offset/"
+    new_url: "/blog/complete-wheel-offset-guide/"
+    redirect_type: 301
+    reason: "content_consolidation"
+    relevance_check: "approved"
+    internal_links_updated: false
+    tested: false
+    status: "planned"
+
+  - redirect_id: "REDIR-002"
+    old_url: "/products/old-ring/"
+    new_url: "/products/new-ring/"
+    redirect_type: 301
+    reason: "permanent_product_url_change"
+    relevance_check: "pending"
+    internal_links_updated: false
+    tested: false
+    status: "planned"
+```
+
+### 5.4 Redirect Best Practices
+
+1. 尽量采用服务器端重定向。
+2. 旧 URL 应跳转到内容相关的新 URL。
+3. 避免 Redirect Chains。
+4. 避免 Redirect Loops。
+5. 更新网站内部链接。
+6. 更新 Sitemap。
+7. 检查新页面 Canonical。
+8. 测试 HTTP 状态码和最终目的地。
+9. 保存旧 URL 到新 URL 的映射。
+10. 监控迁移后的搜索表现。
+
+Google 对重定向链的建议是尽量直接跳转到最终目的地；如果无法避免，应尽量减少跳转次数。不要把大量不相关旧页面全部重定向到首页。
+
+### 5.5 Canonical vs Redirect
+
+两者不能混淆。
+
+| Canonical | Redirect |
+|---|---|
+| 告诉搜索引擎偏好的规范 URL | 实际将访问请求导向另一个 URL |
+| 用户仍可能访问原 URL | 用户通常会到达目标 URL |
+| 用于重复或高度相似 URL 的规范化信号 | 用于 URL 迁移或旧 URL 替代 |
+| 不等于删除旧页面 | 旧 URL 发生跳转 |
+
+Google 对 Canonical 的信号强度说明：
+
+1. Redirects：强信号。
+2. `rel="canonical"`：强信号。
+3. Sitemap inclusion：弱信号。
+
+这些都是规范化信号，Google 仍可能根据其他信号选择不同的规范 URL。
+
+官方文档：
+
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+### 5.6 Redirect Testing Checklist
+
+- [ ] 旧 URL 返回正确的重定向状态。
+- [ ] 新 URL 返回正常页面状态。
+- [ ] 没有重定向循环。
+- [ ] 没有不必要的多级重定向。
+- [ ] 目标页面与旧页面主题相关。
+- [ ] 内部链接已更新。
+- [ ] Sitemap 使用新 URL。
+- [ ] Canonical 指向正确目标。
+- [ ] 页面内容已经发布并可访问。
+- [ ] Search Console 中持续观察迁移结果。
+
+### 5.7 Platform Practice
+
+#### Next.js / Vercel
+
+对于 Next.js 网站：
+
+- 在部署前规划 URL Mapping。
+- 使用框架或托管平台支持的 Redirect 配置。
+- 对永久 URL 迁移使用适当的永久状态码。
+- 部署后批量测试旧 URL。
+- 更新 MDX 内部链接和 Sitemap。
+- 确保新页面 Canonical 正确。
+
+不要只修改页面链接，而忘记处理外部网站仍然指向的旧 URL。
+
+#### Shopify
+
+对于 Shopify：
+
+- URL 变更前记录旧路径。
+- 使用 Shopify 后台可用的 URL Redirect 管理功能。
+- 将旧产品或博客 URL 映射到相关新页面。
+- 更新导航、产品卡片、博客内链。
+- 检查新页面是否可访问。
+- 验证重定向是否正确生效。
+
+不要因为产品暂时缺货，就自动把所有产品 URL 重定向到首页。缺货、停售、永久删除和产品替代是不同业务状态，需要分别处理。
+
+---
+
+## PART 06 — Performance Tracking｜内容表现追踪
+
+### 06. What Is Content Performance Tracking?
+
+Performance Tracking 是持续监控页面在搜索引擎和网站内部表现的过程。
+
+它需要把三个层面连接起来：
+
+1. Search Visibility：页面在搜索结果中是否获得展示和点击？
+2. User Behavior：用户进入网站后做了什么？
+3. Business Outcomes：内容是否帮助产生询盘、购买或其他业务结果？
+
+Google Search Console 和 Google Analytics 4 的数据职责不同：
+
+- **Search Console：** 搜索结果表现，例如 Queries、Clicks、Impressions、CTR 和 Average Position。
+- **GA4：** 用户进入网站之后的行为、流量来源和转化。
+- **CRM / Inquiry System：** 询盘质量、销售跟进和实际商业结果。
+
+Google 官方建议结合 Search Console 和 Analytics，理解用户如何发现网站，以及进入网站后如何与网站互动。
+
+### 6.1 Search Console Metrics
+
+| Metric | Meaning | Formula / Explanation |
+|---|---|---|
+| Impressions | 展示次数 | 页面在 Google 搜索结果中获得展示 |
+| Clicks | 点击次数 | 用户从搜索结果点击进入 |
+| CTR | 点击率 | Clicks ÷ Impressions |
+| Average Position | 平均位置 | 页面在各次展示中的最靠前结果位置的平均值 |
+| Queries | 搜索查询 | 用户使用的搜索词 |
+| Pages | 页面 | 获得搜索展示和点击的 URL |
+
+重要：Average Position 是平均指标，不代表任何一个用户在任何一次搜索中看到的固定排名。
+
+### 6.2 GA4 Metrics
+
+| Metric | Meaning |
+|---|---|
+| Sessions | 会话数 |
+| Organic Search Sessions | 自然搜索会话 |
+| Engaged Sessions | 互动会话 |
+| Engagement Rate | 互动率 |
+| Key Events | 关键事件 |
+| Landing Page | 进入网站的着陆页 |
+| Purchases | 购买事件 |
+| Form Submissions | 表单提交事件 |
+
+GA4 的指标名称和事件配置应以网站实际安装和配置为准。
+
+### 6.3 Business Metrics
+
+轮毂 B2B：
+
+- Qualified Inquiries。
+- RFQ Submissions。
+- Sample Requests。
+- Product Specification Downloads。
+- OEM / ODM Project Inquiries。
+- Inquiry-to-Opportunity Rate。
+
+饰品 B2C：
+
+- Product Views。
+- Add to Cart。
+- Begin Checkout。
+- Purchases。
+- Revenue。
+- Conversion Rate。
+- Average Order Value。
+
+不要把所有业务目标都简化为自然搜索点击量。
+
+### 6.4 Search Console + GA4 + CRM
+
+```text
+Google Search
+      |
+      v
+Google Search Console
+      |
+      | Queries / Impressions / Clicks / CTR
+      v
+Organic Landing Page
+      |
+      v
+Google Analytics 4
+      |
+      | Sessions / Events / Conversions
+      v
+CRM / Inquiry System
+      |
+      | Qualified Leads / Orders / Revenue
+      v
+Business Performance
+```
+
+### 6.5 Content Performance Dashboard
+
+建议按页面建立月度表现记录。
+
+```yaml
+---
+report_id: "PERF-WHEEL-2026-12"
+content_id: "WHEEL-BLOG-001"
+url: "/blog/wheel-offset-guide/"
+period:
+  start: "2026-11-01"
+  end: "2026-11-30"
+data_sources:
+  - "Google Search Console"
+  - "Google Analytics 4"
+  - "CRM"
+---
+
+# Content Performance
+
+## Search Console
+clicks: null
+impressions: null
+ctr: null
+average_position: null
+
+## GA4
+organic_sessions: null
+engaged_sessions: null
+key_events: null
+
+## CRM
+qualified_inquiries: null
+opportunities: null
+orders: null
+revenue: null
+
+## Comparison
+comparison_period: "previous_period"
+clicks_change: null
+impressions_change: null
+conversion_change: null
+
+## Analysis
+observations:
+  - ""
+
+possible_causes:
+  - ""
+
+recommended_actions:
+  - ""
+
+## Approval
+reviewer: ""
+status: "pending"
+```
+
+所有 `null` 数据必须从实际连接的工具获取，不能让 Agent 自行编造。
+
+### 6.6 How to Interpret Performance Changes
+
+#### Scenario A — Impressions Increase, Clicks Increase
+
+可能说明：
+
+- 搜索曝光扩大。
+- 更多查询开始触发页面。
+- 页面获得更多访问机会。
+
+还需要检查流量是否来自目标受众和相关查询。
+
+#### Scenario B — Impressions Increase, CTR Decreases
+
+可能原因：
+
+- 页面覆盖了更多宽泛查询。
+- 搜索结果展示位置发生变化。
+- 标题和摘要对用户吸引力不足。
+- 搜索结果中出现了新的竞争内容。
+
+不要看到 CTR 下降就直接修改 Title。先按 Query、Page、Country、Device 和时间范围进行分组比较。
+
+#### Scenario C — Impressions Decrease, Clicks Decrease
+
+可能原因：
+
+- 搜索需求季节性下降。
+- 页面失去部分查询展示。
+- 内容或搜索意图不再匹配。
+- 技术索引问题。
+- SERP 竞争变化。
+- 竞争对手内容增强。
+
+应结合 Search Console、索引状态、业务季节性和竞争环境调查。
+
+#### Scenario D — Clicks Increase, Conversions Decrease
+
+可能原因：
+
+- 流量与目标客户不匹配。
+- 页面 CTA 不明确。
+- 产品或服务信息不足。
+- 用户购买旅程出现障碍。
+- 表单或事件追踪异常。
+
+此时需要联合分析 GA4、页面体验和 CRM，而不是单纯继续扩大流量。
+
+### 6.7 Tracking Comparison Rules
+
+数据比较时尽量保证：
+
+- 相同统计周期长度。
+- 可比的季节和业务周期。
+- 相同搜索类型。
+- 相同国家和设备范围。
+- 相同 URL 归类规则。
+- 相同 GA4 事件定义。
+
+Search Console 数据可能存在聚合方式、数据延迟和隐私过滤等影响。不要把图表总数和按页面维度的表格总数简单视为完全相同。
+
+### 6.8 Performance Review Cadence
+
+建议初始运营节奏：
+
+| Frequency | Task |
+|---|---|
+| Weekly | 检查核心页面异常和重要技术问题 |
+| Monthly | 分析内容表现、查询和转化 |
+| Quarterly | 进行内容审计和优先级复核 |
+| Every 6–12 Months | 复查常青内容的准确性与完整性 |
+| Event-Triggered | 重要产品、标准或业务信息变化时及时检查 |
+
+这是团队管理建议，不是 Google 规定的 SEO 更新周期。
+
+---
+
+## PART 07 — Content Maintenance Operating System｜内容维护运营系统
+
+### 07. The Complete Maintenance Workflow
+
+```text
+Content Inventory
+       |
+       v
+Content Audit
+       |
+       v
+Performance Review
+       |
+       v
+Outdated Page Review
+       |
+       v
+Choose Action
+       |
+       +---- Keep
+       |
+       +---- Update
+       |
+       +---- Improve
+       |
+       +---- Consolidate
+       |
+       +---- Redirect
+       |
+       +---- Remove / Noindex
+       |
+       v
+Human Approval
+       |
+       v
+Execute Changes
+       |
+       v
+Technical Validation
+       |
+       v
+Performance Tracking
+       |
+       v
+Next Review Cycle
+```
+
+### 7.1 Maintenance Priority Model
+
+以下是团队内部用于安排工作量的建议评分，不是 Google 排名算法。
+
+| Dimension | Weight |
+|---|---:|
+| Business Importance | 25% |
+| Content Accuracy Risk | 25% |
+| Search Opportunity | 20% |
+| User Impact | 15% |
+| Technical / Maintenance Risk | 15% |
+
+每项按 1–5 分评分：
+
+```text
+PriorityScore=Σ(Score_i× Weight_i)
+```
+
+可以使用以下分级：
+
+- P0：重大事实错误、错误产品规格、重要 URL 故障。
+- P1：核心商业页面、重要内容下降或明显过时。
+- P2：常规内容改进和结构优化。
+- P3：低风险、低影响的维护任务。
+
+优先级需要结合风险、业务价值和实际证据确定。
+
+### 7.2 Content Maintenance SOP
+
+```yaml
+maintenance_task:
+  task_id: "MAINT-2026-001"
+  content_id: "WHEEL-BLOG-001"
+
+  trigger:
+    type: "scheduled_review"
+    reason: "quarterly_content_audit"
+
+  diagnosis:
+    content_accuracy: "pending"
+    search_performance: "pending"
+    business_value: "pending"
+    technical_status: "pending"
+
+  proposed_action:
+    type: "update"
+    reason: ""
+
+  execution:
+    assigned_to: ""
+    due_date: ""
+    changes: []
+
+  validation:
+    fact_check: "pending"
+    internal_links: "pending"
+    canonical: "pending"
+    redirects: "not_required"
+    sitemap: "pending"
+
+  approval:
+    human_approval: "pending"
+
+  tracking:
+    measurement_start: ""
+    measurement_end: ""
+    result: "pending"
+```
+
+---
+
+## PART 08 — Business Practice｜企业实战
+
+### 08. Alloy Wheels B2B Website
+
+轮毂独立站的内容维护重点：
+
+#### A. Technical Guides
+
+检查：
+
+- PCD。
+- Center Bore。
+- Wheel Offset。
+- Load Rating。
+- Wheel Manufacturing。
+- Fatigue Testing。
+- Impact Testing。
+- Manufacturing Standards。
+
+这些内容不能仅仅因为发布时间较早就重写，而应该确认技术事实、标准版本和业务适用范围。
+
+#### B. Product Pages
+
+检查：
+
+- 产品型号是否仍然有效。
+- 直径和宽度是否准确。
+- ET / PCD / CB 是否准确。
+- 重量和载荷是否有依据。
+- 产品图片是否匹配实际型号。
+- 产品状态和询盘入口是否正确。
+
+#### C. OEM / ODM Pages
+
+检查：
+
+- 是否准确描述实际可提供的服务。
+- 是否存在过期制造能力说明。
+- 是否有未经授权的客户案例。
+- 是否有失效的询盘表单。
+- 是否需要更新合作流程和交付信息。
+
+#### D. Example Audit
+
+```yaml
+content_id: "WHEEL-TECH-001"
+topic: "Wheel Load Rating"
+action: "review"
+
+checks:
+  product_data: "verify"
+  technical_sources: "verify"
+  standards: "verify"
+  internal_links: "check"
+  conversion_cta: "check"
+
+approval:
+  technical_reviewer: "required"
+  seo_reviewer: "required"
+  final_approval: "required"
+```
+
+---
+
+### 09. Jewelry B2C Website
+
+饰品 Shopify 网站的内容维护重点：
+
+#### A. Product Pages
+
+- 产品是否仍在销售？
+- 变体图片是否匹配？
+- 材质说明是否准确？
+- 尺寸信息是否正确？
+- 颜色和款式是否一致？
+- 保养建议是否可靠？
+- 购买按钮和库存状态是否正常？
+
+#### B. Buying Guides
+
+例如：
+
+- Ring Size Guide。
+- Jewelry Materials Guide。
+- Gold Plated Jewelry Care。
+- Necklace Length Guide。
+- Earring Size Guide。
+
+如果供应商材料、尺寸或工艺发生变化，应该及时检查相关内容。
+
+#### C. Category Pages
+
+检查：
+
+- 分类说明是否仍然准确。
+- 筛选条件是否合理。
+- 产品集合是否有意义。
+- 是否存在失效的产品链接。
+- SEO Title 和 Meta Description 是否匹配当前分类。
+- 内部链接是否仍然有效。
+
+#### D. Product Retirement
+
+产品停售时，不要一律采取相同处理方式。
+
+| Situation | Possible Action |
+|---|---|
+| 暂时缺货 | 保留页面，显示准确库存状态 |
+| 计划补货 | 保留页面并提供合理的通知机制 |
+| 永久停售，有直接替代款 | 评估相关替代页面和 301 |
+| 永久停售，无替代内容 | 评估 404 / 410 或保留有价值的信息 |
+| 产品变体调整 | 更新产品信息并检查变体 URL |
+
+---
+
+## PART 09 — Obsidian Knowledge Base｜知识库结构
+
+### 10. Recommended Folder Structure
+
+```text
+SEO/
+└── 08-Content-Maintenance/
+    ├── README.md
+    │
+    ├── 01-Content-Audits/
+    │   ├── Content-Audit-SOP.md
+    │   ├── Content-Inventory-Template.md
+    │   ├── Audit-Scoring-Model.md
+    │   └── Audit-Records/
+    │
+    ├── 02-Update-Schedules/
+    │   ├── Update-Policy.md
+    │   ├── Update-Calendar.md
+    │   └── Update-Records/
+    │
+    ├── 03-Outdated-Page-Reviews/
+    │   ├── Review-Checklist.md
+    │   └── Review-Records/
+    │
+    ├── 04-Consolidation/
+    │   ├── Consolidation-Policy.md
+    │   ├── URL-Mapping.md
+    │   └── Consolidation-Records/
+    │
+    ├── 05-Redirect-Planning/
+    │   ├── Redirect-Policy.md
+    │   ├── Redirect-Map.yaml
+    │   ├── Redirect-Testing.md
+    │   └── Migration-Records/
+    │
+    ├── 06-Performance-Tracking/
+    │   ├── KPI-Definitions.md
+    │   ├── GSC-Reporting.md
+    │   ├── GA4-Reporting.md
+    │   ├── CRM-Conversion-Tracking.md
+    │   └── Monthly-Reports/
+    │
+    └── 07-Maintenance-Records/
+        ├── Tasks/
+        ├── Approvals/
+        ├── Validation/
+        └── Change-Logs/
+```
+
+### 10.1 Business Project Structure
+
+```text
+projects/
+├── alloy-wheels/
+│   └── seo/
+│       └── content-maintenance/
+│           ├── content-inventory/
+│           ├── audits/
+│           ├── update-schedules/
+│           ├── outdated-reviews/
+│           ├── consolidation/
+│           ├── redirects/
+│           └── performance/
+│
+└── jewelry/
+    └── seo/
+        └── content-maintenance/
+            ├── content-inventory/
+            ├── audits/
+            ├── product-reviews/
+            ├── update-schedules/
+            ├── consolidation/
+            ├── redirects/
+            └── performance/
+```
+
+建议所有记录使用统一 `content_id`，并通过 Obsidian 双链关联：
+
+```markdown
+Related:
+- [[WHEEL-BLOG-001-Content-Brief]]
+- [[WHEEL-BLOG-001-Research]]
+- [[WHEEL-BLOG-001-Source-Register]]
+- [[WHEEL-BLOG-001-Expert-Review]]
+- [[WHEEL-BLOG-001-Performance]]
+- [[WHEEL-BLOG-001-Maintenance-Log]]
+```
+
+---
+
+## PART 10 — AI Agent Execution Prompt｜AI 内容维护执行提示词
+
+### 11. Content Maintenance Agent
+
+```text
+ROLE
+
+You are an SEO Content Maintenance Analyst.
+
+OBJECTIVE
+
+Audit and maintain existing website content based on verified
+website inventory, Google Search Console, GA4, CMS and CRM data.
+
+IMPORTANT
+
+Do not invent website metrics, page status, URLs, conversions,
+backlinks, technical errors or product specifications.
+
+PHASE 1 — INVENTORY
+
+1. Collect the available URLs.
+2. Identify page type and page purpose.
+3. Extract titles, metadata and canonical URLs.
+4. Identify indexability and HTTP status.
+5. Record the source of every data field.
+
+PHASE 2 — CONTENT AUDIT
+
+1. Evaluate content accuracy.
+2. Evaluate originality and completeness.
+3. Check search intent alignment.
+4. Check internal link relevance.
+5. Identify outdated information.
+6. Identify overlapping content.
+7. Record business value where data exists.
+
+PHASE 3 — RECOMMENDATION
+
+Assign one recommendation:
+
+- KEEP
+- UPDATE
+- IMPROVE
+- CONSOLIDATE
+- REDIRECT
+- NOINDEX
+- REMOVE
+
+For each recommendation, explain the evidence and risk.
+
+PHASE 4 — REDIRECT PLANNING
+
+1. Create an old URL to new URL mapping.
+2. Verify topical relevance.
+3. Identify redirect type.
+4. Detect redirect chains and loops.
+5. Check canonical and internal links.
+6. Never redirect unrelated pages to the homepage.
+
+PHASE 5 — PERFORMANCE
+
+1. Analyze GSC clicks and impressions.
+2. Analyze CTR and average position.
+3. Compare equivalent date ranges.
+4. Analyze GA4 organic landing page performance.
+5. Include CRM conversions only when actual data is available.
+6. Distinguish observations from possible causes.
+
+PHASE 6 — HUMAN APPROVAL
+
+Do not automatically:
+- Delete pages.
+- Publish rewritten content.
+- Change canonical URLs.
+- Apply redirects.
+- Change product specifications.
+- Change compliance claims.
+
+Submit recommendations for human review.
+
+OUTPUT
+
+1. content-inventory.yaml
+2. content-audit-report.md
+3. outdated-page-review.md
+4. consolidation-plan.md
+5. redirect-map.yaml
+6. performance-report.md
+7. maintenance-task-list.yaml
+8. human-approval-report.md
+
+Every important recommendation must include evidence,
+source, confidence and unresolved questions.
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后测试
+
+#### Q1. Content Audit 的主要目的是什么？
+
+A. 删除所有低流量页面。  
+B. 系统评估现有内容的价值、质量、技术状态和业务贡献。  
+C. 只修改文章标题。  
+D. 每篇文章都增加关键词。
+
+#### Q2. Update Schedule 是否意味着所有文章每月必须更新？
+
+A. 是。  
+B. 否，应根据内容变化速度、风险和业务需要制定周期。
+
+#### Q3. 一篇发布五年的文章一定过时吗？
+
+A. 是。  
+B. 否，应该检查内容准确性、适用性和用户需求。
+
+#### Q4. Content Consolidation 的主要目标是什么？
+
+A. 减少网站 URL 数量。  
+B. 把所有相似关键词放在一个页面。  
+C. 将高度重叠的内容整合成更完整、有价值的资源。  
+D. 删除所有旧文章。
+
+#### Q5. 两篇文章包含相同关键词，是否一定需要合并？
+
+A. 是。  
+B. 否，还需要检查搜索意图、页面目标和独立价值。
+
+#### Q6. 301 Redirect 通常用于什么情况？
+
+A. 永久 URL 迁移。  
+B. 临时活动。  
+C. 修改字体。  
+D. 更换图片。
+
+#### Q7. Canonical 与 Redirect 的主要区别是什么？
+
+A. 完全相同。  
+B. Canonical 是规范化信号，Redirect 会实际导向另一个 URL。  
+C. Redirect 只影响标题。  
+D. Canonical 会自动删除旧页面。
+
+#### Q8. Search Console 的 CTR 如何计算？
+
+A. Impressions ÷ Clicks。  
+B. Clicks ÷ Impressions。  
+C. Sessions ÷ Users。  
+D. Revenue ÷ Sessions。
+
+#### Q9. GA4 和 Search Console 的职责是否相同？
+
+A. 完全相同。  
+B. 不同，Search Console 关注搜索表现，GA4 关注进入网站后的行为和事件。
+
+#### Q10. AI Agent 是否应该未经审批直接删除页面或批量修改 Redirect？
+
+A. 可以。  
+B. 不可以，重要内容和 URL 变更应经过证据核验和人工审批。
+
+---
+
+## PART 12 — Official Resources｜官方学习资料
+
+### A. Google Search Central
+
+#### 01. Creating Helpful, Reliable, People-First Content
+
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+学习：
+
+- 内容是否仍然准确？
+- 是否有原创价值？
+- 是否满足用户需求？
+- 是否有可靠的来源和专业信息？
+
+#### 02. SEO Starter Guide
+
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+学习：
+
+- 内容质量。
+- 网站结构。
+- 内部链接。
+- 内容组织。
+- 搜索优化基础。
+
+#### 03. How to Specify a Canonical URL
+
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+学习：
+
+- Canonical URLs。
+- Duplicate URLs。
+- Redirects。
+- Sitemap Signals。
+
+#### 04. Redirects and Google Search
+
+https://developers.google.com/search/docs/crawling-indexing/301-redirects
+
+学习：
+
+- 301。
+- 308。
+- 302。
+- 307。
+- Permanent vs Temporary Redirects。
+
+#### 05. Site Moves and Migrations
+
+https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+
+学习：
+
+- URL Mapping。
+- Redirect Planning。
+- Internal Link Updates。
+- Sitemap Migration。
+- Migration Monitoring。
+
+#### 06. Search Console Performance Report
+
+https://support.google.com/webmasters/answer/7576553
+
+学习：
+
+- Clicks。
+- Impressions。
+- CTR。
+- Average Position。
+- Queries。
+- Pages。
+- Countries。
+- Devices。
+
+#### 07. Performance Report — Common Tasks
+
+https://support.google.com/webmasters/answer/17010961
+
+学习：
+
+- 发现高表现内容。
+- 检查查询和页面。
+- 追踪位置变化。
+- 比较不同时间段。
+- 定位表现变化明显的页面。
+
+#### 08. Using Search Console and Google Analytics Data for SEO
+
+https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console
+
+学习：
+
+- Search Console 与 GA4 的区别。
+- 搜索访问与站内行为。
+- Landing Page 分析。
+- Organic Search Conversion。
+
+---
+
+## PART 13 — Graduation Practice｜毕业实践
+
+### Project A — Alloy Wheels B2B Content Maintenance
+
+为轮毂独立站完成一次内容维护审计。
+
+#### Required Deliverables
+
+1. 全站博客和重要页面 URL Inventory。
+2. Google Search Console 页面表现数据。
+3. GA4 Organic Landing Page 数据。
+4. 重要技术文章过时检查。
+5. 产品规格页面检查。
+6. 内容重复与整合建议。
+7. Redirect Map。
+8. 内容更新计划。
+9. 月度 Performance Report。
+10. 人工审批记录。
+
+#### Special Requirements
+
+重点检查：
+
+- Wheel Specifications。
+- Manufacturing Processes。
+- Quality Testing。
+- OEM / ODM。
+- Product Detail Pages。
+
+涉及具体技术标准、产品载荷和检测结果时，必须使用真实文件核验。
+
+### Project B — Jewelry B2C Shopify Content Maintenance
+
+为饰品独立站完成一次内容维护审计。
+
+#### Required Deliverables
+
+1. Shopify 产品和博客 URL Inventory。
+2. Product Page Audit。
+3. Collection Page Audit。
+4. Buying Guide Review。
+5. 产品变体和图片检查。
+6. 过时内容更新计划。
+7. 产品停售和 URL 迁移计划。
+8. Redirect Map。
+9. Search Console / GA4 报告。
+10. 人工审批记录。
+
+#### Special Requirements
+
+重点检查：
+
+- 产品材料。
+- 镀层信息。
+- 尺寸和变体。
+- 产品图片。
+- 库存和购买入口。
+- Ring Size Guide。
+- Jewelry Care Guide。
+
+### Graduation Acceptance Criteria
+
+- [ ] 所有重要页面均有清晰记录。
+- [ ] 指标有真实来源。
+- [ ] 页面动作有明确理由。
+- [ ] 过时事实已经识别。
+- [ ] 整合方案符合搜索意图。
+- [ ] Redirect Map 有明确目标。
+- [ ] 没有不相关的批量重定向。
+- [ ] 更新周期有合理依据。
+- [ ] Search Console 和 GA4 分工明确。
+- [ ] 重要修改经过人工批准。
+- [ ] 维护结果可以追踪和复盘。
+
+---
+
+## 14. Key Takeaways｜本课总结
+
+Content Maintenance 的六个核心能力：
+
+1. **Content Audits：** 盘点和评估已有内容资产。
+2. **Update Schedules：** 制定有依据的内容更新计划。
+3. **Outdated Page Reviews：** 识别信息过时、失效或不再满足需求的页面。
+4. **Consolidation：** 将高度重叠的内容整合成更有价值的资源。
+5. **Redirect Planning：** 安全管理 URL 变化和内容迁移。
+6. **Performance Tracking：** 使用 Search Console、GA4 和 CRM 评估内容表现。
+
+最重要的原则：
+
+**不要把内容维护理解为不断修改旧文章，而要把它理解为管理企业已经积累的网站内容资产。**
+
+---
+
+## 15. Next Learning Direction｜下一阶段
+
+路线图接下来进入：
+
+**Local SEO — Local Presence｜本地搜索与本地业务展示**
+
+建议下一阶段重点学习：
+
+1. Google Business Profile。
+2. Local Search Ranking Factors。
+3. NAP Consistency。
+4. Local Citations。
+5. Local Landing Pages。
+6. Reviews & Reputation Management。
+7. LocalBusiness Structured Data。
+8. Location Pages。
+9. Local Link Building。
+10. Local SEO Performance Tracking。
+
+完成后，我们就可以把 SEO 从内容生产和维护，进一步扩展到本地搜索可见度与实体业务的线上展示。

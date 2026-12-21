@@ -1,0 +1,119 @@
+---
+title: "查询研究：从搜索词、提示词到问题和趋势"
+date: "2026-12-17"
+summary: "打开关键词工具，导出一千个词，按搜索量排个序就开始写——这是最省事也最容易白写的选题方式。查询研究要回答的不是「哪个词大」，而是用户到底怎么问、带什么约束、追问什么、什么在涨。这篇把搜索查询分析、提示词模式、问题聚类、长尾、实体型查询和趋势分析拆成六个可执行模块。"
+tags:
+  - "GEO"
+  - "查询研究"
+  - "关键词研究"
+status: draft
+lang: zh
+series: "GEO 实战"
+seriesOrder: 3
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Export a thousand keywords, sort by volume, start writing: that is the easiest way to waste effort. Query research is not about which keyword is biggest; it is about how users actually ask, what constraints they carry, what they follow up with, and what is rising. This piece breaks query research into six modules: search query analysis, prompt patterns, question clustering, long-tail, entity queries and trend analysis."
+---
+
+做内容选题时，最常见的动作是打开关键词工具，导出几千个词，按搜索量从高到低排。前五名全是又大又空的大词，写完发现排在几十名开外。
+
+真正能带来询盘的问题，往往不那么显眼。**它们藏在长尾里、藏在实体加属性的组合里，也藏在用户对 AI 的追问里。**
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 GEO 课程「Content Strategy」模块的查询研究讲义。示例中的轮毂与饰品为示例业务，不构成行业数据。搜索引擎与工具链接来自 Google、Bing 官方文档与帮助页。
+</Callout>
+
+## 一句话总结
+
+> 查询研究不是拉一张关键词表，而是搞清楚：用户怎么问、带着什么约束问、问完之后还问什么。
+
+## 一、先把五个词分开
+
+| 术语 | 是什么 | 例子 |
+| --- | --- | --- |
+| Query | 用户实际输入的那句话 | `17 inch alloy wheels for SUV` |
+| Keyword | 从查询里提取出的词或短语 | `alloy wheels`、`wheel offset` |
+| Topic | 页面要覆盖的主题 | 轮毂适配指南 |
+| Prompt | 发给 AI 的整段指令，带角色、约束或格式 | 「你是一名采购，帮我对比 3 家……」 |
+| Entity | 可被识别和区分的对象 | Toyota Camry、A356 铝、PCD、锻造工艺 |
+
+它们之间不是同义词关系。比如一个查询 `Toyota Camry 2022 wheel offset`，包含了实体（Toyota Camry、年份 2022）、属性（wheel offset）和关系（fitment）。只把它当关键词统计，会丢掉最值钱的信息。
+
+还有一个必须记住的前提：**搜索数据不等于完整用户需求。** 搜索量只统计已经发生的查询；很多 B2B 需求根本没人去搜，或者只在对话里说出来。查询研究要拼上自己的销售记录、客服问题、社媒评论和 AI 对话追问，才接近真实需求。
+
+## 二、查询研究的六个模块
+
+把整条工作流画出来，是这样一路从数据源走到内容产出：
+
+![查询研究工作流架构图：Search Console、Bing、Google Ads、Trends 与销售客服记录汇总为查询池，经过查询分类、提示词模式分析、问题聚类、长尾与实体型查询、趋势判断，最终产出主题、页面与 FAQ](/images/blog/2026-12-17-geo-query-research/01-query-research-workflow.webp)
+
+图：查询研究从多路数据源汇到一条工作流，最后必须落到页面、文章或 FAQ，否则只是资料堆砌。
+
+### 1. 搜索查询分析
+
+数据来源不止一个：Google Search Console 能看你自己站的真实查询和曝光，Bing Webmaster Tools 有类似报告，Google Ads 关键词规划工具提供搜索量和相关词，Google Trends 看趋势。
+
+分析时先看修饰词和分段：价格、型号、地点、比较（vs）、问题（what / how / why）、时间、材质。再按意图分类。Google 的 [Search Console API 文档](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data) 可以把查询数据批量拉出来做表。
+
+### 2. 提示词模式分析
+
+搜索查询和 AI 提示词长得不一样。查词短、缺上下文；提示词长，常带角色、约束、格式要求和「请引用来源」。
+
+提示词模式可以从公开问答、客服记录、社区讨论里挖掘，**但不要凭空制造「用户会这么问」的假需求**。把高频模式标注出来，用来设计能被摘取的段落结构。
+
+### 3. 问题聚类
+
+把意思相近的问题归成一组，按意图、实体、属性、场景四个维度聚。聚好之后每个簇对应一个页面或一个章节。
+
+要避免两种极端：聚得太碎，一个问题一个页面导致内部竞争；聚得太粗，一个页面想回答十个意图，哪个都没答透。
+
+### 4. 长尾查询
+
+头词、中尾词和长尾词的比例，不同行业差很多。长尾的价值在于**意图更具体、竞争更小、更容易判断页面该给什么内容**。优先排序时看商业价值、意图阶段、现有内容缺口和制作成本，而不只是搜索量。
+
+### 5. 实体型查询
+
+实体型查询把对象和属性、关系绑在一起：
+
+```text
+Toyota Camry 2022 wheel offset
+A356 aluminum alloy wheel manufacturing
+PCD vs. Offset
+```
+
+处理这类查询，可以把实体拆成三元组：实体 + 属性 + 关系。以轮毂为例，属性有直径、宽度、PCD、中心孔、偏距、载荷、表面处理；关系有适配车型、制造工艺、材料、所属品类。把这些写全、写一致，页面就更容易被 AI 拿来当结构化答案的素材。参见 Google 关于 [Organization 结构化数据](https://developers.google.com/search/docs/appearance/structured-data/organization) 的说明。
+
+### 6. 搜索趋势分析
+
+Google Trends 适合看相对热度和季节变化。趋势分析要注意：比较同口径、看同比和季节，不要因为一波短期峰值就改选题。工具用法见 [Google Trends 帮助](https://support.google.com/trends/answer/4355000) 和 [搜索趋势解读指南](https://support.google.com/trends/answer/4365533)。
+
+## 三、从查询池到页面清单
+
+研究做完，交付物不该只是一张表，而是一张能排期的清单：
+
+| 步骤 | 产出 | 完成标准 |
+| --- | --- | --- |
+| 收集 | 查询池 | 至少 3 个来源，含自有数据 |
+| 清洗标注 | 字段齐全 | 每行有意图、实体、修饰词 |
+| 聚类 | 问题簇 | 每簇有主问题和变体 |
+| 映射 | 页面清单 | 每簇对应 URL 或「新建」 |
+| 排序 | 优先级 | 看价值、缺口、成本，不看量 |
+| 复核 | 更新时间 | 趋势与意图过时后复核 |
+
+## 四、常见误区
+
+- 只看搜索量，不看意图和商业价值。
+- 只分析自己站的数据，忽略客服、销售和 AI 对话。
+- 把提示词分析当成编造需求的借口。
+- 实体信息写得不一致，同一款产品好几个名称。
+- 追热点不看季节和同比。
+
+## 参考资料
+
+- [Google：AI Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google：Organization Structured Data](https://developers.google.com/search/docs/appearance/structured-data/organization)
+- [Google Search Console API：All your data](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data)
+- [Google Search Console Help：Performance report](https://support.google.com/webmasters/answer/10268906)
+- [Google Ads Help：Keyword Planner](https://support.google.com/google-ads/answer/3022575)、[About search terms](https://support.google.com/google-ads/answer/7337243)
+- [Google Trends Help](https://support.google.com/trends/answer/17309543)、[How Trends data is adjusted](https://support.google.com/trends/answer/4355000)、[Compare different time ranges](https://support.google.com/trends/answer/4365533)
+- [Bing Webmaster Tools：Keyword Research](https://www.bing.com/webmasters/help/keyword-research-628070b6)

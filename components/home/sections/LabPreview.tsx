@@ -67,7 +67,7 @@ export function LabPreview({
             <ul className="home-lab-work-grid">
               {works.map((work) => (
                 <li key={work.slug}>
-                  <Link href="/gallery">
+                  <Link href={`/gallery/${work.slug}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={work.image}

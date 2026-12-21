@@ -1,0 +1,131 @@
+---
+title: 旧提示词怎样影响新模型
+date: '2026-04-19'
+summary: 模型变强后，你为旧模型写的提示词不但会失效，还可能把它绑死。本文用“实习生升到管理岗还看新人手册”的比喻，拆开保姆型提示词、重复检查与写死规则三种症状，给出 business rule 与 model rule 的判据，以及干净系统的四个要素。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=MdZWB8eC83Q'
+videoId: MdZWB8eC83Q
+duration: '14:03'
+sourceFile: 2026-04-19 你的旧提示词正在拖垮新模型.md
+tags:
+  - 提示词负债
+  - Bitter-Lesson
+  - 系统设计
+  - 提示词
+originalTitle: 你的旧提示词正在拖垮新模型
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+三年前你给实习生一份新人手册，列出每种情况怎么处理；三年后他升到准管理岗，你要看的是 OKR，具体怎么做他自己 figure out。如果你还让他照三年前那份 SOP 干活，就是现在很多 AI 系统的处境。
+
+模型变强之后，你为旧模型写的提示词不但可能失效，还可能反过来限制新模型。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Rich Sutton：The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)、[Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) 和 [OpenAI：GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide) 重组。文中提到的模型名称与产品行为属于视频当时的观察，“100 行缩到 50 行”等属于个人经验，具体效果需在自己的任务上验证。
+</Callout>
+
+## 三个典型症状
+
+旧模型会跳步骤，你写“先 A 再 B 再检查 C”；旧模型会编 URL，你加“输出前检查所有链接真实可用”；旧模型懒得查资料，你写死整套检索流程。这些在当时都对，问题是模型长大之后，它们从助力变成了阻力。
+
+![旧提示词负债：过度分步、重复检查、写死流程三种症状，Bitter Lesson 提醒，以及 Business Rule 与 Model Rule 的去留判据](/images/youtube/garry-chen/2026-04-19-MdZWB8eC83Q/01-old-prompt-debt.webp)
+
+图注：旧模型时代有效的补丁，换到新模型上可能只会增加延迟与 token 成本。先分清哪些是业务要求，哪些只是怕模型出错。
+
+背后的主线是 Rich Sutton 的 Bitter Lesson：每次人类想用手工知识教 AI 怎么做，长期都会输给“给更多算力、让它自己学”。视频提到 Anthropic 的 context engineering 指南和 OpenAI 新一代 prompting guide 也在说同一件事：模型越强，人为干预越少。
+
+## 为什么舍不得删
+
+视频作者说这不是技术问题，是身份焦虑：长到爆的 system prompt、精密的 RAG 管线、手调的 chain-of-thought，被当成“我是 AI 高手”的证书。
+
+但在新模型面前，这些更像技术债。系统里写死的流程越多，越难吃到模型升级的红利。
+
+## 三个可以立刻查的地方
+
+### 1. 保姆型提示词
+
+凡是“先做 A、再做 B、最后 C”的都在此列。视频举了客服 Agent 的例子：三千 token 的 prompt，一半在写“先分类成十四个意图、再路由、再 hybrid search 前五篇、生成时只能用查到的 context、输出前检查幻觉链接”。
+
+检查方法很简单：逐句问自己——**这条是因为模型做不到，还是因为我以前被它雷过？** 后者就删掉试跑。作者自述把一百行的 research prompt 缩到五十行，输出反而更有料。
+
+### 2. 检索框架
+
+以前要告诉它先查什么、怎么查；现在把工具和数据源给它，让它自己决定何时查、查什么。
+
+### 3. 写死的规则
+
+这里有一把很实用的判据：**这条规则是怕被告（合规），还是怕模型出包（能力）？**
+
+- 前者留：不能泄露金融资料、退款必须符合 30 天政策，这些是业务与合规要求，模型再强也不能越线；
+- 后者砍：如果换新模型、少了这条它也能自己做对，那就是 model rule，删掉试跑。
+
+## 干净的系统长什么样
+
+视频给出四个要素：
+
+![干净系统的四个要素：Outcome spec、Guardrail、工具清单、协作模式，以及为什么写死流程越少越好和安全的删减流程](/images/youtube/garry-chen/2026-04-19-MdZWB8eC83Q/02-clean-system.webp)
+
+图注：四要素里没有“怎么做”。系统里写死的流程越少，越能吃新模型的红利；写满流程的系统是一次性的。
+
+| 要素 | 写什么 | 不写什么 |
+| --- | --- | --- |
+| Outcome spec | 要什么终点、怎么算到了 | 中间每一步怎么走 |
+| Guardrail | 不管模型多聪明都不能越的线 | 模型本来就会做的常识提醒 |
+| 工具清单 | 你准备的工具和数据源 | 调用顺序与内部推理步骤 |
+| 协作模式 | 多 Agent 时谁规划、谁执行、谁评估 | 单个 Agent 能自己决定的细节 |
+
+### 假设案例：给博客配图提示词去补丁
+
+假设你维护一份“博客配图 Agent”的 system prompt，里面原本有这一类规则：
+
+- “仔细思考，先找出文章的核心结论，再决定画哪种图”；
+- “第一步读文章，第二步列知识点，第三步生成，第四步逐字核对中文，第五步转成 WebP”；
+- “输出前检查有没有错字、有没有漏字、比例是不是 16:9”；
+- “图必须带中文文字说明，标签不超过 6 字，人物只当讲解者占 1/3 靠边”；
+- “首页封面必须单独按 1:1 生成，不能直接裁正文 16:9 的图”；
+- “只用 `logo-mark-512.png` 做人物参考，不用带字标的 `logo.png`”。
+
+按 model rule / business rule 分类：
+
+- **删或改成终点**：第一步到第五步这类写死流程、“仔细思考”等形容词，改成“交付一张带中文标注的知识讲解图，正文结论与图上文字逐句对应，尺寸按用途决定”；
+- **留给 Skill 或工具**：生成、转 WebP、检查字数的固定步骤交给脚本与验收检查，不塞进每轮提示词；
+- **保留为 Guardrail**：标签不超过 6 字、人物只当讲解者、图不能是信息唯一载体、封面 1:1；
+- **保留为背景**：旧纸拼贴风、参考图只能用 `logo-mark-512.png`。
+
+删完用真实文章跑几个任务，看配图质量与返工次数有没有变差；没有变差，就说明那些步骤条款确实只是旧补丁。
+
+## 保留意见
+
+删提示词的风险在于回归——有些规则的存在是为了稳定，不是因为模型不会。视频也承认要试跑对比，但没细讲怎么测。实际操作里，删掉一条规则后至少跑五个真实任务，看失败模式有没有回来，这一步不能省。
+
+另外，“模型会自己做对”这个判断依赖你对任务的熟悉程度；对刚接触的领域，你根本不知道它做没做对。
+
+## 缓冲期可以做的事
+
+花三十分钟，把你的 system prompt 逐条标成三类：
+
+1. **补模型短板的** → 删；
+2. **合规边界的** → 留；
+3. **业务偏好的** → 留着，但写清理由与验收方式。
+
+删完跑一轮真实任务，看品质有没有掉；掉了就知道哪条是稳定器，加回去就好。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频以“实习生三年后升到准管理岗”比喻模型升级后旧提示词反而会限制新模型，列出三种典型症状：过度分步、重复检查（如检查所有链接真实可用）、写死检索流程；引用 Rich Sutton 的 Bitter Lesson 与 Anthropic、OpenAI 的提示词指南说明“模型越强、人为干预越少”的方向；分析了舍不得删的心理解释；给出三个可查位置（保姆型提示词、检索框架、写死规则）与 business rule / model rule 判据；最后提出干净系统的四个要素：Outcome spec、Guardrail、工具清单、协作模式，并提醒删除后至少跑真实任务验证，不能依赖“模型会自己做对”的主观判断。
+
+文中提到的模型名称、指南说法、个人提示词从 100 行缩到 50 行的经验来自视频转述，未在本文独立核验。博客配图提示词分类是本文补充的假设案例，用于演示如何把“怎么做”改成终点、边界、工具与背景。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：你的旧提示词正在拖垮新模型](https://www.youtube.com/watch?v=MdZWB8eC83Q)
+- [Rich Sutton：The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+- [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI：GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide)

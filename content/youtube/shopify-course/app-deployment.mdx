@@ -1,0 +1,175 @@
+---
+title: "应用部署"
+date: "2026-12-18"
+summary: "构建出色的 Shopify 应用只是成功的一半——可靠地将其部署并在生产环境中运行是另一半。本模块涵盖托管平台选择、环境变量管理、使用 GitHub Actions 的 CI/CD 流水线设置、监控、日志和错误追踪。学完后，你将拥有一个生产"
+status: "draft"
+topic: "deployment"
+order: 34
+sourceUrl: "https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-deployment"
+sourceFile: "应用部署 Shopify Dev MasterClass 4258de6ee7d2817986b3ffbc2708470f.md"
+completeness: "available"
+tags: ["Shopify","deployment"]
+---
+
+<Callout type="warning" title="原始课程资料待校验">以下内容保留所提供课程导出的章节、代码与练习。导出代码存在空格丢失等问题，命令和示例尚未逐段实机验证，请结合当前官方文档核对后使用。课程中的工具、套餐和版本描述属于原资料。</Callout>
+
+## 应用部署
+
+构建出色的 Shopify 应用只是成功的一半——可靠地将其部署并在生产环境中运行是另一半。本模块涵盖托管平台选择、环境变量管理、使用 GitHub Actions 的 CI/CD 流水线设置、监控、日志和错误追踪。学完后，你将拥有一个生产级部署流水线，让你对每次发布都充满信心。
+
+## 托管选项
+
+Shopify 应用是需要通过 HTTPS 公开访问的 Web 应用。最佳托管平台取决于你的应用架构、流量模式和预算。
+
+### 平台比较
+
+| Platform | Best For | Starting Cost | Cold Starts | Database |
+| --- | --- | --- | --- | --- |
+| **Vercel** | Remix/Next.js apps, serverless | Free tier | Yes (serverless) | External required |
+| **Railway** | Full-stack apps, easy setup | $5/month | No | Built-in PostgreSQL |
+| **Render** | Containers, background workers | Free tier | Yes (free tier) | Built-in PostgreSQL |
+| **Fly.io** | Low-latency global apps | Pay-as-you-go | No | Built-in PostgreSQL |
+| **AWS** | Enterprise, full control | Varies | Depends on service | RDS, DynamoDB |
+
+### 部署到 Railway
+
+Railway 是 Shopify 应用的绝佳选择，因为它支持长时间运行的进程（Webhook 和后台任务需要）并包含内置的 PostgreSQL：
+
+```
+# Install Railway CLInpminstall-g @railway/cli# Login and initializerailway loginrailway init# Add PostgreSQLrailwayadd--plugin postgresql# Deployrailway up
+```
+
+Configure your `Procfile` for Railway:
+
+```
+web: npm run startworker: npm run worker
+```
+
+### 部署到 Fly.io
+
+当你需要低延迟的全球分布式部署时，Fly.io 是理想的选择：
+
+```
+# fly.tomlapp="your-shopify-app"primary_region="iad"[build]builder="heroku/buildpacks:20"[env]NODE_ENV="production"PORT="8080"[http_service]internal_port=8080force_https=trueauto_stop_machines=trueauto_start_machines=truemin_machines_running=1[[services]]protocol="tcp"internal_port=8080[[services.ports]]port=80handlers=["http"][[services.ports]]port=443handlers=["tls","http"][services.concurrency]type="connections"hard_limit=250soft_limit=200[[services.http_checks]]interval=10000grace_period="5s"method="get"path="/health"protocol="http"timeout=2000
+```
+
+```
+# Deploy to Fly.iofly launchfly deploy# Scale to multiple regionsfly regionsadd lhr sinfly scale count2
+```
+
+### 部署到 Vercel
+
+对于基于 Remix 的 Shopify 应用，Vercel 提供零配置部署：
+
+```
+// vercel.json{"framework":"remix","buildCommand":"npm run build","installCommand":"npm install","regions":["iad1","lhr1"],"functions":{"api/**/*.js":{"maxDuration":30}},"headers":[{"source":"/webhooks/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]}]}
+```
+
+warning
+
+Vercel 的无服务器函数有最大执行时间限制（Pro 版 30 秒，Enterprise 版 300 秒）。如果你的应用需要处理长时间运行的 Webhook 或批量操作，请使用支持持久进程的平台（如 Railway 或 Fly.io），或将繁重的工作卸载到单独的工作服务。
+
+## 环境变量
+
+### 必要的环境变量
+
+每个 Shopify 应用都需要在生产环境中配置以下环境变量：
+
+```
+# .env.example (never commit actual .env files)# Shopify App CredentialsSHOPIFY_API_KEY=your_api_keySHOPIFY_API_SECRET=your_api_secretSCOPES=read_products,write_products,read_orders# App ConfigurationHOST=https://your-app.fly.devPORT=8080NODE_ENV=production# DatabaseDATABASE_URL=postgresql://user:pass@host:5432/dbname# Session StorageREDIS_URL=redis://default:pass@host:6379# Encryption (for access token storage)ENCRYPTION_KEY=generate-a-32-byte-hex-string# Error TrackingSENTRY_DSN=https://key@sentry.io/project-id# LoggingLOG_LEVEL=info
+```
+
+danger
+
+永远不要将 `.env` 文件提交到版本控制。将 `.env*` 添加到你的 `.gitignore`。使用托管平台的密钥管理功能（Railway 变量、Fly.io secrets、Vercel 环境变量）在运行时注入这些值。
+
+### 生成安全的加密密钥
+
+```
+# Generate a 32-byte encryption key for AES-256node-e"console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### 平台特定的密钥管理
+
+```
+# Fly.iofly secretssetSHOPIFY_API_KEY=xxxSHOPIFY_API_SECRET=yyy# Railway (via dashboard or CLI)railway variablessetSHOPIFY_API_KEY=xxx# Vercelvercelenvadd SHOPIFY_API_KEY production
+```
+
+## 使用 GitHub Actions 的 CI/CD
+
+一个合适的 CI/CD 流水线确保每次部署都经过一致的测试、构建和部署。
+
+### 完整的 GitHub Actions 工作流
+
+```
+# .github/workflows/deploy.ymlname: Test, Build, and Deployon:push:branches:[main]pull_request:branches:[main]env:NODE_VERSION:'20'jobs:lint-and-typecheck:runs-on: ubuntu-lateststeps:-uses: actions/checkout@v4-uses: actions/setup-node@v4with:node-version: ${{ env.NODE_VERSION}}cache:'npm'-run: npm ci-run: npm run lint-run: npm run typecheckunit-tests:runs-on: ubuntu-lateststeps:-uses: actions/checkout@v4-uses: actions/setup-node@v4with:node-version: ${{ env.NODE_VERSION}}cache:'npm'-run: npm ci-run: npm run test----coverage-name: Upload coverage to Codecovuses: codecov/codecov-action@v4with:token: ${{ secrets.CODECOV_TOKEN}}files: ./coverage/lcov.infointegration-tests:runs-on: ubuntu-latestif: github.event_name == 'pull_request'services:postgres:image: postgres:16env:POSTGRES_USER: testPOSTGRES_PASSWORD: testPOSTGRES_DB: shopify_app_testports:- 5432:5432options:>---health-cmd pg_isready--health-interval 10s--health-timeout 5s--health-retries 5steps:-uses: actions/checkout@v4-uses: actions/setup-node@v4with:node-version: ${{ env.NODE_VERSION}}cache:'npm'-run: npm ci-name: Run migrationsrun: npx prisma migrate deployenv:DATABASE_URL: postgresql://test:test@localhost:5432/shopify_app_test-name: Run integration testsrun: npm run test:integrationenv:DATABASE_URL: postgresql://test:test@localhost:5432/shopify_app_testSHOPIFY_API_KEY: ${{ secrets.TEST_SHOPIFY_API_KEY}}SHOPIFY_API_SECRET: ${{ secrets.TEST_SHOPIFY_API_SECRET}}security-audit:runs-on: ubuntu-lateststeps:-uses: actions/checkout@v4-uses: actions/setup-node@v4with:node-version: ${{ env.NODE_VERSION}}cache:'npm'-run: npm ci-run: npm audit--audit-level=high-name: Check for secrets in codeuses: trufflesecurity/trufflehog@mainwith:extra_args:--only-verifieddeploy-staging:needs:[lint-and-typecheck, unit-tests, security-audit]runs-on: ubuntu-latestif: github.ref == 'refs/heads/main'environment: stagingsteps:-uses: actions/checkout@v4-uses: superfly/flyctl-actions/setup-flyctl@master-run: flyctl deploy--app your-app-stagingenv:FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN}}-name: Run smoke tests against stagingrun:|          npm run test:smoke -- --base-url=https://your-app-staging.fly.devdeploy-production:needs:[deploy-staging]runs-on: ubuntu-latestif: github.ref == 'refs/heads/main'environment:name: productionurl: https://your-app.fly.devsteps:-uses: actions/checkout@v4-uses: superfly/flyctl-actions/setup-flyctl@master-run: flyctl deploy--app your-app-production--strategy canaryenv:FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN}}-name: Verify deployment healthrun:|          for i in 1 2 3 4 5; do            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://your-app.fly.dev/health)            if [ "$STATUS" = "200" ]; then              echo "Health check passed"              exit 0            fi            sleep 10          done          echo "Health check failed"          exit 1
+```
+
+### Shopify CLI 扩展部署
+
+如果你的应用包含扩展（主题应用扩展、Checkout UI 扩展等），请添加单独的部署步骤：
+
+```
+deploy-extensions:needs:[deploy-production]runs-on: ubuntu-lateststeps:-uses: actions/checkout@v4-uses: actions/setup-node@v4with:node-version: ${{ env.NODE_VERSION}}cache:'npm'-run: npm ci-name: Deploy Shopify extensionsrun: npx shopify app deploy--forceenv:SHOPIFY_API_KEY: ${{ secrets.SHOPIFY_API_KEY}}SHOPIFY_CLI_PARTNERS_TOKEN: ${{ secrets.SHOPIFY_CLI_PARTNERS_TOKEN}}
+```
+
+tip
+
+使用带有必需审核者的 GitHub Actions 环境进行生产部署。这会在代码到达生产环境之前添加手动审批门槛，让你的团队有机会审查暂存环境测试结果。
+
+## 监控和日志
+
+### 健康检查端点
+
+每个生产应用都需要一个健康检查端点：
+
+```
+// routes/health.jsexportasyncfunctionloader(){const checks={};// Database connectivitytry{await prisma.$queryRaw`SELECT 1`;    checks.database='healthy';}catch(error){    checks.database='unhealthy';}// Redis connectivitytry{await redis.ping();    checks.redis='healthy';}catch(error){    checks.redis='unhealthy';}const allHealthy=Object.values(checks).every((v)=> v==='healthy');returnnewResponse(JSON.stringify({status: allHealthy?'healthy':'degraded',    checks,timestamp:newDate().toISOString(),version: process.env.COMMIT_SHA||'unknown',}),{status: allHealthy?200:503,headers:{'Content-Type':'application/json'},});}
+```
+
+### 结构化日志
+
+```
+// utils/logger.jsimportpinofrom'pino';exportconst logger=pino({level: process.env.LOG_LEVEL||'info',transport:    process.env.NODE_ENV==='development'?{target:'pino-pretty'}:undefined,base:{app:'shopify-app',env: process.env.NODE_ENV,version: process.env.COMMIT_SHA,},});// Usagelogger.info({shop:'example.myshopify.com',event:'install'},'App installed');logger.error({ err, shop, webhookTopic},'Webhook processing failed');
+```
+
+## 错误追踪
+
+### Sentry 集成
+
+```
+// utils/sentry.jsimport*asSentryfrom'@sentry/node';Sentry.init({dsn: process.env.SENTRY_DSN,environment: process.env.NODE_ENV,release: process.env.COMMIT_SHA,tracesSampleRate: process.env.NODE_ENV==='production'?0.2:1.0,integrations:[Sentry.prismaIntegration(),Sentry.httpIntegration(),],beforeSend(event){// Scrub sensitive dataif(event.request?.headers){delete event.request.headers['x-shopify-access-token'];delete event.request.headers['authorization'];}return event;},});export{Sentry};
+```
+
+### 使用 LogRocket 进行会话回放
+
+用于调试商家在你的应用管理 UI 中报告的问题：
+
+```
+// app/entry.client.jsximportLogRocketfrom'logrocket';if(typeofwindow!=='undefined'&& process.env.NODE_ENV==='production'){LogRocket.init('your-org/your-app');// Identify the merchantconst shop=newURLSearchParams(window.location.search).get('shop');if(shop){LogRocket.identify(shop,{ shop});}}
+```
+
+info
+
+LogRocket 记录用户会话，让你可以回放商家报告 bug 时的确切体验。这对于调试难以复现的问题非常有价值。注意隐私——配置 LogRocket 以隐藏敏感字段，如支付信息和客户个人身份信息。
+
+## 部署检查清单
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| HTTPS enforced | Required | All platforms listed above enforce this |
+| Health check endpoint | Required | Used by hosting platform and uptime monitoring |
+| Environment variables secured | Required | Never in code, always in platform secrets |
+| Database migrations automated | Required | Run in CI before deployment |
+| Error tracking configured | Strongly recommended | Sentry, Bugsnag, or equivalent |
+| Logging structured | Strongly recommended | JSON format for searchability |
+| CI/CD pipeline | Strongly recommended | Automated testing and deployment |
+| Staging environment | Recommended | Test before production |
+| Canary deployments | Recommended | Gradual rollout for risk reduction |
+| Uptime monitoring | Recommended | External monitoring (Uptime Robot, Better Stack) |
+
+坚实的部署流水线是可靠 Shopify 应用的基础。从第一天起就投入时间正确设置它，你将花费更少的时间处理生产问题，更多的时间构建商家喜爱的功能。
+
+## 课程来源
+
+[应用部署](https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-deployment)

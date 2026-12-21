@@ -9,6 +9,7 @@ type SearchResult = {
   summary: string;
   url: string;
   date: string;
+  type: string;
 };
 
 export function SearchDialog() {
@@ -125,7 +126,7 @@ export function SearchDialog() {
           ) : query.trim() && results.length === 0 ? (
             <p className="search-empty">没有找到相关内容，试试其他关键词。</p>
           ) : !query.trim() ? (
-            <p className="search-empty">输入关键词，查找项目与实践记录。</p>
+          <p className="search-empty">输入关键词，查找博客、笔记与项目文档。</p>
           ) : (
             <p className="search-result-count">找到 {results.length} 条结果</p>
           )}
@@ -135,7 +136,7 @@ export function SearchDialog() {
             {results.map((result) => (
               <li key={result.url}>
                 <Link href={result.url} onClick={close}>
-                  <span className="search-result-title">{result.title}</span>
+                  <span className="search-result-title"><span className="search-result-type">{result.type}</span>{result.title}</span>
                   <span className="search-result-excerpt">
                     {result.summary}
                   </span>

@@ -1,0 +1,1443 @@
+---
+title: "抓取与索引：robots、sitemap、canonical、noindex 与抓取预算"
+date: "2026-12-18"
+summary: "系统学习 Robots Directives、XML Sitemaps、Canonical URLs、Noindex Directives、Crawl Budget 与 Index Coverage。依据 Google Search Central 官方文档，结合轮毂 B2B 与饰品 Shopify 案例，建立可执行的抓取和索引管理流程。"
+tags:
+  - "SEO"
+  - "抓取与索引"
+  - "Sitemap"
+  - "Canonical"
+  - "Noindex"
+status: draft
+cover: "/images/blog/2026-12-18-crawling-and-indexing/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 8.2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Crawling and indexing: robots directives, XML sitemaps, canonical URLs, noindex, crawl budget and index coverage."
+---
+
+
+
+> **本课核心：理解搜索引擎如何发现 URL、访问网页、处理索引规则，并通过 Google Search Console 判断重要页面是否进入 Google 索引。**
+
+本课根据学习路线图截图展开，包含六个知识模块：
+
+1. Robots Directives — 爬虫指令。
+2. XML Sitemaps — XML 网站地图。
+3. Canonical URLs — 规范网址。
+4. Noindex Directives — 禁止索引指令。
+5. Crawl Budget — 抓取预算。
+6. Index Coverage — 索引覆盖情况。
+
+截图下方的 **Site Performance** 是下一阶段的独立主题，不属于本课六个子模块。
+
+**学习原则：** 本课优先采用 Google Search Central 和 Google Search Console 官方说明。需要注意，截图中的 Index Coverage 是常见行业称呼；当前 Search Console 对应的主要报告名称是 **Page indexing**。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-crawling-and-indexing/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 区分 Crawling、Indexing 和 Ranking。
+2. 正确配置 robots.txt，并理解 User-agent、Disallow、Allow 和 Sitemap。
+3. 创建、检查和提交 XML Sitemap。
+4. 判断重复 URL，并正确设置 Canonical。
+5. 使用 Meta Robots 和 X-Robots-Tag 管理页面索引。
+6. 理解 Crawl Budget 的组成和适用范围。
+7. 使用 Search Console 的 Page indexing 和 URL Inspection 报告诊断页面状态。
+8. 为 Next.js B2B 网站和 Shopify B2C 商城制定抓取与索引规则。
+9. 建立发布前检查和上线后监控 SOP。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 08B 讲「Technical SEO」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 02. Crawling vs Indexing vs Ranking｜抓取、索引与排名
+
+这三个概念是技术 SEO 的基础。
+
+### 2.1 Crawling — 抓取
+
+Crawling 是搜索引擎爬虫访问 URL 并获取页面内容的过程。
+
+Google 使用 Googlebot 等自动化爬虫访问网站。
+
+常见的发现入口：
+
+- Internal Links：网站内部链接。
+- External Links：外部网站链接。
+- XML Sitemap：XML 网站地图。
+- Previously Known URLs：搜索引擎此前已知的 URL。
+
+### 2.2 Indexing — 索引
+
+Indexing 是搜索引擎分析抓取到的内容，并决定是否将其纳入搜索索引的过程。
+
+Google 可能分析：
+
+- 页面正文。
+- 标题和元数据。
+- 图片及其他资源。
+- 页面之间的关系。
+- 重复内容和 Canonical。
+- 页面是否允许被索引。
+
+抓取成功并不代表一定进入索引。
+
+### 2.3 Ranking — 排名
+
+Ranking 是搜索引擎针对具体搜索请求，对可用于搜索的内容进行排序和展示。
+
+页面进入索引也不代表一定能获得高排名。
+
+### 2.4 Search Process
+
+```mermaid
+flowchart TD
+    A["Discovery<br/>页面发现"] --> B["Crawling<br/>页面抓取"]
+    B --> C["Rendering<br/>页面渲染（必要时）"]
+    C --> D["Indexing<br/>内容处理与索引评估"]
+    D --> E{"Eligible for Search?"}
+    E -->|Yes| F["Serving / Ranking<br/>搜索结果展示与排序"]
+    E -->|No| G["Not Indexed<br/>未进入索引"]
+```
+
+#### 必须记住的五个事实
+
+1. 发现 URL 不代表 Google 已经抓取。
+2. 抓取成功不代表 Google 一定索引。
+3. 索引成功不代表页面一定获得排名。
+4. 提交 Sitemap 不代表 Google 保证抓取或收录。
+5. 未索引页面不一定都是错误，重复页面和主动排除的页面可能本来就不应该索引。
+
+官方参考：
+
+- [Google — How Search Works](https://developers.google.com/search/docs/fundamentals/how-search-works)
+- [Google — Crawling and Indexing](https://developers.google.com/search/docs/crawling-indexing)
+
+---
+
+## PART 01 — Robots Directives｜爬虫指令
+
+### 03. What Are Robots Directives?
+
+Robots Directives 是网站所有者用来向搜索引擎爬虫表达抓取、索引或搜索结果展示偏好的规则。
+
+本节重点区分：
+
+1. `robots.txt`：主要控制爬虫能否抓取 URL。
+2. Robots Meta Tag：控制页面索引和搜索结果展示规则。
+3. `X-Robots-Tag`：通过 HTTP 响应头设置类似的索引规则。
+
+三者不是同一个东西。
+
+### 3.1 robots.txt
+
+robots.txt 是网站根目录下的一个文本文件，通常位于：
+
+```text
+https://example.com/robots.txt
+```
+
+它告诉支持该协议的爬虫，哪些 URL 可以或不可以请求。
+
+示例：
+
+```text
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+
+Allow: /products/
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+#### 常见指令
+
+| Directive | 作用 |
+|---|---|
+| User-agent | 指定规则适用的爬虫 |
+| Disallow | 阻止爬虫访问指定路径 |
+| Allow | 在匹配规则中允许访问指定路径 |
+| Sitemap | 声明 Sitemap 文件位置 |
+
+#### User-agent
+
+```text
+User-agent: Googlebot
+Disallow: /private/
+```
+
+表示针对 Googlebot 设置规则。
+
+```text
+User-agent: *
+Disallow: /admin/
+```
+
+表示规则适用于所有遵守该协议的爬虫。
+
+#### Disallow
+
+```text
+User-agent: *
+Disallow: /cart/
+```
+
+表示不允许爬虫抓取匹配的 `/cart/` 路径。
+
+#### Allow
+
+```text
+User-agent: Googlebot
+Disallow: /products/
+Allow: /products/featured/
+```
+
+用于在更广泛的禁止规则中允许特定路径。实际匹配遵循 robots.txt 的规则处理方式，部署前应使用官方工具或可靠的解析器验证。
+
+### 3.2 robots.txt 的关键限制
+
+**robots.txt 不等于 noindex。**
+
+如果 Googlebot 被 robots.txt 阻止访问页面，它就无法读取该页面 HTML 中的 `noindex` 指令。
+
+如果外部链接等途径让 Google 知道这个 URL，它仍可能在没有页面内容的情况下显示该 URL。
+
+因此：
+
+- 管理抓取：使用 robots.txt。
+- 阻止页面进入搜索结果：使用 noindex 或访问控制。
+- 保护私人资料：使用登录认证或服务器端权限控制。
+
+不要使用 robots.txt 来保护密码、客户资料、后台数据或其他敏感内容。
+
+官方资料：
+
+- [Google — Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- [Google — Robots.txt Specifications](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)
+
+### 3.3 Robots Meta Tag
+
+HTML 页面可以使用 robots meta tag。
+
+允许索引通常不需要显式声明，因为默认情况下没有禁止规则。
+
+禁止索引：
+
+```html
+<meta name="robots" content="noindex">
+```
+
+禁止索引并要求不跟随页面链接：
+
+```html
+<meta name="robots" content="noindex, nofollow">
+```
+
+只针对 Googlebot：
+
+```html
+<meta name="googlebot" content="noindex">
+```
+
+注意：`nofollow` 是链接处理指令，不应当被误解为禁止页面索引的替代方案。
+
+### 3.4 X-Robots-Tag
+
+对于 PDF、图片、视频或其他非 HTML 文件，可以通过 HTTP 响应头设置索引规则。
+
+示例：
+
+```http
+HTTP/1.1 200 OK
+X-Robots-Tag: noindex
+```
+
+它也可以应用于 HTML 页面。
+
+### 3.5 Robots Configuration Example
+
+```text
+# https://example.com/robots.txt
+
+User-agent: *
+Disallow: /admin/
+Disallow: /internal-search/
+Disallow: /cart/
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+这只是一个示意配置。真实项目必须根据平台原生规则、实际路由和爬虫需求逐项核验，不要直接复制后上线。
+
+### 3.6 Robots Audit Checklist
+
+- [ ] robots.txt 可以正常访问。
+- [ ] 没有误屏蔽首页。
+- [ ] 没有误屏蔽重要产品分类。
+- [ ] 没有误屏蔽重要产品详情页。
+- [ ] 没有误屏蔽 CSS、JavaScript 等关键渲染资源。
+- [ ] 不把 robots.txt 当作隐私保护。
+- [ ] 需要 noindex 的页面允许爬虫访问以读取指令。
+- [ ] Sitemap 声明地址正确。
+- [ ] 测试生产环境而不只是本地开发环境。
+
+---
+
+## PART 02 — XML Sitemaps｜XML 网站地图
+
+### 04. What Is an XML Sitemap?
+
+XML Sitemap 是一个列出网站重要 URL 的文件，用于帮助搜索引擎发现页面。
+
+它尤其适用于：
+
+- 新网站。
+- 页面数量较多的网站。
+- 内部链接结构较复杂的网站。
+- 图片、视频和多语言内容较多的网站。
+- 需要管理大量产品和文章的网站。
+
+但 Sitemap 是发现 URL 的辅助机制，不是强制索引清单。
+
+### 4.1 Basic XML Sitemap
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://example.com/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://example.com/wheels/forged/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://example.com/solutions/oem/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+
+</urlset>
+```
+
+#### XML Tags
+
+| Tag | 作用 |
+|---|---|
+| `<urlset>` | Sitemap 根元素 |
+| `<url>` | 一条 URL 记录 |
+| `<loc>` | 页面完整 URL |
+| `<lastmod>` | 页面最后一次重要修改时间 |
+
+Google 忽略 Sitemap 中的 `<priority>` 和 `<changefreq>`，不要把它们当作控制 Google 抓取优先级的参数。
+
+### 4.2 Sitemap Size Limits
+
+Google 支持的单个 Sitemap 限制：
+
+- 最多 50,000 个 URL。
+- 未压缩文件最大 50MB。
+- 文件使用 UTF-8 编码。
+- URL 使用完整绝对地址。
+
+超过限制时，可以拆分 Sitemap，并创建 Sitemap Index。
+
+### 4.3 Sitemap Index
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <sitemap>
+    <loc>https://example.com/sitemap-pages.xml</loc>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://example.com/sitemap-products.xml</loc>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://example.com/sitemap-blog.xml</loc>
+  </sitemap>
+
+</sitemapindex>
+```
+
+大型网站可以按照内容类型拆分：
+
+```text
+sitemap.xml
+├── sitemap-pages.xml
+├── sitemap-products.xml
+├── sitemap-categories.xml
+├── sitemap-blog.xml
+└── sitemap-images.xml
+```
+
+### 4.4 What Should Be Included?
+
+建议放入：
+
+- 规范化的首页。
+- 重要分类页面。
+- 重要产品详情页。
+- 有搜索价值的文章。
+- 有价值的解决方案页面。
+- 需要索引的语言版本。
+
+通常不应放入：
+
+- 404 页面。
+- 重定向 URL。
+- 明确 noindex 的页面。
+- 非规范的重复 URL。
+- 登录后才能访问的私人页面。
+- 没有索引价值的内部功能页面。
+
+### 4.5 The Lastmod Field
+
+`lastmod` 应该反映页面重要内容的真实修改时间。
+
+例如：
+
+```xml
+<lastmod>2026-12-15</lastmod>
+```
+
+产品规格、主要正文、结构化数据或重要链接发生实质变化时，可以更新。
+
+不要每天自动将所有 URL 的 lastmod 改为当天日期。
+
+Google 可能会评估 lastmod 是否可信。
+
+### 4.6 Submit Sitemap to Google
+
+流程：
+
+1. 登录 Google Search Console。
+2. 选择对应网站资源。
+3. 进入 Sitemaps。
+4. 输入 Sitemap URL。
+5. 提交。
+6. 查看处理状态。
+7. 检查发现的 URL 数量和相关问题。
+
+提交后仍然需要等待 Google 自行抓取和处理。
+
+官方资料：
+
+[Google — Build and Submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+---
+
+## PART 03 — Canonical URLs｜规范网址
+
+### 05. What Is Canonicalization?
+
+Canonicalization 是当多个 URL 对应相同或高度相似内容时，搜索引擎选择一个代表性 URL 的过程。
+
+例如：
+
+```text
+https://example.com/products/gold-earrings/
+
+https://example.com/products/gold-earrings?utm_source=instagram
+
+https://example.com/products/gold-earrings?ref=campaign
+```
+
+这些 URL 可能访问同一份主要产品内容。
+
+我们通常希望 Google 将：
+
+```text
+https://example.com/products/gold-earrings/
+```
+
+作为规范版本。
+
+### 5.1 Why Canonical Matters
+
+Canonicalization 可以帮助：
+
+- 明确首选 URL。
+- 减少重复 URL 带来的抓取浪费。
+- 集中重复页面的信号。
+- 让内部链接保持一致。
+- 让搜索表现数据更容易分析。
+
+### 5.2 rel="canonical"
+
+在 HTML 的 `<head>` 中声明：
+
+```html
+<link
+  rel="canonical"
+  href="https://example.com/products/gold-earrings/"
+/>
+```
+
+建议规范页面也设置 self-referencing canonical：
+
+```html
+<link
+  rel="canonical"
+  href="https://example.com/products/gold-earrings/"
+/>
+```
+
+### 5.3 Canonical Signals
+
+Google 文档说明，常见规范化信号的影响强度并不相同：
+
+| Signal | Google 说明 |
+|---|---|
+| Redirect | Strong Signal |
+| rel="canonical" | Strong Signal |
+| Sitemap Inclusion | Weak Signal |
+
+这些信号可以相互配合。
+
+例如：
+
+- 旧 URL 301 到新 URL。
+- 新 URL 自己声明 canonical。
+- Sitemap 只提交新 URL。
+- 网站内部链接统一指向新 URL。
+
+### 5.4 Canonical Is a Hint, Not a Command
+
+Canonical 不是强制命令。
+
+Google 仍然会根据内容、重定向、内部链接、HTTPS、Sitemap 等信号选择它认为合适的规范 URL。
+
+不要：
+
+- 用 robots.txt 代替 Canonical。
+- 给完全不同的内容设置同一个 Canonical。
+- 在 Sitemap 和 HTML 中声明相互冲突的 Canonical。
+- 对不应被索引的页面随意使用 Canonical 代替 noindex。
+- 把所有分页页面都机械地 canonical 到第一页。
+
+### 5.5 Product Variant Example
+
+饰品产品可能有不同颜色：
+
+```text
+/products/gold-hoop-earrings?variant=111
+
+/products/gold-hoop-earrings?variant=222
+```
+
+需要先判断：
+
+- 变体是否具有独立内容和独立搜索价值？
+- 页面是否只是同一商品的颜色切换？
+- 是否需要独立索引？
+- Shopify 当前主题和应用如何生成 Canonical？
+- 是否存在颜色切换后 URL、图片和产品信息不一致的问题？
+
+不要仅凭 URL 带有 variant 参数，就断定所有变体都必须被 noindex 或 canonical 到同一 URL。应结合实际页面内容、索引目标和平台实现制定规则。
+
+### 5.6 Canonical Audit Checklist
+
+- [ ] 重要可索引页面有正确 Canonical。
+- [ ] Canonical 使用完整绝对 URL。
+- [ ] 不同页面不会错误地指向同一个 Canonical。
+- [ ] Sitemap 与 Canonical 保持一致。
+- [ ] 内部链接优先指向规范 URL。
+- [ ] Redirect 和 Canonical 不相互冲突。
+- [ ] 多语言页面的 Canonical 指向对应语言版本。
+- [ ] Shopify 产品变体经过实际检查。
+
+官方资料：
+
+[Google — How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+---
+
+## PART 04 — Noindex Directives｜禁止索引指令
+
+### 06. What Is Noindex?
+
+Noindex 是一种页面或资源级别的索引控制规则。
+
+它告诉支持该指令的搜索引擎，不要将指定内容放入搜索结果。
+
+### 6.1 Meta Robots
+
+```html
+<meta name="robots" content="noindex">
+```
+
+禁止索引并不跟随页面链接：
+
+```html
+<meta name="robots" content="noindex, nofollow">
+```
+
+只针对 Googlebot：
+
+```html
+<meta name="googlebot" content="noindex">
+```
+
+### 6.2 X-Robots-Tag
+
+对于非 HTML 资源，可以使用 HTTP Header：
+
+```http
+X-Robots-Tag: noindex
+```
+
+### 6.3 Noindex vs Robots.txt
+
+| 维度 | robots.txt | noindex |
+|---|---|---|
+| 控制目标 | 抓取访问 | 搜索索引 |
+| 典型位置 | 网站根目录文件 | HTML 或 HTTP Header |
+| 是否需要抓取才能读取 | 不适用 | 需要允许爬虫访问 |
+| 是否保证 URL 不出现在搜索中 | 否 | 在 Google 读取规则并处理后排除 |
+| 典型用途 | 控制爬虫请求 | 排除页面或资源 |
+
+**关键规则：如果需要 Google 读取 noindex，就不要同时用 robots.txt 阻止它抓取该页面。**
+
+### 6.4 Typical Noindex Scenarios
+
+需要结合业务判断：
+
+- 内部搜索结果页。
+- 账户登录页。
+- 测试页面。
+- 不需要进入搜索结果的内部工具页面。
+- 特定低价值的参数组合页面。
+
+但不能把所有登录、购物车、筛选页面都不加分析地设置 noindex。
+
+例如，某些筛选分类可能拥有独立搜索价值，是否索引需要单独评估。
+
+### 6.5 Development Environment Safety
+
+Next.js 开发环境通常不应该进入生产搜索结果。
+
+可以在非生产环境设置：
+
+```html
+<meta name="robots" content="noindex, nofollow">
+```
+
+或者通过 HTTP Header 统一处理。
+
+上线前必须检查：
+
+- Production 页面没有继承错误的 noindex。
+- Production 没有被 robots.txt 全站屏蔽。
+- Canonical 指向正式域名。
+- Sitemap 使用正式 URL。
+- 测试域名没有意外出现在正式 Sitemap。
+
+官方资料：
+
+- [Google — Block Search Indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Google — Robots Meta Tag Specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+
+---
+
+## PART 05 — Crawl Budget｜抓取预算
+
+### 07. What Is Crawl Budget?
+
+Crawl Budget 是 Google 对特定网站能够并且希望抓取的 URL 资源分配。
+
+Google 将它解释为两个主要部分：
+
+1. Crawl Capacity Limit — 抓取容量限制。
+2. Crawl Demand — 抓取需求。
+
+### 7.1 Crawl Capacity Limit
+
+抓取容量限制主要涉及 Googlebot 在不影响服务器正常运行的前提下，可以使用多少抓取资源。
+
+可能影响容量的因素：
+
+- 服务器响应速度。
+- Time to First Byte。
+- 网络延迟。
+- 5xx Server Errors。
+- 429 Too Many Requests。
+- 服务器负载和可用性。
+
+如果网站持续返回 5xx 或 429，Google 可能降低抓取量。
+
+### 7.2 Crawl Demand
+
+抓取需求与 Google 对网站和 URL 的需求有关。
+
+Google 文档提到的主要因素：
+
+- Perceived Inventory：网站可发现的 URL 数量及其价值。
+- Popularity：页面在网络上的受欢迎程度。
+- Staleness：页面需要重新抓取以更新内容的程度。
+- Site Changes：网站迁移等重大变化。
+
+### 7.3 Crawl Budget Formula
+
+可以用概念关系理解：
+
+```text
+Crawl Budget
+=
+Crawl Capacity
++
+Crawl Demand
+```
+
+这只是帮助理解的示意，不是可以直接代入计算的官方数学公式。
+
+### 7.4 Who Needs Crawl Budget Optimization?
+
+Google 的高级指南主要针对：
+
+- 约 1,000,000+ 个唯一页面、内容每周有一定变化的大型网站。
+- 约 10,000+ 个唯一页面、内容每天快速变化的中大型网站。
+- Search Console 中大量 URL 出现 Discovered - currently not indexed 的网站。
+
+这些是粗略参考规模，不是硬性门槛。
+
+**对于只有 50–100 个轮毂型号的早期网站，通常没有必要优先做复杂的 Crawl Budget 优化。**
+
+更应该先保证：
+
+- 重要页面能被发现。
+- Sitemap 正确。
+- 内部链接正常。
+- 页面没有错误的 robots 或 noindex。
+- 服务器稳定。
+- 重复 URL 得到合理处理。
+
+### 7.5 Crawl Budget Optimization
+
+对于真正需要优化的网站：
+
+1. 减少无价值的重复 URL。
+2. 管理筛选和排序参数。
+3. 及时处理失效 URL。
+4. 保证服务器稳定。
+5. 避免无限生成 URL。
+6. 更新 Sitemap。
+7. 优先确保重要页面可发现。
+8. 使用服务器日志观察真实 Googlebot 请求。
+
+官方资料：
+
+[Google — Crawl Budget Management](https://developers.google.com/crawling/docs/crawl-budget)
+
+---
+
+## PART 06 — Index Coverage｜索引覆盖情况
+
+### 08. What Is Index Coverage?
+
+Index Coverage 是 SEO 从业者对网站索引覆盖情况的常见称呼。
+
+在当前 Google Search Console 中，主要对应：
+
+**Page indexing Report**
+
+它可以帮助网站管理者了解：
+
+- Google 知道哪些 URL。
+- 哪些 URL 已经进入索引。
+- 哪些 URL 没有进入索引。
+- 未索引的原因是什么。
+
+### 8.1 Page Indexing vs URL Inspection
+
+两者不要混淆：
+
+| Tool | 主要用途 |
+|---|---|
+| Page indexing | 查看网站整体页面索引情况 |
+| URL Inspection | 检查某一个具体 URL |
+| Sitemaps | 查看 Sitemap 提交及处理情况 |
+| Performance | 查看搜索展示、点击和表现 |
+
+### 8.2 Common Indexing States
+
+| 状态 | 含义 | 是否一定要修复 |
+|---|---|---|
+| Indexed | 已进入索引 | 不需要 |
+| Crawled - currently not indexed | 已抓取但暂未索引 | 视页面价值判断 |
+| Discovered - currently not indexed | 已发现但尚未抓取 | 视页面价值判断 |
+| Blocked by robots.txt | 被 robots.txt 阻止 | 检查是否符合预期 |
+| Excluded by noindex | 被 noindex 排除 | 检查是否符合预期 |
+| Duplicate | 重复页面 | 检查 Canonical |
+| Server error (5xx) | 服务器错误 | 通常需要排查 |
+| Not found (404) | 页面不存在 | 检查是否应该存在或重定向 |
+
+报告中的具体原因和分类可能随着 Google Search Console 更新而调整，应以当前账户中显示的原因说明为准。
+
+### 8.3 Important: Not Indexed Does Not Always Mean Error
+
+例如：
+
+- 购物车页面不进入索引，可能是正常的。
+- 重复产品 URL 不进入索引，可能是正常的。
+- 已经删除且没有替代内容的 404 页面，不需要强行恢复。
+- 测试页面被 noindex 排除，可能正是预期行为。
+
+真正需要关注的是：
+
+**重要的商业页面是否被正确发现、抓取和索引。**
+
+### 8.4 How to Inspect One URL
+
+1. 登录 Google Search Console。
+2. 选择对应网站资源。
+3. 在顶部 URL Inspection 输入完整 URL。
+4. 查看 Google Index 中的页面状态。
+5. 查看 Last Crawl。
+6. 查看 Crawled Page 和相关信息。
+7. 必要时执行 Test Live URL。
+8. 修复后，根据实际情况请求重新抓取。
+
+注意：Request Indexing 不保证立即索引，也不保证页面一定进入索引。
+
+### 8.5 Indexing Audit Example
+
+```yaml
+url_audit:
+  url: "https://example.com/wheels/forged/"
+
+  page_type: "Category Page"
+  business_priority: "P0"
+
+  google:
+    discovered: true
+    crawled: true
+    indexed: false
+
+  indexing_status:
+    reason: "Crawled - currently not indexed"
+
+  technical_checks:
+    robots_allowed: true
+    noindex_present: false
+    canonical_valid: true
+    sitemap_included: true
+    internal_links_present: true
+    http_status: 200
+
+  content_review:
+    unique_content: "Pending"
+    search_intent_match: "Pending"
+    content_quality: "Pending"
+
+  action:
+    status: "Investigate"
+    owner: ""
+    reviewed_at: ""
+```
+
+这是示意记录，不代表某个真实网站的索引结果。
+
+官方资料：
+
+- [Google Search Console — Page Indexing Report](https://support.google.com/webmasters/answer/7440203)
+- [Google Search Console — URL Inspection](https://support.google.com/webmasters/answer/9012289)
+
+---
+
+## PART 07 — The Six Modules Together｜六大模块的关系
+
+### 09. How They Work Together
+
+```mermaid
+flowchart TD
+    A["Internal Links / Sitemap"] --> B["URL Discovery"]
+    B --> C["robots.txt<br/>Can Google Crawl?"]
+    C --> D["Crawling"]
+    D --> E["Canonical<br/>Which URL Represents Content?"]
+    E --> F["Noindex<br/>Should It Be Excluded?"]
+    F --> G["Indexing Evaluation"]
+    G --> H["Page Indexing Report"]
+    H --> I["URL Inspection"]
+    I --> J["Fix and Recheck"]
+```
+
+这六个模块不是彼此独立的工具，而是共同管理页面从发现到索引的过程。
+
+#### 一个典型错误场景
+
+假设我们创建了一个重要的 OEM Solutions 页面：
+
+```text
+/solutions/oem/
+```
+
+但发生了以下问题：
+
+1. robots.txt 禁止抓取 `/solutions/`。
+2. 页面 HTML 里有 noindex。
+3. Sitemap 仍然提交该 URL。
+4. 页面没有内部链接。
+5. Search Console 显示未索引。
+
+这时，不能只通过重复提交 Sitemap 解决问题。
+
+正确的排查顺序：
+
+- 检查 robots.txt。
+- 检查页面是否有 noindex。
+- 检查 HTTP 状态。
+- 检查 Canonical。
+- 检查 Sitemap。
+- 检查内部链接。
+- 使用 URL Inspection 确认实际状态。
+
+---
+
+## PART 08 — Practical Implementation｜实际工程应用
+
+### 10. Next.js Technical SEO
+
+对于 Next.js + Payload CMS 项目，可以将技术 SEO 规则集中管理。
+
+示意目录：
+
+```text
+src/
+├── app/
+│   ├── robots.ts
+│   ├── sitemap.ts
+│   ├── layout.tsx
+│   ├── wheels/
+│   ├── solutions/
+│   └── blog/
+│
+├── lib/
+│   └── seo/
+│       ├── canonical.ts
+│       ├── indexing.ts
+│       ├── sitemap.ts
+│       └── robots.ts
+│
+└── components/
+    └── seo/
+        └── JsonLd.tsx
+```
+
+#### 10.1 robots.ts Example
+
+Next.js App Router 支持通过 Metadata Route 生成 robots.txt。
+
+```ts
+import type { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin/", "/internal-search/"],
+    },
+    sitemap: "https://example.com/sitemap.xml",
+  };
+}
+```
+
+生产环境应当核验最终生成的 `/robots.txt`，不要仅凭源代码判断结果正确。
+
+#### 10.2 sitemap.ts Example
+
+```ts
+import type { MetadataRoute } from "next";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return [
+    {
+      url: "https://example.com/",
+      lastModified: new Date(),
+    },
+    {
+      url: "https://example.com/wheels/forged/",
+      lastModified: new Date(),
+    },
+    {
+      url: "https://example.com/solutions/oem/",
+      lastModified: new Date(),
+    },
+  ];
+}
+```
+
+正式项目中，应该从 Payload CMS 或数据库读取页面记录，并使用真实的内容更新时间，而不是给所有页面设置当前时间。
+
+#### 10.3 Canonical Metadata Example
+
+```ts
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://example.com/solutions/oem/",
+  },
+};
+```
+
+动态页面应该根据实际页面数据生成规范 URL。
+
+官方开发参考：
+
+- [Next.js — robots.txt](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
+- [Next.js — sitemap.xml](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
+- [Next.js — Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+
+---
+
+## PART 09 — Shopify Technical SEO｜饰品商城实践
+
+### 11. Shopify Crawling and Indexing
+
+Shopify 商城与 Next.js 网站在技术实现上有所不同。
+
+Shopify 通常自动提供 Sitemap，常见入口：
+
+```text
+https://yourstore.com/sitemap.xml
+```
+
+应重点检查：
+
+1. 产品详情页是否有正确的 Canonical。
+2. Collections 是否能够被正常抓取。
+3. 筛选参数是否生成大量重复 URL。
+4. 产品变体是否符合预期的索引策略。
+5. 测试页面是否意外进入索引。
+6. 重要商品是否出现在 Sitemap 中。
+7. 是否存在已删除产品的失效链接。
+8. 主题或应用是否错误注入 noindex。
+
+#### Jewelry Example
+
+```text
+/products/gold-hoop-earrings
+
+/collections/earrings
+
+/collections/earrings?filter.v.option.color=Gold
+
+/cart
+
+/search?q=gold
+```
+
+这些 URL 的搜索价值和索引策略不一样。
+
+不能把它们全部当成相同类型的页面处理。
+
+#### Shopify Audit Checklist
+
+- [ ] Sitemap 可以访问。
+- [ ] 产品 URL 正确。
+- [ ] Collection URL 正确。
+- [ ] 产品 Canonical 正确。
+- [ ] 不存在意外的全站 noindex。
+- [ ] 测试主题和开发域名没有污染正式索引。
+- [ ] 重要产品在内部链接中可发现。
+- [ ] 删除产品有合理的 404、410 或 301 策略。
+- [ ] Search Console 已验证正式域名。
+
+---
+
+## PART 10 — Technical SEO SOP｜技术 SEO 执行流程
+
+### 12. Pre-launch Checklist
+
+#### A. Robots
+
+- [ ] robots.txt 可访问。
+- [ ] 没有禁止抓取重要页面。
+- [ ] 重要渲染资源没有被错误屏蔽。
+- [ ] noindex 页面允许 Google 读取 noindex。
+
+#### B. Sitemap
+
+- [ ] Sitemap 正确生成。
+- [ ] URL 使用绝对地址。
+- [ ] 只包含需要被索引的规范 URL。
+- [ ] lastmod 真实。
+- [ ] 没有大量 404 或重定向 URL。
+- [ ] 已提交 Search Console。
+
+#### C. Canonical
+
+- [ ] 重要页面有正确 Canonical。
+- [ ] Sitemap 与 Canonical 一致。
+- [ ] 不同语言页面的 Canonical 正确。
+- [ ] 参数 URL 得到合理处理。
+- [ ] 内部链接指向规范 URL。
+
+#### D. Noindex
+
+- [ ] 正式页面没有意外 noindex。
+- [ ] 测试页面按需 noindex。
+- [ ] noindex 与 robots.txt 不冲突。
+- [ ] 非 HTML 文件按需使用 X-Robots-Tag。
+
+#### E. Crawl Budget
+
+- [ ] 没有大量重复参数 URL。
+- [ ] 服务器稳定。
+- [ ] 没有大量 5xx 或 429。
+- [ ] 大型网站合理管理 URL 库存。
+
+#### F. Index Coverage
+
+- [ ] 首页已经索引。
+- [ ] 核心产品分类已检查。
+- [ ] 重要产品页已检查。
+- [ ] 解决方案页面已检查。
+- [ ] 重要博客已检查。
+- [ ] 未索引原因已经分类。
+
+---
+
+## PART 11 — Monitoring｜持续监控
+
+### 13. Recommended Monitoring Schedule
+
+| 频率 | 工作 |
+|---|---|
+| 每次发布 | 检查新页面、Canonical、Noindex、Sitemap |
+| 每周 | 检查新增页面和重要 URL 状态 |
+| 每月 | 检查 Page indexing 趋势 |
+| 网站改版后 | 全面检查 Robots、Redirect、Canonical、Sitemap |
+| 出现异常时 | 使用 URL Inspection 和服务器日志排查 |
+
+不要把索引报告的每日波动当成业务 KPI。
+
+重点关注：
+
+- 核心页面是否被索引。
+- 是否出现异常的大面积未索引。
+- 是否有意外的 noindex。
+- 是否有错误的 robots 屏蔽。
+- 是否出现服务器错误。
+- 是否有大量重复 URL。
+
+---
+
+## PART 12 — Practical Exercises｜实战练习
+
+### 14. Exercise A — Robots.txt
+
+为轮毂 B2B 网站编写一份 robots.txt：
+
+要求：
+
+- 允许抓取公开产品页面。
+- 不允许抓取内部管理路径。
+- 声明 Sitemap。
+- 不要错误屏蔽重要资源。
+
+### Exercise B — XML Sitemap
+
+为以下页面生成 Sitemap：
+
+```text
+/
+ /wheels/
+ /wheels/forged/
+ /solutions/oem/
+ /quality-testing/
+ /resources/
+ /contact/
+```
+
+检查绝对 URL、lastmod 和 Sitemap 格式。
+
+### Exercise C — Canonical
+
+分析：
+
+```text
+/products/ring-a/
+
+/products/ring-a?variant=123
+
+/products/ring-a?utm_source=facebook
+```
+
+判断：
+
+- 哪些页面可能是重复版本？
+- 应该选择哪个 Canonical？
+- 哪些 URL 需要保留独立内容？
+- 内部链接应该指向哪里？
+
+### Exercise D — Noindex
+
+分别判断以下页面是否需要 noindex：
+
+- Homepage。
+- Product Detail。
+- Cart。
+- Internal Search Results。
+- Development Preview。
+- Blog Article。
+- Private Customer Portal。
+
+写出判断理由，而不是简单地全部排除。
+
+### Exercise E — Crawl Budget
+
+假设网站有 200,000 个 URL，其中：
+
+- 80,000 个是重复筛选 URL。
+- 20,000 个是无意义排序 URL。
+- 100,000 个是有价值的页面。
+
+分析 URL 库存如何影响抓取效率，以及如何通过参数治理、Canonical、内部链接和 Sitemap 改善。
+
+### Exercise F — Page Indexing
+
+从 Search Console 中选取：
+
+- 首页。
+- 一个分类页。
+- 一个产品页。
+- 一篇博客。
+- 一个解决方案页。
+
+逐个检查 URL Inspection，记录抓取状态、索引状态、Canonical 和修复方案。
+
+---
+
+## PART 13 — Knowledge Check｜课后测试
+
+#### Q1. robots.txt 的主要作用是什么？
+
+A. 保证页面不进入 Google  
+B. 控制爬虫可以访问哪些 URL  
+C. 自动提高排名  
+D. 自动创建 Sitemap
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. 如果希望 Google 读取页面上的 noindex，应该怎么做？
+
+A. 同时用 robots.txt 禁止抓取  
+B. 允许爬虫访问页面并读取指令  
+C. 删除页面所有链接  
+D. 把 URL 放入 Sitemap
+
+**查看答案**
+
+**答案：B。**
+
+#### Q3. Sitemap 是否保证页面进入索引？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。Sitemap 主要帮助搜索引擎发现 URL。**
+
+#### Q4. 哪一种是 Canonical 的强信号？
+
+A. Redirect  
+B. Meta Description  
+C. H1  
+D. Image Alt
+
+**查看答案**
+
+**答案：A。**
+
+#### Q5. Noindex 和 Disallow 是否相同？
+
+A. 相同  
+B. 不同
+
+**查看答案**
+
+**答案：B。Disallow 管理抓取，Noindex 管理索引。**
+
+#### Q6. Crawl Budget 由哪两个主要因素构成？
+
+A. Domain Authority 和 Backlinks  
+B. Crawl Capacity 和 Crawl Demand  
+C. CTR 和 Conversion Rate  
+D. Title 和 Meta Description
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. 小型网站是否一定需要专门优化 Crawl Budget？
+
+A. 一定需要  
+B. 不一定，需要根据规模和抓取情况判断
+
+**查看答案**
+
+**答案：B。**
+
+#### Q8. 当前 Google Search Console 中，网站整体索引情况主要查看哪个报告？
+
+A. Performance  
+B. Page indexing  
+C. Links  
+D. Core Web Vitals
+
+**查看答案**
+
+**答案：B。**
+
+---
+
+## PART 14 — Obsidian Knowledge Base｜知识库结构
+
+### 15. Folder Structure
+
+```text
+SEO/
+└── 04-Technical-SEO/
+    ├── README.md
+    │
+    ├── 01-Site-Architecture/
+    │
+    ├── 02-Crawling-and-Indexing/
+    │   ├── README.md
+    │   ├── 01-Robots-Directives/
+    │   ├── 02-XML-Sitemaps/
+    │   ├── 03-Canonical-URLs/
+    │   ├── 04-Noindex-Directives/
+    │   ├── 05-Crawl-Budget/
+    │   ├── 06-Index-Coverage/
+    │   └── 07-Audit-SOP/
+    │
+    ├── 03-Site-Performance/
+    ├── 04-JavaScript-SEO/
+    └── 05-Technical-SEO-Reports/
+```
+
+建议为真实项目保留独立的配置文件：
+
+```text
+projects/
+├── alloy-wheels/
+│   └── technical-seo/
+│       ├── robots.txt
+│       ├── sitemap-audit.md
+│       ├── canonical-audit.yaml
+│       └── indexing-report.yaml
+│
+└── jewelry-shopify/
+    └── technical-seo/
+        ├── sitemap-audit.md
+        ├── canonical-audit.yaml
+        ├── noindex-audit.yaml
+        └── indexing-report.yaml
+```
+
+---
+
+## PART 15 — Key Takeaways｜本课总结
+
+截图中的六个知识模块：
+
+1. **Robots Directives：** 管理爬虫访问和页面索引指令。
+2. **XML Sitemaps：** 帮助搜索引擎发现重要 URL。
+3. **Canonical URLs：** 处理重复或相似页面的规范 URL。
+4. **Noindex Directives：** 控制页面是否进入搜索结果。
+5. **Crawl Budget：** 理解抓取容量与抓取需求。
+6. **Index Coverage：** 使用 Page indexing 报告检查索引情况。
+
+本课最重要的结论：
+
+**技术 SEO 不只是让 Googlebot 访问网站，而是确保它能发现正确的页面、抓取正确的内容、理解正确的规范 URL，并且让真正有价值的页面进入索引。**
+
+---
+
+## 16. Official Google Resources｜Google 官方参考资料
+
+### A. Robots Directives
+
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- [Robots.txt Specifications](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)
+- [Robots Meta Tag Specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- [Block Search Indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+
+### B. XML Sitemaps
+
+- [Build and Submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- [Sitemap Protocol](https://www.sitemaps.org/protocol.html)
+
+### C. Canonical URLs
+
+- [How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [What Is URL Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+
+### D. Crawl Budget
+
+- [Crawl Budget Management](https://developers.google.com/crawling/docs/crawl-budget)
+
+### E. Index Coverage
+
+- [Page Indexing Report](https://support.google.com/webmasters/answer/7440203)
+- [URL Inspection Tool](https://support.google.com/webmasters/answer/9012289)
+
+### F. Next.js Engineering
+
+- [Next.js robots.ts](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
+- [Next.js sitemap.ts](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
+- [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+
+---
+
+## 17. Next Lesson｜下一课
+
+### SEO Foundations 08C — Site Performance｜网站性能
+
+截图中出现的下一个独立主题是 Site Performance。
+
+建议下一课系统学习：
+
+1. Core Web Vitals。
+2. Largest Contentful Paint (LCP)。
+3. Interaction to Next Paint (INP)。
+4. Cumulative Layout Shift (CLS)。
+5. Time to First Byte (TTFB)。
+6. PageSpeed Insights。
+7. Lighthouse。
+8. Image Optimization。
+9. JavaScript Performance。
+10. Mobile Performance。
+
+**实践目标：** 对轮毂 Next.js 网站和饰品 Shopify 网站分别进行一次真实性能审计，建立性能问题清单、优化优先级和复测报告。
+
+本课结束后，我们就从 Site Architecture 进入 Crawling and Indexing，再进入 Site Performance，逐步建立完整的 Technical SEO 知识体系。

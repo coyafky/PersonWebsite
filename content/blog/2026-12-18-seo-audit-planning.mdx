@@ -1,0 +1,1743 @@
+---
+title: "SEO 审计规划：目标、范围、爬取配置、基准与问题优先级"
+date: "2026-12-18"
+summary: "从审计目标、网站范围、爬取配置、基准选择、数据收集到问题优先级，建立可复用的 SEO Audit Planning 工作流程。"
+tags:
+  - "SEO"
+  - "SEO 审计"
+  - "审计规划"
+status: draft
+cover: "/images/blog/2026-12-18-seo-audit-planning/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 24.1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "SEO audit planning: audit goals, site scope, crawl configuration, baseline selection, data collection and issue prioritization."
+---
+
+
+
+> 一次有效的 SEO Audit，不是把网站扫描一遍、导出一份错误清单，而是先确定业务目标和审计范围，再配置正确的数据采集方式，最后将有证据的问题转化为可执行、可验证的修复任务。
+
+本课根据 SEO Roadmap 中 `SEO Audits → Audit Planning` 的六个子模块展开：
+
+1. Audit Objectives — 审计目标；
+2. Site Scope — 网站审计范围；
+3. Crawl Configuration — 网站爬取配置；
+4. Benchmark Selection — 基准与对照选择；
+5. Data Collection — 数据收集；
+6. Finding Prioritization — 审计发现的优先级排序。
+
+本课重点是 Audit Planning，而不是一次性讲完全部 Technical SEO、On-Page SEO、Content Audit 和 Off-Page SEO。后续课程再逐项深入 Audit Areas。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 24 讲「SEO Audits」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-seo-audit-planning/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+## 课程导航
+
+| Part | 模块 | 本课要解决的问题 |
+|---|---|---|
+| 01 | Audit Objectives | 为什么审计？成功如何定义？ |
+| 02 | Site Scope | 哪些域名、页面、模板和市场需要审计？ |
+| 03 | Crawl Configuration | 如何配置爬虫，避免漏抓或错误抓取？ |
+| 04 | Benchmark Selection | 用什么作为比较基准？ |
+| 05 | Data Collection | 收集哪些数据，如何交叉验证？ |
+| 06 | Finding Prioritization | 哪些问题先修，为什么？ |
+| 07 | Audit Workflow | 如何把六个模块串成实际项目？ |
+| 08 | Business Practice | 如何应用于轮毂 B2B 与饰品 B2C？ |
+
+### Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+- 为一次 SEO 审计写出明确的业务目标和技术目标；
+- 界定网站、子域名、语言版本、页面类型和 URL 范围；
+- 为爬虫设置合理的起始 URL、范围、渲染、深度和限制；
+- 区分爬虫模拟结果与 Google 实际抓取、索引数据；
+- 选择历史数据、页面模板、业务 KPI 和竞争对照；
+- 整合 Search Console、GA4、爬虫、PageSpeed Insights 和 CRM / 电商数据；
+- 将审计发现转换成有证据、有影响评估、有负责人和验收条件的任务。
+
+---
+
+## PART 01 — Audit Objectives｜审计目标
+
+### 1.1 What Is an SEO Audit?
+
+SEO Audit 是一项有范围、有方法、有证据、有结论的系统性检查，用于评估网站在搜索引擎可访问性、抓取、索引、内容、页面体验、内部链接、结构化数据和业务转化等方面的状态。
+
+它的目的不是让第三方工具显示 100 分，而是识别真正影响网站目标的问题和机会。
+
+一次审计至少应该回答五个问题：
+
+1. 网站当前存在什么问题？
+2. 哪些页面或业务模块受到影响？
+3. 问题是否有证据支持？
+4. 修复它能带来什么业务或搜索价值？
+5. 如何确认问题已经解决？
+
+### 1.2 Audit Objectives vs Audit Tasks
+
+不要把“做什么”与“为什么做”混为一谈。
+
+| Audit Objective｜目标 | Audit Task｜任务 |
+|---|---|
+| 确保重要页面可被 Google 访问 | 检查 robots.txt、HTTP 状态码和抓取情况 |
+| 确保应索引页面具备索引资格 | 检查 noindex、canonical 和索引报告 |
+| 改善重要页面的搜索表现 | 分析查询、标题、内容和页面结构 |
+| 减少无效 URL 和重复内容 | 检查参数 URL、重复页面和规范化 |
+| 提高目标页面转化能力 | 检查 CTA、表单、产品信息和移动端 UX |
+| 建立可持续维护机制 | 建立监控、责任人和复查周期 |
+
+例如，“检查 404 页面”是一项任务，不是完整的审计目标。
+
+更准确的目标是：
+
+> 找出影响重要用户路径和搜索入口的失效 URL，确认其来源、影响范围和处理方式，避免重要页面及其内部链接持续指向错误地址。
+
+### 1.3 Four Levels of Audit Objectives
+
+#### A. Technical Eligibility｜技术可访问与索引资格
+
+检查：
+
+- Googlebot 是否能访问目标页面；
+- 页面是否返回正确的 HTTP 状态；
+- 页面是否包含可索引内容；
+- 是否存在错误的 robots 或 noindex；
+- canonical 是否符合页面关系；
+- Sitemap 是否准确；
+- JavaScript 渲染后是否保留重要内容和链接。
+
+Google 的技术要求主要包括：Googlebot 未被阻止、页面返回 HTTP 200、页面具有可索引内容。满足最低技术要求并不代表页面一定会被索引。  
+官方来源：https://developers.google.com/search/docs/essentials/technical
+
+#### B. Search Visibility｜搜索可见度
+
+检查：
+
+- 重要页面是否获得曝光；
+- 目标查询是否与页面匹配；
+- 页面是否存在排名和点击异常；
+- 重要主题是否缺少内容入口；
+- 品牌词和非品牌词的表现是否合理。
+
+#### C. User Experience｜用户体验
+
+检查：
+
+- 移动端是否可用；
+- 页面是否容易理解；
+- 导航是否清晰；
+- 表单和购买流程是否正常；
+- Core Web Vitals 是否存在需要处理的问题；
+- 图片和资源是否影响页面加载。
+
+#### D. Business Outcomes｜业务结果
+
+检查：
+
+- 重要页面是否带来询盘或购买；
+- 询盘是否符合目标客户类型；
+- 商品页面是否推动加购和购买；
+- 搜索流量是否集中在无业务价值的内容；
+- SEO 优化是否支持真实商业目标。
+
+### 1.4 Write SMART Audit Objectives
+
+审计目标建议具备：
+
+- Specific：具体；
+- Measurable：可衡量；
+- Achievable：可实现；
+- Relevant：与业务相关；
+- Time-bound：有时间范围。
+
+示例：
+
+```yaml
+audit_objective:
+  id: OBJ-001
+  title: Improve indexability of priority product pages
+
+  business_context:
+    project: alloy_wheels
+    market: United States
+
+  objective:
+    description: >
+      Identify technical blockers affecting important
+      product and OEM/ODM landing pages.
+
+  measurement:
+    baseline:
+      eligible_priority_urls: null
+      total_priority_urls: null
+
+    target:
+      target_eligible_ratio: null
+
+  time:
+    audit_period: "2026-12"
+    remediation_review: "2027-01"
+
+  evidence_required:
+    - search_console_page_indexing
+    - url_inspection
+    - site_crawl
+    - sitemap_comparison
+
+  status: planned
+```
+
+目标值必须由实际基线和业务需求确定，不要为了填写模板而编造数字。
+
+### 1.5 Audit Success Criteria｜审计成功标准
+
+审计项目的交付质量不应只由“发现了多少问题”衡量。
+
+建议检查：
+
+- 目标和范围是否明确；
+- 关键页面是否覆盖；
+- 数据来源是否可靠；
+- 发现是否附带证据；
+- 影响范围是否估算；
+- 优先级是否有依据；
+- 修复建议是否可执行；
+- 是否定义验证方法；
+- 是否明确责任人和复查时间。
+
+### 1.6 Important Google Distinction
+
+Google 官方没有提供一个统一的“SEO Audit Score”，也没有承诺第三方爬虫的评分等同于 Google 的评价。
+
+需要区分：
+
+- 工具提示：第三方工具依据自身规则识别出的异常；
+- Google 数据：Search Console 中 Google 报告的抓取、索引和搜索表现；
+- 人工判断：结合业务、页面内容和实际用户路径作出的分析。
+
+**工具报告是线索，不是最终结论。**
+
+---
+
+## PART 02 — Site Scope｜网站审计范围
+
+### 2.1 What Is Site Scope?
+
+Site Scope 是明确本次审计要覆盖哪些网站资产、URL、页面模板、语言版本、市场和业务流程。
+
+没有范围定义，爬虫可能抓取大量无关 URL，也可能漏掉最重要的页面。
+
+### 2.2 Define the Website Boundary
+
+首先明确：
+
+- 主域名；
+- www / non-www；
+- HTTP / HTTPS；
+- 子域名；
+- 子目录；
+- 多语言路径；
+- 独立的商城或应用域名；
+- 测试环境与生产环境。
+
+示例：
+
+```yaml
+site_scope:
+  project: alloy_wheels
+
+  production:
+    primary_domain: "https://example.com"
+
+  hosts:
+    included:
+      - "www.example.com"
+
+    excluded:
+      - "staging.example.com"
+      - "preview.example.com"
+
+  protocols:
+    canonical_protocol: "https"
+
+  subdomains:
+    include: false
+    notes: "仅当存在独立业务页面时重新评估"
+```
+
+以上域名只是示例，不代表实际网站配置。
+
+### 2.3 Define URL Scope
+
+建议把 URL 分成：
+
+#### Include｜纳入范围
+
+- Homepage；
+- Category Pages；
+- Product Pages；
+- Product Detail Pages；
+- OEM / ODM Pages；
+- About / Factory Pages；
+- Contact Pages；
+- Blog Articles；
+- Localized Pages；
+- Important Conversion Pages。
+
+#### Exclude or Review Separately｜排除或单独处理
+
+- Login；
+- Account；
+- Cart；
+- Checkout；
+- Internal Search Results；
+- Tracking Parameters；
+- Preview；
+- Staging；
+- API Endpoints；
+- 非公开文件；
+- 无业务价值的过滤参数 URL。
+
+注意：Exclude from a crawler 不等于应该在网站上禁止 Google 抓取或索引。审计范围设置只是控制本次数据采集。
+
+### 2.4 Page-Type Inventory｜页面类型清单
+
+建议按模板而不是只按 URL 数量规划。
+
+| Page Type | Example | Audit Focus |
+|---|---|---|
+| Homepage | `/` | 品牌定位、入口、内部链接 |
+| Category | `/alloy-wheels/` | 分类结构、主题覆盖 |
+| Product | `/wheels/model-a/` | 产品规格、唯一内容、图片 |
+| OEM / ODM | `/oem-odm/` | 商业意图、询盘入口 |
+| Factory | `/factory/` | 制造能力、证据、信任 |
+| Blog | `/blog/article/` | 内容质量、搜索意图、内链 |
+| Contact | `/contact/` | 表单、联系路径、转化 |
+| Localized | `/de/` | 语言、区域化、hreflang |
+
+### 2.5 Page Templates vs Individual URLs
+
+一个网站可能有 100 个产品 URL，但这些页面由同一个 Product Template 生成。
+
+如果模板存在问题，可能影响所有产品页面。
+
+因此要同时做两种检查：
+
+1. Template-level Audit：模板层审计；
+2. URL-level Audit：单个 URL 审计。
+
+示例：
+
+```text
+Product Template
+      |
+      +-- Product A
+      +-- Product B
+      +-- Product C
+      +-- Product D
+      |
+      v
+Template-level issue:
+Missing product specification section
+      |
+      v
+Potential impact:
+All pages generated from this template
+```
+
+### 2.6 Language and Market Scope
+
+国际 SEO 项目需要明确：
+
+- 语言版本；
+- 目标国家；
+- URL 结构；
+- hreflang 配置；
+- 本地化内容；
+- 区域元数据；
+- 搜索引擎和市场需求。
+
+例如：
+
+```yaml
+international_scope:
+  languages:
+    - en
+    - de
+
+  markets:
+    - US
+    - UK
+    - DE
+
+  url_patterns:
+    en: "/"
+    de: "/de/"
+
+  audit_checks:
+    - language_consistency
+    - hreflang
+    - canonical
+    - localized_metadata
+    - translated_content_quality
+```
+
+语言与国家不是同一个概念。英文页面可能服务多个国家，不能仅凭语言代码就假设目标国家。
+
+### 2.7 Scope by Business Priority
+
+不要平均分配所有页面的审计资源。
+
+建议分层：
+
+- Tier 1：核心商业页面、主要产品页面、核心转化页面；
+- Tier 2：重要分类、解决方案、主要博客；
+- Tier 3：低流量辅助内容、历史文章和低优先级页面。
+
+分层依据可以包括：
+
+- 业务价值；
+- 自然搜索表现；
+- 询盘或订单贡献；
+- 页面模板覆盖范围；
+- 技术风险；
+- 近期改版情况。
+
+### 2.8 Scope Register Template
+
+```yaml
+site_scope:
+  project: jewelry_b2c
+  primary_domain: "https://example.com"
+
+  included:
+    page_types:
+      - homepage
+      - collection
+      - product
+      - blog
+      - contact
+
+    languages:
+      - en
+
+  excluded:
+    url_patterns:
+      - "/account/"
+      - "/cart/"
+      - "/checkout/"
+      - "/search"
+
+  priority:
+    tier_1:
+      - homepage
+      - collection
+      - product
+
+    tier_2:
+      - blog
+      - contact
+
+  known_constraints:
+    - "确认 Shopify 实际 URL 结构"
+    - "检查参数 URL 的规模"
+    - "确认测试环境不会进入生产爬取"
+```
+
+---
+
+## PART 03 — Crawl Configuration｜网站爬取配置
+
+### 3.1 What Is a Website Crawl?
+
+Website Crawl 是使用爬虫访问网页、发现链接并提取页面信息的过程。
+
+常见工具：
+
+- Screaming Frog SEO Spider；
+- Sitebulb；
+- Ahrefs Site Audit；
+- Semrush Site Audit。
+
+这些工具可以帮助发现技术和页面层面的线索，但它们并不等于 Googlebot，也不直接代表 Google 的索引状态。
+
+### 3.2 Crawl vs Googlebot
+
+必须区分：
+
+| Site Crawler | Googlebot |
+|---|---|
+| 根据工具配置访问网站 | Google 自己的抓取系统 |
+| 通常从指定入口发现链接 | 从多种已知来源发现 URL |
+| 受工具限制和渲染方式影响 | 依据 Google 抓取基础设施运行 |
+| 输出第三方检测结果 | Search Console 提供部分 Google 侧数据 |
+| 适合批量技术审计 | 适合核验 Google 实际抓取与索引情况 |
+
+因此：
+
+- Crawler 找到 URL，不代表 Google 已索引；
+- Crawler 显示 200，不代表 Google 一定选择索引；
+- Crawler 未发现 URL，不代表 Google 一定不知道该 URL；
+- URL Inspection 也不是对排名结果的保证。
+
+### 3.3 Crawl Configuration Checklist
+
+开始爬取前，至少确认以下配置：
+
+1. Start URL；
+2. Crawl Scope；
+3. User-Agent；
+4. Robots.txt Handling；
+5. JavaScript Rendering；
+6. Crawl Depth；
+7. URL Limits；
+8. Query Parameters；
+9. Authentication；
+10. Rate Limit；
+11. Data Extraction；
+12. Crawl Export。
+
+### 3.4 Start URL and Crawl Scope
+
+建议：
+
+- 从生产环境 Canonical Homepage 开始；
+- 明确是否允许跨子域；
+- 明确是否允许跨域；
+- 明确目录边界；
+- 确认 HTTP / HTTPS 重定向；
+- 确认是否需要导入 Sitemap。
+
+不要从随机产品 URL 开始，就把结果当作全站审计。
+
+### 3.5 Robots.txt Handling
+
+默认应尊重 robots.txt 规则进行常规爬取。
+
+如果需要检查被 robots.txt 阻止的 URL：
+
+- 使用单独的受控诊断流程；
+- 记录工具是否忽略 robots.txt；
+- 只在获得授权的站点上执行；
+- 不要把忽略 robots.txt 的爬虫结果误认为 Googlebot 可以访问；
+- 不要为了让第三方工具抓到页面而随意修改生产 robots.txt。
+
+robots.txt 控制抓取，不等同于可靠的索引移除机制。需要控制索引时，应根据场景使用适当的 noindex 或访问控制方式。
+
+### 3.6 JavaScript Rendering
+
+对于 React、Next.js、Vue 等网站，应该检查：
+
+- 原始 HTML 中是否存在主要内容；
+- 渲染后 DOM 是否包含主要内容；
+- 产品规格是否加载；
+- 内部链接是否生成；
+- Meta Robots 是否正确；
+- Canonical 是否正确；
+- 页面是否依赖用户交互才加载重要内容；
+- 是否存在 JavaScript Console Errors。
+
+建议进行两种 Crawl：
+
+#### Crawl A — HTML Only
+
+用于观察初始 HTML：
+
+- Title；
+- Meta Description；
+- H1；
+- Canonical；
+- Robots；
+- 初始链接；
+- 初始文本内容。
+
+#### Crawl B — JavaScript Rendering
+
+用于观察浏览器执行 JavaScript 后的页面：
+
+- 渲染后的文本；
+- 动态链接；
+- 变体内容；
+- 客户端生成的元数据；
+- JS 错误；
+- 渲染后页面截图。
+
+两次结果需要比较，而不是只相信其中一个。
+
+### 3.7 Crawl Limits
+
+需要设置：
+
+- Maximum URLs；
+- Crawl Depth；
+- Maximum Redirects；
+- URL Length；
+- Query String Limits；
+- Maximum Page Size；
+- Requests Per Second；
+- Request Timeout。
+
+设置原则：
+
+- 不要无上限抓取；
+- 避免高频请求影响生产服务器；
+- 记录抓取时间和配置；
+- 大型站点先做小规模试跑；
+- 发现参数 URL 爆炸时，先分析 URL 结构再决定限制方式。
+
+### 3.8 URL Parameters
+
+例如：
+
+```text
+/products/earrings
+/products/earrings?sort=price
+/products/earrings?color=gold
+/products/earrings?page=2
+/products/earrings?utm_source=email
+```
+
+需要判断：
+
+- 参数是否改变主要内容；
+- 是否产生大量重复 URL；
+- 是否存在有效的分页；
+- 是否需要单独审计筛选页；
+- 是否有错误的 canonical；
+- 是否有不必要的内部链接指向参数 URL。
+
+不要不加区分地删除所有参数。分页、筛选、排序和追踪参数的业务作用不同。
+
+### 3.9 Crawl Configuration Example
+
+```yaml
+crawl_config:
+  project: alloy_wheels
+  environment: production
+
+  start_url: "https://example.com/"
+
+  scope:
+    include_subdomains: false
+    include_external_links: false
+    follow_internal_links: true
+
+  robots:
+    respect_robots_txt: true
+
+  rendering:
+    first_pass: html
+    second_pass: javascript
+    user_agent_profile: smartphone
+
+  limits:
+    max_urls: 5000
+    max_depth: 10
+    max_redirects: 5
+    requests_per_second: "conservative"
+
+  url_rules:
+    inspect_parameters: true
+    record_query_strings: true
+
+  extraction:
+    - status_code
+    - indexability
+    - canonical
+    - title
+    - meta_description
+    - h1
+    - h2
+    - word_count
+    - internal_links
+    - image_alt
+
+  safety:
+    production_rate_limit_review: true
+    credentials_in_export: false
+```
+
+这里的 5,000 URLs、10 层深度和其他设置只是示例，不是 Google 标准或适用于所有网站的默认值。实际配置应根据站点规模、服务器能力和审计目标确定。
+
+### 3.10 Crawl Budget — Do We Need to Optimize It?
+
+Google 的 Crawl Budget 指南主要针对大型且频繁更新的网站。
+
+Google 提供的参考场景包括：
+
+- 大约 100 万以上独立页面、内容定期更新的大型站点；
+- 大约 1 万以上页面、每天快速更新的中大型站点；
+- Search Console 中大量 URL 长期处于 Discovered - currently not indexed 等状态的网站。
+
+这些数字是粗略参考，不是硬性门槛。
+
+如果网站规模不大、页面发布后通常能及时被抓取，通常不需要把 Crawl Budget Optimization 当作首要任务。保持 Sitemap 准确并定期检查 Page Indexing 报告，通常更适合。
+
+官方指南：https://developers.google.com/crawling/docs/crawl-budget
+
+对于当前规划中的轮毂产品目录（约 50–100 个型号）和每周更新的产品内容，优先级应放在：
+
+- 页面是否可访问；
+- 重要页面是否可发现；
+- 内链是否合理；
+- Sitemap 是否准确；
+- Canonical 是否正确；
+- 是否存在参数 URL 和重复页面。
+
+不要为了追求“高级 SEO”而过早建立复杂的 Crawl Budget 工程。
+
+### 3.11 Screaming Frog Configuration Reference
+
+Screaming Frog 官方配置文档涵盖：
+
+- Crawl；
+- Extraction；
+- Limits；
+- Rendering；
+- Robots.txt；
+- URL Parameters；
+- JavaScript；
+- Custom Extraction。
+
+参考：https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/
+
+注意：不同版本和授权方案的功能可能不同，执行前应核对当前版本。
+
+---
+
+## PART 04 — Benchmark Selection｜基准与对照选择
+
+### 4.1 What Is a Benchmark?
+
+Benchmark 是用来判断当前状态是否改善、恶化或偏离预期的比较基准。
+
+没有 Benchmark，就无法可靠回答：
+
+- 这个问题是新出现的还是长期存在的？
+- 改版后是否改善？
+- 某个页面表现是否异常？
+- 当前流量是否受季节影响？
+- 竞争对手是否在同一主题上更有优势？
+
+### 4.2 Five Types of Benchmarks
+
+#### A. Historical Benchmark
+
+与网站自身历史比较：
+
+- Previous 28 Days；
+- Previous 3 Months；
+- Year-over-Year；
+- 上次审计结果。
+
+适合观察趋势和异常。
+
+#### B. Business Benchmark
+
+与业务目标比较：
+
+- 目标市场；
+- 询盘数量；
+- 合格询盘率；
+- 订单收入；
+- 核心产品页面覆盖；
+- 重要页面转化。
+
+#### C. Technical Benchmark
+
+与技术要求比较：
+
+- HTTP Status；
+- Indexability；
+- Canonical；
+- Sitemap；
+- Mobile Rendering；
+- Core Web Vitals；
+- Structured Data Validation。
+
+技术标准应使用对应官方规范，而不是使用第三方工具的统一分数。
+
+#### D. Template Benchmark
+
+比较同一类页面：
+
+- Product A vs Product B；
+- Category A vs Category B；
+- Blog A vs Blog B；
+- EN Page vs DE Page。
+
+模板比较有助于发现系统性问题。
+
+#### E. Competitor Benchmark
+
+比较公开可观察的信息：
+
+- 页面结构；
+- 内容覆盖；
+- URL 架构；
+- SERP 表现；
+- 公开的产品与服务信息；
+- 外部链接和品牌提及。
+
+无法直接获得竞争对手的 Search Console、GA4 或真实询盘数据。第三方工具的流量和关键词数据属于估算值，不能与自家第一方数据直接等同。
+
+### 4.3 Choose a Fair Comparison
+
+比较前需要保持条件尽量一致：
+
+- 相同时间跨度；
+- 相同页面类型；
+- 相同国家；
+- 相同设备；
+- 相同搜索类型；
+- 相同统计口径；
+- 相近的业务阶段。
+
+错误示例：
+
+将美国 Desktop 的产品页与德国 Mobile 的博客页直接比较转化率，然后据此判断哪个页面 SEO 更好。
+
+### 4.4 Benchmark Register
+
+```yaml
+benchmarks:
+  - id: BENCH-001
+    type: historical
+    metric: organic_clicks
+    baseline_period: "previous_28_days"
+    comparison_period: "current_28_days"
+    source: search_console
+
+  - id: BENCH-002
+    type: business
+    metric: qualified_leads
+    baseline_period: "monthly"
+    source: crm
+
+  - id: BENCH-003
+    type: technical
+    metric: indexability
+    expected_condition: "priority_urls_should_be_eligible"
+    source:
+      - search_console
+      - url_inspection
+      - site_crawl
+
+  - id: BENCH-004
+    type: template
+    metric: product_page_completeness
+    comparison_group: "product_template"
+    source: manual_audit
+```
+
+### 4.5 Benchmark Pitfalls
+
+- 不要把平均排名当成固定位置；
+- 不要把第三方工具评分当成 Google 排名因子；
+- 不要忽略季节性；
+- 不要将不同国家的数据直接混合；
+- 不要将不同类型页面放在同一基准组；
+- 不要将竞品估算数据描述为真实业务数据；
+- 不要在没有基线的情况下声称“提升了 30%”。
+
+---
+
+## PART 05 — Data Collection｜数据收集
+
+### 5.1 Why Multiple Data Sources?
+
+任何单一工具都不能完整反映 SEO 状况。
+
+建议结合：
+
+1. Google Search Console；
+2. Google Analytics 4；
+3. Website Crawler；
+4. PageSpeed Insights / CrUX；
+5. URL Inspection；
+6. XML Sitemap；
+7. Server Logs（可用时）；
+8. CRM；
+9. Ecommerce Platform；
+10. Manual Review。
+
+### 5.2 Data Source Matrix
+
+| Source | What It Tells Us | Limitations |
+|---|---|---|
+| Search Console | Google 搜索表现、索引和部分抓取信息 | 不是完整服务器日志 |
+| GA4 | 网站访问和事件行为 | 受追踪配置与同意状态影响 |
+| Screaming Frog | 页面和链接的批量爬取结果 | 不等于 Googlebot |
+| URL Inspection | Google 对具体 URL 的索引信息和实时测试 | 有配额，且实时测试不覆盖所有索引条件 |
+| PageSpeed Insights | 实验室数据和可用的真实用户体验数据 | 不代表所有用户和所有设备 |
+| Sitemap | 网站声明希望搜索引擎发现的 URL | 提交不保证索引 |
+| Server Logs | 实际服务器请求记录 | 需要识别和验证真实 Googlebot |
+| CRM | 询盘质量、商机和成交 | 需要规范业务阶段定义 |
+| Ecommerce | 商品、订单和收入 | 需要确认事件、币种和退款口径 |
+| Manual Review | 页面真实内容和用户体验 | 需要记录抽样方法 |
+
+### 5.3 Google Search Console Collection
+
+建议收集：
+
+- Page Indexing；
+- Sitemaps；
+- Performance；
+- Core Web Vitals；
+- HTTPS；
+- Manual Actions；
+- Security Issues；
+- Crawl Stats（适用时）；
+- URL Inspection（重点页面）。
+
+注意：Search Console 的索引报告、URL Inspection 和 Crawl Stats 关注不同的数据维度。不要只依赖其中一个报告。
+
+### 5.4 GA4 Collection
+
+建议收集：
+
+- Landing Page；
+- Traffic Acquisition；
+- Device Category；
+- Country；
+- Key Events；
+- Ecommerce；
+- Engagement；
+- Revenue。
+
+对于 B2B 网站，重点核实表单成功提交和 CRM 线索状态。
+
+对于 B2C 网站，重点核实电商事件、订单 ID、收入和退款。
+
+### 5.5 Crawler Data Collection
+
+常见字段：
+
+```yaml
+crawl_fields:
+  identity:
+    - url
+    - final_url
+    - page_type
+
+  response:
+    - status_code
+    - redirect_target
+    - response_time
+
+  indexability:
+    - indexability_status
+    - robots_meta
+    - canonical
+    - x_robots_tag
+
+  on_page:
+    - title
+    - meta_description
+    - h1
+    - h2
+    - word_count
+
+  architecture:
+    - crawl_depth
+    - internal_inlinks
+    - internal_outlinks
+    - orphan_candidate
+
+  assets:
+    - image_count
+    - missing_alt
+    - broken_resource
+```
+
+### 5.6 Sitemap and Crawl Reconciliation
+
+将 Sitemap URL 与 Crawl URL 对比：
+
+| Condition | Possible Meaning |
+|---|---|
+| Sitemap URL + Crawl URL | 已在 Sitemap 声明且可从当前爬取路径发现 |
+| Sitemap URL only | 可能是孤立页、内链缺失或爬取限制 |
+| Crawl URL only | 可能是未纳入 Sitemap 的 URL |
+| Sitemap URL returns 404 | Sitemap 需要清理或 URL 状态需要核查 |
+| Sitemap URL is noindex | 可能存在配置冲突 |
+| Sitemap URL canonicalizes elsewhere | 需要检查 Sitemap 与 Canonical 的一致性 |
+
+不要仅凭一条差异就认定错误。需要检查页面用途、索引策略和 URL 关系。
+
+### 5.7 Data Quality Controls
+
+每次收集数据必须记录：
+
+- 数据来源；
+- 抓取日期；
+- 报告时间范围；
+- 时区；
+- 过滤条件；
+- 用户代理；
+- 爬虫配置；
+- 数据导出版本；
+- 数据缺失；
+- 统计口径。
+
+建议采用：
+
+```yaml
+dataset:
+  id: DATA-SEO-001
+  source: search_console
+  property: "sc-domain:example.com"
+
+  collected_at: "2026-12-15T10:00:00+08:00"
+
+  period:
+    start: "2026-11-17"
+    end: "2026-12-14"
+
+  dimensions:
+    - page
+    - query
+    - country
+    - device
+
+  metrics:
+    - clicks
+    - impressions
+    - ctr
+    - position
+
+  filters: []
+  timezone: "property_timezone"
+
+  limitations:
+    - "查询数据可能受到匿名查询和数据处理限制"
+```
+
+### 5.8 Evidence vs Hypothesis
+
+这是整个审计最重要的质量控制之一。
+
+| Type | Example |
+|---|---|
+| Observation | 20 个产品页面返回 404 |
+| Evidence | 爬虫导出的 URL 和 HTTP 状态码 |
+| Hypothesis | 这些页面可能是旧产品下架后未处理 |
+| Validation | 检查产品状态、历史 URL、内部链接和 Sitemap |
+| Finding | 12 个 URL 确认属于已下架产品，且仍被内部链接引用 |
+| Recommendation | 对有替代产品的 URL 制定相关重定向，对无替代价值的 URL 按业务规则处理 |
+
+不要把 Hypothesis 写成已经证实的 Finding。
+
+---
+
+## PART 06 — Finding Prioritization｜审计发现的优先级排序
+
+### 6.1 Why Prioritization Matters
+
+审计工具可能一次报告几百甚至几千个问题。
+
+但团队通常没有资源一次性修复所有问题。
+
+因此必须判断：
+
+- 哪些问题影响重要页面？
+- 哪些问题影响大量 URL？
+- 哪些问题阻碍抓取或索引？
+- 哪些问题影响询盘或购买？
+- 哪些问题修复成本较低？
+- 哪些问题需要先处理依赖项？
+
+### 6.2 Finding Classification
+
+建议先按类型分类：
+
+- Critical Technical；
+- Indexing；
+- Crawlability；
+- Site Architecture；
+- On-Page；
+- Content Quality；
+- Internal Linking；
+- Structured Data；
+- Performance；
+- Mobile UX；
+- International SEO；
+- Conversion；
+- Analytics Tracking。
+
+### 6.3 Four Priority Levels
+
+#### P0 — Critical
+
+可能造成严重业务或网站风险，需要立即核查和处理。
+
+例子：
+
+- 全站意外 noindex；
+- 生产网站被 robots.txt 大范围阻止；
+- 主域名无法正常访问；
+- 关键页面大量返回 5xx；
+- 关键页面被错误重定向；
+- 重要询盘或购买流程完全失效。
+
+#### P1 — High
+
+影响核心商业页面、重要模板或大量目标 URL。
+
+例子：
+
+- 重要产品模板输出错误 canonical；
+- 主要分类页面不可索引；
+- 大量重要页面缺少可发现的内部链接；
+- 核心市场页面存在严重语言和 hreflang 配置问题；
+- 关键移动端表单无法提交。
+
+#### P2 — Medium
+
+影响部分页面或优化机会，但不一定阻止主要业务流程。
+
+例子：
+
+- 部分页面 Title 重复；
+- 非核心页面图片 Alt 缺失；
+- 部分博客内链不足；
+- 个别页面加载资源偏大。
+
+#### P3 — Low / Monitor
+
+低影响、非紧急或需要更多证据的问题。
+
+例子：
+
+- 少量非核心图片命名不规范；
+- 低价值历史内容的小幅优化；
+- 暂时没有业务影响的轻微结构问题。
+
+优先级是项目管理决策，不是 Google 的官方 SEO 等级。
+
+### 6.4 Prioritization Dimensions
+
+建议每个问题评估：
+
+| Dimension | Question |
+|---|---|
+| Impact | 对搜索、用户或业务的影响有多大？ |
+| Reach | 影响多少 URL、模板或用户？ |
+| Confidence | 证据是否充分？ |
+| Effort | 修复需要多少资源？ |
+| Dependency | 是否需要其他任务先完成？ |
+| Risk | 修复是否可能造成副作用？ |
+
+### 6.5 Practical Priority Score
+
+可以采用内部项目管理评分模型：
+
+```text
+Priority Score = (Impact × Reach × Confidence) / (Effort)
+```
+
+各项使用 1–5 分。
+
+示例：
+
+| Finding | Impact | Reach | Confidence | Effort | Score |
+|---|---:|---:|---:|---:|---:|
+| 错误 noindex | 5 | 5 | 5 | 1 | 125 |
+| Product Title 重复 | 3 | 4 | 5 | 2 | 30 |
+| 少量图片 Alt 缺失 | 1 | 2 | 5 | 1 | 10 |
+
+这只是帮助团队排序的启发式模型，不是 Google 排名公式，也不能取代 P0 安全和业务风险的人工判断。
+
+### 6.6 Prioritization Matrix
+
+| Impact | Effort | Recommended Action |
+|---|---|---|
+| High | Low | 立即处理 |
+| High | High | 拆分项目并安排负责人 |
+| Low | Low | 批量处理或纳入常规维护 |
+| Low | High | 暂缓，先收集更多证据 |
+
+### 6.7 Finding Register
+
+```yaml
+finding:
+  id: FIND-001
+  project: alloy_wheels
+
+  title: "Priority product pages contain incorrect canonical URLs"
+
+  category: indexing
+  status: confirmed
+
+  affected_scope:
+    page_type: product
+    affected_urls: 18
+    total_urls_reviewed: 72
+
+  evidence:
+    - source: site_crawl
+      reference: "crawl-export-2026-12-15.csv"
+    - source: url_inspection
+      reference: "manual-check-log.md"
+
+  impact:
+    score: 5
+    reason: "影响核心产品页面的规范化信号"
+
+  reach:
+    score: 4
+
+  confidence:
+    score: 5
+
+  effort:
+    score: 2
+
+  priority:
+    level: P1
+    score: 50
+
+  recommendation:
+    summary: "核对 Product Template 的 canonical 生成逻辑"
+    validation:
+      - "重新爬取受影响 URL"
+      - "检查 canonical 是否符合预期"
+      - "抽样使用 URL Inspection"
+
+  owner: web_development
+  due_date: null
+```
+
+以上数据是演示结构，不代表实际网站审计结果。
+
+### 6.8 Avoid Vanity Fixes
+
+不要把以下行为当作审计成果：
+
+- 为了提高工具分数而修改所有页面；
+- 为了消除警告而删除有用内容；
+- 为了减少 URL 而随意 noindex；
+- 为了处理重复内容而统一 canonical 到首页；
+- 为了修复 404 而把所有失效 URL 重定向到首页；
+- 为了减少爬取量而盲目屏蔽参数；
+- 为了提高速度而删除必要的产品图片或交互。
+
+每个修复都应该有问题背景、证据和验证方式。
+
+---
+
+## PART 07 — Complete Audit Planning Workflow｜完整审计规划工作流
+
+### 7.1 Seven-Step Workflow
+
+```text
+1. Define Objectives
+       |
+       v
+2. Define Site Scope
+       |
+       v
+3. Configure Crawl
+       |
+       v
+4. Select Benchmarks
+       |
+       v
+5. Collect Data
+       |
+       v
+6. Identify Findings
+       |
+       v
+7. Prioritize & Assign
+       |
+       v
+Audit Execution
+```
+
+### 7.2 Planning Meeting Agenda
+
+建议正式审计前进行一次短会议：
+
+1. 本次审计要解决什么业务问题？
+2. 审计哪个域名和环境？
+3. 哪些语言和市场需要覆盖？
+4. 哪些页面类型是核心？
+5. 是否发生过网站迁移或大改版？
+6. 是否可以访问 GSC 和 GA4？
+7. 是否有 CRM 或电商数据？
+8. 爬虫是否允许访问生产环境？
+9. 是否有开发人员可以处理问题？
+10. 谁负责验收？
+
+### 7.3 Audit Planning Timeline
+
+以下是小型到中型网站的一种项目安排示例，不是固定行业标准：
+
+| Stage | Activity | Deliverable |
+|---|---|---|
+| Day 1 | Objectives & Scope | Audit Brief |
+| Day 2 | Crawl Configuration | Crawl Config |
+| Day 3 | Benchmark Selection | Benchmark Register |
+| Day 4 | Data Collection | Evidence Dataset |
+| Day 5 | Finding Review | Finding Register |
+| Day 6 | Prioritization | Remediation Backlog |
+| Day 7 | Stakeholder Review | Approved Audit Plan |
+
+大型网站、跨国网站或存在复杂数据权限的项目需要更长时间。
+
+---
+
+## PART 08 — Business Practice｜双业务实战
+
+### 8.1 Alloy Wheels B2B Audit Plan
+
+审计目标：
+
+- 核心产品页面能够被发现和访问；
+- 产品参数信息准确；
+- OEM/ODM 页面与采购意图匹配；
+- 主要国家和语言页面结构合理；
+- 询盘路径正常；
+- 博客内容能够支持产品和商业页面。
+
+建议审计范围：
+
+```yaml
+project:
+  name: alloy_wheels_b2b
+
+  page_types:
+    - homepage
+    - product_category
+    - product_detail
+    - oem_odm
+    - factory
+    - about
+    - blog
+    - contact
+
+  markets:
+    - US
+    - UK
+    - DE
+
+  critical_checks:
+    - product_page_indexability
+    - pcd_et_cb_specification_accuracy
+    - canonical_consistency
+    - internal_linking
+    - inquiry_form_tracking
+    - mobile_usability
+```
+
+尤其需要注意：
+
+- 产品参数 PCD、CB、ET、尺寸和载荷不能因为 SEO 文案优化而被改错；
+- OEM/ODM 页面应该突出真实定制能力；
+- 工厂实力和制造伙伴信息需要准确；
+- 询盘转化应与 CRM 后续质量核验衔接。
+
+### 8.2 Jewelry B2C Audit Plan
+
+审计目标：
+
+- 集合页和商品详情页可访问；
+- 产品变体和图片内容一致；
+- 商品结构化数据准确；
+- 商品信息与真实价格、库存和配送状态一致；
+- 移动端购物体验正常；
+- Add to Cart、Checkout 和 Purchase 事件正常。
+
+建议审计范围：
+
+```yaml
+project:
+  name: jewelry_b2c
+
+  page_types:
+    - homepage
+    - collection
+    - product
+    - blog
+    - contact
+    - policy
+
+  critical_checks:
+    - product_variant_consistency
+    - product_schema_accuracy
+    - canonical_consistency
+    - duplicate_product_urls
+    - mobile_product_ux
+    - ecommerce_event_tracking
+    - checkout_validation
+```
+
+重点检查：
+
+- 变体切换时主图是否正确；
+- 商品价格和结构化数据是否一致；
+- 集合页筛选参数是否生成大量无价值 URL；
+- 商品页面是否有清晰的材质、尺寸和配送信息；
+- 购买事件是否去重。
+
+### 8.3 Two Projects, Two Audit Strategies
+
+| Dimension | Wheels B2B | Jewelry B2C |
+|---|---|---|
+| Core Page | Product / OEM / Factory | Collection / Product |
+| Main Conversion | Qualified Inquiry | Purchase |
+| Important Data | CRM | Ecommerce |
+| Search Intent | Supplier / Manufacturer | Product / Shopping |
+| Main Risk | 参数准确性、询盘质量 | 变体、商品数据、购买流程 |
+| Priority | 商业落地页和产品目录 | 商品模板和集合页 |
+
+---
+
+## PART 09 — Obsidian Knowledge Structure｜本地知识库结构
+
+建议在 SEO Academy 中增加：
+
+```text
+SEO-Academy/
+└── 04-SEO-Audits/
+    ├── 00-Overview/
+    │   ├── SEO-Audit-Framework.md
+    │   └── Audit-Glossary.md
+    │
+    ├── 01-Audit-Planning/
+    │   ├── 01-Audit-Objectives.md
+    │   ├── 02-Site-Scope.md
+    │   ├── 03-Crawl-Configuration.md
+    │   ├── 04-Benchmark-Selection.md
+    │   ├── 05-Data-Collection.md
+    │   └── 06-Finding-Prioritization.md
+    │
+    ├── 02-Audit-Execution/
+    │   ├── Technical-Audit.md
+    │   ├── Content-Audit.md
+    │   ├── On-Page-Audit.md
+    │   └── Off-Page-Audit.md
+    │
+    ├── 03-Templates/
+    │   ├── audit-brief.yaml
+    │   ├── site-scope.yaml
+    │   ├── crawl-config.yaml
+    │   ├── benchmark-register.yaml
+    │   ├── finding-register.yaml
+    │   └── remediation-plan.yaml
+    │
+    ├── 04-Projects/
+    │   ├── Alloy-Wheels/
+    │   └── Jewelry/
+    │
+    └── 05-Reports/
+        ├── Audit-Reports/
+        └── Validation-Reports/
+```
+
+建议建立双链：
+
+- `[[SEO Audit Framework]]`
+- `[[Technical SEO]]`
+- `[[Search Console]]`
+- `[[Screaming Frog]]`
+- `[[Canonical URLs]]`
+- `[[Crawl Configuration]]`
+- `[[Finding Prioritization]]`
+- `[[Remediation Plan]]`
+
+---
+
+## PART 10 — Cindy / Codex Implementation Prompt｜本地 Agent 实施提示词
+
+```text
+ROLE
+
+You are an SEO Audit Planning Specialist.
+
+PROJECTS
+
+1. Alloy Wheels B2B Website
+2. Jewelry B2C Website
+
+OBJECTIVE
+
+Create a repeatable SEO Audit Planning system.
+
+Do not immediately modify the production website.
+First plan, collect evidence, and produce an audit backlog.
+
+PHASE 1 — AUDIT OBJECTIVES
+
+For each project:
+- Identify business goals.
+- Identify SEO goals.
+- Identify critical conversion paths.
+- Define measurable success criteria.
+- Record assumptions and constraints.
+
+PHASE 2 — SITE SCOPE
+
+Inventory:
+- Domains.
+- Subdomains.
+- Languages.
+- Markets.
+- URL patterns.
+- Page templates.
+- Product pages.
+- Category pages.
+- Blog pages.
+- Conversion pages.
+
+Separate production, staging and preview environments.
+
+PHASE 3 — CRAWL CONFIGURATION
+
+Prepare:
+- Start URLs.
+- Include / exclude patterns.
+- Robots.txt behavior.
+- User-Agent.
+- JavaScript rendering.
+- Crawl depth.
+- URL limits.
+- Query parameter handling.
+- Request rate.
+- Extraction fields.
+
+Default to respecting robots.txt.
+
+Do not overload production servers.
+
+Do not confuse a third-party crawler with Googlebot.
+
+PHASE 4 — BENCHMARK SELECTION
+
+Collect:
+- Historical Search Console data.
+- Historical GA4 data.
+- Business KPIs.
+- Page-template comparisons.
+- Public competitor observations.
+
+Clearly distinguish first-party metrics
+from third-party estimates.
+
+PHASE 5 — DATA COLLECTION
+
+Collect only authorized data from:
+- Google Search Console.
+- Google Analytics 4.
+- Site crawler.
+- PageSpeed Insights.
+- URL Inspection.
+- XML Sitemap.
+- CRM.
+- Ecommerce platform.
+
+Record:
+- Data source.
+- Date range.
+- Time zone.
+- Filters.
+- Crawl configuration.
+- Limitations.
+
+PHASE 6 — FINDING REGISTER
+
+For each finding record:
+- ID.
+- Category.
+- URL or template.
+- Evidence.
+- Affected scope.
+- Impact.
+- Confidence.
+- Effort.
+- Dependency.
+- Recommendation.
+- Validation method.
+
+Separate:
+- Observation.
+- Hypothesis.
+- Validated finding.
+
+PHASE 7 — PRIORITIZATION
+
+Use:
+- P0 Critical.
+- P1 High.
+- P2 Medium.
+- P3 Low.
+
+Provide an explanation for each priority.
+
+Do not use third-party tool scores as Google ranking scores.
+
+PHASE 8 — DELIVERABLES
+
+Create:
+- audit-brief.md
+- site-inventory.yaml
+- site-scope.yaml
+- crawl-config.yaml
+- benchmark-register.yaml
+- data-source-register.yaml
+- finding-register.yaml
+- remediation-plan.yaml
+- audit-summary.md
+
+PHASE 9 — HUMAN REVIEW
+
+Before any production change:
+- Present the findings.
+- Explain evidence.
+- Explain risks.
+- Explain dependencies.
+- Obtain human approval.
+
+Do not:
+- Change robots.txt.
+- Change canonical tags.
+- Add noindex.
+- Redirect URLs.
+- Delete pages.
+- Change production tracking.
+
+These are separate implementation tasks requiring approval.
+
+FINAL OUTPUT
+
+A complete, evidence-based SEO Audit Plan
+for both business websites.
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后考试
+
+1. SEO Audit 与普通网站爬取有什么区别？
+2. 为什么 Audit Objectives 必须在工具扫描之前确定？
+3. Site Scope 为什么需要区分域名、子域名、语言和页面模板？
+4. 为什么模板级问题可能比单个 URL 问题更重要？
+5. Screaming Frog 的爬取结果为什么不能等同于 Googlebot 的抓取结果？
+6. HTML Only 和 JavaScript Rendering 两种爬取方式有什么不同？
+7. 为什么常规审计应该尊重 robots.txt？
+8. 为什么不能把所有 URL 参数都直接排除？
+9. Historical Benchmark 和 Competitor Benchmark 有什么区别？
+10. 为什么第三方竞品流量估算不能等同于真实 GA4 数据？
+11. Search Console、GA4 和 CRM 各自能证明什么？
+12. Observation、Hypothesis 和 Validated Finding 有什么区别？
+13. 为什么优先级不能只根据工具显示的错误数量决定？
+14. 什么情况下应该关注 Crawl Budget？
+15. 为什么轮毂 B2B 与饰品 B2C 应使用不同的审计目标？
+
+### Graduation Project｜毕业实践
+
+分别为轮毂 B2B 和饰品 B2C 建立 SEO Audit Planning。
+
+必须交付：
+
+- Audit Brief；
+- Audit Objectives；
+- Site Scope；
+- Crawl Configuration；
+- Benchmark Register；
+- Data Source Register；
+- Finding Register；
+- Prioritized Remediation Plan。
+
+至少记录 10 条真实或经过验证的审计发现。
+
+每条发现必须具备证据、影响范围、优先级和验证方法。
+
+---
+
+## PART 12 — Official Documentation & References
+
+### Google Search Central
+
+1. Google Search Technical Requirements  
+   https://developers.google.com/search/docs/essentials/technical
+
+2. Optimize Your Crawl Budget  
+   https://developers.google.com/crawling/docs/crawl-budget
+
+3. Why Is My Page Missing from Google Search?  
+   https://support.google.com/webmasters/answer/7474347
+
+4. URL Inspection Tool  
+   https://support.google.com/webmasters/answer/9012289
+
+5. Search Console Documentation  
+   https://support.google.com/webmasters/
+
+### Screaming Frog
+
+6. SEO Spider Configuration  
+   https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/
+
+7. SEO Spider Getting Started Guide  
+   https://www.screamingfrog.co.uk/seo-spider/tutorials/quick-start-guide/
+
+8. How to Crawl JavaScript Websites  
+   https://www.screamingfrog.co.uk/seo-spider/tutorials/crawl-javascript-seo/
+
+9. SEO Spider User Guide  
+   https://www.screamingfrog.co.uk/seo-spider/user-guide/
+
+---
+
+## PART 13 — Key Takeaways｜本课总结
+
+| Module | 核心问题 |
+|---|---|
+| Audit Objectives | 为什么审计？ |
+| Site Scope | 审计什么？ |
+| Crawl Configuration | 怎么抓取？ |
+| Benchmark Selection | 和什么比较？ |
+| Data Collection | 用什么证据？ |
+| Finding Prioritization | 先修什么？ |
+
+最终工作方法：
+
+**Define → Scope → Configure → Benchmark → Collect → Validate → Prioritize**
+
+SEO Audit 的真正价值不是产生一份很长的错误报告，而是建立一个有证据、有优先级、有负责人、有验证标准的优化项目。
+
+---
+
+## Next Lesson — SEO Foundations 24 · Part 02
+
+**Audit Areas｜SEO 审计领域**
+
+下一部分进入具体审计对象，建议按照以下方向逐一学习：
+
+1. Technical SEO Audit；
+2. Crawling & Indexing Audit；
+3. On-Page SEO Audit；
+4. Content Quality Audit；
+5. Internal Linking Audit；
+6. Structured Data Audit；
+7. Performance & Mobile Audit；
+8. International SEO Audit；
+9. Off-Page SEO Audit；
+10. Conversion & Analytics Audit。
+
+**下一课实践：** 使用已经完成的 Audit Plan，对两个独立站执行第一次实际网站审计。

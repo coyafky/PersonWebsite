@@ -57,6 +57,19 @@ test("精选项目与精选写作都有数量上限", async () => {
   assert.ok(featuredPosts.length <= 3);
 });
 
+test("首页四个入口都带有可达的真实代表内容", async () => {
+  const { pathways } = await getHomeData();
+  assert.deepEqual(
+    pathways.map((pathway) => pathway.key),
+    ["skills", "international-trade", "gallery", "writing"],
+  );
+  for (const pathway of pathways) {
+    assert.ok(pathway.sample, `${pathway.key} should have a sample`);
+    assert.ok(pathway.sample?.href.startsWith("/"));
+    assert.ok(pathway.sample?.title.length);
+  }
+});
+
 test("学习主题只报篇数，不产出任何进度字段", async () => {
   const { topics } = await getHomeData();
   for (const topic of topics) {

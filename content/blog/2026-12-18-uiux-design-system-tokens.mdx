@@ -1,0 +1,44 @@
+---
+title: "设计系统与 Design Tokens：把视觉规则变成可维护资产"
+date: "2026-12-18"
+summary: "把颜色、字体、间距、圆角、阴影和主题转换为 CSS Variables 与 JSON Tokens，让设计师、开发者和 Agent 共用一套规则。"
+tags:
+  - "UI/UX"
+  - "设计系统"
+  - "Design Tokens"
+  - "CSS Variables"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 11
+domains: [creative-production]
+format: playbook
+englishSummary: "Turn colors, typography, spacing, radii, shadows and themes into maintainable CSS variables and JSON design tokens."
+---
+<Callout type="info" title="Tokens 是设计规则的可执行表达">Design Token 把颜色、字体、间距、圆角和阴影从页面里的零散值提升为可复用变量。</Callout>
+
+## Design System 的层级
+
+Foundations 包含颜色、字体、间距、网格、圆角、阴影和图标。Components 使用这些规则形成按钮、输入框、卡片和弹层。Patterns 与 Governance 规定页面模式、文档、版本和贡献方式。
+
+## 从 Token 到代码
+
+```mermaid
+flowchart TD
+  A[设计决策] --> B[Primitive Tokens]
+  B --> C[Semantic Tokens]
+  C --> D[CSS Variables]
+  C --> E[JSON Tokens]
+  D --> F[组件与页面]
+  E --> G[设计工具与 Agent]
+```
+
+图：Primitive 描述基础值，Semantic 描述用途，代码和工具再消费同一套语义资产。
+
+## 语义比数值更稳定
+
+`color-blue-500` 是基础色值，`color-action-primary` 是使用目的。组件引用语义 Token 后，主题切换和品牌调整不会要求逐个页面寻找颜色。
+
+## 治理决定系统能否长期使用
+
+Token 需要命名规则、废弃策略、版本记录、变更审批和可视化验收。没有治理的 Token 目录会变成另一种重复和混乱。

@@ -1,0 +1,40 @@
+---
+title: "Agent 模型后训练：预训练、Mid-training、SFT 与 RL"
+date: "2026-12-20"
+summary: "比较预训练、Mid-training、SFT 和 RL 的训练信号与适用场景，理解模型能力、行为习惯和泛化之间的关系。"
+tags:
+  - "AI Agent"
+  - "模型训练"
+  - "SFT"
+  - "强化学习"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 8
+domains: [ai-native]
+format: tutorial
+englishSummary: "比较预训练、Mid-training、SFT 和 RL 的训练信号与适用场景，理解模型能力、行为习惯和泛化之间的关系。"
+---
+<Callout type="info" title="先确定问题，再选择训练方式">后训练不是把所有问题都交给 RL。先判断缺的是知识、格式、行为习惯还是泛化能力。</Callout>
+
+## 四个阶段的分工
+
+预训练学习广泛语言和世界知识，Mid-training 适合持续注入领域分布，SFT 通过示范学习行为和格式，RL 通过奖励信号优化策略与泛化。实际边界依赖模型起点、数据和目标。
+
+```mermaid
+flowchart LR
+  A[预训练] --> B[Mid-training]
+  B --> C[SFT]
+  C --> D[RL]
+  D --> E[评估与数据回流]
+```
+
+图：训练阶段提供不同信号，不能用一个阶段替代全部目标。
+
+## SFT 与 RL 的差异
+
+SFT 更像学习示范，容易记住模式。RL 依赖奖励设计，可能更有利于在多种路径中寻找可行解，但奖励错误会放大错误行为。
+
+## 训练数据要可追溯
+
+记录样本来源、任务边界、标注规则、奖励定义和评估结果。训练前先建立小规模验证集，避免只看训练损失。

@@ -1,0 +1,1680 @@
+---
+title: "SEO 性能分析：流量趋势、查询表现、落地页与转化细分"
+date: "2026-12-18"
+summary: "学习自然搜索流量趋势、搜索查询表现、落地页结果、转化分析、设备细分和地理区域细分，并使用 Google Search Console 与 GA4 建立可执行的 SEO 优化流程。"
+tags:
+  - "SEO"
+  - "数据分析"
+  - "性能分析"
+  - "Search Console"
+status: draft
+cover: "/images/blog/2026-12-18-seo-performance-analysis/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 23
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "SEO performance analysis: organic traffic trends, search query performance, landing page results, conversion analysis, device and geography breakdowns with Search Console and GA4."
+---
+
+
+
+> SEO 数据分析的目标不是描述发生了什么，而是解释为什么发生、影响了什么业务结果，以及下一步应该采取什么行动。
+
+本课承接：
+
+- Lesson 21 — Measurement Planning；
+- Lesson 22 — Analytics Tools。
+
+本课按照思维导图分为六个模块：
+
+1. Organic Traffic Trends — 自然搜索流量趋势；
+2. Query Performance — 搜索查询表现；
+3. Landing Page Results — 落地页表现；
+4. Conversion Analysis — 转化分析；
+5. Device Segmentation — 设备细分；
+6. Geographic Segmentation — 地理区域细分。
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-seo-performance-analysis/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### Learning Objectives｜学习目标
+
+完成本课后，应该能够：
+
+- 使用 Search Console 分析自然搜索曝光、点击、CTR 和平均排名；
+- 使用 GA4 分析自然搜索会话、落地页、互动和关键事件；
+- 找到高曝光低点击、排名提升但转化不佳等优化机会；
+- 分析页面、查询、设备和国家之间的表现差异；
+- 将 B2B 询盘质量与 B2C 电商收入纳入 SEO 评估；
+- 把分析结果转化为有负责人、有优先级、有验收标准的优化任务。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 23 讲「SEO Analytics」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Performance Analysis Framework｜性能分析框架
+
+### 01.1 What Is SEO Performance Analysis?
+
+SEO Performance Analysis 是通过搜索表现、网站行为和业务转化数据，判断自然搜索渠道是否实现预期目标，并识别下一步优化机会的过程。
+
+它不只是查看流量增长。
+
+例如：
+
+- 网站自然流量增加，但询盘没有增加；
+- 某个产品页面排名上升，但 CTR 下降；
+- 美国流量增长，德国流量下降；
+- 移动端访问量增加，但移动端表单提交率很低；
+- 博客带来大量访问，却没有把用户引导到产品或服务页面。
+
+这些都需要进一步分析，而不是简单地宣布 SEO 成功或失败。
+
+### 01.2 The Three Layers of Performance
+
+| Layer | 核心问题 | 主要数据 |
+|---|---|---|
+| Search Visibility | Google 是否展示我们？ | Impressions、Queries、Position |
+| Website Behavior | 用户点击后做了什么？ | Sessions、Engagement、Landing Pages |
+| Business Outcomes | 用户是否产生业务价值？ | Qualified Leads、Purchases、Revenue |
+
+数据链路：
+
+```text
+Google Search
+    |
+    v
+Impressions
+    |
+    v
+Clicks
+    |
+    v
+Organic Landing Sessions
+    |
+    v
+Engagement
+    |
+    v
+Key Events
+    |
+    v
+Qualified Leads / Purchases
+    |
+    v
+Revenue / Business Value
+```
+
+注意：这是业务分析模型，不是严格的一一对应关系。Search Console Clicks 和 GA4 Sessions 的统计口径不同，不能要求两者完全相等。
+
+### 01.3 Data Source Responsibilities
+
+| Question | Preferred Source |
+|---|---|
+| Google 搜索曝光和点击是否变化？ | Search Console |
+| 哪些查询触发了展示？ | Search Console |
+| 哪些页面获得 Google 搜索点击？ | Search Console |
+| 用户从自然搜索进入后访问了什么？ | GA4 |
+| 哪个落地页带来关键事件？ | GA4 |
+| 哪些线索最终合格？ | CRM / Sales Records |
+| 哪些订单产生收入？ | Ecommerce Platform / GA4 + Finance Validation |
+| 外部搜索需求是否变化？ | Google Trends |
+
+### 01.4 Establish a Comparison Baseline
+
+不要只看一个日期范围。
+
+建议根据问题选择：
+
+- Previous Period：与紧邻的上一周期比较；
+- Year over Year：与去年相同时间段比较；
+- Seasonal Comparison：与业务季节性相似的时间段比较；
+- Pre / Post Change：与页面改版、迁移或内容更新前比较。
+
+例如：
+
+- 最近 28 天 vs 前 28 天；
+- 2026 年 11 月 vs 2025 年 11 月；
+- 产品页面更新前 28 天 vs 更新后 28 天。
+
+比较时需要尽可能保持相同的星期结构、时长、搜索类型和过滤条件。
+
+### 01.5 Metric Formulas
+
+#### Click-through Rate
+
+```text
+CTR = (Clicks) / (Impressions)× 100%
+```
+
+#### Click Change
+
+```text
+Click Change = (Current-Previous) / (Previous)×100%
+```
+
+#### Session Conversion Rate
+
+```text
+Session Key Event Rate = (Sessions with Key Event) / (Sessions)×100%
+```
+
+注意 GA4 中还存在 User Key Event Rate 等不同口径，报告中必须明确使用哪一个。
+
+#### Qualified Lead Rate
+
+```text
+Qualified Lead Rate = (Qualified Leads) / (Total Leads)×100%
+```
+
+#### Revenue per Organic Session
+
+```text
+Revenue per Organic Session = (Organic Revenue) / (Organic Sessions)
+```
+
+这些公式需要配合一致的数据范围、币种和事件定义使用。
+
+---
+
+## PART 02 — Organic Traffic Trends｜自然搜索流量趋势
+
+### 02.1 What Is Organic Traffic?
+
+Organic Traffic 通常指通过非付费搜索结果进入网站的访问流量。
+
+需要区分两类常用指标：
+
+| Metric | Source | Meaning |
+|---|---|---|
+| Organic Search Clicks | Search Console | 用户从 Google 自然搜索结果点击进入网站的次数 |
+| Organic Search Sessions | GA4 | 按 GA4 会话归因口径识别的自然搜索会话 |
+
+二者不是同一个指标。
+
+可能存在差异的原因包括：
+
+- 一次点击之后是否形成 GA4 会话；
+- Consent 状态和测量限制；
+- 页面标签未加载；
+- 重定向或跨域配置；
+- 时区与日期边界；
+- GA4 归因和渠道分类规则；
+- 数据处理和报告延迟。
+
+因此不要直接把 GSC Clicks 当成 GA4 Sessions。
+
+### 02.2 Core Metrics
+
+#### Search Console Metrics
+
+- Clicks；
+- Impressions；
+- CTR；
+- Average Position。
+
+#### GA4 Metrics
+
+- Organic Search Sessions；
+- Active Users；
+- Engaged Sessions；
+- Engagement Rate；
+- Average Engagement Time；
+- Key Events；
+- Total Revenue（适用时）。
+
+### 02.3 Analyze Trends in Search Console
+
+操作路径：
+
+`Search Console → Performance → Search results`
+
+建议：
+
+1. 选择 Web Search；
+2. 设置最近 28 天；
+3. 开启与前一周期比较；
+4. 检查 Clicks；
+5. 检查 Impressions；
+6. 检查 CTR；
+7. 检查 Average Position；
+8. 查看 Queries 和 Pages；
+9. 按 Country 和 Device 拆分；
+10. 记录变化最大的项目。
+
+Google 官方指南：
+
+https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
+
+### 02.4 Read the Shape of the Trend
+
+| Pattern | 可能原因 | 下一步 |
+|---|---|---|
+| Impressions ↑, Clicks ↑ | 搜索曝光扩大并带来更多点击 | 检查新增查询和页面 |
+| Impressions ↑, Clicks ↔ | 曝光增长但点击没有同步增长 | 检查 CTR、排名和 SERP |
+| Impressions ↔, Clicks ↓ | 点击吸引力下降或排名变化 | 检查查询、页面标题和搜索结果 |
+| Impressions ↓, Clicks ↓ | 搜索需求、排名、索引或网站问题 | 进行分层诊断 |
+| Clicks ↑, GA4 Sessions ↔ | 点击和会话测量口径可能存在差异 | 检查标签、Consent、重定向和渠道归因 |
+| Sessions ↑, Leads ↔ | 流量增长但商业质量未同步 | 检查落地页与线索质量 |
+
+这些是诊断线索，不是仅凭图表就能确定的因果结论。
+
+### 02.5 Traffic Drop Diagnosis
+
+如果自然搜索流量突然下降，不要马上修改所有页面。
+
+建议按顺序检查：
+
+#### Step 1 — Verify Data
+
+- Search Console 是否存在 Data Anomalies？
+- GA4 Measurement 是否正常？
+- 网站是否发生追踪代码变化？
+- 报告日期和时区是否一致？
+- 是否存在 Consent 或数据处理变化？
+
+#### Step 2 — Identify the Scope
+
+- 整个网站下降，还是少数页面下降？
+- 所有查询下降，还是特定主题下降？
+- 所有国家下降，还是一个市场下降？
+- Desktop 和 Mobile 是否同时下降？
+- Web Search、Image Search 等搜索类型是否不同？
+
+#### Step 3 — Investigate Search Demand
+
+使用 Google Trends 观察：
+
+- 行业需求是否变化；
+- 季节性是否影响搜索；
+- 新产品和新趋势是否改变查询；
+- 竞争对手是否推出新产品。
+
+#### Step 4 — Investigate Search Visibility
+
+检查：
+
+- Average Position；
+- Page Indexing；
+- Manual Actions；
+- Security Issues；
+- 核心页面 Canonical；
+- Robots directives；
+- 网站迁移和 URL 变化；
+- 竞争内容变化。
+
+#### Step 5 — Decide the Action
+
+根据证据决定是否：
+- 更新内容；
+- 优化 Title / Snippet；
+- 修复技术问题；
+- 补充内部链接；
+- 改善移动端体验；
+- 调整市场和内容策略。
+
+Google 官方建议使用较长时间范围观察趋势，并结合相同时间段比较，避免把季节性误判成 SEO 故障。
+
+### 02.6 Seasonality vs SEO Performance
+
+举例：
+
+轮毂业务：
+- 汽车改装活动可能有季节性；
+- 不同国家的冬季轮胎和轮毂需求可能不同；
+- 展会、车型发布和行业周期可能改变搜索兴趣。
+
+饰品业务：
+- Valentine's Day；
+- Mother's Day；
+- Christmas；
+- Black Friday；
+- Wedding Season。
+
+如果某个时期流量下降，但行业整体搜索需求也下降，就不能简单归因于排名问题。
+
+工具：
+- Search Console；
+- GA4；
+- Google Trends。
+
+Google Trends：
+
+https://trends.google.com/trends/
+
+### 02.7 Worked Example
+
+以下是模拟数据：
+
+| Metric | Previous 28 Days | Current 28 Days |
+|---|---:|---:|
+| Impressions | 80,000 | 100,000 |
+| Clicks | 2,400 | 2,500 |
+| CTR | 3.0% | 2.5% |
+| Average Position | 12.0 | 10.0 |
+
+分析：
+
+- Impressions 增长 25%；
+- Clicks 增长约 4.17%；
+- CTR 从 3.0% 降至 2.5%；
+- Average Position 改善。
+
+初步判断：网站获得更多曝光，但点击没有同比例增长。
+
+下一步应该检查新增曝光来自哪些查询、哪些页面，以及这些查询的搜索意图是否匹配页面标题和摘要。
+
+不能仅凭这组数据断言 Title 一定有问题。
+
+---
+
+## PART 03 — Query Performance｜搜索查询表现
+
+### 03.1 What Is Query Performance?
+
+Query Performance 是分析用户在 Google 中输入的搜索词，以及网站针对这些搜索词获得的曝光、点击和排名表现。
+
+它可以帮助我们回答：
+
+- 用户实际上使用什么词找到网站？
+- 哪些关键词带来最多点击？
+- 哪些商业关键词只有曝光没有点击？
+- 哪些查询排名提升？
+- 哪些查询与我们的产品和服务不匹配？
+- 哪些主题值得建立新页面？
+
+### 03.2 Search Console Query Analysis
+
+路径：
+
+`Search Console → Performance → Search results → Queries`
+
+核心字段：
+
+| Field | Meaning |
+|---|---|
+| Query | 用户搜索的查询 |
+| Clicks | 点击次数 |
+| Impressions | 展示次数 |
+| CTR | 点击率 |
+| Average Position | 平均排名 |
+
+Google 官方 Query 分析指南：
+
+https://support.google.com/webmasters/answer/17010961
+
+### 03.3 Query Classification
+
+建议将查询分成五类：
+
+| Type | Example | Business Meaning |
+|---|---|---|
+| Branded | FENGHUAI wheels | 品牌认知 |
+| Commercial | alloy wheels manufacturer | 供应商采购 |
+| Transactional | buy gold hoop earrings | 购买意图 |
+| Informational | what is wheel offset | 信息学习 |
+| Navigational | brand website login | 寻找特定网站或页面 |
+
+同一个查询可能有混合意图，分类时需要结合 SERP 和业务背景。
+
+### 03.4 Branded vs Non-Branded
+
+#### Branded Queries
+
+包含企业、品牌或产品品牌名称的查询。
+
+例如：
+- FENGHUAI；
+- FENGHUAI alloy wheels；
+- 品牌名称 + product。
+
+#### Non-Branded Queries
+
+不包含品牌名称的通用搜索。
+
+例如：
+- alloy wheel manufacturer；
+- forged wheels supplier；
+- stainless steel jewelry；
+- gold plated earrings。
+
+对 B2B 外贸业务而言，Non-Branded Commercial Queries 尤其重要，因为它们可能帮助我们接触尚未认识品牌的采购者。
+
+注意：Search Console 对匿名查询有隐私保护限制。使用过滤器计算品牌查询占比时，通常只能得到近似结果。
+
+### 03.5 Query Opportunity Matrix
+
+| Pattern | Interpretation | Action |
+|---|---|---|
+| High Impressions + High CTR | 搜索表现较强 | 保持并扩展相关主题 |
+| High Impressions + Low CTR | 有曝光但点击吸引力较弱 | 检查 SERP、Title、Description 和意图匹配 |
+| Low Impressions + High CTR | 小规模但匹配度可能较好 | 检查是否值得扩展主题 |
+| High Clicks + Low Conversion | 有访问但业务价值不足 | 检查落地页和受众意图 |
+| Improving Position + Low Clicks | 排名改善但点击仍有限 | 检查查询需求、SERP 和曝光量 |
+| Declining Clicks + Stable Impressions | 点击率或位置结构变化 | 分析 Query 和 Page 维度 |
+
+### 03.6 Query-to-Page Mapping
+
+分析一个查询时，应该继续检查它对应哪些页面。
+
+操作：
+
+1. 在 Queries 中选择一个查询；
+2. 点击该 Query；
+3. 打开 Pages；
+4. 检查 Google 为该查询展示了哪些 URL；
+5. 判断是否出现多个页面竞争同一意图；
+6. 确认目标页面是否符合搜索意图。
+
+例如：
+
+| Query | Expected Page |
+|---|---|
+| alloy wheel manufacturer | Manufacturer / Factory Page |
+| custom alloy wheels | OEM / ODM Page |
+| wheel offset explained | Educational Blog |
+| 17 inch alloy wheels | Product Category |
+| gold plated earrings | Jewelry Collection |
+
+### 03.7 Avoid Query Analysis Mistakes
+
+1. 不要只看关键词搜索量；
+2. 不要将不同意图的查询合并；
+3. 不要把匿名查询缺失当成没有搜索需求；
+4. 不要将 Average Position 当成固定排名；
+5. 不要只优化高流量词；
+6. 不要为每个相似查询创建一个独立页面；
+7. 不要把第三方关键词工具估算值当成 Google 实际点击数据。
+
+---
+
+## PART 04 — Landing Page Results｜落地页表现
+
+### 04.1 What Is a Landing Page?
+
+Landing Page 是用户在一次网站会话中进入网站的第一个页面。
+
+SEO Landing Page Analysis 的重点是：
+
+**用户从搜索结果进入哪个页面，以及这个页面是否完成了预期任务。**
+
+例如：
+
+- 用户搜索 alloy wheels manufacturer，进入工厂实力页；
+- 用户搜索 forged wheels，进入产品分类页；
+- 用户搜索 wheel offset，进入技术博客；
+- 用户搜索 gold plated earrings，进入饰品集合页。
+
+### 04.2 Two Different Landing Page Views
+
+#### Search Console Pages
+
+观察 Google 搜索中哪些 URL 获得：
+- Impressions；
+- Clicks；
+- CTR；
+- Average Position。
+
+#### GA4 Landing Page Report
+
+观察用户进入网站时的第一个页面，以及：
+- Sessions；
+- Active Users；
+- Engagement；
+- Key Events；
+- Revenue。
+
+GA4 官方 Landing Page 报告：
+
+https://support.google.com/analytics/answer/12931766
+
+### 04.3 Landing Page Evaluation
+
+| Dimension | Question |
+|---|---|
+| Search Visibility | 页面是否获得足够曝光？ |
+| CTR | 搜索用户是否愿意点击？ |
+| Intent Match | 页面是否回答查询需求？ |
+| Engagement | 用户是否继续浏览或互动？ |
+| Conversion | 用户是否提交询盘或购买？ |
+| Technical Quality | 页面是否正常加载和索引？ |
+
+### 04.4 Landing Page Performance Matrix
+
+以下是模拟数据：
+
+| Landing Page | Organic Sessions | Key Events | Session Key Event Rate |
+|---|---:|---:|---:|
+| /alloy-wheels/ | 800 | 8 | 1.0% |
+| /oem-odm/ | 400 | 12 | 3.0% |
+| /forged-wheels/ | 500 | 10 | 2.0% |
+| /blog/wheel-offset/ | 1,200 | 2 | 0.17% |
+
+初步观察：
+
+- /blog/wheel-offset/ 流量最高；
+- /oem-odm/ 的关键事件率最高；
+- /alloy-wheels/ 有较大的优化空间。
+
+但需要进一步检查：
+- Key Event 是否为真实业务询盘；
+- 页面流量是否来自目标市场；
+- 不同页面的流量意图是否可比；
+- 是否存在重复事件。
+
+### 04.5 Landing Page Optimization
+
+#### Step 1 — Identify the Problem
+
+判断问题属于：
+
+- 低曝光；
+- 低 CTR；
+- 低互动；
+- 低转化；
+- 技术错误。
+
+#### Step 2 — Identify the Cause
+
+例如：
+
+- 页面内容不足；
+- Title 与查询不匹配；
+- 页面缺少清晰 CTA；
+- 产品信息不完整；
+- 移动端表单难以使用；
+- 页面速度或渲染问题。
+
+#### Step 3 — Define the Action
+
+| Problem | Action |
+|---|---|
+| Low Impressions | 内容主题和索引检查 |
+| Low CTR | Title / Snippet 优化 |
+| High Sessions + Low Engagement | 内容结构与意图匹配检查 |
+| High Engagement + Low Leads | CTA 和询盘路径检查 |
+| Mobile Conversion Drop | 移动端 UX 检查 |
+| Duplicate Landing Pages | Canonical 和内容架构检查 |
+
+### 04.6 Internal Linking Opportunities
+
+博客页面可以作为信息流量入口，引导用户进入商业页面。
+
+例如：
+
+```text
+/blog/wheel-offset/
+       |
+       v
+/vehicle-fitment/
+       |
+       v
+/alloy-wheels/
+       |
+       v
+/oem-odm/
+       |
+       v
+/contact/
+```
+
+饰品网站：
+
+```text
+/blog/jewelry-material-guide/
+       |
+       v
+/collections/gold-plated/
+       |
+       v
+/products/gold-hoop-earrings/
+       |
+       v
+/add-to-cart/
+       |
+       v
+/checkout/
+```
+
+内部链接必须符合用户实际需求，不要为了 SEO 强行添加无关链接。
+
+### 04.7 Landing Page Analysis Checklist
+
+- 页面是否与目标查询匹配？
+- Title 是否准确表达页面价值？
+- H1 是否明确？
+- 首屏是否说明产品或服务？
+- CTA 是否清晰？
+- 产品规格是否完整？
+- 图片是否有效？
+- 移动端是否易于使用？
+- 表单是否正常提交？
+- 是否存在重复或错误 URL？
+- 是否有相关内链？
+
+---
+
+## PART 05 — Conversion Analysis｜转化分析
+
+### 05.1 What Is Conversion Analysis?
+
+Conversion Analysis 是评估自然搜索访问是否完成预定业务动作的过程。
+
+不同业务需要不同的 Conversion Definition。
+
+#### B2B Conversion
+
+- RFQ Submission；
+- Contact Form Submission；
+- Sample Request；
+- WhatsApp Contact；
+- Qualified Lead；
+- Sales Opportunity；
+- Closed Customer。
+
+#### B2C Conversion
+
+- View Item；
+- Add to Cart；
+- Begin Checkout；
+- Purchase；
+- Revenue；
+- Refund。
+
+### 05.2 GA4 Key Events
+
+GA4 使用 Key Events 衡量重要用户行为。
+
+建议：
+
+| Business | Key Event |
+|---|---|
+| Wheels B2B | generate_lead |
+| Wheels B2B | qualify_lead（CRM 回传时） |
+| Jewelry B2C | purchase |
+| Jewelry B2C | add_to_cart（分析漏斗时） |
+| Jewelry B2C | begin_checkout（分析漏斗时） |
+
+注意：并不是所有重要事件都应该被当成同等价值的主要转化。需要区分主要业务目标和辅助事件。
+
+官方文档：
+
+https://support.google.com/analytics/answer/9267568
+
+### 05.3 B2B Lead Funnel
+
+```text
+Organic Search
+      |
+      v
+Landing Page
+      |
+      v
+Product / OEM Page
+      |
+      v
+Inquiry Form
+      |
+      v
+Submitted Lead
+      |
+      v
+Sales Review
+      |
+      v
+Qualified Lead
+      |
+      v
+Quotation
+      |
+      v
+Order
+```
+
+建议定义：
+
+| Stage | Definition |
+|---|---|
+| Visitor | 网站访问者 |
+| Lead | 成功提交询盘 |
+| Qualified Lead | 销售确认有真实业务潜力 |
+| Opportunity | 已进入报价或商务推进阶段 |
+| Customer | 成交客户 |
+
+不要把点击 Submit 按钮等同于成功提交询盘。
+
+应在服务端确认提交成功后触发相应事件，并通过 event_id 或业务记录进行去重。
+
+### 05.4 B2C Ecommerce Funnel
+
+```text
+Organic Search
+      |
+      v
+Product Listing
+      |
+      v
+Product Detail
+      |
+      v
+Add to Cart
+      |
+      v
+Begin Checkout
+      |
+      v
+Purchase
+      |
+      v
+Revenue
+```
+
+推荐使用 GA4 Ecommerce Events：
+
+- view_item_list；
+- select_item；
+- view_item；
+- add_to_cart；
+- view_cart；
+- begin_checkout；
+- add_shipping_info；
+- add_payment_info；
+- purchase；
+- refund。
+
+官方文档：
+
+https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
+
+### 05.5 Conversion Rate Calculations
+
+#### Session Key Event Rate
+
+```text
+Rate = (Sessions with Key Event) / (Sessions) × 100%
+```
+
+#### Lead Qualification Rate
+
+```text
+Qualification Rate = (Qualified Leads) / (Total Leads) × 100%
+```
+
+#### Ecommerce Purchase Rate
+
+```text
+Purchase Rate = (Purchases) / (Sessions) ×100%
+```
+
+#### Revenue per Session
+
+```text
+RPS = (Revenue) / (Sessions)
+```
+
+#### B2B Cost per Qualified Lead
+
+```text
+CPQL = (Marketing Cost) / (Qualified Leads)
+```
+
+注意：SEO 本身没有直接广告点击成本，但仍然存在内容、技术、人力和工具成本。CPQL 是否纳入 SEO 成本，需要事先确定核算范围。
+
+### 05.6 Example — B2B Lead Quality
+
+模拟数据：
+
+| Source | Sessions | Leads | Qualified Leads |
+|---|---:|---:|---:|
+| Organic Search | 2,000 | 30 | 12 |
+| Paid Search | 1,000 | 35 | 7 |
+| Referral | 500 | 10 | 6 |
+
+计算：
+
+Organic Search：
+- Lead Rate = 30 / 2,000 = 1.5%
+- Qualification Rate = 12 / 30 = 40%
+
+Paid Search：
+- Lead Rate = 35 / 1,000 = 3.5%
+- Qualification Rate = 7 / 35 = 20%
+
+Referral：
+- Lead Rate = 10 / 500 = 2.0%
+- Qualification Rate = 6 / 10 = 60%
+
+结论：
+
+Paid Search 带来的线索数量最多，但 Referral 的线索合格率更高。
+
+因此不能只用 Leads 数量评估渠道质量。
+
+### 05.7 Attribution Analysis
+
+Attribution 是将关键事件的贡献分配给用户路径中的不同触点。
+
+GA4 支持的 Paid and Organic Channels 归因模型主要包括：
+
+- Data-driven Attribution；
+- Last Click。
+
+不要继续把 First Click、Linear、Time Decay 和 Position-based 当作当前 GA4 可选的标准归因模型，这些模型已于 2023 年 11 月停止提供。
+
+官方文档：
+
+https://support.google.com/analytics/answer/10596866
+
+需要注意：
+- 归因模型会影响渠道贡献的分配；
+- Data-driven Attribution 可能出现小数形式的贡献值；
+- 归因结果不等于绝对因果关系；
+- B2B 销售周期往往跨越多个访问和线下接触点；
+- CRM 数据对最终成交判断非常重要。
+
+### 05.8 Conversion Tracking Quality
+
+检查：
+
+- 事件是否正确触发；
+- 是否重复触发；
+- 是否存在机器人或垃圾提交；
+- 购买金额是否正确；
+- 币种是否统一；
+- 订单 ID 是否唯一；
+- 跨域追踪是否正确；
+- Consent 是否影响数据收集；
+- CRM 状态是否与 GA4 事件口径一致。
+
+---
+
+## PART 06 — Device Segmentation｜设备细分分析
+
+### 06.1 What Is Device Segmentation?
+
+Device Segmentation 是按照用户访问设备类型，比较不同设备的搜索表现、访问行为和转化结果。
+
+常见设备：
+
+- Desktop；
+- Mobile；
+- Tablet。
+
+### 06.2 Search Console Device Analysis
+
+路径：
+
+`Search Console → Performance → Devices`
+
+可以比较：
+
+- Clicks；
+- Impressions；
+- CTR；
+- Average Position。
+
+例如：
+- Mobile vs Desktop；
+- Mobile vs Tablet；
+- 不同设备的 CTR；
+- 不同设备的查询表现。
+
+Google 官方比较指南：
+
+https://support.google.com/webmasters/answer/17011165
+
+### 06.3 GA4 Device Analysis
+
+GA4 常见维度：
+
+- Device category；
+- Device model；
+- Operating system；
+- Browser；
+- Screen resolution。
+
+需要注意，某些维度可能受到报告配置、数据阈值或可用性的限制。
+
+### 06.4 Device Performance Matrix
+
+模拟数据：
+
+| Device | Sessions | Leads | Lead Rate |
+|---|---:|---:|---:|
+| Desktop | 1,000 | 25 | 2.5% |
+| Mobile | 2,000 | 20 | 1.0% |
+| Tablet | 200 | 3 | 1.5% |
+
+分析：
+
+Mobile 流量最多，但 Lead Rate 低于 Desktop。
+
+不能直接得出移动端流量质量差的结论。
+
+应该继续检查：
+- 移动端页面加载；
+- CTA 是否容易点击；
+- 表单字段是否过多；
+- 电话和 WhatsApp 联系方式是否方便；
+- 产品图片和规格是否容易阅读；
+- 是否存在移动端 JS 错误。
+
+### 06.5 Mobile UX Audit
+
+建议检查：
+
+1. Viewport；
+2. Responsive Layout；
+3. Font Size；
+4. Button Size；
+5. Navigation；
+6. Form Fields；
+7. Image Loading；
+8. Core Web Vitals；
+9. Touch Interactions；
+10. Checkout Usability。
+
+### 06.6 Device-Specific SEO Diagnosis
+
+| Pattern | Possible Cause | Action |
+|---|---|---|
+| Mobile Impressions ↓ | 移动端搜索表现变化 | 检查移动端页面与查询 |
+| Mobile CTR ↓ | 搜索摘要或结果布局差异 | 分析移动端 SERP |
+| Mobile Sessions ↑, Leads ↓ | 移动端转化路径问题 | 检查表单和 CTA |
+| Desktop Conversion ↑ | 桌面端信息和操作更易完成 | 比较 UX 与内容呈现 |
+| Mobile CWV Poor | 移动端性能问题 | 优化资源和渲染 |
+
+---
+
+## PART 07 — Geographic Segmentation｜地理区域细分分析
+
+### 07.1 What Is Geographic Segmentation?
+
+Geographic Segmentation 是按照国家、地区、城市等地理维度分析用户访问和搜索表现。
+
+对于国际 SEO，这是非常重要的能力。
+
+因为不同国家可能有：
+- 不同搜索需求；
+- 不同关键词表达；
+- 不同竞争对手；
+- 不同购买习惯；
+- 不同语言；
+- 不同货币；
+- 不同转化率。
+
+### 07.2 Search Console Country Analysis
+
+路径：
+
+`Search Console → Performance → Countries`
+
+可以分析：
+- Clicks；
+- Impressions；
+- CTR；
+- Average Position。
+
+比较：
+- USA vs Germany；
+- UK vs Canada；
+- France vs Germany；
+- 不同国家的产品关键词表现。
+
+官方比较功能：
+
+https://support.google.com/webmasters/answer/17011165
+
+### 07.3 GA4 Geographic Dimensions
+
+常见维度：
+
+- Country；
+- Region；
+- City。
+
+GA4 的地理信息通常根据访问请求的 IP 地址推断，不应该将其当作用户精确居住地址或实际身份位置。
+
+官方说明：
+
+https://support.google.com/analytics/answer/12948931
+
+### 07.4 International Market Performance Matrix
+
+模拟数据：
+
+| Country | Organic Sessions | Leads | Lead Rate |
+|---|---:|---:|---:|
+| United States | 2,000 | 30 | 1.5% |
+| Germany | 800 | 20 | 2.5% |
+| United Kingdom | 1,000 | 15 | 1.5% |
+| Canada | 500 | 10 | 2.0% |
+
+初步分析：
+
+- 美国自然流量最高；
+- 德国 Lead Rate 最高；
+- 英国流量较高，但询盘转化率仍有提升空间。
+
+业务决策不能只根据流量选择市场，还应结合：
+- 客户质量；
+- 产品适配；
+- 采购能力；
+- 物流成本；
+- 竞争程度；
+- 销售团队覆盖能力。
+
+### 07.5 Country-Specific Keyword Analysis
+
+相同产品在不同市场可能使用不同表达。
+
+例如：
+
+| Market | Example Keyword |
+|---|---|
+| USA | alloy wheels manufacturer |
+| UK | alloy wheel supplier |
+| Germany | Alufelgen Hersteller |
+| France | fabricant de jantes en alliage |
+
+这些是关键词研究示例，正式部署前应通过目标市场 SERP 和关键词研究工具核验。
+
+### 07.6 Localization vs Translation
+
+国际 SEO 不等于简单翻译。
+
+需要考虑：
+
+- Translation Quality；
+- Cultural Adaptation；
+- Local Keyword Research；
+- Regional Metadata；
+- Local Currency；
+- Units；
+- Native Review；
+- Hreflang；
+- Local Search Intent。
+
+例如，轮毂规格涉及英寸、PCD、ET、CB 等技术参数，不能因为页面翻译就改变产品技术事实。
+
+饰品网站则需要特别注意美国消费者熟悉的材质描述、尺寸单位和产品表达。
+
+### 07.7 Market Prioritization
+
+建议综合评估：
+
+```yaml
+market_evaluation:
+  market: Germany
+
+  metrics:
+    organic_sessions: null
+    search_impressions: null
+    qualified_leads: null
+    conversion_rate: null
+    average_order_value: null
+    shipping_cost: null
+    competition_level: null
+
+  decision:
+    market_priority: pending
+    evidence: []
+    next_actions: []
+```
+
+不要只依据某一个指标决定是否进入某个国家。
+
+---
+
+## PART 08 — Integrated Performance Diagnosis｜六维数据联合诊断
+
+### 08.1 Diagnostic Matrix
+
+| Observation | First Investigation |
+|---|---|
+| Organic Clicks ↓ | Query、Page、Country、Device |
+| Impressions ↓ | Demand、Indexing、Position、Seasonality |
+| CTR ↓ | SERP、Title、Snippet、Query Mix |
+| Landing Page Sessions ↑, Leads ↔ | CTA、Intent、Form、Lead Quality |
+| Mobile Leads ↓ | Mobile UX、Speed、Form |
+| One Country ↓ | Local Demand、Competition、Localization |
+| Rankings ↑, Revenue ↔ | Query Intent、Landing Page、Conversion Path |
+| Leads ↑, Qualified Leads ↓ | Audience Quality、Spam、Sales Qualification |
+
+### 08.2 Example: Alloy Wheels B2B
+
+情境：
+
+- 美国自然搜索流量增加；
+- OEM/ODM 页面点击增加；
+- 表单提交没有明显增长；
+- 德国市场询盘合格率较高。
+
+分析顺序：
+
+1. GSC：美国增长来自哪些查询？
+2. GSC：这些查询是否有明确商业意图？
+3. GA4：美国用户进入了哪些页面？
+4. GA4：用户是否访问 OEM/ODM 页面？
+5. GA4：表单开始和成功提交之间是否存在流失？
+6. CRM：美国询盘是否真实、是否符合目标客户类型？
+7. CRM：德国询盘为什么质量更高？
+8. 制定页面和市场优化任务。
+
+### 08.3 Example: Jewelry B2C
+
+情境：
+
+- 移动端商品流量增加；
+- 商品详情页访问增长；
+- Add to Cart 没有增长；
+- 桌面端购买转化更高。
+
+分析顺序：
+
+1. GSC：移动端搜索点击是否增加？
+2. GA4：商品详情页的 Mobile Sessions 是否增加？
+3. GA4：view_item 和 add_to_cart 是否正常触发？
+4. 检查移动端商品图和变体选择；
+5. 检查价格、配送和退货信息；
+6. 检查 Checkout 流程；
+7. 验证 purchase 和收入追踪；
+8. 优化移动端购买路径。
+
+### 08.4 Root Cause Before Action
+
+每个 SEO 问题都应建立以下记录：
+
+```yaml
+issue:
+  id: SEO-PA-001
+  project: alloy_wheels
+  status: investigating
+
+  observation:
+    metric: organic_clicks
+    direction: declining
+    period: last_28_days
+
+  evidence:
+    - source: search_console
+      dimension: country
+      value: United States
+
+  hypothesis:
+    - seasonal_demand_change
+    - query_mix_change
+    - ranking_decline
+
+  validation:
+    - compare_year_over_year
+    - inspect_top_queries
+    - inspect_top_pages
+    - check_google_trends
+
+  action:
+    owner: seo
+    priority: pending
+
+  success_criteria:
+    - metric: organic_clicks
+      target: pending
+```
+
+Hypothesis 不是结论。必须先验证证据，再执行优化。
+
+---
+
+## PART 09 — Performance Review｜SEO 性能复盘制度
+
+### 09.1 Weekly Review
+
+每周检查：
+
+- Organic Clicks；
+- Organic Sessions；
+- Top Queries；
+- Top Landing Pages；
+- Key Events；
+- Qualified Leads / Purchases；
+- 异常变化。
+
+### 09.2 Monthly Review
+
+每月检查：
+
+- Month-over-Month；
+- Year-over-Year；
+- 国家和设备表现；
+- 内容表现；
+- 关键词分布；
+- 页面转化；
+- 技术问题；
+- 市场机会。
+
+### 09.3 Quarterly Review
+
+每季度检查：
+
+- SEO 目标是否完成；
+- 目标市场是否需要调整；
+- 哪些内容需要扩展；
+- 哪些页面需要合并；
+- 哪些页面需要更新；
+- 哪些页面需要重定向；
+- SEO 带来的业务价值；
+- 下季度的资源分配。
+
+### 09.4 Performance Report Template
+
+```yaml
+---
+type: seo_performance_review
+period: "2026-12"
+project: alloy_wheels
+status: draft
+---
+
+overview:
+  organic_clicks:
+    current: null
+    previous: null
+    change_percent: null
+
+  organic_sessions:
+    current: null
+    previous: null
+    change_percent: null
+
+  qualified_leads:
+    current: null
+    previous: null
+    change_percent: null
+
+top_queries: []
+top_landing_pages: []
+top_countries: []
+device_analysis: []
+
+observations: []
+validated_findings: []
+unverified_hypotheses: []
+
+priority_actions:
+  - task: null
+    owner: null
+    priority: null
+    success_metric: null
+    due_date: null
+```
+
+---
+
+## PART 10 — Practical Project｜建立双业务 SEO Performance Review
+
+### Project A — Alloy Wheels B2B
+
+必须回答：
+
+1. 哪些国家带来自然搜索流量？
+2. 哪些商业关键词带来点击？
+3. 哪些产品页面获得最多曝光？
+4. OEM/ODM 页面是否获得足够访问？
+5. 哪些页面带来真实询盘？
+6. 哪些国家带来更高质量的询盘？
+7. Mobile 和 Desktop 的询盘表现有何差异？
+8. 哪些关键词值得扩展？
+9. 哪些落地页需要优化？
+10. 下一阶段优先投入哪些页面？
+
+### Project B — Jewelry B2C
+
+必须回答：
+
+1. 哪些商品分类带来自然搜索流量？
+2. 哪些产品关键词获得曝光？
+3. 哪些商品详情页点击表现较好？
+4. 哪些落地页带来 Add to Cart？
+5. 哪些设备的购买转化较高？
+6. 美国不同地区的用户表现如何？
+7. 哪些商品有流量但没有购买？
+8. 哪些商品类别值得扩展内容？
+9. 哪些页面需要优化？
+10. 下一阶段优先投入哪些商品和分类？
+
+### Graduation Deliverables
+
+- `organic-traffic-analysis.md`
+- `query-performance-analysis.md`
+- `landing-page-review.md`
+- `conversion-analysis.md`
+- `device-segmentation.md`
+- `geographic-segmentation.md`
+- `seo-performance-review.md`
+- `priority-actions.yaml`
+
+所有报告必须标明：
+- 数据来源；
+- 时间范围；
+- 比较基准；
+- 指标定义；
+- 观察结果；
+- 已验证结论；
+- 待验证假设；
+- 下一步行动。
+
+---
+
+## PART 11 — Cindy / Codex Implementation Prompt
+
+```text
+ROLE
+
+You are a Senior SEO Performance Analyst.
+
+PROJECTS
+
+A. Alloy Wheels B2B
+B. Jewelry B2C
+
+OBJECTIVE
+
+Build a repeatable SEO Performance Analysis workflow
+using Search Console, GA4, CRM and ecommerce data.
+
+PHASE 1 — DATA INVENTORY
+
+Identify:
+- Search Console properties.
+- GA4 properties.
+- Website domains.
+- Country and device dimensions.
+- Key Events.
+- CRM lead stages.
+- Ecommerce purchase events.
+- Reporting time zones.
+
+Do not assume missing data exists.
+
+PHASE 2 — ORGANIC TRAFFIC TRENDS
+
+For each project:
+- Compare the latest 28 days with the previous 28 days.
+- Compare the same period year over year when available.
+- Analyze clicks and impressions.
+- Analyze GA4 organic sessions.
+- Identify seasonal changes.
+- Check Search Console data anomalies.
+- Separate observations from hypotheses.
+
+PHASE 3 — QUERY PERFORMANCE
+
+Export available query data.
+Group by:
+- Branded.
+- Non-branded.
+- Commercial.
+- Transactional.
+- Informational.
+- Navigational.
+
+Identify:
+- High-impression low-CTR queries.
+- Queries with declining clicks.
+- Queries with improving position.
+- Queries that map to multiple URLs.
+- Business-relevant query opportunities.
+
+Respect anonymized query limitations.
+
+PHASE 4 — LANDING PAGE ANALYSIS
+
+Combine:
+- Search Console Pages.
+- GA4 Landing Page.
+- Sessions.
+- Engagement.
+- Key Events.
+- Revenue where available.
+
+Identify:
+- High traffic / low conversion.
+- High impression / low CTR.
+- Commercial landing pages.
+- Informational entry pages.
+- Pages with technical problems.
+
+Do not directly equate Search Console clicks
+with GA4 sessions.
+
+PHASE 5 — CONVERSION ANALYSIS
+
+For B2B:
+- Form submissions.
+- Valid leads.
+- Qualified leads.
+- Sales opportunities.
+- Closed customers.
+
+For B2C:
+- View item.
+- Add to cart.
+- Begin checkout.
+- Purchase.
+- Revenue.
+- Refund.
+
+Check event deduplication and tracking integrity.
+
+Do not expose customer personal information.
+
+PHASE 6 — DEVICE SEGMENTATION
+
+Compare:
+- Desktop.
+- Mobile.
+- Tablet.
+
+Investigate:
+- Search CTR.
+- Sessions.
+- Key Event Rate.
+- Revenue.
+- Mobile UX.
+- Performance issues.
+
+PHASE 7 — GEOGRAPHIC SEGMENTATION
+
+Compare:
+- Countries.
+- Regions.
+- Available cities.
+
+For each market:
+- Search visibility.
+- Organic sessions.
+- Qualified leads or purchases.
+- Conversion rates.
+- Localization quality.
+- Business relevance.
+
+Do not infer exact user location from aggregate analytics.
+
+PHASE 8 — REPORTING
+
+Generate:
+- organic-traffic-analysis.md
+- query-performance-analysis.md
+- landing-page-review.md
+- conversion-analysis.md
+- device-segmentation.md
+- geographic-segmentation.md
+- seo-performance-review.md
+- priority-actions.yaml
+
+PHASE 9 — QUALITY CONTROL
+
+Verify:
+- Date ranges.
+- Time zones.
+- Metric definitions.
+- Currency consistency.
+- Event deduplication.
+- Data source limitations.
+- Search Console and GA4 differences.
+- CRM and ecommerce validation.
+
+PHASE 10 — ACTION PLAN
+
+Each recommendation must include:
+- Evidence.
+- Root cause or hypothesis.
+- Recommended action.
+- Owner.
+- Priority.
+- Success metric.
+- Review date.
+
+APPROVAL RULES
+
+Do not:
+- Change production website content.
+- Modify tracking configuration.
+- Change indexing directives.
+- Purchase subscriptions.
+- Send personal customer data to external tools.
+
+DELIVERABLE
+
+A repeatable, evidence-based SEO Performance Review
+for both business projects.
+```
+
+---
+
+## PART 12 — Knowledge Check｜课后考试
+
+1. Organic Search Clicks 和 Organic Search Sessions 有什么区别？
+2. 为什么分析自然流量时需要同时观察 Impressions 和 Clicks？
+3. 如果 Impressions 增长但 Clicks 不增长，应该检查什么？
+4. 为什么需要 Year-over-Year 比较？
+5. Search Console 中 Query 和 Page 分析有什么关系？
+6. GA4 Landing Page 与 Search Console Pages 有什么区别？
+7. 为什么高流量页面不一定是高商业价值页面？
+8. B2B 业务为什么不能只统计 Form Submissions？
+9. 为什么移动端流量增加但询盘下降时，需要检查移动端 UX？
+10. 为什么不同国家的 SEO 表现不能只用流量大小判断？
+11. GA4 Data-driven Attribution 和 Last Click 有什么区别？
+12. 为什么分析结果必须区分 Observation、Hypothesis 和 Validated Finding？
+
+### Graduation Task
+
+分别为 Alloy Wheels B2B 和 Jewelry B2C 制作一份 SEO Performance Review。
+
+必须覆盖：
+
+- Organic Traffic Trends；
+- Query Performance；
+- Landing Page Results；
+- Conversion Analysis；
+- Device Segmentation；
+- Geographic Segmentation。
+
+最终至少输出 5 项有证据、有优先级、有验收指标的 SEO 优化行动。
+
+---
+
+## PART 13 — Official Documentation & References
+
+### Google Search Console
+
+1. Debugging Search Traffic Drops  
+   https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
+
+2. Performance Report — Common Tasks  
+   https://support.google.com/webmasters/answer/17010961
+
+3. Performance Report — Metrics and Dimensions  
+   https://support.google.com/webmasters/answer/7576553
+
+4. Performance Report — Comparisons  
+   https://support.google.com/webmasters/answer/17011165
+
+5. Search Console Data Anomalies  
+   https://support.google.com/webmasters/answer/6211453
+
+### Google Analytics 4
+
+6. Traffic Acquisition Report  
+   https://support.google.com/analytics/answer/12923437
+
+7. Landing Page Report  
+   https://support.google.com/analytics/answer/12931766
+
+8. Key Events  
+   https://support.google.com/analytics/answer/9267568
+
+9. Attribution Settings  
+   https://support.google.com/analytics/answer/10597962
+
+10. Key Event Attribution Paths  
+    https://support.google.com/analytics/answer/16638051
+
+11. Geographic Dimensions  
+    https://support.google.com/analytics/answer/12948931
+
+### Google Search Central
+
+12. Using Search Console and Google Analytics Data for SEO  
+    https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console
+
+13. Google Trends  
+    https://trends.google.com/trends/
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+| Module | 核心问题 |
+|---|---|
+| Organic Traffic Trends | 自然流量为什么变化？ |
+| Query Performance | 哪些搜索词带来价值？ |
+| Landing Page Results | 哪些入口页面表现最好？ |
+| Conversion Analysis | 流量是否产生业务结果？ |
+| Device Segmentation | 不同设备表现有什么差异？ |
+| Geographic Segmentation | 哪些国家和地区值得投入？ |
+
+最终分析逻辑：
+
+**Observe → Segment → Diagnose → Validate → Prioritize → Optimize → Measure Again**
+
+观察 → 细分 → 诊断 → 验证 → 排序 → 优化 → 再次测量。
+
+SEO 的核心不是追求一张漂亮的流量曲线，而是持续提高搜索可见度、目标用户匹配度和真实业务成果。
+
+---
+
+## Next Lesson — SEO Foundations 24
+
+**SEO Audits｜SEO 全面审计**
+
+下一课进入 SEO Audits，建议学习：
+
+1. SEO Audit Framework；
+2. Technical SEO Audit；
+3. Content Audit；
+4. On-Page SEO Audit；
+5. Off-Page SEO Audit；
+6. Indexing Audit；
+7. Internal Linking Audit；
+8. International SEO Audit；
+9. Competitor Gap Audit；
+10. SEO Audit Reporting & Remediation。
+
+**毕业实践：** 为轮毂 B2B 与饰品 B2C 两个独立站建立完整 SEO Audit Report，并输出可执行的修复计划。

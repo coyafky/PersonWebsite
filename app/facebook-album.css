@@ -1,0 +1,13 @@
+.facebook-album-page .collection-list-body { display: grid; gap: var(--space-8); }
+.facebook-album-back { display: inline-block; margin-bottom: 22px; color: var(--accent); font-family: var(--font-utility); font-size: 12px; }
+.facebook-album-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.facebook-album-hero { display: grid; grid-template-columns: 1fr 190px; gap: 32px; align-items: center; padding: 34px; background: var(--surface); box-shadow: var(--paper-lift); clip-path: var(--torn-card); }
+.facebook-album-kicker { color: var(--muted); font-family: var(--font-utility); font-size: 11px; letter-spacing: .08em; }
+.facebook-album-hero h2 { max-width: 680px; margin: 12px 0 14px; font-family: var(--font-display); font-size: clamp(30px, 5vw, 58px); line-height: 1.05; }
+.facebook-album-hero p { max-width: 650px; margin: 0; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.7; }
+.facebook-album-stamp { display: grid; gap: 8px; place-items: center; min-height: 150px; padding: 18px; color: var(--on-dark); background: var(--accent); rotate: 3deg; box-shadow: var(--paper-lift-sm); text-align: center; }
+.facebook-album-stamp span { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; }.facebook-album-stamp b { font-family: var(--font-utility); font-size: 10px; letter-spacing: .08em; }
+.facebook-album-preview { margin: 0; padding: 14px 18px; color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow-border); font-size: var(--text-sm); }
+.facebook-album-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 18px; box-shadow: 0 2px 0 var(--text); }.facebook-album-section-heading h2 { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 42px); }.facebook-album-section-heading > span { color: var(--muted); font-family: var(--font-utility); font-size: 12px; }
+.facebook-album-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }.facebook-album-grid .entry-card-blog { min-width: 0; padding: 20px; background: var(--surface); box-shadow: var(--shadow-card); clip-path: var(--torn-small); }.facebook-album-grid .entry-card-blog:nth-child(odd) { rotate: -.3deg; }.facebook-album-grid .entry-card-blog:nth-child(even) { rotate: .25deg; }
+@media (max-width: 680px) { .facebook-album-hero { grid-template-columns: 1fr; padding: 24px; }.facebook-album-stamp { justify-self: start; min-height: auto; min-width: 150px; }.facebook-album-grid { grid-template-columns: 1fr; }.facebook-album-section-heading { display: grid; align-items: start; } }

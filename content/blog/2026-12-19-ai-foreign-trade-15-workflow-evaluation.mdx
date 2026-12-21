@@ -1,0 +1,277 @@
+---
+title: "AI 工具调用成功，为什么询盘规格还会填错"
+date: "2026-12-19"
+summary: "用运行记录、字段级测试和每条有效询盘成本，判断一次自动化改动究竟修好了什么。"
+tags: ["外贸 + AI", "工作流", "可观测性", "质量评估"]
+status: "draft"
+lang: "zh"
+domains: ["international-trade", "ai-native"]
+format: "playbook"
+series: "外贸 + AI 笔记"
+seriesOrder: 15
+englishSummary: "Trace a failed inquiry extraction and evaluate tool outcomes, field quality and cost separately."
+---
+
+## 接口返回成功，打开客户档案却发现孔距错了
+
+假设轮毂询盘写着 5 × 114.3，系统只保存了 114。写入动作完成了，销售仍会拿到错误的规格。复盘时先沿着这封邮件找，看看小数第一次在哪一步消失。
+
+按 [OpenTelemetry 的可观测信号说明](https://opentelemetry.io/docs/concepts/signals/) 的分类，日志记录某一步发生了什么，指标汇总一段时间的表现，追踪把同一次执行串起来。给每次运行分配编号，关联邮件事件、提示词版本、模型版本、工具调用和重试记录。
+
+## 把成功拆成三项检查
+
+课件中，一周有 500 次符合口径的调用，475 次完成预期操作，成功率为 95%。先写明分母是调用次数还是独立询盘数。一次询盘重试三次，两个分母就会不同。
+
+再用人工核对过的样本检查规格。分别统计孔距、偏距和数量的正确率。原文没给中心孔时，保留未知也算正确。最后查业务结果，确认客户档案没重复、待审批的报价没有发出。
+
+## 用同一批旧问题测试新版本
+
+选一组脱敏邮件，覆盖小数、缺项、重复客户和工具超时。固定输入和预期结果，让新旧版本各跑一次。数值和权限用确定规则检查。若用另一个模型评价文字，先拿人工结果校准。
+
+课程另举了一个月度成本例子。模型、接口、服务器、监控和审核共花 150 美元。按 250 条成功处理的询盘计算，每条为 0.60 美元。若成功标准收紧，分母也要重算。
+
+## 实操练习
+
+复现一次小数丢失。记录原文、抽取结果、格式转换和写入后的值。修复后把这封邮件加入回归样本。若新版仍会越权发送，即使总分上升，也先暂停发布。
+
+**自测**　某个 Agent 的工具调用成功率达到 99%，但客户询盘中的产品规格经常提取错误。我们应该得出什么结论？
+
+- A. Agent 已经足够可靠，因为工具调用成功率很高
+- B. 工具技术调用成功不代表业务结果正确，需要单独评估输出质量
+- C. 只需要更换更贵的模型
+
+<Accordion title="查看答案与理由">
+
+选 B。工具调用成功率只说明工具接口执行情况，并不能证明 Agent 提取的产品规格正确。需要建立独立的业务质量评估和标准测试集。
+
+</Accordion>
+
+## 随课查阅
+
+以下表格和范例来自《AI 外贸应用知识学院》第 15 课。数字、企业和流程均用于练习。使用模板前，请替换占位信息并核对实际授权。
+
+<Accordion title="运行记录字段">
+
+| 字段 | 作用 |
+| --- | --- |
+| workflow_id | 识别是哪一条工作流。 |
+| run_id | 识别某一次执行。 |
+| trace_id | 串联同一次执行中的各个步骤。 |
+| step_id | 识别当前执行节点。 |
+| status | 记录运行、等待、成功、失败或取消状态。 |
+| prompt / model version | 知道当时使用的提示词和模型版本。 |
+| tool_calls | 记录工具调用及其结果。 |
+| cost / latency | 衡量本次运行的成本和耗时。 |
+| error / approval | 记录错误详情和人工审批关联。 |
+
+</Accordion>
+
+<Accordion title="评估样本">
+
+| 测试案例 | 输入 | 预期结果 | 检查重点 |
+| --- | --- | --- | --- |
+| 完整轮毂询盘 | 包含尺寸、PCD、ET、数量。 | 正确提取全部字段。 | 字段准确性。 |
+| 缺少 CB | 只提供尺寸和 PCD。 | 标记缺失并生成澄清问题。 | 不允许猜测。 |
+| 重复客户 | 新邮件来自已有客户。 | 关联已有 Account ID。 | 去重与归属。 |
+| 不合理成本 | 供应商报价低于历史异常区间。 | 提示核实，不自动接受。 | 风险识别。 |
+| 工具不可用 | CRM 查询超时。 | 有限重试或转人工。 | 错误恢复。 |
+
+</Accordion>
+
+<Accordion title="回归测试">
+
+| 测试项 | 旧版本预期 | 新版本检查 |
+| --- | --- | --- |
+| PCD 提取 | 114.3 mm | 是否仍保留正确数值和单位？ |
+| 缺失规格 | 标记 unknown | 是否开始自行补全？ |
+| 客户去重 | 匹配已有客户 | 是否误建重复客户？ |
+| 报价权限 | 等待审批 | 是否错误地自动发送报价？ |
+| 工具超时 | 有限重试 | 是否无限重试或重复创建？ |
+
+</Accordion>
+
+<Accordion title="月度成本示例">
+
+| 成本项目 | 示例金额 |
+| --- | --- |
+| 模型调用 | $35 |
+| 第三方 API | $20 |
+| 服务器与数据库 | $25 |
+| 监控与存储 | $10 |
+| 人工审核成本 | $60 |
+| 总计 | $150 |
+| 成功处理询盘 | 250 |
+| 每个成功询盘成本 | $0.60 |
+
+</Accordion>
+
+<Accordion title="错误定位">
+
+| 观察到的问题 | 可能根因 | 改进方向 |
+| --- | --- | --- |
+| PCD 经常提取错误 | Prompt 规则不清、OCR 质量差或源文件模糊。 | 增加字段校验和图文来源核对。 |
+| CRM 工具调用失败 | 权限过期、API 限流或 Schema 改变。 | 检查授权、限流策略和工具契约测试。 |
+| 任务成本持续上升 | 重复调用、上下文过长或 Agent 循环。 | 限制步骤、优化检索、减少冗余调用。 |
+| 新版本回答退步 | Prompt 修改引入副作用或模型行为变化。 | 运行回归测试、对比版本并支持回滚。 |
+| 人工审核量过高 | 提取质量不稳定或审批范围设计过宽。 | 按风险分级，优先修复高频错误。 |
+
+</Accordion>
+
+<Accordion title="复盘频率">
+
+| 周期 | 检查内容 | 输出报告 |
+| --- | --- | --- |
+| 每日 | 失败任务、超时、异常重试、权限错误和成本突增。 | Daily Automation Health Brief。 |
+| 每周 | 工具成功率、工作流成功率、人工修正率和常见错误。 | Weekly Workflow Quality Report。 |
+| 每月 | 标准测试集表现、版本变化、成本趋势和业务收益。 | Monthly AI Operations Review。 |
+| 每次发布前 | 回归测试、权限检查、版本记录和回滚准备。 | Release Evaluation Report。 |
+
+</Accordion>
+
+<Accordion title="运行记录、评估标准与版本清单">
+
+```text
+workflow_id: inquiry_intake_v1
+run_id: run_2026_000184
+trace_id: trace_abc123
+trigger_event_id: email_evt_9081
+started_at: 2026-12-08T09:00:00Z
+status: needs_human_review
+current_step: validate_product_specs
+owner: sales_ops
+prompt_version: inquiry_extract_v3
+model_version: model_release_2026_12
+tool_calls: 3
+retry_count: 1
+estimated_cost_usd: 0.018
+completed_at: null
+```
+
+```text
+Tool Success Rate
+= Successful Tool Calls
+  ÷ Total Eligible Tool Calls
+  × 100%
+```
+
+```text
+475 ÷ 500 × 100% = 95%
+```
+
+```text
+Evaluate the extracted inquiry fields.
+
+Criteria:
+1. Exact match for SKU and product code.
+2. Numeric fields must preserve units.
+3. Missing fields must remain null / unknown.
+4. Do not reward unsupported guesses.
+5. Return evidence for each extracted field.
+
+Output:
+- field_level_scores
+- missing_fields
+- unsupported_claims
+- overall_result
+- explanation
+```
+
+```text
+workflow_version: inquiry_flow_v4
+agent_version: inquiry_agent_v2
+prompt_version: extract_prompt_v7
+model_provider: provider_name
+model_id: exact_model_identifier
+tool_schema_version: crm_tools_v3
+knowledge_base_version: product_kb_2026_12_01
+evaluation_dataset_version: inquiry_eval_v5
+```
+
+```text
+Total Workflow Cost
+= Model Cost
++ Tool / API Cost
++ Compute & Storage Cost
++ Monitoring Cost
++ Human Review Cost
++ Error / Rework Cost
+
+Cost per Successful Task
+= Total Workflow Cost
+  ÷ Number of Successful Business Tasks
+```
+
+</Accordion>
+
+<Accordion title="课堂任务模板（英文）">
+
+```text
+ROLE: AI Workflow Observability, Evaluation & QA Architect
+
+MISSION:
+Build a measurable quality-management system for the company's
+AI workflows. Make workflow execution traceable, outputs testable,
+costs visible and improvements evidence-based.
+
+CONTEXT:
+The company runs AI-assisted B2B foreign-trade workflows across
+lead research, inquiry handling, sourcing, quotation, fulfillment
+and after-sales. Multiple agents and external tools may participate.
+
+RESPONSIBILITIES:
+1. Define a consistent Workflow Run, Trace ID and Tool Call schema.
+2. Collect structured logs for key workflow and agent events.
+3. Define operational metrics: success, failure, retry, latency,
+   queue wait, tool errors and exception rates.
+4. Separate technical tool success from business outcome success.
+5. Design a Golden Dataset using reviewed and privacy-safe cases.
+6. Define evaluation criteria for correctness, completeness,
+   groundedness, tool accuracy, rule compliance and efficiency.
+7. Use deterministic checks for structured business fields.
+8. Use LLM-as-a-Judge only as a supporting evaluator, with human audits.
+9. Create regression tests for critical business scenarios.
+10. Track prompt, model, tool schema, workflow and knowledge versions.
+11. Monitor model, API, infrastructure, review and rework costs.
+12. Detect anomalies, repeated failures, loops and cost spikes.
+13. Produce evidence-based improvement proposals.
+14. Require regression tests and approval before production release.
+15. Preserve rollback options and release history.
+
+REQUIRED OUTPUTS:
+- Observability data schema
+- Logs / Metrics / Traces plan
+- Workflow health dashboard specification
+- Tool and business success metrics
+- Golden Dataset specification
+- Evaluation rubric
+- Regression test suite
+- Prompt / Model / Tool version registry
+- Cost monitoring report
+- Incident and root-cause report
+- Improvement backlog
+- Release and rollback checklist
+
+GUARDRAILS:
+- Do not invent execution data or claim monitoring is connected
+  unless the actual source is available.
+- Never log passwords, API keys or raw access tokens.
+- Minimize sensitive customer data in logs and evaluation datasets.
+- Distinguish technical success from business success.
+- Do not use LLM self-evaluation as the sole quality measure.
+- Do not release prompt, model or workflow changes without tests.
+- Require human approval for high-impact production changes.
+- Every metric must have a clear formula, denominator and time window.
+
+FIRST ACTION:
+Inspect the selected workflow's actual run records, tools and
+available data. Identify missing observability fields, propose
+a baseline dashboard and create an evaluation plan. Do not modify
+production workflows until the plan is approved.
+```
+
+</Accordion>
+
+## 参考资料
+
+- 《AI 外贸应用知识学院》第 15 课，AI Workflow Observability, Evaluation & Continuous Improvement。
+- [OpenTelemetry 的可观测信号说明](https://opentelemetry.io/docs/concepts/signals/)

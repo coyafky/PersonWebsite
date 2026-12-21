@@ -1,0 +1,1757 @@
+---
+title: "内部链接优化：上下文链接、锚文本、链接层级与权重分配"
+date: "2026-12-18"
+summary: "系统学习 Contextual Links、Anchor Text、Link Hierarchy、Related Content、Navigation Links 与 Link Equity Distribution。以 Google Search Central 官方规范为基础，结合 Ahrefs 实战方法，建立适用于轮毂 B2B 与饰品 Shopify / B2B 独立站的内部链接架构、实施规范和审计 SOP。"
+tags:
+  - "SEO"
+  - "内部链接"
+  - "锚文本"
+  - "Link Equity"
+status: draft
+cover: "/images/blog/2026-12-18-internal-linking/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 10.2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Internal linking for SEO: contextual links, anchor text, link hierarchy, related content, navigation links and link equity distribution."
+---
+
+
+
+> **本课核心：通过有意义的页面链接，把网站中的内容组织成一个可导航、可发现、主题关系清晰的网络。**
+
+根据路线图截图，本课的 `Internal Linking` 包含六个子模块：
+
+1. Contextual Links — 上下文链接。
+2. Anchor Text — 锚文本。
+3. Link Hierarchy — 链接层级。
+4. Related Content — 相关内容。
+5. Navigation Links — 导航链接。
+6. Link Equity Distribution — 链接权益 / 权重分配。
+
+本课以 Google Search Central 的《Link best practices for Google》和《SEO Starter Guide》为官方依据，结合 Ahrefs 的《Internal Links for SEO: An Actionable Guide》补充实际工作方法。
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-internal-linking/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 重要：官方规范与 SEO 行业模型的区别
+
+| 内容 | 来源性质 | 应如何理解 |
+|---|---|---|
+| Google 使用链接发现页面并理解页面关系 | Google 官方说明 | 官方公开的搜索基础机制 |
+| 可抓取链接通常使用带 `href` 的 `<a>` 元素 | Google 官方技术规范 | 可直接用于前端开发验收 |
+| 锚文本应清晰、简洁、与目标页相关 | Google 官方建议 | 可转化为编辑规范 |
+| 每个重要页面至少应有一个来自站内其他页面的链接 | Google 官方建议 | 重要页面避免成为孤立页面 |
+| 金字塔结构、Topic Clusters、3–5 个上下文链接 | SEO 行业实践建议 | 可作为规划起点，不是 Google 的硬性规则 |
+| Link Equity / PageRank 流动 | SEO 概念与模型 | 不应把第三方工具分数当作 Google 内部数据 |
+
+Google 明确指出：没有一个适用于所有页面的“理想内部链接数量”。链接应当有用、自然，并服务于用户。本文的链接数量和层级建议属于内部运营参考，而不是 Google 排名公式。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 10B 讲「Content Strategy」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 区分内部链接与外部链接。
+2. 在正文中识别并设计 Contextual Links。
+3. 编写自然、简洁、描述准确的 Anchor Text。
+4. 设计从首页、分类页、主题页到详情页的 Link Hierarchy。
+5. 建立 Related Content 模块和主题集群。
+6. 规划 Header、Footer、Breadcrumb、Sidebar 等 Navigation Links。
+7. 理解链接如何帮助搜索引擎发现页面、理解页面关系。
+8. 理解 Link Equity / PageRank 的基本概念及其局限。
+9. 为轮毂 B2B 与饰品 Shopify 网站制定内部链接策略。
+10. 使用 Next.js / Shopify Liquid 实现可抓取的 HTML 链接。
+11. 建立内部链接审计、修复和持续维护 SOP。
+
+---
+
+## 02. What Is Internal Linking?｜什么是内部链接？
+
+Internal Link 是从网站一个页面指向同一网站另一个页面的超链接。
+
+例如：
+
+```html
+<a href="/wheels/forged-alloy-wheels/">
+  Explore forged alloy wheels
+</a>
+```
+
+这是一个内部链接，因为链接的目标仍然属于同一个网站。
+
+外部链接则指向其他网站：
+
+```html
+<a href="https://www.example.org/technical-standard/">
+  Read the technical standard
+</a>
+```
+
+### 2.1 Why Internal Links Matter
+
+内部链接有三个重要用途：
+
+#### A. Discovery — 页面发现
+
+Google 通过已经发现的页面上的链接，继续发现其他页面。
+
+如果新文章发布后没有任何站内页面链接到它，它就可能成为难以发现的孤立页面。XML Sitemap 可以帮助 Google 发现 URL，但不能替代良好的站内导航和内容链接。
+
+#### B. Context — 页面语义与关系
+
+链接文字以及链接所在的上下文，可以帮助用户和搜索引擎理解目标页面的主题。
+
+例如，一篇介绍轮毂 ET 的文章链接到一篇 Offset 详细指南，比单纯使用“点击这里”更容易表达目标页面的内容。
+
+#### C. Navigation — 用户导航
+
+内部链接帮助用户：
+
+- 从首页进入产品分类。
+- 从分类页进入具体产品。
+- 从博客文章进入相关技术指南。
+- 从产品详情进入适配说明。
+- 从商品页面进入材质和保养指南。
+
+### 2.2 Internal Linking Workflow
+
+```text
+Website Pages
+      |
+      v
+Identify Page Relationships
+      |
+      v
+Build Link Hierarchy
+      |
+      v
+Add Navigation Links
+      |
+      v
+Add Contextual Links
+      |
+      v
+Add Related Content
+      |
+      v
+Review Anchor Text
+      |
+      v
+Check Crawlability
+      |
+      v
+Audit Link Distribution
+      |
+      v
+Monitor and Maintain
+```
+
+官方资料：
+
+- [Google — Link Best Practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [Google — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+---
+
+## PART 01 — Contextual Links｜上下文链接
+
+### 03. What Are Contextual Links?
+
+Contextual Links 是放在页面主要内容区域、与当前段落主题相关的链接。
+
+它们不是单纯为了增加链接数量，而是在用户阅读某个概念时，提供一个真正有帮助的下一步资源。
+
+例如：
+
+> Wheel offset (ET) affects how a wheel sits relative to the vehicle hub mounting surface. If you are comparing different wheel specifications, read our guide to **wheel offset and fitment**（示例链接目标：`/resources/wheel-offset-guide/`）before confirming compatibility.
+
+其中 `wheel offset and fitment` 就是 Contextual Anchor Text。
+
+### 3.1 Contextual Links vs Structural Links
+
+| 类型 | 位置 | 主要作用 |
+|---|---|---|
+| Contextual Links | 正文段落 | 补充解释、延伸阅读、引导下一步 |
+| Navigation Links | Header / Menu | 主要栏目导航 |
+| Breadcrumb Links | 页面顶部 | 表示当前位置和层级 |
+| Footer Links | 页面底部 | 提供辅助入口和公司信息 |
+| Related Content | 文章底部 / 侧栏 | 推荐主题相关页面 |
+
+### 3.2 How to Add Contextual Links
+
+建议采用四步：
+
+1. 找出当前段落的核心概念。
+2. 确认网站中是否存在更深入解释该概念的页面。
+3. 在自然的句子中加入链接。
+4. 确认目标页面确实能解决用户接下来可能产生的问题。
+
+#### Example A — Alloy Wheels B2B
+
+原文：
+
+> PCD is an important specification when checking wheel fitment.
+
+优化：
+
+> PCD is an important specification when checking wheel fitment. Learn how to identify a wheel's **PCD bolt pattern**（示例链接目标：`/resources/wheel-pcd-guide/`）and verify it against the vehicle's original specifications.
+
+可建立的链接：
+
+- PCD → PCD Guide。
+- Offset → Wheel Offset Guide。
+- Center Bore → Center Bore Guide。
+- Fatigue Testing → Quality Control Page。
+- Forged Wheels → Forged Wheels Category。
+- OEM / ODM → Custom Manufacturing Page。
+
+#### Example B — Jewelry B2C
+
+原文：
+
+> Gold-plated jewelry needs proper care.
+
+优化：
+
+> To maintain the finish of your jewelry, follow our **gold-plated jewelry care guide**（示例链接目标：`/blogs/jewelry-care/gold-plated-jewelry-care/`）for practical storage and cleaning tips.
+
+可建立的链接：
+
+- Gold Plating → Material Guide。
+- Ring Size → Ring Size Guide。
+- Jewelry Care → Care Guide。
+- Hoop Earrings → Earrings Collection。
+- Product Material → Product Detail / Material Information。
+
+### 3.3 Contextual Link Principles
+
+- 链接必须与当前段落有关。
+- 目标页面应提供额外价值。
+- 链接文字应说明目标内容。
+- 不要为了 SEO 强行添加链接。
+- 不要把大量链接堆在同一个句子中。
+- 不要让每个页面都只链接到首页。
+- 重要链接不应只藏在 Footer 中。
+
+### 3.4 Contextual Link Audit Checklist
+
+- [ ] 当前段落确实需要该链接。
+- [ ] 目标页面与段落主题相关。
+- [ ] 用户点击后可以获得更多信息。
+- [ ] Anchor Text 能表达目标页面内容。
+- [ ] 链接在桌面端和移动端都可见。
+- [ ] 链接可以通过正常 HTML 方式访问。
+- [ ] 目标 URL 返回正常页面。
+- [ ] 没有无意义的重复链接。
+
+---
+
+## PART 02 — Anchor Text｜锚文本
+
+### 04. What Is Anchor Text?
+
+Anchor Text 是超链接中用户可以看到并点击的文字。
+
+```html
+<a href="/resources/wheel-pcd-guide/">
+  Wheel PCD measurement guide
+</a>
+```
+
+这里的 `Wheel PCD measurement guide` 就是 Anchor Text。
+
+Google 官方说明：锚文本帮助用户和搜索引擎理解链接目标页面的内容。Google 建议使用描述准确、简洁且与目标页面相关的文字。
+
+### 4.1 Types of Anchor Text
+
+以下是 SEO 行业常用的分类，不是 Google 官方规定的必须配比。
+
+#### A. Exact Match Anchor
+
+锚文本与目标页面主要关键词完全一致。
+
+```text
+Target Keyword:
+wheel offset
+
+Anchor:
+wheel offset
+```
+
+#### B. Partial Match Anchor
+
+包含主要关键词，但表达更自然。
+
+```text
+Anchor:
+understanding wheel offset and fitment
+```
+
+#### C. Branded Anchor
+
+使用品牌名称。
+
+```text
+Anchor:
+Fenghuaitech
+```
+
+#### D. Generic Anchor
+
+通用表达。
+
+```text
+Read more
+Learn more
+Click here
+```
+
+这类文字信息量较少，不宜成为重要内容链接的主要表达方式。
+
+#### E. Naked URL
+
+直接使用 URL：
+
+```text
+https://example.com/resources/wheel-pcd-guide/
+```
+
+#### F. Image Anchor
+
+图片本身是链接时，图片 Alt Text 可以作为链接的文字替代信息。
+
+```html
+<a href="/products/forged-wheel-fw1701/">
+  <img
+    src="/images/fw1701.webp"
+    alt="Black five-spoke forged alloy wheel"
+  />
+</a>
+```
+
+### 4.2 Good vs Bad Anchor Text
+
+| 不推荐 | 推荐 |
+|---|---|
+| Click here | View forged alloy wheel specifications |
+| Read more | Learn how wheel offset affects fitment |
+| This article | Wheel PCD measurement guide |
+| Product | Gold hoop earrings collection |
+| Learn more | Explore OEM and ODM wheel customization |
+
+Google 官方建议：
+
+- 描述准确。
+- 尽量简洁。
+- 与目标页面相关。
+- 自然融入句子。
+- 不要堆砌关键词。
+- 不要连续排列过多链接。
+
+### 4.3 Anchor Text Mapping
+
+为一个目标页面建立可接受的锚文本表达。
+
+```yaml
+target_page:
+  url: "/resources/wheel-offset-guide/"
+  primary_topic: "Wheel Offset"
+
+  preferred_anchors:
+    - "wheel offset"
+    - "wheel ET"
+    - "wheel offset and fitment"
+    - "understanding positive and negative offset"
+
+  avoid:
+    - "click here"
+    - "read more"
+    - "cheap wheel offset"
+    - "best wheel offset manufacturer"
+```
+
+注意：这不是要求所有锚文本必须轮流出现。应根据所在句子的真实表达选择合适的文字。
+
+### 4.4 Anchor Text Audit Checklist
+
+- [ ] 锚文本描述目标页面。
+- [ ] 文字简洁自然。
+- [ ] 不存在关键词堆砌。
+- [ ] 不存在大量无意义的 Click Here。
+- [ ] 同一目标页面的锚文本与上下文相符。
+- [ ] 图片链接有合理 Alt。
+- [ ] 不会误导用户点击后的预期。
+
+---
+
+## PART 03 — Link Hierarchy｜链接层级
+
+### 05. What Is Link Hierarchy?
+
+Link Hierarchy 是网站页面之间的层级关系和链接组织方式。
+
+一个清晰的层级能够帮助用户和搜索引擎理解：
+
+- 网站的核心栏目。
+- 分类与子分类的关系。
+- 产品属于哪个分类。
+- 文章属于哪个主题。
+- 哪些页面是核心入口。
+- 哪些页面负责提供深入信息。
+
+### 5.1 Pyramid Structure｜金字塔结构
+
+典型的网站结构：
+
+```text
+Homepage
+│
+├── Product Categories
+│   ├── Forged Wheels
+│   │   ├── Product A
+│   │   ├── Product B
+│   │   └── Product C
+│   │
+│   └── Flow Formed Wheels
+│       ├── Product D
+│       └── Product E
+│
+├── Solutions
+│   ├── OEM
+│   └── ODM
+│
+├── Resources
+│   ├── Wheel PCD Guide
+│   ├── Wheel Offset Guide
+│   └── Wheel Fitment Guide
+│
+└── About / Contact
+```
+
+这只是一个规划模型，不代表所有链接都只能沿着树形结构向下。
+
+相关页面之间也应该有合理的横向链接。
+
+### 5.2 Topic Cluster Model
+
+Topic Cluster 是围绕一个核心主题建立的页面网络。
+
+例如：
+
+```text
+                 Wheel Fitment
+                  (Pillar Page)
+                       |
+       +---------------+---------------+
+       |               |               |
+       v               v               v
+    PCD Guide     Offset Guide     Center Bore
+       |               |               |
+       +---------------+---------------+
+                       |
+                       v
+                Vehicle Fitment
+```
+
+Pillar Page 是核心主题页面，Supporting Pages 负责解释更具体的子主题。
+
+合理的双向关联可以帮助用户在相关页面之间继续学习。
+
+### 5.3 URL Hierarchy vs Link Hierarchy
+
+两者不是同一概念。
+
+| URL Hierarchy | Link Hierarchy |
+|---|---|
+| URL 的路径组织 | 页面之间实际的链接关系 |
+| `/wheels/forged/` | 分类页链接到相关产品 |
+| `/resources/pcd-guide/` | PCD 文章链接到适配指南 |
+| 反映 URL 组织方式 | 反映网站导航与页面关联 |
+
+即使两个页面的 URL 不在同一目录，也可以建立合理的内部链接。
+
+### 5.4 Click Depth
+
+Click Depth 指用户从某个入口页面到达目标页面需要点击多少次。
+
+例如：
+
+```text
+Homepage
+  |
+  v
+Wheels
+  |
+  v
+Forged Wheels
+  |
+  v
+Product Detail
+```
+
+这是三次点击。
+
+实践建议：
+
+- 重要分类和核心产品应容易到达。
+- 核心文章应能从相关主题页进入。
+- 避免重要页面埋藏在多层无关菜单中。
+- 使用 Breadcrumbs 帮助用户返回上层页面。
+
+行业文章常用“核心页面尽量在三次点击内可达”作为规划参考，但这不是 Google 对所有网站的硬性要求。实际应根据网站规模、用户任务和页面重要性判断。
+
+### 5.5 Link Hierarchy Audit Checklist
+
+- [ ] 首页可以访问核心栏目。
+- [ ] 分类页可以访问重要子分类。
+- [ ] 产品详情可以追溯到分类。
+- [ ] 重要文章可以从相关主题页进入。
+- [ ] 核心页面不是孤立页面。
+- [ ] 主题集群有合理的横向链接。
+- [ ] Breadcrumb 与实际页面层级一致。
+- [ ] 没有为了制造层级而创建无价值页面。
+
+---
+
+## PART 04 — Related Content｜相关内容
+
+### 06. What Is Related Content?
+
+Related Content 是根据当前页面的主题、用户需求或产品关系，推荐其他有价值的站内页面。
+
+常见位置：
+
+- 文章结尾。
+- 文章侧栏。
+- 产品详情页。
+- 商品详情页。
+- 分类页。
+- FAQ 之后。
+- 教程步骤之间。
+
+### 6.1 Related Content Types
+
+#### A. Related Articles
+
+当前文章的延伸阅读。
+
+例如 PCD Guide 页面可以推荐：
+
+- Wheel Offset Guide。
+- Center Bore Guide。
+- Wheel Fitment Guide。
+
+#### B. Related Products
+
+商品详情页推荐相关产品。
+
+例如：
+
+- 同系列商品。
+- 同材质商品。
+- 同款不同颜色。
+- 相关配件。
+
+#### C. Related Categories
+
+从产品详情返回更大的分类。
+
+例如：
+
+```text
+Product Detail
+  |
+  v
+Forged Wheels Collection
+```
+
+#### D. Further Reading
+
+文章底部设置延伸阅读。
+
+```text
+Further Reading
+
+1. Wheel PCD Explained
+2. Understanding Wheel Offset
+3. Center Bore and Hub Rings
+4. Vehicle Wheel Fitment Guide
+```
+
+### 6.2 Related Content Recommendation Logic
+
+推荐内容不应只根据发布时间或随机排序。
+
+可以考虑：
+
+| 依据 | 示例 |
+|---|---|
+| Topic | 都属于 Wheel Fitment |
+| Entity | 都涉及 PCD / ET / CB |
+| Category | 同属 Forged Wheels |
+| User Journey | 教程之后进入产品选择 |
+| Product Attributes | 相同材质或款式 |
+| Business Goal | 引导用户了解 OEM 服务 |
+
+### 6.3 Example: Alloy Wheels Article
+
+当前文章：
+
+`How to Choose the Right Wheel Offset`
+
+相关内容：
+
+```yaml
+related_content:
+  - title: "Wheel PCD Explained"
+    url: "/resources/wheel-pcd-guide/"
+    reason: "Related fitment specification"
+
+  - title: "Center Bore Guide"
+    url: "/resources/center-bore-guide/"
+    reason: "Related mounting specification"
+
+  - title: "Wheel Fitment Guide"
+    url: "/resources/wheel-fitment-guide/"
+    reason: "Complete fitment overview"
+
+  - title: "Forged Wheels Collection"
+    url: "/wheels/forged/"
+    reason: "Relevant product discovery"
+```
+
+### 6.4 Example: Jewelry Product Detail
+
+当前产品：
+
+`Gold Plated Hoop Earrings`
+
+相关内容：
+
+- Matching Gold Necklace。
+- Matching Gold Bracelet。
+- Jewelry Care Guide。
+- Gold Plating Material Guide。
+- Earrings Collection。
+
+### 6.5 Related Content Implementation Principles
+
+- 内容主题相关。
+- 推荐理由清晰。
+- 目标页面真实存在。
+- 不推荐已下架或失效产品。
+- 不要重复推荐完全相同的页面。
+- 组件在移动端也容易使用。
+- 不要让推荐模块取代正文中的必要链接。
+
+### 6.6 Related Content Audit Checklist
+
+- [ ] 推荐内容与当前页面有关。
+- [ ] 推荐目标有效。
+- [ ] 推荐标题准确。
+- [ ] 推荐模块不会过度干扰正文。
+- [ ] 产品推荐符合库存和商品状态。
+- [ ] 相关内容模块在移动端可用。
+- [ ] 推荐逻辑可以被维护和更新。
+
+---
+
+## PART 05 — Navigation Links｜导航链接
+
+### 07. What Are Navigation Links?
+
+Navigation Links 是帮助用户在网站中定位和访问主要页面的结构性链接。
+
+常见类型：
+
+1. Header Navigation。
+2. Mega Menu。
+3. Footer Navigation。
+4. Breadcrumb Navigation。
+5. Sidebar Navigation。
+6. Pagination Links。
+
+### 7.1 Header Navigation
+
+Header 是网站最重要的导航区域之一。
+
+轮毂 B2B 示例：
+
+```text
+Home
+Wheels
+  ├── Forged Wheels
+  ├── Flow Formed Wheels
+  └── Cast Wheels
+
+OEM & ODM
+Manufacturing
+Resources
+About Us
+Contact
+```
+
+饰品 Shopify 示例：
+
+```text
+New Arrivals
+Earrings
+Necklaces
+Rings
+Bracelets
+Collections
+About
+```
+
+导航应该围绕用户最常见的任务组织，而不是只按照公司内部部门划分。
+
+### 7.2 Mega Menu
+
+适合产品种类较多的网站。
+
+示例：
+
+```text
+Wheels
+│
+├── By Manufacturing Process
+│   ├── Forged Wheels
+│   ├── Flow Formed Wheels
+│   └── Cast Wheels
+│
+├── By Style
+│   ├── Multi-Spoke
+│   ├── Mesh
+│   └── Deep Dish
+│
+└── By Application
+    ├── Passenger Cars
+    ├── SUVs
+    └── Off-Road
+```
+
+不要让 Mega Menu 出现大量无关或重复链接。
+
+### 7.3 Breadcrumb Navigation
+
+Breadcrumb 可以让用户了解当前页面在网站中的位置。
+
+示例：
+
+```text
+Home
+  > Wheels
+    > Forged Wheels
+      > FW-1701
+```
+
+HTML 示例：
+
+```html
+<nav aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/wheels/">Wheels</a></li>
+    <li>
+      <a href="/wheels/forged/">Forged Wheels</a>
+    </li>
+    <li aria-current="page">FW-1701</li>
+  </ol>
+</nav>
+```
+
+注意：
+
+- 当前页面可以显示为非链接文本。
+- 上层页面应使用真正的链接。
+- Breadcrumb 结构应与真实的网站层级一致。
+- 可以结合 BreadcrumbList Structured Data 帮助搜索引擎理解导航信息，但结构化数据不保证搜索结果一定显示 Breadcrumb。
+
+官方参考：
+
+[Google — Breadcrumb Structured Data](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+
+### 7.4 Footer Navigation
+
+Footer 适合放置：
+
+- About Us。
+- Contact。
+- OEM / ODM。
+- Shipping Policy。
+- Returns Policy。
+- Privacy Policy。
+- Terms of Service。
+- Important Resources。
+
+Footer 是辅助导航，不应成为核心页面唯一的内部链接入口。
+
+### 7.5 Sidebar Navigation
+
+适合：
+
+- 知识库。
+- 文档中心。
+- 大型博客。
+- 技术教程。
+- 产品目录。
+
+例如：
+
+```text
+Wheel Knowledge
+├── Wheel Basics
+├── Wheel Specifications
+├── Wheel Manufacturing
+├── Wheel Testing
+└── Vehicle Fitment
+```
+
+### 7.6 Pagination Links
+
+对于产品分类和博客列表，应确保分页可以通过真实链接访问。
+
+示例：
+
+```html
+<nav aria-label="Pagination">
+  <a href="/resources/page/1/">1</a>
+  <a href="/resources/page/2/">2</a>
+  <a href="/resources/page/3/">3</a>
+</nav>
+```
+
+不要只依赖 JavaScript 点击事件来实现分页跳转。
+
+### 7.7 Navigation Audit Checklist
+
+- [ ] Header 主要栏目清晰。
+- [ ] Mega Menu 分类合理。
+- [ ] 移动端导航可操作。
+- [ ] Breadcrumb 路径准确。
+- [ ] Footer 包含必要辅助页面。
+- [ ] Sidebar 与内容主题匹配。
+- [ ] Pagination 使用可抓取链接。
+- [ ] 重要页面不只存在于 Footer。
+- [ ] 导航没有失效链接。
+- [ ] 菜单没有过度复杂。
+
+---
+
+## PART 06 — Link Equity Distribution｜链接权益分配
+
+### 08. What Is Link Equity?
+
+Link Equity 是 SEO 行业用来描述链接可能传递的页面重要性或链接信号的概念。
+
+Google 的 PageRank 是其搜索系统使用的链接分析系统之一。
+
+简单理解：
+
+- 页面 A 链接到页面 B。
+- 这个链接帮助用户访问 B。
+- 搜索引擎可以发现 B，并通过链接上下文理解 B。
+- 链接关系也是搜索系统分析网页关系和重要性的信号之一。
+
+但不能把 Link Equity 理解成一个可以通过简单公式精确计算的固定数值。
+
+### 8.1 PageRank Concept
+
+早期 PageRank 的简化概念可以表达为：
+
+```text
+Page A
+  |
+  +------> Page B
+  |
+  +------> Page C
+  |
+  +------> Page D
+```
+
+页面 A 的链接可能为其他页面提供链接信号。
+
+但现代 Google 搜索系统远比简单的链接数量分配复杂。
+
+实际效果还受到多种因素影响，不能仅凭链接数量判断某个页面一定会获得多少权重。
+
+### 8.2 Why Link Distribution Matters
+
+假设网站中有以下页面：
+
+| Page | Business Importance |
+|---|---|
+| Homepage | Very High |
+| Forged Wheels Category | High |
+| OEM / ODM Page | High |
+| Best-selling Product | High |
+| General Blog Article | Medium |
+| Old News Article | Low |
+
+如果重要页面缺少内部链接，而大量无关链接集中在不重要页面，网站的信息架构就没有充分反映真实的业务优先级。
+
+合理的做法：
+
+- 首页链接核心产品分类。
+- 核心分类链接重要产品。
+- 相关技术文章链接产品和解决方案。
+- 重要服务页面从相关内容中获得入口。
+- 新发布的高价值文章从已有相关页面获得链接。
+
+### 8.3 Link Equity Planning Matrix
+
+以下为内部运营优先级示例，不是 Google 的 PageRank 分值。
+
+| Page Type | Internal Linking Priority | Reason |
+|---|---|---|
+| Homepage | P0 | Main entry point |
+| Main Category | P0 | Core product discovery |
+| Core Service Page | P0 | Business conversion |
+| Important Product | P1 | Product inquiry / purchase |
+| Pillar Article | P1 | Topic authority and navigation |
+| Supporting Article | P2 | Detailed topic coverage |
+| Archived News | P3 | Historical information |
+
+### 8.4 Link Distribution Workflow
+
+```text
+List All Important Pages
+        |
+        v
+Assign Business Priority
+        |
+        v
+Map Existing Internal Links
+        |
+        v
+Find Underlinked Pages
+        |
+        v
+Identify Relevant Source Pages
+        |
+        v
+Add Contextual / Navigation Links
+        |
+        v
+Check User Experience
+        |
+        v
+Re-crawl and Validate
+```
+
+### 8.5 Important Clarification
+
+不要将第三方 SEO 工具中的：
+
+- URL Rating (UR)。
+- Page Authority (PA)。
+- Internal Link Score。
+- Link Equity Score。
+
+误认为 Google 内部真实的 PageRank 数值。
+
+这些是第三方工具基于自己的数据和模型计算出来的指标，可以用于相对比较，但不能等同于 Google 的内部评分。
+
+### 8.6 Link Equity Audit Checklist
+
+- [ ] 核心页面获得合理的内部链接。
+- [ ] 新页面从相关旧页面获得入口。
+- [ ] 高价值内容没有被埋藏。
+- [ ] 重要产品和服务有合理入口。
+- [ ] 不存在大量无关链接。
+- [ ] 链接关系符合用户任务。
+- [ ] 不用第三方分数冒充 Google 指标。
+- [ ] 修改后重新抓取并检查。
+
+---
+
+## PART 07 — Build a Complete Internal Linking Architecture｜建立完整内部链接架构
+
+### 09. Example A — Alloy Wheels B2B Website
+
+建议站点结构：
+
+```text
+Homepage
+│
+├── Wheels
+│   ├── Forged Wheels
+│   │   ├── Product FW-1701
+│   │   └── Product FW-1702
+│   │
+│   ├── Flow Formed Wheels
+│   └── Cast Wheels
+│
+├── OEM / ODM Solutions
+│   ├── Custom Design
+│   ├── Private Label
+│   └── Manufacturing Cooperation
+│
+├── Manufacturing
+│   ├── Production Process
+│   ├── Quality Control
+│   └── Testing Capabilities
+│
+├── Resources
+│   ├── Wheel PCD Guide
+│   ├── Wheel Offset Guide
+│   ├── Center Bore Guide
+│   ├── Wheel Fitment Guide
+│   └── Forging vs Flow Forming
+│
+├── About Us
+└── Contact
+```
+
+#### A. Homepage Links
+
+首页优先链接：
+
+- 核心产品分类。
+- OEM / ODM。
+- Manufacturing。
+- Quality Control。
+- 重要产品。
+- 重点技术资源。
+- Contact / RFQ。
+
+#### B. Category Page Links
+
+Forged Wheels 分类页可以链接：
+
+- 具体产品。
+- Forged Wheel Manufacturing。
+- Wheel Specifications Guide。
+- OEM / ODM 页面。
+- 相关产品系列。
+
+#### C. Product Detail Links
+
+产品详情页可以链接：
+
+- 产品所属分类。
+- Fitment Guide。
+- PCD Guide。
+- Offset Guide。
+- 质量检测页面。
+- OEM / ODM Inquiry。
+
+#### D. Blog Links
+
+技术文章应在有意义的上下文中链接：
+
+- 其他技术指南。
+- 相关产品分类。
+- 产品详情。
+- 制造能力。
+- 询价入口。
+
+### 10. Example B — Jewelry Shopify Store
+
+```text
+Homepage
+│
+├── New Arrivals
+├── Earrings
+│   ├── Hoop Earrings
+│   ├── Stud Earrings
+│   └── Drop Earrings
+│
+├── Necklaces
+├── Rings
+├── Bracelets
+│
+├── Collections
+│
+├── Jewelry Care
+│   ├── Gold Plated Jewelry Care
+│   └── Jewelry Storage Guide
+│
+├── Size Guide
+└── About / Contact / Policies
+```
+
+#### A. Homepage
+
+首页链接：
+
+- New Arrivals。
+- 核心商品分类。
+- Featured Collections。
+- 热门商品。
+- 品牌故事。
+- 购买指南。
+
+#### B. Collection Pages
+
+Collection 页面链接：
+
+- 具体产品。
+- 相关系列。
+- 尺寸指南。
+- 材质说明。
+- 保养指南。
+
+#### C. Product Detail
+
+商品详情页链接：
+
+- 对应 Collection。
+- 相关产品。
+- 材质说明。
+- 尺寸指南。
+- 保养指南。
+- 配套商品。
+
+#### D. Blog
+
+文章可以链接到：
+
+- 相关产品。
+- 相关 Collection。
+- 尺寸指南。
+- 材质指南。
+- 其他保养文章。
+
+注意：商品推荐、交叉销售和 SEO 内部链接有重叠，但目标不完全相同。不要为了增加链接而让产品详情页出现大量不相关商品。
+
+---
+
+## PART 08 — Technical Implementation｜技术实现
+
+### 11. HTML: Crawlable Links
+
+Google 官方指出，通常应使用带有 `href` 属性的 `<a>` 元素实现可抓取链接。
+
+推荐：
+
+```html
+<a href="/resources/wheel-pcd-guide/">
+  Wheel PCD Guide
+</a>
+```
+
+不推荐只使用点击事件：
+
+```html
+<div onclick="navigateTo('/resources/wheel-pcd-guide/')">
+  Wheel PCD Guide
+</div>
+```
+
+也不推荐：
+
+```html
+<a onclick="navigateTo('/resources/wheel-pcd-guide/')">
+  Wheel PCD Guide
+</a>
+```
+
+第二个例子缺少真实的 `href`。
+
+如果通过 JavaScript 动态渲染链接，最终渲染出来的 HTML 仍应包含正常的 `<a href="...">`。
+
+### 12. Next.js Implementation
+
+Next.js 使用 `next/link`：
+
+```tsx
+import Link from "next/link";
+
+export function WheelGuideLinks() {
+  return (
+    <section>
+      <h2>Related Wheel Guides</h2>
+
+      <ul>
+        <li>
+          <Link href="/resources/wheel-pcd-guide/">
+            Wheel PCD Measurement Guide
+          </Link>
+        </li>
+
+        <li>
+          <Link href="/resources/wheel-offset-guide/">
+            Understanding Wheel Offset
+          </Link>
+        </li>
+
+        <li>
+          <Link href="/resources/center-bore-guide/">
+            Center Bore Guide
+          </Link>
+        </li>
+      </ul>
+    </section>
+  );
+}
+```
+
+Next.js `Link` 会生成标准链接结构，适合站内导航。
+
+需要注意：
+
+- 使用真实的内部 URL。
+- 避免空 href。
+- 避免只用 onClick 代替链接。
+- 避免链接指向不存在的页面。
+- 检查客户端路由和服务端渲染后的 HTML。
+- 检查移动端和桌面端是否都存在必要链接。
+
+官方参考：
+
+[Next.js — Link Component](https://nextjs.org/docs/app/api-reference/components/link)
+
+### 13. Shopify Liquid Implementation
+
+#### A. Related Articles
+
+```liquid
+<section class="related-content">
+  <h2>Related Guides</h2>
+
+  <ul>
+    <li>
+      <a href="/blogs/jewelry-care/gold-plated-jewelry-care">
+        Gold-Plated Jewelry Care Guide
+      </a>
+    </li>
+
+    <li>
+      <a href="/pages/jewelry-size-guide">
+        Jewelry Size Guide
+      </a>
+    </li>
+  </ul>
+</section>
+```
+
+#### B. Product Links
+
+```liquid
+<a href="{{ product.url }}">
+  {{ product.title | escape }}
+</a>
+```
+
+#### C. Collection Links
+
+```liquid
+<a href="{{ collection.url }}">
+  {{ collection.title | escape }}
+</a>
+```
+
+在 Shopify 中，优先使用对象自身提供的 URL，避免手动拼接错误路径。
+
+### 14. Technical Validation
+
+检查：
+
+- 是否输出真实 `<a href>`。
+- 是否链接到正确的 canonical URL。
+- 是否存在 404。
+- 是否存在重定向链。
+- 是否有空锚文本。
+- 是否存在孤立页面。
+- 是否因为 JavaScript 导致链接缺失。
+- 移动端是否保留重要链接。
+- 链接是否被错误的 `nofollow` 处理。
+
+Google 官方链接指南：
+
+[Link Best Practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+
+---
+
+## PART 09 — Internal Linking Audit｜内部链接审计
+
+### 15. Audit Objectives
+
+内部链接审计不是简单统计网站有多少链接。
+
+主要检查：
+
+1. 重要页面是否有站内入口。
+2. 链接是否有效。
+3. 锚文本是否描述准确。
+4. 页面关系是否合理。
+5. 重要内容是否容易到达。
+6. 是否存在孤立页面。
+7. 是否存在不必要的重定向。
+8. 是否存在链接到失效页面的情况。
+
+### 15.1 Tools
+
+| Tool | Main Purpose |
+|---|---|
+| Google Search Console | 检查索引和部分链接报告 |
+| Screaming Frog SEO Spider | 抓取内部链接、孤立页面和状态码 |
+| Ahrefs Site Audit | 内链结构与站点问题审计 |
+| Sitebulb | 可视化网站架构和链接关系 |
+| Browser / DevTools | 检查实际 HTML 与交互 |
+
+工具说明：
+
+- Google Search Console 的 Links 报告并不是完整的实时内部链接数据库。
+- 第三方爬虫的抓取结果受抓取设置、渲染方式和访问权限影响。
+- 重要问题应结合页面源码、浏览器渲染和实际 URL 进一步确认。
+
+### 15.2 Internal Link Audit Workflow
+
+```text
+Start Crawl
+    |
+    v
+Collect Internal URLs
+    |
+    v
+Collect Source and Target Links
+    |
+    v
+Check HTTP Status
+    |
+    v
+Identify Orphan Pages
+    |
+    v
+Review Anchor Text
+    |
+    v
+Review Link Depth
+    |
+    v
+Review Important Page Coverage
+    |
+    v
+Create Fix List
+    |
+    v
+Implement
+    |
+    v
+Re-crawl and Verify
+```
+
+### 15.3 Audit YAML Template
+
+```yaml
+audit:
+  project: "alloy-wheels"
+  date: "2026-12-15"
+  auditor: ""
+
+page:
+  url: "/resources/wheel-pcd-guide/"
+  page_type: "article"
+  business_priority: "P1"
+
+internal_links:
+  incoming_links: null
+  outgoing_links: null
+  crawlable_links: null
+  broken_links: null
+  redirect_links: null
+
+checks:
+  has_incoming_internal_link: false
+  anchor_text_descriptive: false
+  hierarchy_is_clear: false
+  related_content_present: false
+  navigation_accessible: false
+  mobile_links_available: false
+
+issues: []
+
+actions:
+  - task: ""
+    priority: "P1"
+    owner: ""
+    status: "pending"
+
+verification:
+  recrawled: false
+  human_approved: false
+```
+
+---
+
+## PART 10 — Practical Exercises｜实战练习
+
+### 16. Exercise A — Build a Wheel Internal Link Map
+
+为以下页面建立内部链接关系：
+
+1. Homepage。
+2. Forged Wheels Category。
+3. Product FW-1701。
+4. Wheel PCD Guide。
+5. Wheel Offset Guide。
+6. Center Bore Guide。
+7. Wheel Fitment Guide。
+8. OEM / ODM Page。
+9. Quality Control Page。
+10. Contact Page。
+
+要求：
+
+- 标记核心页面。
+- 标记产品分类关系。
+- 标记文章之间的关系。
+- 标记从内容到商业页面的转化路径。
+- 每个重要页面至少有一个合理的站内入口。
+- 不要为了完成任务而建立不相关链接。
+
+### 17. Exercise B — Anchor Text Rewrite
+
+改进以下锚文本：
+
+| Original | Rewrite |
+|---|---|
+| Click here | ? |
+| Read more | ? |
+| This guide | ? |
+| Product | ? |
+| Learn more | ? |
+
+目标页面：
+
+- Wheel PCD Guide。
+- Gold Plated Jewelry Care。
+- OEM Wheel Manufacturing。
+- Ring Size Guide。
+- Forged Wheels Collection。
+
+### 18. Exercise C — Build Topic Clusters
+
+主题 A：
+
+`Wheel Fitment`
+
+建立：
+
+- 一个 Pillar Page。
+- 五个 Supporting Pages。
+- 页面之间的双向链接。
+- 合理的 Breadcrumb。
+- 产品转化入口。
+
+主题 B：
+
+`Jewelry Materials`
+
+建立：
+
+- 一个 Materials Guide。
+- Base Metal Guide。
+- Gold Plating Guide。
+- Gemstone Guide。
+- Jewelry Care Guide。
+- 对应产品和 Collection 链接。
+
+### 19. Exercise D — Technical Link Review
+
+检查下面两种实现：
+
+```html
+<a href="/resources/wheel-pcd-guide/">
+  Wheel PCD Guide
+</a>
+```
+
+```html
+<div onclick="location.href='/resources/wheel-pcd-guide/'">
+  Wheel PCD Guide
+</div>
+```
+
+说明它们在 HTML 语义、无障碍和搜索引擎抓取方面的区别。
+
+### 20. Exercise E — Orphan Page Investigation
+
+假设你新发布了一篇：
+
+`/resources/wheel-load-rating-guide/`
+
+但网站其他页面没有链接到它。
+
+请设计修复计划：
+
+- 哪些已有页面适合链接到它？
+- 使用什么 Anchor Text？
+- 应该放在正文还是 Related Content？
+- 是否需要加入 Resources 导航？
+- 如何重新抓取验证？
+
+---
+
+## PART 11 — Knowledge Check｜课后测试
+
+#### Q1. Internal Link 是什么？
+
+A. 指向其他域名的链接。  
+B. 同一网站页面之间的链接。  
+C. 只存在于 Footer 的链接。  
+D. 图片文件链接。
+
+#### Q2. Contextual Link 通常放在哪里？
+
+A. 页面正文的相关上下文中。  
+B. 只放在 Header。  
+C. 只放在 Footer。  
+D. 只放在 XML Sitemap。
+
+#### Q3. Google 推荐怎样的 Anchor Text？
+
+A. 尽可能长。  
+B. 尽可能重复关键词。  
+C. 简洁、描述准确、与目标页面相关。  
+D. 所有链接都使用 Click Here。
+
+#### Q4. Link Hierarchy 的作用是什么？
+
+A. 增加 URL 长度。  
+B. 组织页面之间的层级与关系。  
+C. 让所有页面互相链接。  
+D. 让 Footer 更长。
+
+#### Q5. Related Content 的主要作用是什么？
+
+A. 增加无关链接。  
+B. 提供与当前内容相关的延伸资源。  
+C. 替代主导航。  
+D. 隐藏旧文章。
+
+#### Q6. Navigation Links 包含哪些类型？
+
+A. Header。  
+B. Breadcrumb。  
+C. Footer。  
+D. 以上全部。
+
+#### Q7. Google 通常能够抓取哪种链接？
+
+A. `<div onclick="...">`  
+B. `<a href="/page/">Page</a>`  
+C. 只有 CSS 背景图。  
+D. 只有 JavaScript 函数名称。
+
+#### Q8. Google 是否规定每个页面只能有固定数量的内部链接？
+
+A. 是。  
+B. 否。
+
+#### Q9. 新发布的文章应该怎样获得内部链接？
+
+A. 只等待 XML Sitemap。  
+B. 从主题相关的已有页面建立合理入口。  
+C. 只在 Footer 添加一次。  
+D. 复制其他网站的链接。
+
+#### Q10. Link Equity 应如何理解？
+
+A. 可以直接通过第三方工具精确读取 Google PageRank。  
+B. 只取决于链接数量。  
+C. 是理解链接信号与页面关系的概念，不能简化成固定分配公式。  
+D. 只适用于外部链接。
+
+---
+
+## PART 12 — Obsidian Knowledge Base｜知识库结构
+
+### 21. Folder Structure
+
+```text
+SEO/
+└── 05-On-Page-SEO/
+    ├── 01-Page-Elements/
+    ├── 02-Content-Optimization/
+    ├── 03-Internal-Linking/
+    │   ├── README.md
+    │   ├── 01-Contextual-Links/
+    │   ├── 02-Anchor-Text/
+    │   ├── 03-Link-Hierarchy/
+    │   ├── 04-Related-Content/
+    │   ├── 05-Navigation-Links/
+    │   ├── 06-Link-Equity/
+    │   ├── 07-Topic-Clusters/
+    │   ├── 08-Link-Audit/
+    │   └── 09-Implementation/
+    └── 04-On-Page-SEO-Reports/
+```
+
+### 22. Project Assets
+
+```text
+projects/
+├── alloy-wheels/
+│   └── seo/
+│       ├── site-architecture/
+│       ├── internal-link-maps/
+│       ├── topic-clusters/
+│       ├── anchor-text-maps/
+│       └── audit-reports/
+│
+└── jewelry/
+    └── seo/
+        ├── site-architecture/
+        ├── internal-link-maps/
+        ├── collection-links/
+        ├── related-products/
+        └── audit-reports/
+```
+
+建议为每个页面维护稳定的 URL、页面类型、主题、优先级和相关页面信息。不要仅靠人工记忆维护几十到几百个页面之间的链接关系。
+
+---
+
+## PART 13 — Official & Recommended Resources｜官方与优秀参考资料
+
+### A. Google Search Central — Official Documentation
+
+#### 01. Link Best Practices for Google
+
+[Google 官方链接规范](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+
+重点：
+
+- Crawlable Links。
+- HTML `<a href>`。
+- Anchor Text。
+- Internal Links。
+- External Links。
+- `nofollow`、`sponsored`、`ugc`。
+
+#### 02. SEO Starter Guide
+
+[Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+重点：
+
+- Google 如何发现页面。
+- 站点组织。
+- 页面之间的链接。
+- 描述性链接文字。
+- 网站导航和内容发现。
+
+#### 03. Sitelinks
+
+[Google — Learn About Sitelinks](https://developers.google.com/search/docs/appearance/sitelinks)
+
+重点：
+
+- Google 如何分析网站链接结构。
+- 逻辑清晰的网站结构。
+- 重要页面之间的链接。
+- 简洁准确的 Anchor Text。
+
+#### 04. Breadcrumb Structured Data
+
+[Google — Breadcrumb Structured Data](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+
+重点：
+
+- BreadcrumbList。
+- 页面层级。
+- 搜索结果中的面包屑展示。
+
+### B. SEO Industry Guides
+
+#### 05. Ahrefs — Internal Links for SEO: An Actionable Guide
+
+[Read Ahrefs Guide](https://ahrefs.com/blog/internal-links-for-seo/)
+
+重点：
+
+- Internal Link Types。
+- Pyramid Structure。
+- Topic Clusters。
+- Contextual Links。
+- Anchor Text。
+- Internal Link Audit。
+- Link Equity。
+
+该文章在 2026 年 3 月更新，可作为本课主要的第三方实操参考。
+
+#### 06. Ahrefs — What Are Internal Links?
+
+[Read Ahrefs SEO Glossary](https://ahrefs.com/seo/glossary/internal-link)
+
+重点：
+
+- Internal vs External Links。
+- Structural vs Contextual Links。
+- Anchor Text。
+
+### C. Development Documentation
+
+#### 07. Next.js Link Component
+
+[Next.js Official Documentation](https://nextjs.org/docs/app/api-reference/components/link)
+
+重点：
+
+- `next/link`。
+- Client-side Navigation。
+- 内部链接实现。
+
+#### 08. Shopify Liquid
+
+[Shopify Liquid Documentation](https://shopify.dev/docs/api/liquid)
+
+重点：
+
+- Product URL。
+- Collection URL。
+- Navigation。
+- Theme Sections。
+
+---
+
+## 14. Key Takeaways｜本课总结
+
+本课六个模块：
+
+1. **Contextual Links：** 在正文的合理上下文中链接相关页面。
+2. **Anchor Text：** 使用准确、自然、描述清楚的锚文本。
+3. **Link Hierarchy：** 建立清晰的网站页面层级和主题关系。
+4. **Related Content：** 为用户提供真正相关的延伸内容。
+5. **Navigation Links：** 通过 Header、Footer、Breadcrumb、Sidebar 和 Pagination 帮助用户导航。
+6. **Link Equity Distribution：** 让内部链接结构合理反映网站重要页面和内容关系。
+
+最重要的原则：
+
+**内部链接不是把所有页面连在一起，而是让每一个链接都有清晰的目的、合理的上下文和明确的目标页面。**
+
+---
+
+## 15. Next Lesson｜下一课
+
+路线图显示，Internal Linking 之后进入：
+
+**Content Strategy — 内容策略**
+
+建议下一阶段围绕以下方向学习：
+
+1. Content Strategy Fundamentals。
+2. Content Pillars。
+3. Topic Clusters。
+4. Editorial Calendar。
+5. Content Funnel。
+6. Content Mapping。
+7. Content Repurposing。
+8. Content Governance。
+9. Content Performance。
+10. SEO + GEO Content Strategy。
+
+**本课毕业实践：** 分别为轮毂 B2B 独立站和饰品 Shopify 店铺绘制一份 Internal Link Map，完成页面层级、导航、锚文本、上下文链接、相关内容模块和孤立页面检查。

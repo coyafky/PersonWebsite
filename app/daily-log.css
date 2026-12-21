@@ -1,0 +1,40 @@
+.daily-log-page .collection-list-body { display: grid; gap: var(--space-8); }
+.daily-log-intro { display: flex; justify-content: space-between; gap: var(--space-6); align-items: end; padding: 20px 24px; background: var(--surface); box-shadow: var(--shadow-card); clip-path: var(--torn-small); }
+.daily-log-intro p { max-width: 680px; margin: 0; font-size: var(--text-lg); line-height: 1.65; }
+.daily-log-intro span { flex: none; color: var(--muted); font-size: var(--text-sm); }
+.daily-log-intro strong { color: var(--accent); font-family: var(--font-utility); font-size: var(--text-lg); }
+.daily-log { display: grid; gap: var(--space-9); }
+.daily-log-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--text); box-shadow: var(--shadow-card); }
+.daily-log-stats > div { display: grid; gap: 8px; min-height: 112px; padding: 20px; background: var(--surface); }
+.daily-log-stats span, .daily-log-kicker { color: var(--muted); font-family: var(--font-utility); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.daily-log-stats strong { font-size: clamp(22px, 3vw, 34px); line-height: 1.1; }
+.daily-log-stats small { font-size: 13px; font-weight: 500; }
+.daily-log-section-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); padding-bottom: 18px; box-shadow: 0 2px 0 var(--text); }
+.daily-log-section-heading h2, .daily-log-selection h2 { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(24px, 3.5vw, 42px); line-height: 1.1; }
+.daily-log-section-heading p { max-width: 320px; margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.daily-log-month { margin-top: 24px; padding: 24px; background: var(--surface); box-shadow: var(--paper-lift); clip-path: var(--torn-card); }
+.daily-log-month-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.daily-log-month h3 { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 4vw, 42px); }
+.daily-log-month-nav { display: grid; place-items: center; width: 42px; height: 42px; border: 0; color: var(--on-dark); background: var(--accent); cursor: pointer; font-size: 22px; }
+.daily-log-month-nav:disabled { color: var(--muted); background: var(--surface-soft); cursor: not-allowed; }
+.daily-log-month-meta { margin: 8px 0 22px; color: var(--muted); font-family: var(--font-utility); font-size: 11px; }
+.daily-log-weekdays, .daily-log-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.daily-log-weekdays { margin-bottom: 6px; color: var(--muted); font-family: var(--font-utility); font-size: 10px; }
+.daily-log-day-cell { min-height: 92px; padding: 4px; background: var(--surface-soft); box-shadow: var(--shadow-border); }
+.daily-log-day-cell:not(.has-posts) { background: transparent; box-shadow: none; }
+.daily-log-date-button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 3px 5px; border: 0; color: var(--muted); background: transparent; font-family: var(--font-utility); font-size: 11px; text-align: left; }
+.daily-log-day-cell.has-posts .daily-log-date-button { color: var(--accent); font-weight: 700; cursor: pointer; }
+.daily-log-day-cell.has-posts.is-selected { box-shadow: 0 0 0 2px var(--accent); }
+.daily-log-day-cell.has-posts .daily-log-date-button:hover, .daily-log-day-cell.has-posts .daily-log-date-button:focus-visible { color: var(--text); outline: none; }
+.daily-log-day-cell b { display: inline-grid; place-items: center; min-width: 17px; min-height: 17px; border-radius: 999px; color: var(--on-dark); background: var(--accent); font-size: 10px; }
+.daily-log-day-cards { display: grid; gap: 4px; }
+.daily-log-day-card { display: flex; justify-content: space-between; gap: 4px; padding: 5px 6px; overflow: hidden; color: var(--text); background: var(--surface); font-size: 11px; line-height: 1.25; text-overflow: ellipsis; }
+.daily-log-day-card:hover, .daily-log-day-card:focus-visible { color: var(--on-dark); background: var(--accent); outline: none; }
+.daily-log-day-card span { flex: none; color: var(--accent); }.daily-log-day-card:hover span, .daily-log-day-card:focus-visible span { color: var(--on-dark); }
+.daily-log-selection { padding: 28px; background: var(--surface); box-shadow: var(--paper-lift); clip-path: var(--torn-card); }
+.daily-log-selection-heading { display: flex; justify-content: space-between; gap: var(--space-5); align-items: start; }.daily-log-count { padding: 5px 10px; color: var(--on-dark); background: var(--accent); font-family: var(--font-utility); font-size: 11px; }
+.daily-log-selected-list { display: grid; gap: 10px; margin-top: 24px; }.daily-log-selected-card { display: flex; justify-content: space-between; gap: 16px; padding: 16px; background: var(--surface-soft); box-shadow: var(--shadow-border); }.daily-log-selected-card h3 { margin: 0; font-size: var(--text-lg); }.daily-log-selected-card h3 a:hover { color: var(--accent); }.daily-log-selected-card p { max-width: 720px; margin: 6px 0 0; color: var(--muted); font-size: var(--text-sm); }.daily-log-selected-card > span { color: var(--accent); font-size: var(--text-lg); }
+.daily-log-timeline { position: relative; display: grid; gap: 0; margin: 26px 0 0; padding: 0 0 0 28px; list-style: none; box-shadow: inset 2px 0 0 var(--text); }.daily-log-timeline li { position: relative; display: grid; grid-template-columns: minmax(130px, .4fr) 1fr; gap: 24px; padding: 0 0 28px; }.daily-log-timeline li::before { content: ""; position: absolute; left: -34px; top: 4px; width: 10px; height: 10px; background: var(--surface); box-shadow: 0 0 0 2px var(--text); }.daily-log-timeline li.is-busy::before { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }.daily-log-timeline time { color: var(--muted); font-family: var(--font-utility); font-size: 12px; }.daily-log-timeline li > div { display: grid; gap: 5px; }.daily-log-timeline li > div > span { color: var(--accent); font-size: 12px; font-weight: 600; }.daily-log-timeline a { font-size: var(--text-base); }.daily-log-timeline a:hover { color: var(--accent); }.daily-log-timeline a b { color: var(--accent); font-weight: 400; }
+.daily-log-empty { padding: 32px; color: var(--muted); background: var(--surface); }
+@media (max-width: 780px) { .daily-log-intro, .daily-log-section-heading { display: grid; align-items: start; }.daily-log-stats { grid-template-columns: repeat(2, 1fr); }.daily-log-selection { padding: 22px; }.daily-log-timeline li { grid-template-columns: 1fr; gap: 6px; } }
+@media (max-width: 480px) { .daily-log-stats > div { min-height: 92px; padding: 14px; }.daily-log-month { padding: 14px; }.daily-log-day-cell { min-height: 68px; padding: 2px; }.daily-log-day-card { padding: 4px; font-size: 10px; }.daily-log-selection-heading { display: grid; }.daily-log-section-heading h2, .daily-log-selection h2 { font-size: 28px; } }

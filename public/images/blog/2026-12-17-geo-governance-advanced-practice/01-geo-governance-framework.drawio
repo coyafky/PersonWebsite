@@ -1,0 +1,25 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="560" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="GEO 治理四层架构：战略、三条支柱与监控反馈" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="top" value="&lt;b&gt;战略与运营层&lt;/b&gt;　目标 · RACI · 预算 · 跨团队协同" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="100" y="74" width="760" height="50" as="geometry" /></mxCell>
+    <mxCell id="p1" value="&lt;b&gt;内容治理&lt;/b&gt;&lt;br&gt;所有权 · 审批流&lt;br&gt;事实核验 · 更新计划&lt;br&gt;版本控制 · 数据保留" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="100" y="164" width="240" height="120" as="geometry" /></mxCell>
+    <mxCell id="p2" value="&lt;b&gt;检索优化&lt;/b&gt;&lt;br&gt;段落级相关 · 语义覆盖&lt;br&gt;可检索结构 · 上下文链接&lt;br&gt;来源可靠 · 检索测试" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="360" y="164" width="240" height="120" as="geometry" /></mxCell>
+    <mxCell id="p3" value="&lt;b&gt;负责任优化&lt;/b&gt;&lt;br&gt;透明归属 · 避免虚构&lt;br&gt;隐私 · 偏见审查&lt;br&gt;版权 · AI 爬虫策略" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="620" y="164" width="240" height="120" as="geometry" /></mxCell>
+    <mxCell id="mon" value="&lt;b&gt;监控 · 审计 · 报告&lt;/b&gt;&lt;br&gt;季度审计 · 自动监控风险 · 月度分层报告" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="100" y="350" width="760" height="60" as="geometry" /></mxCell>
+    <mxCell id="loop" value="反馈：发现问题，回流到战略与三条支柱，持续改进" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="100" y="446" width="760" height="50" as="geometry" /></mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="top" target="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="top" target="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="top" target="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="p1" target="mon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e5" edge="1" parent="1" source="p2" target="mon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e6" edge="1" parent="1" source="p3" target="mon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e7" edge="1" parent="1" source="mon" target="loop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

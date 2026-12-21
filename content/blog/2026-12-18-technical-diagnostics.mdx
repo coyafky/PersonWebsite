@@ -1,0 +1,1801 @@
+---
+title: "技术 SEO 诊断：状态码、重定向链、死链、重复页与日志分析"
+date: "2026-12-18"
+summary: "系统学习 HTTP Status Codes、Redirect Chains、Broken Links、Duplicate Pages、Log File Analysis 与 Structured Data Validation。依据 Google Search Central、Search Console、Screaming Frog 和 Ahrefs 资料，建立可执行的 Technical SEO Audit 流程。"
+tags:
+  - "SEO"
+  - "技术SEO"
+  - "诊断"
+  - "日志分析"
+status: draft
+cover: "/images/blog/2026-12-18-technical-diagnostics/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 9.1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Technical SEO diagnostics: HTTP status codes, redirect chains, broken links, duplicate pages, log file analysis and structured data validation."
+---
+
+
+
+> **本课核心：系统发现网站中的技术问题，判断它们对用户、搜索引擎抓取和索引的影响，并建立从诊断、修复到验证的闭环。**
+
+本课根据学习路线图截图整理。截图中可以明确辨认出六个知识点：
+
+1. HTTP Status Codes — HTTP 状态码。
+2. Redirect Chains — 重定向链。
+3. Broken Links — 失效链接。
+4. Duplicate Pages — 重复页面。
+5. Log File Analysis — 日志文件分析。
+6. Structured Data Validation — 结构化数据验证。
+
+截图最上方还有一个被裁切的模块，名称无法辨认，因此本课不对它进行猜测或补写。
+
+本课将结合两个实际项目：
+
+- **Alloy Wheels B2B：** Next.js + Payload CMS。
+- **Jewelry B2C：** Shopify。
+
+资料优先采用 Google Search Central、Google Search Console、Google Crawling Infrastructure 官方文档，并补充 Ahrefs、Screaming Frog 的技术审计教程和案例。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-technical-diagnostics/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 识别 2xx、3xx、4xx、5xx HTTP 状态码。
+2. 判断 301、302、404、410、429、500、503 等状态码的业务含义。
+3. 发现并修复 Redirect Chains、Redirect Loops。
+4. 识别内部失效链接、外部失效链接和孤立页面。
+5. 理解重复内容、URL 参数和 Canonical 之间的关系。
+6. 读取服务器 Access Logs，分析真实搜索引擎爬虫的访问行为。
+7. 验证 Googlebot 请求，避免把伪装 User-Agent 当成真实 Googlebot。
+8. 使用 Rich Results Test、Schema Markup Validator 和 Search Console 检查结构化数据。
+9. 建立可重复执行的 Technical SEO Audit。
+10. 为 Next.js 和 Shopify 项目建立问题优先级、责任人、修复和复测机制。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 09A 讲「Technical SEO」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 02. Technical Diagnostics Workflow｜技术诊断工作流
+
+Technical Diagnostics 不是简单地运行一次 SEO 工具，然后把所有错误都修复。
+
+专业审计应该先判断问题是否真实存在、是否影响重要页面、是否值得优先处理。
+
+### 2.1 The Diagnostic Loop
+
+```mermaid
+flowchart TD
+    A["Discover<br/>发现问题"] --> B["Classify<br/>分类问题"]
+    B --> C["Assess Impact<br/>评估影响"]
+    C --> D["Find Root Cause<br/>定位根因"]
+    D --> E["Prioritize<br/>确定优先级"]
+    E --> F["Fix<br/>实施修复"]
+    F --> G["Validate<br/>验证结果"]
+    G --> H["Monitor<br/>持续监控"]
+    H --> A
+```
+
+### 2.2 Technical Issue Priority
+
+建议团队采用以下优先级：
+
+| Priority | 含义 | 典型问题 |
+|---|---|---|
+| P0 | 阻断核心业务或重要页面 | 全站 5xx、重要页面错误重定向、全站意外 Noindex |
+| P1 | 影响重要页面抓取、索引或转化 | 核心产品页 404、错误 Canonical、关键页面失效 |
+| P2 | 影响用户体验或技术质量 | 内部链接指向重定向、重复 URL、结构化数据错误 |
+| P3 | 低风险优化项 | 少量非关键外链失效、非关键页面的小型清理 |
+
+优先级不能只根据工具的红色警告决定。要结合页面价值、流量、转化、抓取情况和修复成本。
+
+---
+
+## PART 01 — HTTP Status Codes｜HTTP 状态码
+
+### 03. What Are HTTP Status Codes?
+
+HTTP Status Code 是服务器在收到客户端请求后，通过 HTTP Response 返回的状态编号。
+
+它告诉浏览器、搜索引擎和其他客户端：请求是否成功、是否需要跳转，或者是否发生错误。
+
+技术 SEO 必须理解 HTTP 状态码，因为 Googlebot 会根据服务器返回的状态处理 URL。
+
+### 3.1 Five Status Code Categories
+
+| Category | 含义 | 常见状态码 |
+|---|---|---|
+| 1xx | Informational 信息性响应 | 100 |
+| 2xx | Success 成功 | 200、201、204 |
+| 3xx | Redirection 重定向 | 301、302、303、304、307、308 |
+| 4xx | Client Error 客户端错误 | 400、401、403、404、410、429 |
+| 5xx | Server Error 服务器错误 | 500、502、503、504 |
+
+### 3.2 200 OK
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+```
+
+表示服务器成功处理请求并返回内容。
+
+SEO 注意事项：
+
+- 重要页面通常应返回 200。
+- 200 不保证页面会进入 Google 索引。
+- 如果页面返回 200，但实际内容是“页面不存在”或空白错误内容，可能被识别为 Soft 404。
+
+### 3.3 301 Moved Permanently
+
+```http
+HTTP/1.1 301 Moved Permanently
+Location: https://example.com/new-page/
+```
+
+表示资源永久迁移到新 URL。
+
+适用场景：
+
+- 网站更换域名。
+- 页面 URL 永久改变。
+- 产品分类重新组织。
+- 旧页面合并到具有明确替代关系的新页面。
+
+通常应使用服务器端永久重定向。
+
+### 3.4 302 Found
+
+```http
+HTTP/1.1 302 Found
+Location: https://example.com/temporary-page/
+```
+
+表示临时重定向。
+
+适用场景：
+
+- 页面临时迁移。
+- 短期维护或活动安排。
+- 预计以后恢复原 URL 的场景。
+
+不要把所有重定向都机械地设置成 301。应该根据迁移是否永久选择状态码。
+
+### 3.5 404 Not Found
+
+```http
+HTTP/1.1 404 Not Found
+```
+
+表示服务器没有找到请求的资源。
+
+典型场景：
+
+- 产品已经删除。
+- URL 拼写错误。
+- 博客文章不存在。
+- 内部链接指向不存在的页面。
+
+404 并不一定是技术故障。
+
+如果某个 URL 从来不存在，返回 404 通常是正确行为。不要为了消除 Search Console 中的 404 报告，就把所有不存在的 URL 重定向到首页。
+
+### 3.6 410 Gone
+
+```http
+HTTP/1.1 410 Gone
+```
+
+表示资源已经永久移除。
+
+适合明确知道页面已永久删除、且没有合适替代页面的情况。
+
+Google 对 404 和 410 的索引处理总体相似。不要把 410 当成所有删除页面的必选项。
+
+### 3.7 429 Too Many Requests
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 60
+```
+
+表示客户端请求过于频繁，服务器实施了限流。
+
+对于 Googlebot，429 可能被视为服务器过载信号，导致抓取速度降低。
+
+需要检查：
+
+- CDN Rate Limiting。
+- WAF 规则。
+- API 限流。
+- 服务器资源限制。
+- 是否错误拦截正常搜索引擎爬虫。
+
+### 3.8 5xx Server Errors
+
+常见状态：
+
+| Status | 含义 |
+|---|---|
+| 500 | Internal Server Error |
+| 502 | Bad Gateway |
+| 503 | Service Unavailable |
+| 504 | Gateway Timeout |
+
+这些错误可能意味着：
+
+- 应用崩溃。
+- 数据库不可用。
+- 上游服务超时。
+- 服务器负载过高。
+- 部署或配置错误。
+
+Google 会因 5xx 和 429 等服务器错误信号暂时降低抓取速度。持续发生的错误可能影响已索引 URL 的保留。
+
+### 3.9 Status Code SEO Decision Table
+
+| 场景 | 建议处理 |
+|---|---|
+| 正常页面 | 返回 200 |
+| 页面永久迁移，有对应替代页面 | 301 或 308 |
+| 页面临时迁移 | 302 或 307 |
+| 页面不存在且无替代内容 | 404 或适用时 410 |
+| 服务器暂时维护 | 503，并合理处理 Retry-After |
+| 请求频率过高 | 检查 429 限流策略 |
+| 页面返回 200 但内容为空或错误 | 检查 Soft 404 |
+
+#### 重要纠偏
+
+- 200 不等于已索引。
+- 404 不等于必须修复。
+- 301 不应该指向无关页面。
+- 5xx 比普通不存在的 404 更需要及时关注。
+- 不要为了减少 404 数量而将不存在的 URL 全部重定向到首页。
+
+官方资料：
+
+- [Google — How HTTP Status Codes Affect Google's Crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- [Google — Troubleshoot Crawling Errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors)
+
+---
+
+## PART 02 — Redirect Chains｜重定向链
+
+### 04. What Is a Redirect Chain?
+
+Redirect Chain 是访问一个 URL 时，经过多个重定向才到达最终页面的情况。
+
+例如：
+
+```text
+URL A
+  ↓ 301
+URL B
+  ↓ 301
+URL C
+  ↓ 302
+URL D
+  ↓ 200
+Final Page
+```
+
+用户访问 URL A，实际需要经历多次跳转才能看到最终页面。
+
+### 4.1 Redirect Chain vs Redirect Loop
+
+#### Redirect Chain
+
+```text
+A → B → C → D
+```
+
+多个 URL 依次跳转到最终页面。
+
+#### Redirect Loop
+
+```text
+A → B → C → A
+```
+
+URL 之间形成循环，浏览器可能报告重定向次数过多。
+
+### 4.2 Why Redirect Chains Matter
+
+可能带来：
+
+- 额外网络请求。
+- 页面访问延迟。
+- 用户体验下降。
+- 爬虫处理效率降低。
+- 迁移关系变得难以维护。
+- 重定向规则互相冲突。
+
+Google 建议尽可能让旧 URL 直接跳转到最终 URL，而不是经过多层中间 URL。
+
+Googlebot 通常最多跟随 10 个重定向跳数，但这不是建议的网站配置目标。Google 建议尽可能直接跳转；无法直接跳转时，尽量保持跳数很少，通常不超过 3 跳，并低于 5 跳。
+
+### 4.3 Common Redirect Chain Example
+
+假设我们将轮毂产品页面迁移：
+
+```text
+/wheels/model-a
+    ↓
+/products/model-a
+    ↓
+/products/model-a/
+/alloy-wheels/model-a/
+```
+
+如果最终页面已经确定为：
+
+```text
+/alloy-wheels/model-a/
+```
+
+应尽量将旧 URL 直接重定向到最终地址。
+
+### 4.4 Redirect Audit Checklist
+
+- [ ] 检查所有 3xx URL。
+- [ ] 识别多跳 Redirect Chains。
+- [ ] 检查 Redirect Loops。
+- [ ] 检查重定向目标是否返回 200。
+- [ ] 检查目标页面是否相关。
+- [ ] 检查 Sitemap 是否仍包含旧 URL。
+- [ ] 更新内部链接，直接指向最终 URL。
+- [ ] 检查 Canonical 是否与最终 URL 一致。
+- [ ] 保留必要的历史重定向，避免破坏外部链接和旧入口。
+
+### 4.5 Redirect Mapping Template
+
+```yaml
+redirect:
+  source: "/wheels/model-a"
+  target: "/alloy-wheels/model-a/"
+  type: "301"
+
+  reason: "URL structure migration"
+
+  checks:
+    target_status: 200
+    redirect_hops: 1
+    loop_detected: false
+    canonical_matches: true
+    internal_links_updated: true
+
+  priority: "P1"
+  owner: ""
+  status: "pending"
+```
+
+官方资料：
+
+- [Google — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google — Site Moves with URL Changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+
+---
+
+## PART 03 — Broken Links｜失效链接
+
+### 05. What Are Broken Links?
+
+Broken Links 是指页面中的链接指向无法正常访问或无法到达预期资源的情况。
+
+分为：
+
+1. Internal Broken Links — 内部失效链接。
+2. External Broken Links — 外部失效链接。
+
+### 5.1 Internal Broken Links
+
+例如：
+
+```html
+<a href="/products/old-wheel/">
+  View Product
+</a>
+```
+
+如果 `/products/old-wheel/` 返回 404，内部链接就指向了失效页面。
+
+可能影响：
+
+- 用户无法访问目标内容。
+- 网站导航不完整。
+- 重要页面的内部链接关系受到影响。
+- 搜索引擎访问网站时遇到无效入口。
+
+### 5.2 External Broken Links
+
+例如：
+
+```html
+<a href="https://supplier-example.com/specification">
+  Supplier Specification
+</a>
+```
+
+如果外部网站删除了该页面，链接就可能失效。
+
+需要检查：
+
+- 外部资源是否已经迁移。
+- 是否存在拼写错误。
+- 是否需要替换成新的官方资料。
+- 该引用是否仍有必要保留。
+
+外部链接失效不等于网站一定受到排名惩罚，但可能损害内容可靠性和用户体验。
+
+### 5.3 Broken Links vs Orphan Pages
+
+两者不要混淆。
+
+| Concept | 含义 |
+|---|---|
+| Broken Link | 链接指向不可用的目标 |
+| Orphan Page | 页面没有来自网站其他页面的内部链接 |
+| Dead End Page | 页面缺少有用的后续导航入口 |
+| Redirecting Link | 链接指向一个需要重定向的 URL |
+
+Orphan Page 可能仍通过 Sitemap 或外部链接被发现，因此不能简单认为它完全无法被 Google 发现。
+
+### 5.4 How to Find Broken Links
+
+常用工具：
+
+- Screaming Frog SEO Spider。
+- Ahrefs Site Audit。
+- Semrush Site Audit。
+- Google Search Console（辅助发现相关问题）。
+
+审计流程：
+
+1. 输入网站首页。
+2. 启动爬取。
+3. 导出内部页面和链接。
+4. 筛选 4xx 响应。
+5. 查看 Source URL。
+6. 查看 Destination URL。
+7. 判断是否应该恢复、更新或删除链接。
+8. 修复后重新爬取验证。
+
+### 5.5 Broken Link Decision Matrix
+
+| 问题 | 处理方案 |
+|---|---|
+| 目标页面误删 | 恢复原页面 |
+| 目标页面迁移 | 更新链接或设置相关 301 |
+| 目标内容彻底删除 | 删除内部链接或保留正确 404 |
+| 外部资料迁移 | 更新到有效官方资源 |
+| URL 拼写错误 | 修正链接 |
+| 重要页面没有内部入口 | 增加相关内部链接 |
+
+不要把所有 404 都重定向到首页。只有存在真正相关的替代页面时，才应建立重定向。
+
+### 5.6 Link Audit Record
+
+```yaml
+link_issue:
+  source_url: "/resources/wheel-fitment-guide/"
+  target_url: "/guides/old-fitment/"
+  link_type: "internal"
+
+  response:
+    status_code: 404
+
+  business_impact: "medium"
+  page_priority: "P1"
+
+  recommended_action: "update_link"
+  replacement_url: "/guides/wheel-fitment/"
+
+  owner: ""
+  status: "open"
+```
+
+参考资料：
+
+- [Ahrefs — Technical SEO Guide](https://ahrefs.com/seo/technical-seo)
+- [Ahrefs — Technical SEO Audit](https://ahrefs.com/blog/technical-seo-audit/)
+
+---
+
+## PART 04 — Duplicate Pages｜重复页面
+
+### 06. What Are Duplicate Pages?
+
+Duplicate Pages 是指网站中存在多个 URL，但它们提供相同或高度相似的主要内容。
+
+重复页面并不必然违反 Google 的垃圾内容政策，但可能导致：
+
+- 搜索引擎需要判断哪个 URL 是代表版本。
+- 抓取资源用于处理重复 URL。
+- 网站内部链接指向多个不同版本。
+- 搜索表现数据分散。
+- 用户无法判断哪个 URL 才是正式页面。
+
+### 6.1 Common Duplicate URL Scenarios
+
+#### A. HTTP vs HTTPS
+
+```text
+http://example.com/product/
+https://example.com/product/
+```
+
+#### B. WWW vs Non-WWW
+
+```text
+https://www.example.com/product/
+https://example.com/product/
+```
+
+#### C. Trailing Slash
+
+```text
+https://example.com/product
+https://example.com/product/
+```
+
+#### D. Tracking Parameters
+
+```text
+/products/gold-ring/
+
+/products/gold-ring?utm_source=facebook
+
+/products/gold-ring?utm_campaign=summer
+```
+
+#### E. Sorting and Filtering
+
+```text
+/collections/rings
+
+/collections/rings?sort_by=price-ascending
+
+/collections/rings?filter.v.option.color=Gold
+```
+
+是否属于应该合并的重复页面，要结合实际内容、搜索意图和页面独立价值判断。
+
+### 6.2 Duplicate Content vs Similar Content
+
+不要把所有相似内容都判定为重复页面。
+
+例如：
+
+- 两个不同尺寸的产品可能有独立搜索需求。
+- 美国和英国的区域页面可能需要分别服务不同用户。
+- 两个不同产品分类可能有相似描述，但产品集合不同。
+- 产品颜色变体可能共享主体内容，但需要结合实际 URL、变体内容和搜索策略判断。
+
+核心是看主要内容是否相同或高度相似，以及它们是否应该拥有独立搜索入口。
+
+### 6.3 Canonicalization
+
+Canonical 是处理重复 URL 的核心技术之一。
+
+示例：
+
+```html
+<link
+  rel="canonical"
+  href="https://example.com/products/gold-ring/"
+/>
+```
+
+Google 对常见规范化信号的说明：
+
+| Signal | 强度 |
+|---|---|
+| Redirect | Strong |
+| rel="canonical" | Strong |
+| Sitemap Inclusion | Weak |
+
+多个信号可以配合使用，但应当指向一致的规范 URL。
+
+### 6.4 Duplicate Page Audit
+
+检查：
+
+- [ ] HTTP 和 HTTPS 是否统一。
+- [ ] WWW 和 Non-WWW 是否统一。
+- [ ] 尾部斜杠规则是否一致。
+- [ ] 参数 URL 是否产生大量重复版本。
+- [ ] Canonical 是否正确。
+- [ ] Sitemap 是否只包含规范 URL。
+- [ ] 内部链接是否指向规范 URL。
+- [ ] 多语言页面是否有正确的语言版本关系。
+- [ ] 产品变体是否符合预期索引策略。
+
+### 6.5 Shopify Example
+
+饰品产品：
+
+```text
+/products/gold-hoop-earrings
+
+/products/gold-hoop-earrings?variant=123
+
+/products/gold-hoop-earrings?utm_source=instagram
+```
+
+应该先检查 Shopify 输出的实际 HTML、Canonical、变体切换行为和搜索目标。
+
+不要仅凭 URL 有参数就全部禁止索引。
+
+### 6.6 Next.js Example
+
+建议在 Next.js 中统一管理 Canonical 生成逻辑：
+
+```ts
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://example.com/wheels/forged/",
+  },
+};
+```
+
+正式项目应根据页面数据动态生成规范 URL，并确保 Sitemap、Canonical、Redirect 和内部链接相互一致。
+
+官方资料：
+
+- [Google — URL Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+- [Google — Consolidate Duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google — Fix Canonicalization Issues](https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting)
+
+---
+
+## PART 05 — Log File Analysis｜日志文件分析
+
+### 07. What Is Log File Analysis?
+
+Log File Analysis 是通过分析服务器访问日志，了解真实客户端和搜索引擎爬虫实际如何访问网站。
+
+它与普通 SEO Spider Crawl 有重要区别：
+
+- SEO Spider：模拟爬虫访问网站，检查当前可发现的页面和链接。
+- Server Access Logs：记录服务器实际收到的请求。
+
+因此，日志能够帮助回答：
+
+- Googlebot 实际访问了哪些 URL？
+- 哪些页面被频繁抓取？
+- 哪些页面长期没有被抓取？
+- 爬虫是否频繁访问参数 URL？
+- 是否大量请求 404 页面？
+- 是否出现 5xx 或响应时间异常？
+- 爬虫主要访问哪些网站目录？
+
+### 7.1 What Is an Access Log?
+
+Web Server Access Log 通常每个请求记录一行信息。
+
+常见字段：
+
+| Field | 含义 |
+|---|---|
+| Timestamp | 请求时间 |
+| IP Address | 请求来源 IP |
+| Request Method | GET、POST 等 |
+| Requested URL | 请求 URL |
+| Status Code | 响应状态码 |
+| Response Size | 返回数据大小 |
+| User-Agent | 客户端标识 |
+| Referrer | 来源页面 |
+| Response Time | 请求处理耗时 |
+
+示例（简化）：
+
+```text
+203.0.113.10
+- - [15/Dec/2026:10:30:00 +0800]
+"GET /wheels/forged/ HTTP/1.1"
+200 18452
+"https://www.google.com/"
+"Googlebot"
+```
+
+这是示意格式，不代表真实 Googlebot 请求。
+
+### 7.2 Log File Analysis vs SEO Spider
+
+| Dimension | SEO Spider | Log File Analysis |
+|---|---|---|
+| 数据来源 | 主动爬取 | 真实服务器请求 |
+| 能发现链接 | 是 | 仅凭日志不完整 |
+| 能看到真实 Googlebot 请求 | 否 | 可以，前提是验证爬虫身份 |
+| 能发现爬虫请求的状态码 | 模拟请求状态 | 真实请求状态 |
+| 能分析抓取频率 | 不直接代表真实抓取频率 | 可以 |
+| 能发现未在当前网站链接中的 URL | 有限 | 可能从历史请求中发现 |
+
+两者结合，能够建立更完整的技术审计视图。
+
+### 7.3 Important: Verify Googlebot
+
+不能只看 User-Agent 就认定请求来自 Google。
+
+因为其他爬虫可能伪装：
+
+```text
+User-Agent: Googlebot
+```
+
+Google 官方建议使用：
+
+- Reverse DNS Lookup。
+- Google 发布的 IP Ranges。
+
+确认请求确实来自 Google 的爬虫。
+
+不要将来源不明的请求全部算作 Googlebot Crawl。
+
+### 7.4 Google Search Console Crawl Stats
+
+Google Search Console 的 Crawl Stats 报告可以查看：
+
+- Total Crawl Requests。
+- Total Download Size。
+- Average Response Time。
+- Host Status。
+- Crawl Responses。
+- File Types。
+- Crawl Purpose。
+- Googlebot Types。
+
+访问位置：
+
+```text
+Google Search Console
+    ↓
+Settings
+    ↓
+Crawl Stats
+```
+
+重要限制：
+
+Google 官方指出，Crawl Stats 面向高级用户；对于少于约 1,000 个页面的网站，通常不需要专门关注这一层级的抓取细节。
+
+因此，我们早期的 50–100 个轮毂型号网站，应优先做好页面架构、内部链接、状态码和索引，而不是过早投入复杂的日志分析。
+
+### 7.5 Log Analysis Workflow
+
+```mermaid
+flowchart TD
+    A["Export Server Access Logs"] --> B["Parse Log Fields"]
+    B --> C["Verify Search Bots"]
+    C --> D["Filter Googlebot Requests"]
+    D --> E["Group by URL / Directory"]
+    E --> F["Analyze Status Codes"]
+    F --> G["Analyze Crawl Frequency"]
+    G --> H["Compare with SEO Spider Crawl"]
+    H --> I["Prioritize Technical Fixes"]
+```
+
+### 7.6 Example Log Audit
+
+```yaml
+log_audit:
+  project: "Alloy Wheels B2B"
+  period:
+    start: "2026-12-01"
+    end: "2026-12-15"
+
+  bot:
+    name: "Googlebot"
+    verification: "verified"
+
+  metrics:
+    total_requests: null
+    successful_2xx: null
+    redirects_3xx: null
+    client_errors_4xx: null
+    server_errors_5xx: null
+    average_response_time_ms: null
+
+  observations:
+    frequently_crawled_directories: []
+    rarely_crawled_important_urls: []
+    parameter_url_requests: []
+    redirect_chains: []
+    server_errors: []
+
+  actions:
+    - issue: ""
+      priority: "P1"
+      owner: ""
+      status: "open"
+```
+
+### 7.7 Recommended Tools
+
+- [Screaming Frog Log File Analyser](https://www.screamingfrog.co.uk/log-file-analyser/)
+- [Screaming Frog — Introduction to Log Files](https://www.screamingfrog.co.uk/log-file-analyser/tutorials/introduction-to-log-files/)
+- [Google — Verify Googlebot Requests](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests)
+- [Google Search Console — Crawl Stats](https://support.google.com/webmasters/answer/9679690)
+
+---
+
+## PART 06 — Structured Data Validation｜结构化数据验证
+
+### 08. What Is Structured Data?
+
+Structured Data 是通过标准化格式向搜索引擎描述页面实体、属性和关系的数据。
+
+常见词汇：
+
+- Schema.org。
+- JSON-LD。
+- Microdata。
+- RDFa。
+- Rich Results。
+
+它帮助搜索引擎更明确地理解页面内容。
+
+例如：
+
+一个轮毂产品页面不只是普通文字，而是可以通过结构化数据表达：
+
+- Product Name。
+- Image。
+- Description。
+- Brand。
+- SKU。
+- Offers。
+- Price。
+- Availability。
+
+### 8.1 Schema.org vs Google Rich Results
+
+两者需要区分：
+
+**Schema.org：** 定义结构化数据词汇和类型体系。
+
+**Google Rich Results：** Google 支持的特定搜索结果增强展示形式。
+
+并不是所有 Schema.org 类型都能产生 Google Rich Results。
+
+即使结构化数据通过验证，也不保证 Google 一定展示富媒体搜索结果。
+
+### 8.2 JSON-LD
+
+JSON-LD 是 Google 推荐使用的一种结构化数据格式。
+
+示例：
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Example Wheel Supplier",
+  "url": "https://example.com/",
+  "logo": "https://example.com/logo.png"
+}
+</script>
+```
+
+### 8.3 Common Schema Types
+
+| Schema | 典型页面 |
+|---|---|
+| Organization | 企业官网 |
+| WebSite | 网站整体 |
+| BreadcrumbList | 面包屑导航 |
+| Product | 产品详情 |
+| Article | 博客文章 |
+| ProductGroup | 产品变体组，适用时 |
+| LocalBusiness | 符合条件的本地实体 |
+| VideoObject | 视频内容 |
+
+具体类型和属性应根据页面实际内容与 Google 当前支持情况选择。
+
+### 8.4 Product Schema Example
+
+适合用于产品详情页的简化示意：
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "17-inch Forged Alloy Wheel",
+  "description": "A forged alloy wheel for automotive applications.",
+  "image": [
+    "https://example.com/images/wheel-front.webp"
+  ],
+  "sku": "FW-1701",
+  "brand": {
+    "@type": "Brand",
+    "name": "Example Brand"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/wheels/fw-1701/",
+    "priceCurrency": "USD",
+    "price": "299.00",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+```
+
+这是演示数据。真实网站必须使用准确的产品信息、价格、库存和页面内容。不要为没有公开售价或不具备相关条件的 B2B 产品虚构 Offer。
+
+### 8.5 BreadcrumbList Example
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Alloy Wheels",
+      "item": "https://example.com/wheels/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Forged Wheels",
+      "item": "https://example.com/wheels/forged/"
+    }
+  ]
+}
+```
+
+### 8.6 Structured Data Validation Tools
+
+#### A. Google Rich Results Test
+
+用于检查页面是否具有 Google 支持的富媒体搜索结果资格。
+
+[Open Rich Results Test](https://search.google.com/test/rich-results)
+
+#### B. Schema Markup Validator
+
+用于验证更广泛的 Schema.org 结构化数据语法和类型。
+
+[Open Schema Markup Validator](https://validator.schema.org/)
+
+#### C. Google Search Console
+
+在 Search Console 中查看支持的 Rich Result Reports，例如：
+
+- Product snippets。
+- Merchant listings。
+- Breadcrumbs。
+- Article 等相关报告（以当前支持和检测情况为准）。
+
+#### D. URL Inspection
+
+检查 Google 实际抓取页面时是否能够发现结构化数据。
+
+### 8.7 Validation vs Eligibility vs Appearance
+
+这是最容易混淆的三个概念：
+
+| Stage | 含义 |
+|---|---|
+| Syntax Valid | 结构化数据语法正确 |
+| Eligible | 满足某类 Google Rich Result 的资格要求 |
+| Actually Displayed | Google 最终决定在搜索结果中展示 |
+
+通过验证不等于一定展示。
+
+即使符合资格，Google 也会根据搜索请求、设备、地区和其他因素决定是否显示富媒体结果。
+
+### 8.8 Structured Data Audit Checklist
+
+- [ ] JSON-LD 语法正确。
+- [ ] Schema 类型与页面内容一致。
+- [ ] 必需属性完整。
+- [ ] 不存在虚假价格或库存。
+- [ ] 不存在虚假评分和评论。
+- [ ] 图片 URL 可以访问。
+- [ ] 页面内容与结构化数据一致。
+- [ ] 没有重复或冲突的 Schema。
+- [ ] 使用 Rich Results Test 测试。
+- [ ] 使用 Schema Markup Validator 检查通用 Schema。
+- [ ] 使用 Search Console 监控相关报告。
+- [ ] 修改后重新验证。
+
+官方资料：
+
+- [Google — Structured Data Introduction](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
+- [Google — General Structured Data Guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [Google — Test Your Structured Data](https://developers.google.com/search/docs/appearance/structured-data)
+- [Google Search Console — Rich Result Reports](https://support.google.com/webmasters/answer/7552505)
+
+---
+
+## PART 07 — Six Modules Together｜六个模块如何协同工作
+
+### 09. Technical Diagnostics Architecture
+
+```mermaid
+flowchart TD
+    A["Technical SEO Audit"] --> B["HTTP Status Codes"]
+    A --> C["Redirect Chains"]
+    A --> D["Broken Links"]
+    A --> E["Duplicate Pages"]
+    A --> F["Log File Analysis"]
+    A --> G["Structured Data Validation"]
+
+    B --> H["Correct Response Behavior"]
+    C --> H
+    D --> I["Healthy Internal Linking"]
+    E --> J["Canonical URL Consistency"]
+    F --> K["Actual Bot Behavior"]
+    G --> L["Structured Data Quality"]
+
+    H --> M["Re-crawl and Verify"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
+
+### 9.1 Integrated Example
+
+假设轮毂网站原来有一个产品页面：
+
+```text
+/wheels/model-a
+```
+
+网站改版后，新页面变成：
+
+```text
+/alloy-wheels/model-a/
+```
+
+但发生了以下问题：
+
+1. 旧页面返回 404。
+2. 博客内部链接仍指向旧 URL。
+3. Sitemap 仍包含旧 URL。
+4. 新页面 Canonical 指向了另一个错误 URL。
+5. Access Log 显示 Googlebot 仍访问旧 URL。
+6. 新产品页的 Product Schema 缺少必要信息。
+
+这时需要分别处理：
+
+| 模块 | 诊断 | 修复 |
+|---|---|---|
+| HTTP Status | 旧页面 404 | 判断是否需要 301 |
+| Redirect Chains | 旧 URL 跳转路径 | 直接指向最终 URL |
+| Broken Links | 内部链接仍指向旧页面 | 更新内部链接 |
+| Duplicate Pages | 新旧 URL 信号不一致 | 统一 Canonical |
+| Log Analysis | 检查真实爬虫访问 | 验证 Googlebot 并分析日志 |
+| Structured Data | 产品数据不完整 | 修正 JSON-LD |
+
+这才是一套完整的 Technical Diagnostics。
+
+---
+
+## PART 08 — Practical SEO Audit｜实战审计
+
+### 10. Recommended Audit Tools
+
+| Tool | 适用工作 |
+|---|---|
+| Screaming Frog SEO Spider | 网站爬取、状态码、重定向、链接、重复页面 |
+| Ahrefs Site Audit | 技术问题扫描、链接、重定向、重复内容 |
+| Semrush Site Audit | 网站健康检查和问题分类 |
+| Google Search Console | 抓取、索引和富媒体报告 |
+| Rich Results Test | Google 富媒体资格测试 |
+| Schema Markup Validator | 通用 Schema 验证 |
+| Screaming Frog Log File Analyser | 服务器日志和真实爬虫分析 |
+
+### 10.1 Recommended Audit Workflow
+
+#### Step 1 — Crawl the Website
+
+使用 Screaming Frog SEO Spider：
+
+- 输入网站首页。
+- 设置适当的爬取范围。
+- 执行网站爬取。
+- 导出 Internal、Response Codes、Redirects、Canonicals 和 Structured Data 等数据。
+
+#### Step 2 — Check Status Codes
+
+筛选：
+
+- 3xx。
+- 4xx。
+- 5xx。
+- Soft 404（结合 Google 报告进一步判断）。
+
+#### Step 3 — Check Redirects
+
+- 识别重定向链。
+- 识别重定向循环。
+- 检查最终目标。
+- 更新内部链接。
+
+#### Step 4 — Check Broken Links
+
+- 内部链接。
+- 外部链接。
+- 图片和资源 URL。
+- 重要页面是否存在孤立问题。
+
+#### Step 5 — Check Duplicate Pages
+
+- URL 参数。
+- Canonical。
+- HTTP / HTTPS。
+- WWW / Non-WWW。
+- 语言版本。
+- 产品变体。
+
+#### Step 6 — Analyze Logs When Justified
+
+- 获取 Access Logs。
+- 验证 Googlebot。
+- 统计真实请求。
+- 分析状态码和目录。
+- 与 Spider Crawl 对比。
+
+对于规模较小的网站，这一步可以作为高级诊断，不必成为每次审计的强制流程。
+
+#### Step 7 — Validate Structured Data
+
+- Rich Results Test。
+- Schema Markup Validator。
+- Search Console Rich Result Reports。
+- URL Inspection。
+
+#### Step 8 — Re-crawl and Verify
+
+修复完成后重新爬取，并确认：
+
+- 问题是否消失。
+- 新页面是否返回正确状态。
+- Canonical 是否正确。
+- Redirect 是否直接到达最终页面。
+- 结构化数据是否通过验证。
+
+---
+
+## PART 09 — Project Implementation｜项目实践
+
+### 11. Alloy Wheels B2B — Next.js + Payload CMS
+
+重点审计：
+
+#### Product URLs
+
+```text
+/wheels/forged/model-a/
+/wheels/cast/model-b/
+/wheels/flow-formed/model-c/
+```
+
+检查：
+
+- 产品删除后的处理。
+- 产品 URL 迁移。
+- 产品 Canonical。
+- 产品规格数据。
+- Product Schema 的适用性。
+- 分类页和产品页之间的内部链接。
+
+#### Blog URLs
+
+```text
+/resources/wheel-fitment-guide/
+/resources/forged-vs-cast-wheels/
+```
+
+检查：
+
+- MDX 内容 URL。
+- 失效的文章引用。
+- 旧文章重定向。
+- Article Schema。
+- BreadcrumbList。
+- 内部链接关系。
+
+#### Suggested Audit Structure
+
+```text
+projects/
+└── alloy-wheels/
+    └── technical-seo/
+        ├── audit/
+        │   ├── status-codes.md
+        │   ├── redirects.yaml
+        │   ├── broken-links.yaml
+        │   ├── duplicate-pages.yaml
+        │   └── structured-data.md
+        │
+        ├── logs/
+        │   └── log-analysis.md
+        │
+        └── reports/
+            └── technical-diagnostics-report.md
+```
+
+### 11.1 Jewelry B2C — Shopify
+
+重点审计：
+
+#### Product URLs
+
+```text
+/products/gold-hoop-earrings
+
+/products/gold-hoop-earrings?variant=123
+```
+
+检查：
+
+- 产品变体 URL。
+- Canonical。
+- 产品删除与重定向。
+- 产品 Schema。
+- 图片 URL。
+- 第三方应用生成的链接。
+
+#### Collection URLs
+
+```text
+/collections/earrings
+
+/collections/earrings?sort_by=price-ascending
+```
+
+检查：
+
+- 筛选参数。
+- 排序参数。
+- 重复页面。
+- 分页链接。
+- Collection Canonical。
+
+#### Shopify Redirects
+
+Shopify Admin 通常可以在 URL Redirects 功能中管理旧 URL 和新 URL。
+
+迁移时：
+
+1. 导出旧 URL 清单。
+2. 创建 URL Mapping。
+3. 设置正确的重定向。
+4. 更新内部链接。
+5. 检查最终目标。
+6. 验证 Sitemap。
+7. 在 Search Console 中持续观察。
+
+不要仅为了消除 404 就把所有删除产品都重定向到首页。
+
+---
+
+## PART 10 — Technical SEO Audit SOP｜标准执行规范
+
+### 12. Audit Checklist
+
+#### A. HTTP Status Codes
+
+- [ ] 首页返回 200。
+- [ ] 核心分类页返回 200。
+- [ ] 重要产品页返回 200。
+- [ ] 不存在大面积 5xx。
+- [ ] 不存在错误的 429 限流。
+- [ ] 已删除页面返回符合实际情况的状态。
+- [ ] 检查 Soft 404。
+
+#### B. Redirect Chains
+
+- [ ] 重要旧 URL 有合理的迁移方案。
+- [ ] 永久迁移使用 301 或 308。
+- [ ] 临时迁移使用合适的临时状态码。
+- [ ] 不存在 Redirect Loops。
+- [ ] 不存在不必要的多跳重定向。
+- [ ] 内部链接指向最终 URL。
+
+#### C. Broken Links
+
+- [ ] 没有重要内部失效链接。
+- [ ] 外部引用仍然有效。
+- [ ] 重要图片资源正常。
+- [ ] 重要页面有内部链接入口。
+- [ ] 删除页面没有被错误链接。
+
+#### D. Duplicate Pages
+
+- [ ] HTTP / HTTPS 统一。
+- [ ] WWW / Non-WWW 统一。
+- [ ] Canonical 正确。
+- [ ] 参数 URL 经过检查。
+- [ ] Sitemap 只包含规范 URL。
+- [ ] 内部链接保持一致。
+- [ ] 多语言页面没有错误合并。
+
+#### E. Log File Analysis
+
+- [ ] 有必要时取得 Access Logs。
+- [ ] 确认日志字段完整。
+- [ ] 验证 Googlebot 身份。
+- [ ] 统计状态码。
+- [ ] 分析重要页面的抓取频率。
+- [ ] 与网站爬取结果进行对比。
+
+#### F. Structured Data
+
+- [ ] Schema 语法正确。
+- [ ] 类型符合实际页面。
+- [ ] 必要属性完整。
+- [ ] 数据与可见内容一致。
+- [ ] 没有虚假评价。
+- [ ] Rich Results Test 通过适用检查。
+- [ ] Search Console 相关报告正常。
+
+---
+
+## PART 11 — Case Studies & Further Reading｜优秀案例与进阶阅读
+
+以下资料分为三类：Google 官方技术规范、成熟 SEO 工具商的实操教程，以及公开的技术 SEO 审计案例。工具商的研究和案例属于第三方经验，不应与 Google 官方排名规则混为一谈。
+
+### 13. Google Official Documentation
+
+#### 01. HTTP Status Codes
+
+[How HTTP Status Codes Affect Google's Crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+
+学习重点：
+
+- 2xx、3xx、4xx、5xx 的处理。
+- 404 与 410。
+- 429 与服务器错误。
+- Soft 404。
+- 为什么 200 不代表收录。
+
+#### 02. Redirects
+
+[Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+
+学习重点：
+
+- 301 与 302 的区别。
+- 永久和临时重定向。
+- 服务器端重定向。
+- JavaScript Redirect 的限制。
+- URL 迁移策略。
+
+#### 03. Duplicate Pages
+
+[Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+
+学习重点：
+
+- 重复 URL 如何形成。
+- Google 如何选择 Canonical。
+- 参数 URL。
+- HTTP / HTTPS。
+- 多语言页面。
+
+#### 04. Structured Data
+
+[Structured Data Introduction](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
+
+学习重点：
+
+- Schema.org。
+- JSON-LD。
+- Google Rich Results。
+- 结构化数据政策。
+- 测试与验证。
+
+### 14. Industry Guides & Research
+
+#### 05. Ahrefs — Technical SEO Audit
+
+[How to Complete a Technical SEO Audit in 8 Steps](https://ahrefs.com/blog/technical-seo-audit/)
+
+推荐原因：
+
+- 从网站爬取开始。
+- 检查 4xx 状态码。
+- 检查孤立页面。
+- 检查重定向和内部链接。
+- 通过优先级安排修复工作。
+
+#### 06. Ahrefs — Technical SEO Guide
+
+[The Beginner's Guide to Technical SEO](https://ahrefs.com/seo/technical-seo)
+
+推荐原因：
+
+- 将技术 SEO 拆分为可理解的检查项目。
+- 对 Broken Links 和 Redirect Chains 有实操解释。
+- 适合建立技术 SEO 基础检查表。
+
+#### 07. Ahrefs — Technical SEO Research
+
+[We Studied Over 1 Million Domains to Find the Most Common Technical SEO Issues](https://ahrefs.com/blog/site-audit-study/)
+
+推荐原因：
+
+- 通过大规模网站数据观察技术问题分布。
+- 理解 3xx、重复内容、链接和页面问题的普遍性。
+- 学习如何区分常见问题与真正需要优先修复的问题。
+
+研究中的统计结果是特定样本和研究方法下的发现，不能直接当作所有网站的通用比例。
+
+#### 08. Screaming Frog — Log File Analysis
+
+[Introduction to Log Files](https://www.screamingfrog.co.uk/log-file-analyser/tutorials/introduction-to-log-files/)
+
+推荐原因：
+
+- 解释 Access Log 的结构。
+- 介绍请求时间、URL、User-Agent、Response Code。
+- 理解为什么日志可以补充普通网站爬取。
+
+#### 09. Screaming Frog — Log File Analyser
+
+[SEO Log File Analyser](https://www.screamingfrog.co.uk/log-file-analyser/)
+
+推荐原因：
+
+- 分析真实爬虫访问。
+- 查看抓取频率。
+- 发现 4xx 和 5xx。
+- 检查 Redirects。
+- 验证搜索引擎 Bot。
+- 比较日志和网站爬取数据。
+
+### 15. Public Technical SEO Case Example
+
+[JUSTGOODMOOD — Technical SEO Audit Case Study](https://www.copebusiness.com/case-studies/just-good-mood-technical-seo/)
+
+这个公开案例展示了分阶段技术审计的思路：
+
+1. 通过网站爬取定位技术问题。
+2. 处理大页面和图片资源问题。
+3. 修复重定向和页面元素问题。
+4. 检查 Search Console 中的索引分类。
+5. 调整结构化数据。
+6. 根据真实数据继续调查流量变化。
+
+案例中展示了对大量 URL、图片和索引问题的处理。它适合作为审计流程参考，但其中的业务结果不能直接推断为单一技术修复带来的排名提升。
+
+---
+
+## PART 12 — Practical Exercises｜实战练习
+
+### 16. Exercise A — HTTP Status Codes
+
+判断以下情况应该怎么处理：
+
+1. 产品页面正常显示。
+2. 旧产品页面永久迁移到新 URL。
+3. 临时活动页面结束后仍然需要恢复。
+4. 产品已经删除且没有替代品。
+5. 服务器突然返回 503。
+6. Googlebot 请求被错误的 WAF 规则返回 429。
+
+交付：
+
+- Status Code。
+- 选择理由。
+- 是否影响索引。
+- 修复或监控方法。
+
+### 17. Exercise B — Redirect Chains
+
+分析：
+
+```text
+/old-product/
+    ↓ 301
+/product/
+    ↓ 301
+/products/item-a/
+    ↓ 302
+/catalog/item-a/
+```
+
+回答：
+
+1. 有多少次跳转？
+2. 最终 URL 是什么？
+3. 哪些内部链接需要更新？
+4. 哪些 URL 应该保留重定向？
+5. 应该如何简化？
+
+### 18. Exercise C — Broken Links
+
+选择轮毂网站或饰品网站：
+
+- 抽查 20 个内部链接。
+- 抽查 20 个外部链接。
+- 检查图片资源。
+- 检查失效产品页面。
+- 检查孤立页面。
+
+输出问题清单和修复方案。
+
+### 19. Exercise D — Duplicate Pages
+
+检查：
+
+```text
+/products/ring-a
+
+/products/ring-a/
+
+/products/ring-a?utm_source=facebook
+
+/products/ring-a?variant=123
+```
+
+分析：
+
+- 是否重复？
+- 是否需要重定向？
+- 是否需要 Canonical？
+- 哪些 URL 需要保留？
+- 如何保持 Sitemap 和内部链接一致？
+
+### 20. Exercise E — Log File Analysis
+
+获取一份测试 Access Log：
+
+1. 解析 IP。
+2. 解析 Timestamp。
+3. 解析 URL。
+4. 解析 Status Code。
+5. 识别 User-Agent。
+6. 验证 Googlebot。
+7. 统计请求数量。
+8. 找出错误请求。
+
+输出 YAML 审计记录。
+
+### 21. Exercise F — Structured Data Validation
+
+分别测试：
+
+- 企业首页 Organization。
+- 轮毂产品 Product（适用时）。
+- 饰品产品 Product。
+- 博客 Article。
+- 面包屑 BreadcrumbList。
+
+使用：
+
+- Rich Results Test。
+- Schema Markup Validator。
+- Search Console。
+
+记录错误、警告和修复结果。
+
+---
+
+## PART 13 — Knowledge Check｜课后测试
+
+#### Q1. HTTP 301 表示什么？
+
+A. 页面不存在  
+B. 永久重定向  
+C. 临时重定向  
+D. 服务器错误
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. HTTP 404 一定意味着网站存在 SEO 故障吗？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** 不存在的 URL 返回 404 通常是正确行为，重点是判断是否有错误的内部链接或重要页面丢失。
+
+#### Q3. 什么是 Redirect Chain？
+
+A. 多个页面拥有相同标题  
+B. 一个 URL 经过多个重定向才到达最终页面  
+C. 图片加载失败  
+D. 页面没有 Canonical
+
+**查看答案**
+
+**答案：B。**
+
+#### Q4. Broken Internal Link 是什么？
+
+A. 链接指向不可用的站内资源  
+B. 链接指向正常外部网站  
+C. 网站加载速度慢  
+D. 图片没有 Alt
+
+**查看答案**
+
+**答案：A。**
+
+#### Q5. Duplicate Pages 应优先检查什么？
+
+A. Canonical 和 URL 结构  
+B. 图片颜色  
+C. 字体大小  
+D. 社交媒体粉丝数
+
+**查看答案**
+
+**答案：A。**
+
+#### Q6. Server Access Logs 主要记录什么？
+
+A. 用户的搜索关键词  
+B. 服务器实际收到的请求  
+C. Google 的排名算法  
+D. 网站的广告费用
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. 仅凭 User-Agent 中出现 Googlebot，就能确定请求来自 Google 吗？
+
+A. 能  
+B. 不能
+
+**查看答案**
+
+**答案：B。** 需要通过 IP 范围或反向 DNS 等方式验证。
+
+#### Q8. Rich Results Test 通过是否保证 Google 展示富媒体结果？
+
+A. 保证  
+B. 不保证
+
+**查看答案**
+
+**答案：B。**
+
+#### Q9. Schema.org 与 Google Rich Results 是完全相同的概念吗？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** Schema.org 是结构化数据词汇体系，Google Rich Results 是 Google 支持的搜索结果展示形式。
+
+#### Q10. 一个小型网站是否必须定期执行复杂的日志分析？
+
+A. 必须  
+B. 不一定，应根据规模和实际问题决定
+
+**查看答案**
+
+**答案：B。** 小型网站应优先解决重要页面、状态码、链接和索引问题。
+
+---
+
+## PART 14 — Obsidian Knowledge Base｜知识库结构
+
+### 22. Folder Structure
+
+```text
+SEO/
+└── 04-Technical-SEO/
+    ├── 01-Site-Architecture/
+    ├── 02-Crawling-and-Indexing/
+    ├── 03-Site-Performance/
+    ├── 04-Technical-Diagnostics/
+    │   ├── README.md
+    │   ├── 01-HTTP-Status-Codes/
+    │   ├── 02-Redirect-Chains/
+    │   ├── 03-Broken-Links/
+    │   ├── 04-Duplicate-Pages/
+    │   ├── 05-Log-File-Analysis/
+    │   ├── 06-Structured-Data-Validation/
+    │   └── 07-Technical-Audit-SOP/
+    │
+    └── 05-Technical-SEO-Reports/
+```
+
+### 23. Project Audit Records
+
+建议每个项目独立保存技术审计记录：
+
+```text
+projects/
+├── alloy-wheels/
+│   └── technical-seo/
+│       ├── audit/
+│       │   ├── status-codes.yaml
+│       │   ├── redirects.yaml
+│       │   ├── broken-links.yaml
+│       │   ├── duplicate-pages.yaml
+│       │   └── structured-data.yaml
+│       │
+│       ├── logs/
+│       │   └── access-log-analysis.md
+│       │
+│       └── reports/
+│           └── technical-diagnostics-report.md
+│
+└── jewelry-shopify/
+    └── technical-seo/
+        ├── audit/
+        │   ├── status-codes.yaml
+        │   ├── redirects.yaml
+        │   ├── broken-links.yaml
+        │   ├── duplicate-pages.yaml
+        │   └── structured-data.yaml
+        │
+        └── reports/
+            └── technical-diagnostics-report.md
+```
+
+---
+
+## 24. Key Takeaways｜本课总结
+
+本课六大模块：
+
+1. **HTTP Status Codes：** 理解服务器响应，正确处理 2xx、3xx、4xx、5xx。
+2. **Redirect Chains：** 避免多层重定向和循环。
+3. **Broken Links：** 清理失效内部链接，维护外部引用。
+4. **Duplicate Pages：** 管理重复 URL，统一 Canonical 信号。
+5. **Log File Analysis：** 分析真实爬虫请求，理解网站实际抓取情况。
+6. **Structured Data Validation：** 确保 Schema 正确、符合页面内容和 Google 政策。
+
+最重要的工作原则：
+
+**不要把所有工具警告都当成必须修复的 SEO 错误。要根据页面重要性、真实用户影响、搜索引擎处理方式和修复成本进行优先级判断。**
+
+---
+
+## 25. Next Lesson｜下一课
+
+截图显示，Technical Diagnostics 后面进入：
+
+### On-Page SEO｜页面内部 SEO
+
+建议下一阶段按照截图继续学习：
+
+1. Page Elements — 页面元素。
+2. Title Tags — 标题标签。
+3. Meta Descriptions — 元描述。
+4. Headings — 标题层级。
+5. URL Optimization — URL 优化。
+6. Internal Linking — 内部链接。
+7. Image SEO — 图片 SEO。
+8. Content Optimization — 内容优化。
+
+**下一课实践目标：** 选择一个轮毂产品详情页和一个饰品产品详情页，分别建立完整的 On-Page SEO 审计清单。

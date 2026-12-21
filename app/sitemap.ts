@@ -6,6 +6,8 @@ import {
   getNoteCollectionNotes,
   getProjectPosts,
   getSkillPosts,
+  getGarryChenNotes,
+  getShopifyCourseNotes,
 } from "@/lib/content";
 import { buildUrl } from "@/lib/metadata";
 import { getRoles } from "@/lib/content/role-reader";
@@ -131,6 +133,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   return [
+    { url: buildUrl("/youtube"), lastModified: new Date("2026-12-18"), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildUrl("/daily-log"), lastModified: contentDate(), changeFrequency: "daily", priority: 0.7 },
+    { url: buildUrl("/international-trade"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.8 },
+    { url: buildUrl("/facebook-marketing"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildUrl("/youtube/garry-chen"), lastModified: new Date("2026-12-18"), changeFrequency: "weekly", priority: 0.7 },
+    { url: buildUrl("/youtube/shopify-course"), lastModified: new Date("2026-12-18"), changeFrequency: "monthly", priority: 0.7 },
+    ...(await getShopifyCourseNotes()).map((note) => ({ url: buildUrl(`/youtube/shopify-course/${note.slug}`), lastModified: new Date(note.date), changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...(await getGarryChenNotes()).map((note) => ({ url: buildUrl(`/youtube/garry-chen/${note.slug}`), lastModified: new Date("2026-12-18"), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...staticPages,
     ...blogUrls,
     ...projectUrls,

@@ -1,0 +1,126 @@
+---
+title: "GEO 深度指南：实体、AI 搜索平台可见性与引用来源"
+date: "2026-12-17"
+summary: "当 ChatGPT、Perplexity、Google AI Overviews 和 Copilot 回答一个行业问题时，它为什么提到 A 公司而不是你？GEO 不止是「被搜到」，而是四层目标：有搜索资格、被检索到、被选为来源、被引用并吸收进答案。这篇讲实体与品牌知识、权威证据、四个平台的差异，以及怎么用分层指标衡量效果。"
+tags:
+  - "GEO"
+  - "实体优化"
+  - "AI 搜索"
+status: draft
+lang: zh
+series: "GEO 实战"
+seriesOrder: 6
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "When ChatGPT, Perplexity, Google AI Overviews or Copilot answers an industry question, why does it name company A instead of you? GEO has four layers: eligibility, retrieval, source selection, and citation plus answer absorption. This piece covers entities and brand knowledge, verifiable authority, how four AI search platforms differ, and how to measure results by layer."
+---
+
+同样问「哪家锻造轮毂厂适合做小批量定制」，ChatGPT 提到了三家，Perplexity 引用了四篇网页，Google AI Overviews 给了一段摘要。
+
+如果里面没有你，问题出在哪？
+
+可能你根本没被抓到，也可能抓到了没被检索出来，或者你被检索到了但没被选作来源。**GEO（Generative Engine Optimization，生成式引擎优化）不是一个开关，而是四个连续的目标。**
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 GEO 课程的深度指南讲义。AI 搜索平台的产品形态与规则变化很快，平台描述整理自各官方公开文档，动手前请以最新官方说明为准。
+</Callout>
+
+## 一句话总结
+
+> GEO 的四层目标：**搜索资格 → 被检索到 → 被选为来源 → 被引用并吸收进答案**。每一层的优化重点不同，要分开看、分开量。
+
+## 一、从 SEO 到 GEO：多了哪几层
+
+传统搜索的链路大致是：被抓取、进索引、按查询排名、展示在 SERP。GEO 把中间几步切得更细，多了「答案是怎么选素材的」这一段：
+
+![GEO 流水线架构图：网站内容依次经过搜索资格、检索、来源选择、引用与答案吸收四层，最终成为 AI 答案中的提及或引用](/images/blog/2026-12-17-geo-optimization-deep-guide/01-geo-pipeline.webp)
+
+图：GEO 四层流水线。前一层过不了，后一层再优化也没用。
+
+| 层级 | 要过什么 | 失败时看什么 |
+| --- | --- | --- |
+| 搜索资格 | 可抓取、可索引、能渲染、有独特内容 | robots、noindex、JS 渲染、重复页 |
+| 检索 | 查询扩展后能召回你的页面 | 实体与主题覆盖、段落结构、标题 |
+| 来源选择 | 在候选来源里被选中 | 权威性、证据、一致性、来源类型 |
+| 引用与答案吸收 | 被标引用，或被提进答案 | 引用格式、事实准确、观点可摘 |
+
+最后的「答案吸收（Answer Absorption）」值得单独说：有的来源被检索到也只当背景资料，有的会被写进答案核心句。**被吸收的表达力，比被列在来源列表里更强。**
+
+## 二、实体：让机器分得清你是谁
+
+实体（Entity）是能被识别的对象：品牌、产品、作者、工厂、工艺、标准。AI 要引你，前提是它知道「你是谁、做什么、和什么有关」。
+
+三个动作缺一不可：
+
+1. **实体识别**：让页面清楚出现品牌名、产品名、工艺名和类别词。
+2. **实体消歧**：同名公司很多，靠官方域名、地址、联系方式、社媒、产品类别、结构化数据把身份钉死。
+3. **关系表达**：Organization 拥有 Brand，Brand 对应 Product，Person 署名 Article，产品使用某种材料或工艺。
+
+可以用 Schema.org 的 [Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)、`Product`、`Person`、`Article` 把关系写成 JSON-LD，`sameAs` 只指向官方外部页面。结构化数据要跟着可见内容走，守 [结构化数据通用规范](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)。
+
+## 三、品牌知识与权威证据
+
+AI 判断「该不该引用你」，会综合看三类东西。
+
+**品牌一致性**：公司名、品牌名、产品型号、地址、社媒在各处一致。About 页写清历史、团队、工厂、资质；作者页写清角色和领域。
+
+**可验证的主张**：把「质量好、交期快」换成可核的数字和事实：检测标准、设备清单、月产能、起订量、交期区间、认证编号。没有证据的形容词，AI 不敢引用。
+
+**第三方提及与引用**：行业媒体、协会、合作伙伴、专业社区里出现你的品牌和链接，比自说自话更有分量。证据有等级：原始数据和标准最高，官方文档和检测报告其次，第三方报道再次，匿名评论最低。
+
+## 四、四个平台，不要当成同一个
+
+| 平台 | 检索与来源特点 | 优化重点 |
+| --- | --- | --- |
+| ChatGPT Search | 联网搜索时结合搜索索引与内容来源，给出处 | 页面可被抓取、标题和段落清晰、事实可核 |
+| Perplexity | 强引用列表，按来源编号，重视多源交叉 | 可被摘取的段落、清楚的来源与数据 |
+| Google AI Search / Gemini | 依托 Google 索引与排序，AI Overviews 会做查询扩展 | 传统搜索基本盘、结构化数据、内容控制设置 |
+| Microsoft Copilot / Bing | 依托 Bing 索引与 Microsoft 生态 | Bing 可索引、Bing Webmaster 的 AI 表现数据 |
+
+这几个平台**索引范围、来源选择偏好、引用呈现都不同**。在 Google AI Overviews 里被引用，不等于在 ChatGPT 里会出现。各平台的爬虫与文档也各写各的： [OpenAI bots 文档](https://developers.openai.com/api/docs/bots)、[Perplexity bots 指南](https://docs.perplexity.ai/guides/bots)、[Google 爬虫文档](https://developers.google.com/crawling/docs/google-extended)。
+
+## 五、多格式内容与媒体可访问性
+
+AI 搜索不只读 HTML 正文，还会看图片、视频和文档：
+
+- **图片**：文件名、Alt 文字、周边文字要说清图片内容，参考 [Google Images 最佳实践](https://developers.google.com/search/docs/appearance/google-images)。
+- **视频**：提供标题、描述和字幕，页面结构化数据可参考 [Video 文档](https://developers.google.com/search/docs/appearance/video)。
+- **表格**：用真正的 HTML 表格，表头清楚，数字可核对。
+- **PDF**：要有文本层，扫描件不能只有图像；文件名与标题清楚。
+- **原始资料**：公开的检测报告、参数表、工艺流程，比营销页更容易被引用。
+
+## 六、GEO 怎么量：别合成一个分数
+
+不要只造一个「GEO 分数」。建议按四层分开记录：
+
+| 层次 | 指标 | 数据来源 |
+| --- | --- | --- |
+| 提及 | 品牌在答案里出现的比例 | 固定 Prompt 集重复测试 |
+| 引用 | 被列出来源 / 被引用的页面 | 平台回答里的来源列表 |
+| 来源归属 | 被引用的域名占比、引荐流量 | 平台数据 + GA4 / 日志 |
+| 商业结果 | 询盘、样品申请、订单 | CRM 与销售记录 |
+
+方法上：固定一组 Prompt、记录地区与时间、分平台测、重复测、与竞品对照。Google 和 Bing 的站长工具都开始提供 [AI 搜索表现报告](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)，但平台报表与手工 Prompt 测试的分工不同，前者看趋势，后者看具体答案长什么样。
+
+## 七、检查单
+
+- [ ] 官方文档评估过 AI 搜索相关的抓取与内容控制选项
+- [ ] 品牌实体的名称、地址、社媒在站内外一致
+- [ ] 每个核心产品有可核验的参数表与证据
+- [ ] 图片、视频、PDF 都有可读的文本说明
+- [ ] 四个平台分开测、分开记，不互相替代
+- [ ] 提及、引用、来源归属、商机分开衡量
+
+## 参考资料
+
+- [Google：AI Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google：Generative AI attribution and factuality](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality)
+- [Google：Generative AI content controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)
+- [Google：Structured Data general guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [Google：Google Images best practices](https://developers.google.com/search/docs/appearance/google-images)
+- [Google：Video structured data](https://developers.google.com/search/docs/appearance/video)
+- [Google Search Central：Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
+- [Bing Webmaster Tools：AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+- [OpenAI Bots 文档](https://developers.openai.com/api/docs/bots)、[Perplexity Bots 指南](https://docs.perplexity.ai/guides/bots)
+- [Aggarwal et al.：GEO: Generative Engine Optimization（KDD 2024）](https://doi.org/10.1145/3637528.3671900)
+- [From Citation Selection to Citation Absorption（arXiv）](https://arxiv.org/abs/2604.25707)

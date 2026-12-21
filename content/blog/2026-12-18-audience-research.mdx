@@ -1,0 +1,1390 @@
+---
+title: "受众研究：从客户细分、用户画像到搜索行为与地区需求"
+date: "2026-12-18"
+summary: "系统学习 Customer Segments、User Personas、Customer Questions、Search Behavior、Audience Language 与 Regional Needs，结合 Google Search Central、Google Trends、Search Console 和真实业务研究方法，为轮毂 B2B 与饰品 B2C 建立可执行的受众研究体系。"
+tags:
+  - "SEO"
+  - "受众研究"
+  - "用户画像"
+  - "搜索行为"
+status: draft
+cover: "/images/blog/2026-12-18-audience-research/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 5
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Audience research for SEO: customer segments, user personas, customer questions, search behavior, audience language and regional needs."
+---
+
+
+
+> **本课核心：在研究关键词和规划内容之前，先弄清楚我们服务谁、他们有什么问题、使用什么语言搜索，以及不同市场有什么差异。**
+
+在 SEO Foundations 前面的课程中，我们已经学习：
+
+- Search Intent：搜索意图。
+- Search Engine Basics：搜索引擎基础。
+- SEO Terminology：SEO 核心术语。
+- Business Goals：商业目标。
+
+现在进入 Search Strategy 阶段。
+
+本课对应路线图中的 **Audience Research**，截图中可以辨认出六个完整子模块：
+
+1. Customer Segments — 客户细分。
+2. User Personas — 用户画像。
+3. Customer Questions — 客户问题。
+4. Search Behavior — 搜索行为。
+5. Audience Language — 受众语言。
+6. Regional Needs — 地区需求。
+
+截图最上方还露出一个未完整显示的黄色模块，但文字不可辨认，因此本课不擅自补充其名称。
+
+截图中同时出现了下一个主模块 **Competitive Research（竞争对手研究）**，但没有展示它右侧的子模块。本课先聚焦 Audience Research，不把竞争对手研究内容混入本课。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-audience-research/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 根据业务、采购角色、需求和购买阶段划分客户群体。
+2. 区分 Customer Segment 与 User Persona。
+3. 从客户沟通、搜索查询、评价和销售记录中提取真实问题。
+4. 分析用户的搜索行为、搜索意图和搜索旅程。
+5. 识别目标市场使用的语言、术语和表达习惯。
+6. 研究不同国家和地区的需求、搜索兴趣与购买条件。
+7. 使用 Google Search Console、Google Trends 和客户研究资料验证假设。
+8. 为轮毂 B2B 与饰品 B2C 建立可持续维护的 Audience Research 知识库。
+
+---
+
+### 02. What Is Audience Research?｜什么是受众研究？
+
+Audience Research 是系统研究目标受众的过程，目的是理解：
+
+- Who：他们是谁？
+- What：他们需要什么？
+- Why：他们为什么需要？
+- How：他们如何寻找解决方案？
+- Where：他们在哪些市场和地区？
+- Which language：他们使用什么语言和专业表达？
+
+对 SEO 来说，受众研究不是简单地填写年龄、性别和职业，而是帮助我们理解用户如何表达需求、如何搜索、如何比较，以及什么信息能够帮助他们完成任务。
+
+Google Search Central 的 SEO Starter Guide 建议网站所有者以用户为出发点，理解用户可能使用的搜索词，并创建清晰、有用、可靠、以人为本的内容。Google 也提醒，熟悉主题的用户与初学者可能使用不同的查询表达。
+
+参考：
+
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+
+#### Audience Research 的整体流程
+
+```mermaid
+flowchart TD
+    A["Business Goals<br/>商业目标"] --> B["Customer Segments<br/>客户细分"]
+    B --> C["User Personas<br/>用户画像"]
+    C --> D["Customer Questions<br/>客户问题"]
+    D --> E["Search Behavior<br/>搜索行为"]
+    E --> F["Audience Language<br/>受众语言"]
+    F --> G["Regional Needs<br/>地区需求"]
+    G --> H["SEO Content & Page Strategy<br/>内容与页面策略"]
+    H --> I["Measure & Validate<br/>数据验证与更新"]
+```
+
+这是一套研究和规划流程，不代表六个模块只能单向执行。新客户问题、搜索数据和市场变化都可能促使我们重新划分客户群体或修改用户画像。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 05 讲「Search Strategy」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Customer Segments｜客户细分
+
+### 03. What Are Customer Segments?｜什么是客户细分？
+
+Customer Segmentation 是根据共同特征，将市场中的客户划分为不同群体。
+
+企业不应该把所有访客视为同一种人。
+
+不同客户可能：
+
+- 购买不同产品。
+- 具有不同采购权限。
+- 面临不同问题。
+- 使用不同的搜索词。
+- 需要不同的内容。
+- 处于不同的购买阶段。
+
+客户细分的目标，是帮助企业识别哪些人群最值得服务，以及不同人群需要什么信息。
+
+### 3.1 常见的客户细分维度
+
+| 维度 | 英文 | 解释 | 示例 |
+|---|---|---|---|
+| 人口统计 | Demographic | 年龄、收入等 | 18–34 岁消费者 |
+| 地理 | Geographic | 国家、地区、城市 | 美国、英国、澳大利亚 |
+| 心理特征 | Psychographic | 兴趣、价值观、生活方式 | 注重设计或耐用性 |
+| 行为 | Behavioral | 搜索、购买和使用行为 | 首次购买、复购 |
+| 企业属性 | Firmographic | 企业规模、行业、业务类型 | 进口商、品牌商 |
+| 采购角色 | Buying Role | 在采购流程中的职责 | Buyer、Sourcing Manager |
+| 需求与场景 | Needs / Use Case | 要解决的问题 | OEM 定制、礼品购买 |
+
+并不是每个项目都需要使用全部维度。应根据业务模式和可获得的证据选择。
+
+### 3.2 Alloy Wheels B2B｜轮毂客户细分
+
+轮毂 B2B 不应只按照国家划分客户，还要关注客户在供应链中的角色。
+
+| Customer Segment | 主要需求 | 可能搜索的内容 |
+|---|---|---|
+| Wheel Brands | OEM、Private Label、产品开发 | OEM alloy wheels manufacturer |
+| Importers | 供应稳定、价格、交付 | alloy wheels supplier |
+| Wholesalers | 批量采购、产品组合、MOQ | wholesale alloy wheels |
+| Distributors | 区域产品需求、供货能力 | alloy wheel distributor supplier |
+| Automotive Retailers | 产品适配、销售支持 | aftermarket alloy wheels |
+| Custom Wheel Businesses | 定制规格、外观和性能 | custom forged wheels |
+
+这些是初始研究假设，不代表所有企业都具有相同需求。需要通过企业官网、采购对话和真实询盘验证。
+
+#### 轮毂客户细分 YAML
+
+```yaml
+customer_segment:
+  id: "WHEEL_IMPORTER"
+  name: "Wheel Importer"
+  business: "Alloy Wheels B2B"
+
+  company_profile:
+    industry: "Automotive Aftermarket"
+    company_type: "Importer"
+    market: "United States"
+
+  needs:
+    - "Reliable manufacturing supply"
+    - "Competitive landed cost"
+    - "Consistent quality"
+    - "Clear lead time"
+
+  decision_factors:
+    - "Product specifications"
+    - "MOQ"
+    - "Quality documentation"
+    - "Payment terms"
+    - "Shipping terms"
+
+  search_topics:
+    - "alloy wheels supplier"
+    - "OEM alloy wheels manufacturer"
+    - "wholesale alloy wheels"
+
+  evidence:
+    source: []
+    validation_status: "Hypothesis"
+```
+
+### 3.3 Jewelry B2C｜饰品消费者细分
+
+饰品消费者可以根据购买动机、产品需求和决策因素细分。
+
+| Customer Segment | 主要需求 | 可能搜索的内容 |
+|---|---|---|
+| Fashion Shoppers | 款式、搭配、价格 | trendy gold earrings |
+| Gift Buyers | 礼品场景、包装、配送 | gift necklace for her |
+| Quality-conscious Buyers | 材料、镀层、耐用性 | durable gold plated jewelry |
+| Sensitive-skin Shoppers | 材料与皮肤接触信息 | nickel free earrings |
+| Budget-conscious Buyers | 价格与价值 | affordable everyday jewelry |
+| Returning Customers | 新品、搭配、品牌体验 | new arrivals jewelry |
+
+涉及 hypoallergenic、nickel-free、waterproof 等产品宣称时，必须有供应商资料或检测证据支持，不能仅因为用户搜索这些词就作出未经验证的产品承诺。
+
+### 3.4 Customer Segment 的实战判断
+
+一个有用的客户细分至少应该回答：
+
+1. 这个群体是谁？
+2. 他们的共同需求是什么？
+3. 他们为什么需要我们的产品或服务？
+4. 他们如何做购买或采购决策？
+5. 我们是否具备服务他们的能力？
+6. 我们有什么证据证明这个群体真实存在？
+
+**不要为了让表格看起来完整而创造没有证据的客户群体。**
+
+---
+
+## PART 02 — User Personas｜用户画像
+
+### 04. What Is a User Persona?｜什么是用户画像？
+
+User Persona 是根据研究证据创建的、具有代表性的用户模型。
+
+它将一个客户群体中常见的目标、需求、行为、痛点和决策因素组织成一个易于理解的角色描述。
+
+Persona 不是随意编造的虚拟人物，也不应该只包含姓名、年龄和头像。
+
+一个有用的 Persona 应该帮助团队回答：
+
+- 用户要完成什么任务？
+- 用户遇到了什么困难？
+- 用户如何寻找信息？
+- 用户如何比较选择？
+- 用户担心什么？
+- 什么信息能够帮助他们做决定？
+
+### 4.1 Customer Segment vs User Persona
+
+| Customer Segment | User Persona |
+|---|---|
+| 一类具有共同特征的客户群体 | 该群体中一个有代表性的研究模型 |
+| 更偏向市场划分 | 更偏向理解具体用户 |
+| 例如：Wheel Importers | 例如：负责供应商筛选的采购经理 |
+| 用于市场与客户优先级 | 用于内容、页面与体验设计 |
+
+一个 Segment 可以包含多个 Personas。
+
+例如，Wheel Importer 群体中可能有：
+
+- Owner / Managing Director。
+- Purchasing Manager。
+- Sourcing Manager。
+- Product Manager。
+
+他们的决策职责和信息需求并不完全相同。
+
+### 4.2 B2B Persona 示例
+
+以下为教学用假设 Persona，尚未经过真实客户访谈验证。
+
+#### Persona A — Importer Purchasing Manager
+
+```yaml
+persona:
+  id: "PERSONA_WHEEL_001"
+  name: "Importer Purchasing Manager"
+  status: "Hypothesis"
+
+  role:
+    title: "Purchasing Manager"
+    company_type: "Wheel Importer"
+    market: "United States"
+
+  goals:
+    - "Find reliable wheel suppliers"
+    - "Maintain competitive purchasing costs"
+    - "Avoid quality and delivery problems"
+
+  pain_points:
+    - "Unclear product specifications"
+    - "Unreliable lead times"
+    - "Inconsistent supplier communication"
+
+  questions:
+    - "What is your MOQ?"
+    - "Can you support OEM?"
+    - "What quality tests are available?"
+
+  decision_factors:
+    - "Quality"
+    - "Price"
+    - "Lead time"
+    - "Communication"
+
+  preferred_content:
+    - "OEM capability page"
+    - "Product specification sheets"
+    - "Quality control documentation"
+
+  evidence:
+    source: []
+    confidence: "Unvalidated"
+```
+
+### 4.3 B2C Persona 示例
+
+以下同样是待验证的教学假设。
+
+#### Persona B — Everyday Jewelry Shopper
+
+```yaml
+persona:
+  id: "PERSONA_JEWELRY_001"
+  name: "Everyday Jewelry Shopper"
+  status: "Hypothesis"
+
+  goals:
+    - "Find attractive everyday jewelry"
+    - "Understand material and durability"
+    - "Stay within a reasonable budget"
+
+  pain_points:
+    - "Unclear material descriptions"
+    - "Uncertain product sizing"
+    - "Photos not showing real product details"
+
+  questions:
+    - "What material is this?"
+    - "How long does the plating last?"
+    - "Can I wear it every day?"
+
+  decision_factors:
+    - "Design"
+    - "Price"
+    - "Material"
+    - "Product photography"
+    - "Shipping and returns"
+
+  preferred_content:
+    - "Product detail pages"
+    - "Material guides"
+    - "Jewelry care guides"
+
+  evidence:
+    source: []
+    confidence: "Unvalidated"
+```
+
+### 4.4 Persona 如何建立？
+
+建议采用以下步骤：
+
+1. 先从 CRM、客户询盘、订单和客服记录中寻找共同模式。
+2. 访谈真实客户或销售人员。
+3. 记录用户的原话，而不是只记录自己的解释。
+4. 根据相似需求和行为归类。
+5. 建立初版 Persona。
+6. 让销售、运营和客服团队审核。
+7. 根据新数据持续更新。
+
+可以参考 HubSpot 的 Buyer Persona 研究指南，它将 Persona 组织为背景、目标与挑战、常见异议、内容偏好及真实客户引语等信息。
+
+参考：
+
+- [HubSpot — How to Create Detailed Buyer Personas](https://blog.hubspot.com/marketing/buyer-persona-research)
+- [HubSpot Buyer Persona Guide](https://cdn2.hubspot.net/hubfs/2641485/Buyer%20Persona%20Guide/How%20to%20create%20buyer%20personas%20guide%20and%20template.pdf)
+
+---
+
+## PART 03 — Customer Questions｜客户问题
+
+### 05. What Are Customer Questions?｜什么是客户问题？
+
+Customer Questions 是用户在了解产品、比较方案、采购或购买过程中提出的问题。
+
+它们是 SEO 内容研究的重要原材料。
+
+用户提出的问题往往能够揭示：
+
+- 用户缺少什么信息。
+- 用户担心什么。
+- 用户尚未理解什么。
+- 用户正在比较什么。
+- 用户距离购买还有多远。
+
+例如：
+
+轮毂客户问：
+
+- What is the MOQ?
+- Can you customize PCD and offset?
+- Do you offer private labeling?
+- What testing standards can you provide?
+
+饰品消费者问：
+
+- Is the necklace stainless steel?
+- How should I care for gold plated jewelry?
+- What is the ring size?
+- Is the item suitable for sensitive skin?
+
+这些问题可以进一步转化为 FAQ、产品详情页、解决方案页面和博客主题。
+
+### 5.1 按客户旅程分类问题
+
+| Customer Journey Stage | 用户状态 | 问题示例 | 内容形式 |
+|---|---|---|---|
+| Awareness | 意识到需求 | What is wheel offset? | Educational Guide |
+| Consideration | 研究解决方案 | Cast vs forged wheels? | Comparison |
+| Evaluation | 评估供应商 | What is your MOQ? | OEM / Supplier Page |
+| Decision | 准备采取行动 | How can I request a quote? | Inquiry Page |
+| Post-purchase | 已经购买 | How to care for plated jewelry? | Support Guide |
+
+客户旅程不是严格的线性流程，实际用户可能跳过某些阶段，也可能反复返回比较。
+
+### 5.2 从客户问题到 SEO 页面
+
+示例：
+
+| Customer Question | Search Topic | Potential Page |
+|---|---|---|
+| What is wheel PCD? | Wheel PCD | /blog/wheel-pcd-guide/ |
+| Can you customize wheel offset? | Custom Offset | /solutions/custom-wheels/ |
+| What is your MOQ? | OEM MOQ | /solutions/oem-alloy-wheels/ |
+| How long does gold plating last? | Gold Plating Durability | /blog/gold-plating-guide/ |
+| What ring size should I choose? | Ring Size | /pages/ring-size-guide/ |
+
+一个问题不一定对应一张独立页面。
+
+如果多个问题属于同一个主题、具有相近搜索意图，可以在同一页面中完整回答，避免无意义地拆分内容。
+
+### 5.3 Customer Question Sources｜问题来源
+
+建议收集：
+
+#### Google Search Console
+
+分析用户真实搜索查询。
+
+#### Google Trends
+
+查看相关查询和关联主题。
+
+#### Sales & CRM
+
+收集采购商实际询盘。
+
+#### Customer Reviews
+
+识别消费者对产品的疑问和不满。
+
+#### Customer Support
+
+收集售前、售后反复出现的问题。
+
+#### Search Result Features
+
+观察 Google 搜索结果中的相关问题和其他搜索模块。具体功能会随查询、地区和搜索界面变化，不应假设每个关键词都展示相同模块。
+
+### 5.4 Customer Question Bank YAML
+
+```yaml
+question:
+  id: "Q-WHEEL-001"
+  question: "Can you customize PCD and offset?"
+  business: "Alloy Wheels B2B"
+
+  audience:
+    segment: "Wheel Brand"
+    persona: "Product Development Manager"
+
+  journey_stage: "Evaluation"
+  search_intent: "Commercial"
+
+  topic:
+    primary: "Custom Wheel Specifications"
+    related:
+      - "PCD"
+      - "Wheel Offset"
+      - "OEM Wheels"
+
+  evidence:
+    source_type: "Sales Inquiry"
+    source_reference: ""
+    collected_at: ""
+    verified: true
+
+  content:
+    target_page: "/solutions/custom-wheels/"
+    answer_status: "Not Published"
+```
+
+建议将真实客户原话保留下来，方便内容团队理解用户实际使用的表达。
+
+---
+
+## PART 04 — Search Behavior｜搜索行为
+
+### 06. What Is Search Behavior?｜什么是搜索行为？
+
+Search Behavior 是用户在搜索引擎中寻找信息、比较方案和完成任务的行为模式。
+
+研究搜索行为，不只是研究用户输入了哪个关键词，还要研究：
+
+- 用户什么时候开始搜索。
+- 用户使用什么设备。
+- 用户使用什么查询表达。
+- 用户从哪里搜索。
+- 用户如何修改搜索词。
+- 用户点击什么结果。
+- 用户接下来访问哪些页面。
+- 用户是否完成目标行为。
+
+### 6.1 Search Behavior 的关键维度
+
+| Dimension | 研究内容 |
+|---|---|
+| Query Type | 信息型、导航型、商业型、交易型查询 |
+| Search Frequency | 搜索需求出现的频率 |
+| Search Journey | 搜索和比较的过程 |
+| Device | Mobile / Desktop / Tablet |
+| Geography | Country / Region / City |
+| Time | Seasonality / Time Trends |
+| Search Platform | Google Web / Images / Shopping / YouTube |
+| Result Interaction | 点击、返回、进一步搜索等可观测行为 |
+
+### 6.2 Search Journey 示例
+
+#### Alloy Wheels B2B
+
+```text
+Search 1:
+what is forged alloy wheel
+
+Search 2:
+forged vs flow formed wheels
+
+Search 3:
+forged wheels manufacturer
+
+Search 4:
+OEM forged wheels supplier
+
+Search 5:
+custom forged wheels quote
+```
+
+这个序列展示了一个可能的研究路径：
+
+从了解技术 → 比较工艺 → 寻找制造商 → 评估 OEM 供应商 → 请求报价。
+
+它是教学示例，不代表所有采购商都按照这个顺序搜索。
+
+#### Jewelry B2C
+
+```text
+Search 1:
+gold plated jewelry
+
+Search 2:
+stainless steel vs brass jewelry
+
+Search 3:
+waterproof gold plated necklace
+
+Search 4:
+gold plated necklace for everyday wear
+
+Search 5:
+buy gold plated necklace
+```
+
+这反映了从了解材料到比较产品、评估使用条件再到购买的可能路径。
+
+### 6.3 Google Search Console 分析
+
+在 Search Console 中，可以分析：
+
+- Queries：用户查询。
+- Pages：用户进入的页面。
+- Countries：国家。
+- Devices：设备。
+- Search Appearance：搜索展示类型。
+- Date：时间变化。
+
+官方：
+
+[Search Console Performance Report](https://support.google.com/webmasters/answer/7576553)
+
+一个简单的分析过程：
+
+1. 选择目标网站。
+2. 进入 Performance。
+3. 选择合理的日期范围。
+4. 查看 Queries。
+5. 根据国家和设备进行筛选。
+6. 查看对应 Pages。
+7. 识别新的查询机会。
+8. 检查查询与目标页面是否匹配。
+
+注意：Search Console 只反映自己网站获得的搜索表现，并不能提供整个市场所有用户的完整搜索行为。
+
+### 6.4 Google Trends 分析
+
+Google Trends 可以用于：
+
+- 比较不同搜索词。
+- 查看搜索兴趣随时间的变化。
+- 查看地区兴趣。
+- 查看关联主题。
+- 查看相关搜索。
+- 研究不同语言的相关查询。
+
+Google Trends 使用经过抽样、汇总、匿名化和分类处理的搜索数据，指数反映相对兴趣，不等同于绝对搜索次数。
+
+官方资料：
+
+- [Get Started with Google Trends](https://developers.google.com/search/docs/monitor-debug/trends-start)
+- [Google Trends Help](https://support.google.com/trends/answer/6248105)
+- [Associated Searches](https://support.google.com/trends/answer/4355000)
+
+---
+
+## PART 05 — Audience Language｜受众语言
+
+### 07. What Is Audience Language?｜什么是受众语言？
+
+Audience Language 是目标受众实际使用的语言、表达方式、专业术语和地区用词习惯。
+
+网站语言不应该只由企业内部人员决定。
+
+真正重要的是：
+
+**目标客户如何表达自己的问题，以及他们如何搜索产品和解决方案。**
+
+例如，同一个产品在不同地区可能存在不同表达：
+
+| 语境 | 表达示例 |
+|---|---|
+| 美国汽车市场 | alloy wheels |
+| 英国汽车市场 | alloy wheels |
+| 部分市场的通俗表达 | rims |
+| 汽车工程语境 | wheel offset |
+| 采购语境 | OEM wheel manufacturer |
+| 饰品商品语境 | gold plated earrings |
+| 材料语境 | stainless steel jewelry |
+
+这些表达并不总是完全同义。使用前必须结合具体产品、市场和搜索结果验证。
+
+### 7.1 Audience Language 的研究内容
+
+#### A. Language
+
+用户使用英语、西班牙语、德语还是其他语言？
+
+#### B. Terminology
+
+用户使用专业术语还是普通表达？
+
+例如：
+
+- PCD vs Bolt Pattern。
+- Offset vs ET。
+- Necklace Length vs Chain Length。
+
+#### C. Regional Vocabulary
+
+不同国家可能使用不同的词汇和拼写习惯。
+
+#### D. Search Phrasing
+
+用户可能使用：
+
+- Manufacturer。
+- Supplier。
+- Factory。
+- Wholesale。
+- Custom。
+- Private Label。
+
+这些词可能反映不同需求，不能简单替换。
+
+#### E. Reading & Communication Preferences
+
+用户希望看到详细技术资料、简洁产品说明、比较表格还是采购指南？
+
+需要通过真实用户和市场资料验证，而不是仅凭国籍推断。
+
+### 7.2 如何研究不同语言的搜索需求？
+
+建议采用以下方法：
+
+1. 在 Google Trends 中切换地区。
+2. 查看相关查询与关联主题。
+3. 使用 Search Console 查看实际查询语言。
+4. 研究当地竞争对手网站的用词。
+5. 访谈当地销售人员或客户。
+6. 建立术语表。
+7. 由熟悉目标市场的人员校验翻译。
+
+Google Trends 的官方指南明确建议研究不同语言中的相关主题和查询，并结合 Search Console 查看网站是否已经获得这些语言相关的流量。
+
+参考：[Get Started with Google Trends](https://developers.google.com/search/docs/monitor-debug/trends-start)。
+
+### 7.3 Audience Language Glossary
+
+```yaml
+term:
+  concept: "Wheel Bolt Pattern"
+
+  language_variants:
+    en_us:
+      term: "Bolt Pattern"
+    en_gb:
+      term: "PCD / Bolt Pattern"
+
+  related_terms:
+    - "Pitch Circle Diameter"
+    - "PCD"
+
+  usage:
+    context: "Automotive Wheel Specifications"
+    audience: "Wheel Buyers"
+
+  verification:
+    source: ""
+    reviewed_by: ""
+    status: "Needs Review"
+```
+
+对于多语言网站，不能只依赖机器翻译直接批量生成页面。
+
+应当确保翻译后的内容符合当地语言习惯、产品事实和用户需求。
+
+---
+
+## PART 06 — Regional Needs｜地区需求
+
+### 08. What Are Regional Needs?｜地区需求
+
+Regional Needs 是不同国家、地区和市场的用户在产品、信息、语言、价格、交付和服务方面的差异化需求。
+
+同样的产品，不同市场可能关注不同问题。
+
+例如：
+
+- 某些市场更重视产品规格。
+- 某些市场更重视价格和交付。
+- 某些市场对认证和检测资料有更明确的要求。
+- 不同地区可能使用不同语言和商品术语。
+- 不同国家的季节、节日和消费场景可能不同。
+
+因此，国际 SEO 不能只把英文页面翻译成几种语言，就认为完成了本地化。
+
+### 8.1 Regional Research Dimensions
+
+| Dimension | 需要研究什么 |
+|---|---|
+| Language | 主要语言和地区表达 |
+| Search Demand | 搜索兴趣与关键词需求 |
+| Product Needs | 产品规格和使用场景 |
+| Regulations | 适用法规和合规要求 |
+| Pricing | 价格与支付习惯 |
+| Shipping | 配送、交付和物流条件 |
+| Seasonality | 季节性和节日需求 |
+| Competition | 当地竞争对手 |
+| Trust Signals | 认证、评价、联系方式和企业信息 |
+
+不同业务的具体维度需要分别制定。
+
+### 8.2 Alloy Wheels Regional Needs
+
+对于轮毂 B2B，应研究：
+
+- 当地常见车型和适配需求。
+- 轮毂尺寸和规格偏好。
+- PCD、ET、CB 等技术要求。
+- 当地适用的产品法规和认证。
+- 采购习惯。
+- 物流和交付条件。
+- 经销商与进口商结构。
+
+特别注意：不能根据某个国家的地理位置就直接推断该市场的全部车型规格。需要结合车型数据库、客户订单、当地法规和实际采购资料。
+
+### 8.3 Jewelry Regional Needs
+
+对于饰品 B2C，应研究：
+
+- 当地消费者偏好的款式。
+- 产品材质信息要求。
+- 商品尺寸表达方式。
+- 价格区间。
+- 配送时效。
+- 退换货预期。
+- 季节和节日购买需求。
+- 适用的产品安全和标签要求。
+
+例如，美国市场的戒指尺寸说明应清楚使用 US Ring Size 等标准表达，并提供可靠的尺寸换算信息。
+
+### 8.4 Google Trends Regional Analysis
+
+Google Trends 支持按国家、地区和部分城市查看相对搜索兴趣。
+
+操作：
+
+1. 打开 Google Trends Explore。
+2. 输入一个搜索词或主题。
+3. 选择目标国家。
+4. 查看 Regional Interest。
+5. 比较相关搜索词。
+6. 查看关联查询。
+7. 对照 Search Console 的真实网站数据。
+
+注意：
+
+- Trends 指数是相对值，不是绝对搜索量。
+- 一个地区未被高亮，不代表当地完全没有搜索需求。
+- 不同地区的总搜索规模可能不同。
+- 不能只凭 Trends 指数决定市场投资。
+
+官方资料：
+
+- [Explore Results by Region](https://support.google.com/trends/answer/4355212)
+- [Google Trends Basics — Google News Initiative](https://newsinitiative.withgoogle.com/resources/trainings/google-trends/basics-of-google-trends/)
+
+### 8.5 International SEO 与本地化
+
+如果网站面向多个语言和地区，需要进一步考虑：
+
+- 不同地区是否有独立内容。
+- URL 结构是否清晰。
+- 页面语言是否正确。
+- 是否需要 hreflang。
+- 是否存在重复或高度相似页面。
+- 用户是否能轻松切换语言。
+- 当地用户能否获得真实可用的产品和服务信息。
+
+Google 官方国际化文档：
+
+- [Managing Multi-Regional and Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- [Tell Google About Localized Versions of Your Page](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- [Locale-Adaptive Pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
+
+不要只根据 IP 地址强制切换用户语言或地区版本；应确保用户和搜索引擎都能够发现并访问适当的语言版本。
+
+---
+
+## PART 07 — Research Tools｜受众研究工具
+
+### 09. 工具与数据来源
+
+| Tool / Source | 主要用途 | 数据类型 |
+|---|---|---|
+| Google Search Console | 分析自己网站的搜索查询 | 第一方搜索表现 |
+| Google Trends | 研究搜索兴趣和地区变化 | 聚合、抽样、相对数据 |
+| Google Analytics 4 | 分析网站访问和行为 | 网站分析数据 |
+| CRM | 研究真实客户和询盘 | 企业客户数据 |
+| Shopify Analytics | 研究产品和订单行为 | 电商数据 |
+| Customer Interviews | 研究真实需求 | 定性研究 |
+| Customer Reviews | 研究用户评价和问题 | 用户反馈 |
+| HubSpot Persona Guide | 学习用户画像结构 | 方法论与模板 |
+| Ahrefs / Semrush | 关键词与竞争研究 | 第三方估算和工具数据 |
+
+#### 推荐资料
+
+**Google 官方**
+
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Trends for SEO](https://developers.google.com/search/docs/monitor-debug/trends-start)
+- [Google Trends by Region](https://support.google.com/trends/answer/4355212)
+
+**HubSpot**
+
+- [Buyer Persona Research Guide](https://blog.hubspot.com/marketing/buyer-persona-research)
+
+HubSpot 的指南适合学习如何将用户背景、目标、挑战、异议、内容偏好和真实访谈引用整理成 Persona。
+
+---
+
+## PART 08 — Business Application｜两个业务的受众研究项目
+
+### 10. Alloy Wheels B2B Audience Research
+
+建议先建立以下研究对象：
+
+```yaml
+audience_research:
+  business: "Alloy Wheels B2B"
+
+  target_markets:
+    - "United States"
+    - "United Kingdom"
+    - "Australia"
+
+  customer_segments:
+    - "Wheel Brands"
+    - "Importers"
+    - "Wholesalers"
+    - "Distributors"
+    - "Automotive Retailers"
+
+  persona_roles:
+    - "Owner"
+    - "Purchasing Manager"
+    - "Sourcing Manager"
+    - "Product Manager"
+
+  research_topics:
+    - "OEM Requirements"
+    - "MOQ"
+    - "Product Specifications"
+    - "Manufacturing Capability"
+    - "Quality Control"
+    - "Testing and Compliance"
+    - "Lead Time"
+    - "Shipping"
+
+  sources:
+    - "CRM"
+    - "Sales Conversations"
+    - "Google Search Console"
+    - "Google Trends"
+    - "Competitor Websites"
+
+  deliverables:
+    - "Customer Segment Matrix"
+    - "Buyer Personas"
+    - "Customer Question Bank"
+    - "Search Behavior Map"
+    - "Audience Terminology Glossary"
+    - "Regional Needs Matrix"
+```
+
+这里的国家与角色是初步规划范围，应该通过真实业务数据确认优先级。
+
+### 11. Jewelry B2C Audience Research
+
+```yaml
+audience_research:
+  business: "Jewelry B2C"
+
+  target_market:
+    - "United States"
+
+  customer_segments:
+    - "Fashion Shoppers"
+    - "Gift Buyers"
+    - "Quality-conscious Buyers"
+    - "Sensitive-skin Shoppers"
+    - "Budget-conscious Buyers"
+    - "Returning Customers"
+
+  research_topics:
+    - "Jewelry Materials"
+    - "Plating Durability"
+    - "Ring Sizes"
+    - "Necklace Length"
+    - "Styling"
+    - "Product Care"
+    - "Gift Occasions"
+    - "Shipping and Returns"
+
+  sources:
+    - "Shopify Analytics"
+    - "Google Search Console"
+    - "Google Trends"
+    - "Product Reviews"
+    - "Customer Support"
+    - "Customer Interviews"
+
+  deliverables:
+    - "Customer Segment Matrix"
+    - "Buyer Personas"
+    - "Customer Question Bank"
+    - "Search Behavior Map"
+    - "Audience Language Glossary"
+    - "Regional Needs Matrix"
+```
+
+---
+
+## PART 09 — From Audience Research to SEO Content｜从受众研究到内容规划
+
+### 12. Research-to-Content Mapping
+
+受众研究最终必须影响网站的页面规划和内容建设。
+
+建议使用以下映射：
+
+```mermaid
+flowchart LR
+    A["Customer Segment"] --> B["Persona"]
+    B --> C["Customer Questions"]
+    C --> D["Search Queries"]
+    D --> E["Search Intent"]
+    E --> F["Content / Page"]
+    F --> G["Conversion Goal"]
+```
+
+#### Alloy Wheels 示例
+
+| Audience | Question | Page Type | Possible URL |
+|---|---|---|---|
+| Wheel Brand | Can you support OEM? | OEM Landing Page | /solutions/oem-alloy-wheels/ |
+| Importer | What is your MOQ? | FAQ / OEM Page | /solutions/oem-alloy-wheels/ |
+| Product Manager | How does wheel offset work? | Technical Guide | /blog/wheel-offset-guide/ |
+| Distributor | What products can you supply? | Product Category | /alloy-wheels/ |
+
+#### Jewelry 示例
+
+| Audience | Question | Page Type | Possible URL |
+|---|---|---|---|
+| Gift Buyer | What jewelry is suitable for gifts? | Gift Collection | /collections/gifts/ |
+| Quality-conscious Shopper | How long does plating last? | Educational Guide | /blogs/jewelry-care/plating-guide/ |
+| Fashion Shopper | How to style hoop earrings? | Styling Guide | /blogs/style/hoop-earring-guide/ |
+| Size-conscious Shopper | How do I measure ring size? | Size Guide | /pages/ring-size-guide/ |
+
+一个页面可以服务多个相近问题，但必须有清晰的主主题和目标受众。
+
+---
+
+## PART 10 — Common Mistakes｜常见错误
+
+### 13. 受众研究中的十个误区
+
+#### Mistake 01：把人口统计资料当成完整 Persona
+
+年龄和性别不能解释全部搜索需求与购买决策。
+
+#### Mistake 02：Persona 全靠想象
+
+没有客户证据的 Persona 只能标记为 Hypothesis。
+
+#### Mistake 03：把所有客户混成一个群体
+
+采购经理、老板、消费者的需求可能完全不同。
+
+#### Mistake 04：只研究关键词，不研究客户问题
+
+关键词工具不能代替销售和客户访谈。
+
+#### Mistake 05：把 Search Volume 当成真实市场规模
+
+搜索工具提供的数据有自己的统计与估算口径。
+
+#### Mistake 06：把翻译当成本地化
+
+语言、产品需求、表达习惯和市场条件都需要研究。
+
+#### Mistake 07：根据国家刻板印象推断需求
+
+地区差异需要通过市场资料和实际客户验证。
+
+#### Mistake 08：忽略搜索阶段
+
+信息型查询和采购型查询需要不同的内容。
+
+#### Mistake 09：只收集问题，不落实页面
+
+Customer Question Bank 必须连接 Topic Map 和页面规划。
+
+#### Mistake 10：研究完成后不再更新
+
+客户、产品、市场和搜索行为会变化，Persona 和需求库也需要维护。
+
+---
+
+## PART 11 — Practical SOP｜受众研究执行流程
+
+### 14. Audience Research SOP
+
+#### Step 1 — Define Target Segments
+
+- [ ] 明确目标客户群体。
+- [ ] 区分 B2B 与 B2C。
+- [ ] 区分采购角色和消费者类型。
+- [ ] 明确目标市场。
+- [ ] 记录初始假设。
+
+#### Step 2 — Collect Evidence
+
+- [ ] 收集 CRM 和询盘记录。
+- [ ] 收集客户评价。
+- [ ] 访谈销售和客服。
+- [ ] 查看 Search Console 查询。
+- [ ] 使用 Google Trends 研究相关需求。
+- [ ] 分析竞争对手 SERP。
+
+#### Step 3 — Build Personas
+
+- [ ] 整理目标。
+- [ ] 整理痛点。
+- [ ] 整理常见问题。
+- [ ] 整理决策因素。
+- [ ] 记录真实用户原话。
+- [ ] 标记证据来源和可信度。
+
+#### Step 4 — Map Search Behavior
+
+- [ ] 分类搜索意图。
+- [ ] 整理搜索旅程。
+- [ ] 区分设备和地区。
+- [ ] 记录相关搜索词。
+- [ ] 识别内容缺口。
+
+#### Step 5 — Research Language & Regional Needs
+
+- [ ] 收集当地关键词表达。
+- [ ] 建立专业术语表。
+- [ ] 核实翻译。
+- [ ] 研究地区搜索兴趣。
+- [ ] 研究当地产品和服务条件。
+- [ ] 核验法规和市场要求。
+
+#### Step 6 — Convert Research into SEO Assets
+
+- [ ] 建立 Customer Question Bank。
+- [ ] 建立 Topic Map。
+- [ ] 建立 Keyword-to-Page Map。
+- [ ] 制定内容优先级。
+- [ ] 明确页面转化目标。
+
+#### Step 7 — Review
+
+- [ ] 定期检查客户需求变化。
+- [ ] 更新 Persona。
+- [ ] 更新语言和术语。
+- [ ] 检查地区需求。
+- [ ] 用搜索和业务数据验证原有假设。
+
+---
+
+## PART 12 — Practical Exercises｜课后实战
+
+### Exercise A — Customer Segmentation
+
+为轮毂 B2B 网站划分至少 5 个客户群体。
+
+每个群体需要填写：
+
+- Company Type。
+- Purchasing Role。
+- Main Needs。
+- Pain Points。
+- Decision Factors。
+- Search Topics。
+- Evidence Sources。
+
+### Exercise B — Build Two Personas
+
+分别建立：
+
+1. 一个轮毂 B2B 采购角色 Persona。
+2. 一个饰品 B2C 消费者 Persona。
+
+至少包含：
+
+- Background。
+- Goals。
+- Pain Points。
+- Questions。
+- Decision Factors。
+- Search Behavior。
+- Preferred Content。
+- Evidence。
+
+### Exercise C — Collect 20 Customer Questions
+
+每个业务收集至少 10 个真实问题。
+
+将它们分类为：
+
+- Informational。
+- Commercial。
+- Transactional。
+- Post-purchase。
+
+并映射到合适的页面类型。
+
+### Exercise D — Search Behavior Analysis
+
+选择一个目标关键词，例如：
+
+`OEM alloy wheels manufacturer`
+
+研究：
+
+1. 用户可能使用哪些相关查询？
+2. Google SERP 展示什么类型的页面？
+3. 用户需要哪些采购信息？
+4. 是否存在不同的搜索意图？
+5. 我们应该建立什么页面？
+
+### Exercise E — Audience Language
+
+选择一个概念：
+
+`Wheel Bolt Pattern`
+
+研究：
+
+- 美国用户常用什么表达？
+- 英国用户是否有不同表达？
+- 哪些词属于专业术语？
+- 哪些词属于通俗表达？
+- 这些词是否完全同义？
+
+### Exercise F — Regional Needs
+
+选择美国、英国和澳大利亚三个市场，分别为轮毂 B2B 建立研究矩阵。
+
+注意：没有真实证据的地方填写 `Unknown` 或 `Needs Validation`，不要凭空补充市场结论。
+
+---
+
+## PART 13 — Knowledge Check｜知识测试
+
+#### Q1. Customer Segment 与 User Persona 有什么区别？
+
+A. 完全相同  
+B. Segment 是客户群体，Persona 是具有代表性的用户模型  
+C. Persona 只用于广告  
+D. Segment 只用于 GA4
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. 一个可靠 Persona 最重要的基础是什么？
+
+A. 想象一个漂亮的人物头像  
+B. 只填写年龄和性别  
+C. 客户研究和可追溯的证据  
+D. 复制竞争对手的客户画像
+
+**查看答案**
+
+**答案：C。**
+
+#### Q3. Customer Questions 最适合用于什么？
+
+A. 只增加关键词密度  
+B. 识别真实用户需求并规划内容  
+C. 直接提升排名  
+D. 替代所有关键词研究
+
+**查看答案**
+
+**答案：B。**
+
+#### Q4. Google Trends 的地区兴趣指数是否等于绝对搜索量？
+
+A. 是  
+B. 否，它主要反映相对搜索兴趣  
+C. 只在美国成立  
+D. 等于 Search Console Impressions
+
+**查看答案**
+
+**答案：B。**
+
+#### Q5. Audience Language 研究应该包含什么？
+
+A. 只翻译英文关键词  
+B. 只研究语法  
+C. 研究语言、专业术语、地区表达和实际查询  
+D. 只研究网站后台语言
+
+**查看答案**
+
+**答案：C。**
+
+#### Q6. Regional Needs 应该如何确认？
+
+A. 根据国籍直接推断  
+B. 只看国家 GDP  
+C. 结合搜索数据、客户证据、产品需求和当地市场资料  
+D. 所有国家使用同一套内容
+
+**查看答案**
+
+**答案：C。**
+
+#### Q7. Audience Research 的最终目的是什么？
+
+A. 建立很多 Persona 文件  
+B. 收集大量没有分类的关键词  
+C. 帮助网站更准确地服务目标用户，并指导 SEO 页面与内容策略  
+D. 取代 Business Goals
+
+**查看答案**
+
+**答案：C。**
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+截图中的六个知识点可以归纳为：
+
+1. **Customer Segments：** 我们服务哪些类型的客户？
+2. **User Personas：** 这些客户中的代表性用户是谁？
+3. **Customer Questions：** 他们在采购、购买和使用过程中会问什么？
+4. **Search Behavior：** 他们如何寻找信息和解决方案？
+5. **Audience Language：** 他们使用什么语言和专业表达？
+6. **Regional Needs：** 不同国家和地区有哪些真实需求差异？
+
+本课最重要的结论：
+
+**先研究用户，再研究关键词；先理解需求，再规划页面。**
+
+Google SEO 的核心不是让内容机械地包含更多关键词，而是帮助用户发现真正有用、可靠、能够解决问题的信息。
+
+---
+
+## 15. Official & Recommended Resources｜官方与推荐资料
+
+### A. Google Search Central
+
+1. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)  
+   学习 Google 如何建议网站围绕用户需求组织内容，以及如何理解用户搜索词。
+
+2. [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)  
+   学习以用户为中心的内容质量判断方法。
+
+3. [Get Started with Google Trends](https://developers.google.com/search/docs/monitor-debug/trends-start)  
+   学习如何利用趋势、相关查询、地区和语言研究受众。
+
+4. [Search Console Performance Report](https://support.google.com/webmasters/answer/7576553)  
+   学习分析真实网站的搜索查询、页面、国家和设备表现。
+
+### B. Google Trends Help
+
+5. [Explore Results by Region](https://support.google.com/trends/answer/4355212)  
+   学习地区搜索兴趣。
+
+6. [Find Associated Searches](https://support.google.com/trends/answer/4355000)  
+   学习关联主题和相关搜索查询。
+
+7. [Compare Search Terms and Topics](https://support.google.com/trends/answer/17309543)  
+   理解精确查询与更广泛主题之间的差异。
+
+### C. International SEO
+
+8. [Managing Multi-Regional and Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+
+9. [Localized Versions of Pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+10. [Locale-Adaptive Pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
+
+### D. Buyer Persona Research
+
+11. [HubSpot — Buyer Persona Research](https://blog.hubspot.com/marketing/buyer-persona-research)
+
+12. [HubSpot Buyer Persona Guide](https://cdn2.hubspot.net/hubfs/2641485/Buyer%20Persona%20Guide/How%20to%20create%20buyer%20personas%20guide%20and%20template.pdf)
+
+---
+
+## 16. Next Lesson｜下一课
+
+截图中 Audience Research 下方已经出现下一个主模块：
+
+**Competitive Research — 竞争对手研究**
+
+建议下一课重点学习：
+
+1. Competitor Identification：竞争对手识别。
+2. Direct vs Indirect Competitors：直接与间接竞争对手。
+3. SERP Competitor Analysis：搜索结果竞争对手分析。
+4. Competitor Keyword Analysis：竞争对手关键词分析。
+5. Competitor Content Analysis：竞争对手内容分析。
+6. Content Gap Analysis：内容差距分析。
+7. Competitor Backlink Analysis：竞争对手外链分析。
+8. Competitor Page Architecture：竞争对手页面架构。
+9. Competitor Positioning：竞争对手定位。
+10. SEO Opportunity Mapping：SEO 机会识别。
+
+**实践项目：**
+
+分别为轮毂 B2B 和饰品 B2C 网站建立 Competitor Research Database，研究竞争对手的关键词、页面结构、内容、品牌定位和用户需求覆盖情况。
+
+最终将 Audience Research 与 Competitive Research 结合，形成真正可以指导 Topic Map、Keyword-to-Page Mapping 和网站建设的 SEO Strategy。

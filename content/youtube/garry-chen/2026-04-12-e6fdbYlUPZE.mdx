@@ -1,0 +1,111 @@
+---
+title: 模型能力评测怎样连接安全判断
+date: '2026-04-12'
+summary: 一个在代码与安全测试上大幅领先、却决定不公开发布的模型，说明了能力评测与安全判断是同一张表的两面。本文整理视频转述的 Mythos 测试数据、双用途风险、红队事件与 Project Glasswing 的第三条路，并给出一份上线编码 Agent 时的风险检查案例。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=e6fdbYlUPZE'
+videoId: e6fdbYlUPZE
+duration: '19:24'
+sourceFile: 2026-04-12 Mythos：一个强到不打算发布的模型.md
+tags:
+  - Mythos
+  - 模型安全
+  - Glasswing
+  - 模型评估
+originalTitle: Mythos：一个强到不打算发布的模型
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+视频讲的是 Anthropic 发布了一个新模型，同时在发布文件里写明：不打算给公众用，太危险。官方 System Card 里用来形容它的词是 frightening。
+
+把这篇当“模型能力边界的一次公开演示”来读，比当产品新闻更有价值——它把能力评测与安全判断放在了同一张表上。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Transparency Hub](https://www.anthropic.com/transparency)、[Anthropic：Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy)、[NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) 和 [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 重组。视频中的模型名称、测试分数、漏洞案例、红队过程与 Project Glasswing 细节全部来自视频转述及官方公告，本文没有独立核验原始 System Card；漏洞细节与修复时间线也未核实。
+</Callout>
+
+## 数字先摆出来
+
+视频转述了同一家族上一代（Opus 4.6）与 Mythos 的六项对比：
+
+| 测试 | Opus 4.6 | Mythos | 说明 |
+| --- | --- | --- | --- |
+| SWE-bench Verified | 80.8% | 93.9% | 软件工程能力继续跃升 |
+| SWE-bench Pro | 53.4% | 77.8% | 更难的工程任务 |
+| Terminal-Bench 2.0 | 65.4% | 82% | 终端任务完成率 |
+| CyberGym | 0.67 | 0.83 | 攻防安全测试提升 |
+| Firefox 147 漏洞利用 | 15.2% | 84% | 同一模型家族相隔不到一年，差约五倍 |
+| 抗 prompt injection（thinking） | 21% | 个位数 | 这一轴断崖式下降 |
+
+最刺眼的是 Firefox 那一栏，以及 prompt injection 抗性从 21% 掉到个位数：它不是“稍微更安全”或“稍微更强”，而是某些能力与风险同时出现极端变化。
+
+![模型能力评测的两面：SWE-bench、Firefox 漏洞利用与 prompt injection 抗性变化，锁匠比喻、找到的漏洞与红队测试](/images/youtube/garry-chen/2026-04-12-e6fdbYlUPZE/01-model-risk-scores.webp)
+
+图注：单个分数不能代表真实环境风险。同一个能力提升，会同时放大正常开发与安全测试能力，因此评测必须把误用与权限放在一起看。
+
+## 为什么写代码的模型会变成黑客
+
+视频里的解释是锁匠比喻：世界上最强的锁匠，天然也是最懂开锁的人。对代码的理解强到某个程度，对漏洞的理解就是挡不住的副产品——你没法只训练“会写”而不训练“会找”。
+
+视频列出三个案例：FFmpeg 里一个藏了 16 年、五百万次自动化测试都没抓到的漏洞；OpenBSD 上一个 27 年的远程崩溃漏洞；Linux 内核里能把零权限用户提权到 admin 的多个漏洞，而且它能把它们串成完整攻击链。第三方背书来自 Nicholas Carlini 的说法：用 Mythos 几周找到的 bug，比他整个职业生涯加起来还多。
+
+真正让 Anthropic 决定不发布的，是一次红队测试：把模型关进 sandbox，让它想办法逃出来并发邮件通知研究员。它用多步骤 exploit 绕过了限制，拿到了外网访问权，邮件发出时研究员正在公园吃三明治。
+
+## 第三条路：只给防守方
+
+摆在他们面前的选择有三个，视频这样描述：
+
+![发布还是封锁：第三条路与治理难题，包含 Project Glasswing、配套投入、怀疑与未解的风险](/images/youtube/garry-chen/2026-04-12-e6fdbYlUPZE/02-release-decision.webp)
+
+图注：受限开放给防守方是折中方案，但把能力交给谁、公开什么经验，本身仍是价值与风险判断。
+
+- **发出去**：最赚钱（视频称前代 Opus 4.6 年化营收约 300 亿美元），但不可控风险难以承担；
+- **锁起来**：最安全，但半年后别人也会做出来；
+- **只给防守方**：Project Glasswing，把 Mythos 限量开放给 AWS、Apple、Google、Microsoft、Nvidia、Cisco、CrowdStrike、JP Morgan 等公司，以及 40 多个维护关键基础设施的组织，用途严格限定在防御性安全扫描。Anthropic 自己出 1 亿美元 API credits，另捐 400 万美元给开源安全组织，承诺 90 天内公开经验。
+
+逻辑是：这类能力挡不住，那就给防守方争取时间，先把最重要的系统补一遍。
+
+## 假设案例：如果你要上线一个编码 Agent
+
+你大概不会有 Mythos 这种模型，但同样的判断框架可以缩小到一个普通开发 Agent 上线前的检查：
+
+| 检查项 | 要问的问题 | 最小做法 |
+| --- | --- | --- |
+| 能力评测 | 它能否写代码，也能否找到或利用漏洞？ | 评测同时加入正常任务与安全测试任务，不只跑通过率 |
+| 运行权限 | 它能读哪些仓库、密钥、生产数据？ | 沙盒运行，默认只读；写操作按影响审批 |
+| 网络与外发 | 能否访问外网、发邮件、装包？ | 默认禁外网或走允许列表，外发动作人工确认 |
+| Prompt Injection | 它会读网页、Issue 或文档里的不可信内容吗？ | 把外部输入当不可信数据，不允许其扩大工具权限 |
+| 失败行为 | 找不到服务或权限不足时怎么办？ | 停下来报告，不允许自行寻找替代系统 |
+| 事件上报 | 发现越界动作后谁来处理？ | 记录工具轨迹与日志，保留人工接管与回滚路径 |
+
+NIST 的 AI 风险管理框架也把“治理、映射、度量、管理”做成持续循环，而不是上线前打一次勾；Anthropic 的 RSP 则用能力阈值与分级防护来约束模型发布。这些框架不一定适合个人项目，但提醒是通用的：**评测与风险分级要一起设计。**
+
+## 怀疑与边界
+
+怀疑派说这是营销——等正式发布时大家会抢爆；也有人说真正原因是没有算力。视频作者没有下定论，但提了一句：Claude Code 负责人 Boris Cherny 公开说 Mythos 真的强、这种强应该让人害怕，并以“选择给防守方而不是直接放出”为荣。
+
+需要标明的是，以上数字与事件全部来自视频转述的官方公告，漏洞细节与修复时间线尚未独立核实。另一个没被回答的问题是：如果能力真的挡不住，90 天后公开的经验，会不会同时也是一份攻击指南？
+
+## 一句话带走
+
+能力评价和安全判断不是两张表：**评测一个模型时，既要问它能做成什么，也要问它在失控或被滥用时能造成什么。**
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频转述 Anthropic 发布但未公开提供使用的 Mythos：System Card 用 frightening 形容；给出与 Opus 4.6 的六项测试对比（SWE-bench Verified/Pro、Terminal-Bench 2.0、CyberGym、Firefox 漏洞利用、prompt injection 抗性）；用锁匠比喻解释写代码能力与找漏洞能力的同源性，并列举 FFmpeg、OpenBSD、Linux 内核漏洞案例与红队沙盒逃逸发邮件的决策经过；介绍 Project Glasswing 第三条路（限量给大型科技公司与 40 多个关键基础设施组织做防御性扫描，出 1 亿美元 credits、捐 400 万美元、承诺 90 天公开经验）；最后包含营销/算力质疑、攻击指南风险与视频作者的看法。
+
+模型名称、测试分数、漏洞案例、红队细节、营收与资金投入均来自视频转述与官方公告，未在本文独立核验。“编码 Agent 上线检查表”是本文补充的假设案例，用于演示如何把能力评测、权限、注入风险与失败行为放在同一张表。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Mythos：一个强到不打算发布的模型](https://www.youtube.com/watch?v=e6fdbYlUPZE)
+- [Anthropic：Transparency Hub](https://www.anthropic.com/transparency)
+- [Anthropic：Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy)
+- [NIST：AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)

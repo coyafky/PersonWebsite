@@ -1,0 +1,57 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="470" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="反向链接：一张页面只有一票，票可以分给别人" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="h1" value="页面 A 把权重平均分给 3 条出链" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="40" y="70" width="420" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="h2" value="页面 E 只有一个出链" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="520" y="70" width="400" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="divider" value="" style="endArrow=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#8a6d3b;strokeWidth=1.5;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="490" y="100" as="sourcePoint" />
+        <mxPoint x="490" y="340" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a" value="&lt;b&gt;页面 A&lt;/b&gt;&lt;br&gt;权重：1 票" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="150" width="160" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="t1" value="目标页 · 1/3" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="310" y="108" width="150" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="t2" value="目标页 · 1/3" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="310" y="176" width="150" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="t3" value="目标页 · 1/3" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="310" y="244" width="150" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="e" value="&lt;b&gt;页面 E&lt;/b&gt;&lt;br&gt;权重：1 票" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=15;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="520" y="150" width="160" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="t4" value="目标页 · 全部权重" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="760" y="176" width="170" height="46" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" value="1/3" edge="1" parent="1" source="a" target="t1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e2" value="1/3" edge="1" parent="1" source="a" target="t2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e3" value="1/3" edge="1" parent="1" source="a" target="t3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e4" value="100%" edge="1" parent="1" source="e" target="t4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=12;fontColor=#2d2d2d;labelBackgroundColor=#ebe4d6;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" value="经典 PageRank 教学模型：来源越重要、出链越少，分出去的那一票越重" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="40" y="382" width="880" height="56" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

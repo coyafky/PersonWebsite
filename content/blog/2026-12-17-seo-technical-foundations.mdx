@@ -1,0 +1,321 @@
+---
+title: "SEO 的四道关：抓取、索引、结构化数据与反向链接"
+date: "2026-12-17"
+summary: "一个页面被搜到，要连过四道关：爬虫抓得到、索引收得进、实体读得懂、外链信得过。这篇把 Technical SEO、Schema.org 与 JSON-LD、实体优化和反向链接放进同一套流程，并且每一步都用本站能核到的材料说明它到底在解决什么问题。"
+tags:
+  - "SEO"
+  - "结构化数据"
+  - "反向链接"
+status: draft
+lang: zh
+series: "SEO 基础"
+seriesOrder: 1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "A page reaches search results only after four gates: crawlable, indexable, understandable through structured data, and trustworthy through backlinks. This piece puts technical SEO, schema.org and JSON-LD, entity optimization and link building into one pipeline, and explains what problem each step actually solves."
+---
+
+一个做铝合金轮毂的 B2B 网站上线了。首页被 Google 收录，但产品页、工艺页、知识指南，一个都搜不到。
+
+老板的直觉是「内容不够多，再多写几篇」。查下来发现，问题不在内容量。**问题在链条上断了一环：页面根本没被爬虫走到，或者走到了也没进索引。**
+
+SEO 常被拆成四个互相独立的技巧：技术 SEO、结构化数据、实体优化、反向链接。实际上它们是一条流水线上的四道关。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自一份 SEO 学习笔记。操作规则以 Google Search Central 官方文档为准；理论部分参考 Google Scholar 收录的论文。论文用来理解原理，不代表 Google 在 2026 年使用的完整排名公式。
+</Callout>
+
+## 一句话总结
+
+> 抓取管「能不能进来」，索引管「要不要收下」，结构化数据与实体管「读不读得懂你是谁」，反向链接管「别人信不信你」。四道关按顺序卡人，前一道没过，后一道再用力也没用。
+
+## 一、搜索引擎过四道关，不是一道
+
+Google 官方把搜索过程概括成三步：抓取（Crawling）、索引（Indexing）、提供搜索结果（Serving）。把这个过程展开，是一条要连过四道关的流水线：
+
+![SEO 四道关架构图：页面依次经过技术 SEO（抓取与索引）、结构化数据、实体优化、反向链接四道关，最终进入索引库并获得展现](/images/blog/2026-12-17-seo-technical-foundations/01-seo-four-gates.webp)
+
+图：四道关是一条流水线。前一关没过，后一关再用力也补不回来。
+
+每一步都有可能掉下去。而且**掉在不同的地方，处理办法完全不同**：
+
+| 概念 | 搜索引擎在做什么 | 网站要解决的问题 |
+| --- | --- | --- |
+| 网址发现 | 知道这个 URL 存在 | 有没有链接或 Sitemap 指向它 |
+| 页面抓取 | 请求并下载网页 | 服务器可达，没有被 robots.txt 拦住 |
+| 页面渲染 | 执行 JavaScript 生成内容 | 重要内容渲染后真的出现 |
+| 页面索引 | 分析内容、去重、选规范网址 | 允许索引，内容有独立价值 |
+| 排名展现 | 按用户查询挑结果 | 相关性、质量、上下文等信号 |
+
+最关键的一条在这里：**一个 URL 被发现，不代表它被抓取；被抓取，不代表它被索引；被索引，也不代表它会在目标关键词下排名。**
+
+某一步挂了，就去查那一步。别在第七步的病上吃第一步的药。
+
+## 二、技术基础：先让爬虫进得来、读得懂
+
+技术 SEO 的第一件事不是提高排名，是**拆掉搜索引擎理解网站时遇到的路障**。路障有六个：可抓取性、可索引性、内部链接、规范网址、爬虫指令和站点地图。
+
+### 抓取：链接要是真链接
+
+爬虫顺着链接发现页面。[Google 官方文档](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)推荐用带 `href` 的 `<a>` 元素：
+
+```html
+<a href="/products/forged-wheel-model-a">锻造轮毂 Model A</a>
+```
+
+不推荐只挂点击事件、没有 `href` 的元素：
+
+```html
+<div onclick="navigateTo('/products/model-a')">查看产品</div>
+```
+
+搜索引擎不保证能从任意 JavaScript 事件里提取目标地址。在 Next.js 里用 `<Link href="...">`，但上线前要确认**最终输出的 HTML 里真的有一个可点的 `<a>`**。
+
+状态码也要对得上页面真实情况。正常页面返回 200，永久迁移用 301，临时跳转用 302，删掉的页面给 404 或 410，服务器出错给 500。**重要页面不能动不动就 5xx 或超时。**
+
+### 索引：robots.txt 和 noindex 不是一回事
+
+这是技术 SEO 里最容易搞混、也最容易配错的一处。
+
+- **`robots.txt`** 管的是「爬虫能不能来访问」。
+- **`noindex`** 管的是「页面能不能进索引」。
+- **`nofollow`** 管的是「页面上的链接要不要跟」。
+
+错法长这样：在 `robots.txt` 里写 `Disallow: /private-page/`，又在页面里加 `<meta name="robots" content="noindex">`，想着上双保险。
+
+![错法示意：robots.txt 拦住 Googlebot，爬虫读不到页面上的 noindex，URL 仍可能被索引](/images/blog/2026-12-17-seo-technical-foundations/02-robots-noindex-trap.webp)
+
+图：robots.txt 把爬虫拦在门外，页面里的 `noindex` 它根本读不到。能抓取，`noindex` 才生效。
+
+双保险变成了双输。爬虫进不来，就看不到 `noindex`。想让页面从搜索结果里消失，正确做法是**让它能抓取，同时返回 `noindex`**，或者直接上密码保护、删掉内容。
+
+非 HTML 文件（PDF、图片）拿不到 meta 标签，用 HTTP 响应头 `X-Robots-Tag: noindex`。规则的出处是 [robots.txt 介绍](https://developers.google.com/search/docs/crawling-indexing/robots/intro)、[robots meta 标签规范](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) 和 [noindex 的用法](https://developers.google.com/search/docs/crawling-indexing/block-indexing)。
+
+### 规范网址：canonical 是提示，不是命令
+
+同一件商品，可能从好几个网址访问：
+
+```text
+/products/wheel-a
+/products/wheel-a?color=black
+/products/wheel-a?utm_source=facebook
+/products/wheel-a?sort=popular
+```
+
+不处理就会出现重复页、信号分散、Search Console 数据对不上。做法是加一条 `<link rel="canonical" href="https://www.example.com/products/wheel-a">`，用绝对地址。
+
+[Google 官方文档](https://developers.google.com/search/docs/crawling-indexing/canonicalization)把常见信号分成强弱两档：
+
+| 方法 | 信号强度 | 用途 |
+| --- | --- | --- |
+| 重定向 | 强 | 永久迁移或合并页面 |
+| `rel="canonical"` | 强 | 指定重复内容的首选版本 |
+| 放进 Sitemap | 弱 | 表达希望被索引的规范 URL |
+
+注意，**canonical 仍然是提示**。Google 可以按自己的判断选另一个网址，具体配法见[合并重复网址](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)。多语言页面也要当心：`/en/`、`/de/`、`/fr/` 是三个独立的语言版本，不能全指到英文页，要各自配 canonical 和 `hreflang`（[多地区多语言站点指南](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)）。
+
+### 站点地图：一份希望被索引的清单
+
+Sitemap 帮搜索引擎**发现**页面。它不提升排名，也不保证收录。
+
+几条硬规则：
+
+- 只放绝对 URL，只放希望出现在搜索结果里的规范页。
+- 排除 404、重定向和 noindex 页面。
+- `lastmod` 写真实的实质更新时间，不要每次构建都刷成今天。
+- 单个 Sitemap 上限 50 MB、50,000 个 URL，超了要拆。
+- 大站用 Sitemap Index 分组管理，比如 pages、products、blog、guides 各一份。
+
+这些限制和写法以 [Google 的 Sitemap 文档](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) 为准。
+
+### 渲染：HTML 里有没有正文
+
+现代前端框架默认可能是客户端渲染：服务器只返回一个空壳 `<div id="root"></div>`，正文靠 JavaScript 拼出来。
+
+Googlebot 能执行 JavaScript，但它要经历额外的抓取和渲染过程，**渲染资源不是无限的，也有延迟**。对 SEO 重要的页面，优先服务端渲染或静态生成，让标题、正文、产品信息、链接直接出现在初始 HTML 里，别把核心内容藏在交互之后。检查要查**渲染后的页面**，不是只读 React 组件源码。具体做法见 [JavaScript SEO 基础](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)。
+
+## 三、结构化数据：告诉搜索引擎「这段是什么」
+
+技术 SEO 解决「能不能访问」。结构化数据解决下一步：**能不能用标准格式，把页面里的对象和属性说清楚。**
+
+用到的词汇表叫 [Schema.org](https://schema.org/)，定义了 `Organization`、`Person`、`Product`、`Article`、`Brand`、`BreadcrumbList` 等类型。表达格式用 JSON-LD，放进 `<script type="application/ld+json">` 里：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "PCD Guide: Understanding Wheel Bolt Patterns",
+  "datePublished": "2026-12-10",
+  "author": {
+    "@type": "Person",
+    "name": "Alex Chen",
+    "url": "https://www.example.com/authors/alex-chen/"
+  }
+}
+```
+
+四类最常见的标记：
+
+| 页面 | 建议类型 | 重点字段 |
+| --- | --- | --- |
+| 首页 / 关于 | `Organization`、`WebSite` | 名称、logo、url、sameAs |
+| 作者页 | `Person`、`ProfilePage` | 姓名、角色、负责领域、文章 |
+| 博客文章 | `BlogPosting`、`Article` | 标题、作者、首发与更新时间 |
+| 产品详情 | `Product` | 型号、品牌、制造商、规格 |
+
+B2B 产品页有个坑：Product 富媒体结果面向能直接下单的页面。只展示产品、收询盘的企业站，**不要为了拿到购物展示去编造价格、库存或评价**。把规格写进 `additionalProperty`，比如直径、宽度、PCD、ET、中心孔，数据必须来自真实产品主数据。
+
+各类标记的官方说明：[Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)、[Article 与作者](https://developers.google.com/search/docs/appearance/structured-data/article)、[Product snippet](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)、[Merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)。
+
+标记写完不算完，要过验证流程：JSON 语法 → [Rich Results Test](https://search.google.com/test/rich-results) → [Schema Markup Validator](https://validator.schema.org/) → Search Console 的 URL Inspection。
+
+<Callout type="warning" title="结构化数据的三条底线">
+语法正确不等于一定展示 Rich Results。标记必须与页面上用户能看到的内容一致。它不是伪造评价、品牌关系、价格或企业身份的工具。
+</Callout>
+
+## 四、实体优化：让「你是谁」前后一致
+
+关键词优化回答「这个页面在讲什么」。实体优化再问一层：**页面里的企业、品牌、人物、产品，分别是谁？它们之间什么关系？**
+
+实体（Entity）就是能被识别、被区分的对象。对企业站来说，通常有这几种：一家公司、一个品牌、一位作者、一款型号、一座工厂、一项服务。
+
+为什么要管这个？假设世界上有三家都叫 ABC Manufacturing，分别做汽配、服装和建材。光看名字，搜索引擎分不清谁是谁。它要结合官方域名、企业名称、地址、联系方式、官方社媒、产品类别和结构化数据来**消歧**。
+
+把这些关系画出来，就是一张实体关系图：
+
+![实体关系图：Organization 连接 Brand、Person、工厂与 OEM/ODM 服务，Brand 指向 Product，Person 署名 Article，sameAs 指向官方外部页面](/images/blog/2026-12-17-seo-technical-foundations/03-entity-graph.webp)
+
+图：同一个 Organization 连着品牌、作者、工厂和服务，品牌指向产品，作者署名文章，虚线 `sameAs` 指向官方外部页面。
+
+这张图画的是**网站内部的实体模型**，不代表搜索引擎一定按这个结构存储。
+
+落地时抓三件事：
+
+**第一，身份统一。** 企业名称、品牌名称、域名、Logo、联系方式，各语言版本保持一致。法定名称和市场品牌名分开管理，写进一份主数据。
+
+**第二，`sameAs` 只填官方的。** 它指向能明确代表同一个实体的外部页面。合作伙伴、经销商、相关媒体报道、竞争对手，都不能塞进去。
+
+**第三，结构化数据与可见内容对齐。** 在 JSON-LD 里声明了一个页面上根本不存在的产品，等于自己给自己埋雷。认证、客户、品牌授权、工厂资质，都不能编。
+
+## 五、反向链接：外部网站给你的投票
+
+前面四步都在自己的站内。反向链接（Backlink）是别的网站指向你的链接，它决定**别人信不信你**。
+
+链接在 Google 眼里有两个作用：帮它发现新页面，以及作为判断相关性的信号。一个行业媒体在讲锻造轮毂工艺时引用了你的技术指南，这就是一条自然、相关、有上下文的引用。
+
+### 一张页面只有一票，而且可以分给别人
+
+1998 年，Brin 和 Page 在《The Anatomy of a Large-Scale Hypertextual Web Search Engine》里提出了 PageRank。简化后的思路是：**一个页面被谁引用、引用的页面本身有多重要，共同决定它的重要性。**
+
+经典模型里，一个页面把自己的权重平均分给它的所有出链。可以这样理解：
+
+![PageRank 分配示意：页面 A 把权重平均分给 3 条出链，每条 1/3；页面 E 只有一条出链，目标页拿到全部权重](/images/blog/2026-12-17-seo-technical-foundations/04-pagerank-link-equity.webp)
+
+图：页面 A 的三条出链各拿 1/3，页面 E 只有一条出链，目标页拿走全部权重。原文见 [Brin & Page, 1998](https://doi.org/10.1016/S0169-7552(98)00110-X)。
+
+所以不能简单地认为 100 个低质量链接一定赢过 5 个相关、高质量的编辑性引用。当然，**这只是理解原理的教学模型，不是 Google 2026 年的完整排名算法**，更不能拿来计算真实排名。
+
+### 看链接数量，不如看来源域名
+
+假设一个网站拿了 240 条链接，但只来自 3 个域名。另一个网站只拿了 30 条链接，却来自 30 个不同域名。这两种结构完全不同。**看来源域名的数量和质量，比只看链接总条数更有意义。**
+
+![外链对比：网站 A 有 240 条链接但只来自 3 个域名，网站 B 只有 30 条链接却来自 30 个域名；看来源域名，不看链接条数](/images/blog/2026-12-17-seo-technical-foundations/05-link-domains.webp)
+
+图：网站 A 的 240 条链接只来自 3 个域名，网站 B 的 30 条链接来自 30 个域名。看来源域名，不看链接条数。
+
+评估一条外链值不值得关注，可以先过这张表：
+
+| 维度 | 要问的问题 |
+| --- | --- |
+| 主题相关 | 来源网站和目标行业有关吗 |
+| 编辑语境 | 链接在正文里，还是模板页脚里 |
+| 来源质量 | 来源页面有真实可靠的内容吗 |
+| 读者重合 | 来源站的读者是你的客户吗 |
+| 锚文本 | 文字自然、准确吗 |
+| 引流效果 | 能带来真实访问或询盘吗 |
+
+这是一套运营判断框架，不是 Google 公布的打分公式。同样，第三方工具的 DA、DR 也不是 Google 的排名分数。
+
+### 锚文本和链接属性
+
+自然的外链，锚文本是多样的：品牌名、精确词、部分匹配、裸 URL、泛用词、图片链接，都会出现。**不要强求所有外链使用同一个关键词**，那是垃圾链接的特征之一。
+
+对外链属性，Google 给了三种 `rel` 值：
+
+| 属性 | 典型场景 |
+| --- | --- |
+| `rel="sponsored"` | 付费广告、赞助链接 |
+| `rel="ugc"` | 评论、论坛、用户提交内容 |
+| `rel="nofollow"` | 其他不希望背书或关联的链接 |
+
+正常、可信的外部引用不需要一律加 `nofollow`。规则见 [Qualify your outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) 与 [Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)。买广告可以，但**付款的主要目的是获得传递排名信用的链接**，就踩到 Link Spam 的红线了。批量买卖链接、过度互换、自动建链、论坛评论堆链接、模板页脚分发链接、为了拿链接批量生成低质内容，都在 Google 的 Spam Policies 里。
+
+### 外链审计：先联系删除，别急着拒绝
+
+定期从 Search Console 的 [Links Report](https://support.google.com/webmasters/answer/9049606) 导出数据，看来源域名、来源页面、目标页和链接文字。先处理异常：链接农场、买来的批量外链、评论垃圾链接。
+
+能直接联系对方删除的，优先删。Disavow（[拒绝链接](https://support.google.com/webmasters/answer/2648487)）工具要慎用。Google 明确说过大多数网站不需要它，通常得满足两个条件才值得考虑：**有大量垃圾或人工制造的链入，且已经造成或很可能造成 Manual Action**。别因为第三方工具显示 DR 低，就批量拒绝。
+
+<Callout type="info" title="GSC 数据的局限">
+Search Console 给的是一份链接样本，不是全网链接数据库。它有数量上限，会做 URL 归一化和去重，不一定显示 nofollow 状态，也可能保留已删除的链接。把它当第一方数据，配合第三方工具和人工抽查一起看。
+</Callout>
+
+## 六、官方文档、论文和实测怎么分工
+
+了解 SEO 会遇到两拨材料：Google 官方文档，和 Google Scholar 上的学术论文。它们的用途不同。
+
+| 问题 | 该看什么 |
+| --- | --- |
+| 这链接 Google 能不能抓 | Google 官方文档 |
+| robots.txt、canonical 怎么配 | Google 官方文档 |
+| Schema 能不能出 Rich Results | Google 官方文档 |
+| 为什么链接结构有研究价值 | PageRank 原始论文（Brin & Page, 1998） |
+| 为什么链接数量不等于质量 | Hyperlink Analysis 综述（Park & Thelwall, 2003） |
+| 不同行业是否有不同的排名特征 | 排名因素研究（Mavridis & Symeonidis, 2015） |
+| PageRank 能反映网页质量吗 | Masterton & Olsson, 2018 |
+
+学术研究有三个局限：发表于多年前、实验数据有限、Google 完整的排名系统并不公开。**论文里的算法不等于今天的算法，相关性也不等于因果关系。** 可靠的顺序是：官方文档定规则，论文理思路，再用 Search Console 的真实数据和站点实测做决定。
+
+## 七、把四道关变成一张检查单
+
+上面这些内容，落到日常维护，就是一张能逐条打勾的表：
+
+| 关卡 | 检查项 | 完成标准 |
+| --- | --- | --- |
+| 抓取 | 重要页面返回 200，robots.txt 没误拦 | 随机抽 10 个产品页和文章页，全部可达 |
+| 索引 | 重要页面没有意外 `noindex` | URL Inspection 显示允许索引 |
+| 规范 | 内链、Sitemap、canonical 指向同一套 URL | 同一内容只有一个规范地址 |
+| 渲染 | 渲染后标题、正文、链接都出现 | 查看网页源代码也能看到主要内容 |
+| 结构化数据 | 每个页面选对类型，字段真实 | Rich Results Test 无关键错误 |
+| 实体 | 名称、品牌、社媒在站内外一致 | `sameAs` 只含官方页面 |
+| 外链 | 每月导出一次 GSC 链接报告 | 异常外链有处置记录，不盲目 Disavow |
+
+比如本站就有一个现成的例子：文章页目前只输出 `BlogPosting` 的 JSON-LD，作者是 `Person`，发布者是 `Organization`。做得对的地方是字段与真实内容一致；还可以补的地方是给文章加 `dateModified` 和 `mainEntityOfPage`，并给首页补上 `Organization`。**这些都是从本站真实 HTML 里抓出来的，不是纸上推演。**
+
+## 八、参考资料
+
+### Google Search Central 官方文档
+
+- [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works)：抓取、索引与提供结果的总体流程。
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)：SEO 入门总览。
+- [Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)：可抓取的链接怎么写。
+- [What is URL canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization) 与 [Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)：规范网址与重复内容。
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)：多语言站点的 canonical 与 `hreflang`。
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)、[Robots meta tag specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)、[Block Search indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)：爬虫与索引指令。
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)：Sitemap 的格式与上限。
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)：渲染与 JavaScript。
+- [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)、[Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)、[Article](https://developers.google.com/search/docs/appearance/structured-data/article)、[Product snippet](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)、[Merchant listing](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)：结构化数据规范。
+- [Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)、[Qualify your outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)：链接垃圾与 `rel` 属性。
+- [Search Console Links Report](https://support.google.com/webmasters/answer/9049606)、[Disavow links to your site](https://support.google.com/webmasters/answer/2648487)：外链审计与拒绝链接。
+- 工具：[Schema.org](https://schema.org/)、[Rich Results Test](https://search.google.com/test/rich-results)、[Schema Markup Validator](https://validator.schema.org/)。
+
+### 学术论文
+
+- Brin, S., & Page, L. (1998). *The Anatomy of a Large-Scale Hypertextual Web Search Engine.* Computer Networks and ISDN Systems, 30, 107–117. [DOI](https://doi.org/10.1016/S0169-7552(98)00110-X) · [Google Research](https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/)
+- Park, H. W., & Thelwall, M. (2003). *Hyperlink Analyses of the World Wide Web: A Review.* Journal of Computer-Mediated Communication, 8(4). [DOI](https://doi.org/10.1111/j.1083-6101.2003.tb00223.x)
+- Mavridis, T., & Symeonidis, A. L. (2015). *Identifying Valid Search Engine Ranking Factors in a Web 2.0 and Web 3.0 Context for Building Efficient SEO Mechanisms.* Engineering Applications of Artificial Intelligence, 41, 75–91. [DOI](https://doi.org/10.1016/j.engappai.2015.02.002)
+- Masterton, G., & Olsson, E. J. (2018). *PageRank's Ability to Track Webpage Quality.* Heliyon, 4(11), e00978. [DOI](https://doi.org/10.1016/j.heliyon.2018.e00978) · [PMC 全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6275164/)
+
+> 资料检索与整理时间：2026-12-15。实施前仍应以 Google Search Central 最新文档、Search Console 实际数据和网站自身测试结果为准。
+
+SEO 的终点，不是把关键词塞满每一页。吸引采购商、媒体和搜索引擎的条件是一样的：网站能稳定访问，页面说清自己是什么，产品和作者有真实一致的身份，内容值得别人主动引用。**四道关都过了，排名才是一个自然的结果。**

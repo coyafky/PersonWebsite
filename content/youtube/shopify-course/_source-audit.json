@@ -1,0 +1,531 @@
+{
+  "date": "2026-12-18",
+  "source": "Tenten Shopify Dev MasterClass supplied Markdown exports",
+  "files": 41,
+  "available": 25,
+  "missing": 16,
+  "videoLinksProvided": false,
+  "notesStatus": "draft",
+  "httpValidation": "Course URLs returned HTTP 403 to command-line requests. Not marked as 200-verified.",
+  "referencesReadViaWeb": [
+    "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/introduction",
+    "https://shopify.dev/docs/api/ai-toolkit"
+  ],
+  "entries": [
+    {
+      "file": "AI 购物代理 Shopify Dev MasterClass 4258de6ee7d2810cbe5ac38e0059fd78.md",
+      "slug": "ai-shopping-agents",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/ai-shopping-agents",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/ai-shopping-agents",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Analytics MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281fcadf5dd1f57a51d58.md",
+      "slug": "analytics-mcp",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/mcp-deep-dive/analytics-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/analytics-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "App Store 提交 Shopify Dev MasterClass 4258de6ee7d2818aa1f0ddcb156c105a.md",
+      "slug": "app-store-submission",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-store-submission",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "B2B 开发 Shopify Dev MasterClass 4258de6ee7d2817ea264cd79c2bf8128.md",
+      "slug": "b2b-development",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/advanced/b2b-development",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/b2b-development",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Claude Code 介绍 Shopify Dev MasterClass 4258de6ee7d281d0a34cffab8d593e63.md",
+      "slug": "claude-code-intro",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/claude-code-intro",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Hydrogen 与无头商务 Shopify Dev MasterClass 4258de6ee7d2817c8a44fbb65c15da0f.md",
+      "slug": "hydrogen-headless",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/hydrogen-headless",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Liquid 模板语言 Shopify Dev MasterClass 4258de6ee7d28167b4d7ce9cc2921b8c.md",
+      "slug": "liquid-templating",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/liquid-templating",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "MCP 基础 Shopify Dev MasterClass 4258de6ee7d281979c84da5b37a4775b.md",
+      "slug": "mcp-fundamentals",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/mcp-fundamentals",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "MCP 工具参考 Shopify Dev MasterClass 4258de6ee7d281caa259cab8aecb357d.md",
+      "slug": "mcp-tools-reference",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-tools-reference",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources/mcp-tools-reference",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "MCP 设置指南 Shopify Dev MasterClass 4258de6ee7d281a9b6f8cd71a1f55ece.md",
+      "slug": "mcp-setup-guides",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-setup-guides",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources/mcp-setup-guides",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "MCP 资源中心 Shopify Dev MasterClass 4258de6ee7d28119abb3d9a8670b9164.md",
+      "slug": "mcp-resources",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "MCP 集成模式 Shopify Dev MasterClass 4258de6ee7d28166ad05dc9b10d412d3.md",
+      "slug": "mcp-integration-patterns",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/mcp-resources/mcp-integration-patterns",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources/mcp-integration-patterns",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "POS UI 扩展 Shopify Dev MasterClass 4258de6ee7d281c8815ec7cbb73f21e1.md",
+      "slug": "pos-ui-extensions",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/building-apps/pos-ui-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/pos-ui-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify API 概览 Shopify Dev MasterClass 4258de6ee7d281ea9273ddbc94338f52.md",
+      "slug": "apis-overview",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/apis-overview",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify CLAUDE md 模板 Shopify Dev MasterClass 4258de6ee7d281e8a2d8f0a152f51914.md",
+      "slug": "claude-md-template",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/claude-md-template",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify Dev MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281268cd5d41d87518d20.md",
+      "slug": "shopify-dev-mcp",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/shopify-dev-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify Functions Shopify Dev MasterClass 4258de6ee7d281cbb332e8477dd3d4cf.md",
+      "slug": "shopify-functions",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/shopify-functions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify GraphQL 基础 Shopify Dev MasterClass 4258de6ee7d281b4bed6fed7383f5916.md",
+      "slug": "graphql-essentials",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/graphql-essentials",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify Store MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281658161e18e4ce72148.md",
+      "slug": "shopify-store-mcp",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/shopify-store-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify 合作伙伴生态系统 Shopify Dev MasterClass 4258de6ee7d2811d9cf3c437c48727a0.md",
+      "slug": "shopify-partner-ecosystem",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/shopify-partner-ecosystem",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify 平台架构 Shopify Dev MasterClass 4258de6ee7d281a08a95c1a494e83969.md",
+      "slug": "platform-architecture",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/shopify-fundamentals/platform-architecture",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify 开发大师课介绍 Shopify Dev MasterClass 4258de6ee7d281f8abe2cf8348f91492.md",
+      "slug": "introduction",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/introduction",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Shopify 开发工作流 Shopify Dev MasterClass 4258de6ee7d281caa49dde8fb8840bc4.md",
+      "slug": "shopify-workflows",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/claude-code-shopify/shopify-workflows",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Sidekick 扩展 Shopify Dev MasterClass 4258de6ee7d28166a812f6762b2a9041.md",
+      "slug": "sidekick-extensions",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/sidekick-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/sidekick-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "Web Pixel 扩展 Shopify Dev MasterClass 4258de6ee7d281cc9541ec219786ee5c.md",
+      "slug": "web-pixel-extensions",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/web-pixel-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "主题应用扩展 Shopify Dev MasterClass 4258de6ee7d2819e83c6f1963d61da4f.md",
+      "slug": "theme-app-extensions",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/building-apps/theme-app-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/theme-app-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "什么是智能商务？ Shopify Dev MasterClass 4258de6ee7d2819c8ad4c8f800d75b0e.md",
+      "slug": "agentic-commerce",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/agentic-commerce",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "你的第一个 Shopify 应用 Shopify Dev MasterClass 4258de6ee7d281b28d3dd53a521ed641.md",
+      "slug": "first-shopify-app",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/first-shopify-app",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "国际化 Shopify Dev MasterClass 4258de6ee7d281ec9115fc68f8f1c8f5.md",
+      "slug": "internationalization",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/internationalization",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "安全最佳实践 Shopify Dev MasterClass 4258de6ee7d2815d8169d68c69a25547.md",
+      "slug": "security-best-practices",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/advanced/security-best-practices",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/security-best-practices",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "官方 Shopify Dev MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281129e08f6c156cb3c5b.md",
+      "slug": "official-mcp-servers",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/mcp-resources/official-mcp-servers",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources/official-mcp-servers",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "工作流自动化 Shopify Dev MasterClass 4258de6ee7d28148a10fe2a3fc9a2e93.md",
+      "slug": "workflow-automation",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/agentic-patterns/workflow-automation",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/agentic-patterns/workflow-automation",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "应用架构 Shopify Dev MasterClass 4258de6ee7d28128a92fe4271593b307.md",
+      "slug": "app-architecture",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/app-architecture",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "应用部署 Shopify Dev MasterClass 4258de6ee7d2817986b3ffbc2708470f.md",
+      "slug": "app-deployment",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/deployment/app-deployment",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "性能优化 Shopify Dev MasterClass 4258de6ee7d281f8bd4bd30b987f44bc.md",
+      "slug": "performance-optimization",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/performance-optimization",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "构建自定义 MCP 服务器 Shopify Dev MasterClass 4258de6ee7d281cf8206dc4fa87c3659.md",
+      "slug": "building-custom-mcp",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/mcp-deep-dive/building-custom-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/mcp-deep-dive/building-custom-mcp",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "测试策略 Shopify Dev MasterClass 4258de6ee7d281edaba6c8d4a200ae33.md",
+      "slug": "testing-strategies",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/advanced/testing-strategies",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "环境设置 Shopify Dev MasterClass 4258de6ee7d281dea9fde1daee6f3ef9.md",
+      "slug": "environment-setup",
+      "completeness": "available",
+      "checks": [
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/getting-started/environment-setup",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "社区 MCP 服务器 Shopify Dev MasterClass 4258de6ee7d2817bb7edef755d341d61.md",
+      "slug": "community-mcp-servers",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/mcp-resources/community-mcp-servers",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/mcp-resources/community-mcp-servers",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "管理后台 UI 扩展 Shopify Dev MasterClass 4258de6ee7d281a3b8b4cb903ce25bde.md",
+      "slug": "admin-ui-extensions",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/building-apps/admin-ui-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/admin-ui-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "file": "结账扩展 Shopify Dev MasterClass 4258de6ee7d2812e8889dd0bba782ad7.md",
+      "slug": "checkout-extensions",
+      "completeness": "missing",
+      "checks": [
+        {
+          "url": "https://tenten.co/zh-Hans/docs/course/building-apps/checkout-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://tenten.co/shopifymcp/zh-Hans/docs/course/building-apps/checkout-extensions",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ]
+    }
+  ]
+}

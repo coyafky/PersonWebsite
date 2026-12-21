@@ -15,6 +15,7 @@ import {
 import type {
   FeaturedPost,
   FeaturedProject,
+  HomePathway,
   LabSkill,
   LabWork,
 } from "./home-types.ts";
@@ -53,6 +54,7 @@ export type HomeData = {
   featuredPosts: FeaturedPost[];
   labSkills: LabSkill[];
   labWorks: LabWork[];
+  pathways: HomePathway[];
 };
 
 export async function getHomeData(): Promise<HomeData> {
@@ -75,6 +77,7 @@ export async function getHomeData(): Promise<HomeData> {
     featuredPosts: selectFeaturedPosts(posts),
     labSkills: selectLabSkills(skills),
     labWorks: selectLabWorks(galleries),
+    pathways: selectHomePathways(posts, skills, galleries),
   };
 }
 
@@ -142,4 +145,42 @@ function selectLabWorks(galleries: GalleryPost[]): LabWork[] {
     image: item.image,
     model: item.model,
   }));
+}
+
+function selectHomePathways(
+  posts: BlogPost[],
+  skills: SkillPost[],
+  galleries: GalleryPost[],
+): HomePathway[] {
+  const tradePost = posts
+    .filter((post) => post.domains.includes("international-trade"))
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  const featuredPost = selectFeaturedPosts(posts)[0];
+
+  return [
+    {
+      key: "skills",
+      sample: skills[0]
+        ? { title: skills[0].title, href: `/skills/${skills[0].slug}` }
+        : null,
+    },
+    {
+      key: "international-trade",
+      sample: tradePost
+        ? { title: tradePost.title, href: `/blog/${tradePost.slug}` }
+        : null,
+    },
+    {
+      key: "gallery",
+      sample: galleries[0]
+        ? { title: galleries[0].title, href: `/gallery/${galleries[0].slug}` }
+        : null,
+    },
+    {
+      key: "writing",
+      sample: featuredPost
+        ? { title: featuredPost.title, href: `/blog/${featuredPost.slug}` }
+        : null,
+    },
+  ];
 }

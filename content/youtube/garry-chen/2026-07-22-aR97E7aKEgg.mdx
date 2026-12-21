@@ -1,0 +1,113 @@
+---
+title: 需求追问怎样减少实现中的猜测
+date: '2026-07-22'
+summary: Matt Pocock 最红的 skill 之一 grill-me 只有五行字，却把“找漏洞”交给 AI、把“拍板”留给人。本文拆开它到 to-spec、to-tickets、TDD 与深模块的整条链，比较它和 Superpowers 的路线分歧，并用“给博客加搜索”演示一次需求追问。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=aR97E7aKEgg'
+videoId: aR97E7aKEgg
+duration: '20:02'
+sourceFile: 2026-07-22 grill-me 拆解：五行字怎么管住一个黑盒.md
+tags:
+  - grill-me
+  - Matt-Pocock
+  - skill-设计
+  - 需求追问
+originalTitle: grill-me 拆解：五行字怎么管住一个黑盒
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+Matt Pocock 的 skills 仓库里最红的是 `grill-me`，但视频作者说只盯着它很可惜——整个仓库是他把二十年软件工程经验打包进 AI 工作流。
+
+`grill-me` 本身只有五行字，却解决了一个很实际的问题：怎样在动工前减少实现中的猜测。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [mattpocock/skills](https://github.com/mattpocock/skills)、[obra/superpowers](https://github.com/obra/superpowers)、[AI Hero](https://www.aihero.dev/)、[Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 和 [Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices) 重组。视频中提到的仓库星标数、下载量与模型名称属于当时观察，会随时间变化；grill-me 原文与具体行为以仓库当前版本为准。
+</Callout>
+
+## 五行字为什么能管住 AI
+
+视频概括 `grill-me` 的内容大意是：
+
+> 没达成共识前把我往死里问；像画心智图一样顺着思路把每个决定引发的连锁反应挖出来；每次只问一个问题，并附上建议答案；达成共识前绝不准写代码。
+
+拆开看，它把两件事分开：**AI 负责找漏洞，人负责拍板。**
+
+写代码本质上是连续做几百个微观决定——防错怎么做、断线怎么办、极端数据怎么处理。你把模糊想法丢给 AI，等于把几百个决定外包给黑盒，而它会为了讨好你编出一套最难维护的架构。追问把那些隐藏假设先摊开。
+
+![grill-me 的五条规则与后续流程：模糊想法经过一次只问一个问题并附建议答案的追问，达成共识后进入 to-spec、to-tickets、TDD 与深模块](/images/youtube/garry-chen/2026-07-22-aR97E7aKEgg/01-grill-me-flow.webp)
+
+图注：追问的目的不是把流程拉长，而是在写代码前把会影响实现的未知条件找出来，并让人逐项确认。
+
+## 后面几站
+
+`grill-me` 不是孤立的，视频里串起了 Matt 的整套工作流：
+
+- **to-spec**：把共识写成规格，并明令禁止引用任何代码。理由是代码变得最快，规格里嵌代码，等代码改了，AI 照着旧规格改功能就会被过期片段带偏；
+- **to-tickets**：拆任务。AI 天生喜欢按技术架构切——先建库、再写逻辑、最后画界面，结果到最后一步之前什么都测不了。Matt 的方法是**纵向切片**：每张 ticket 都要能独立验证、用户看得见；
+- **TDD**：先写失败的测试，再让 AI 写实现，等于绑住它作弊的手脚；
+- **深模块与重构**：把“深模块”“烂代码的味道”这些老概念写进 skill，还有一个扫描整个项目、生成 HTML 架构对比报告的指令，你看着图挑一条最急的让它重构成内聚的深模块；
+- **grill-with-docs**：追问过程中顺手把专有名词与关键决策写成文档，下次开场直接切入重点，不用重新摸一遍项目。
+
+## 和 Superpowers 的路线分歧
+
+视频把两套方案放在一起比较：
+
+![两条驾驭黑盒的路线：Superpowers 是组装好的生产线，Matt 是随插即用的乐高，以及适用前提、需要工程判断力与可以试的第一步](/images/youtube/garry-chen/2026-07-22-aR97E7aKEgg/02-two-routes.webp)
+
+图注：流程化防呆和模块化工具箱各有适用前提；模型越强，越需要不绑架流程、用完即走的工具。
+
+| 方案 | 思路 | 适合 |
+| --- | --- | --- |
+| Superpowers | 用写死的九步接管整个流程 | 模型不够聪明时很管用；但强模型下九步防呆可能成累赘，产出文档也只服务自己的下一步 |
+| Matt 的工具箱 | 一个 skill 只解决一个问题，用完即走 | 想不清就 grill，有需求就 to-spec，要动工就 to-tickets；不绑架流程 |
+
+他的比喻：过去模型笨，Superpowers 给你一条组装好的生产线；现在模型聪明，Matt 给的是随插即用的乐高。
+
+## 假设案例：用 grill-me 拆“给博客加搜索功能”
+
+假设你想给自己的网站加站内搜索，直接说“帮我加个搜索”会让 AI 自行决定索引方案、是否支持中文分词、结果怎么排序、旧文章要不要迁移。用 grill-me 的节奏，可以一次只问一个问题：
+
+1. **搜索范围是什么？** 只搜博客标题和正文，还是也搜标签、YouTube 笔记？建议答案：先只搜博客正文与标题。
+2. **搜索在客户端还是服务端做？** 文章只有一百多篇，要不要引入额外服务？建议答案：先做构建时生成的静态索引，不接外部搜索服务。
+3. **中文怎么处理？** 需要分词吗，还是按关键词包含匹配即可？建议答案：第一版按关键词包含 + 标签加权，先不做复杂分词。
+4. **没有结果时怎么办？** 显示空状态还是推荐相关文章？建议答案：显示空状态并给三个热门标签。
+5. **旧文章要改吗？** 是否给每篇文章加摘要字段？建议答案：搜索只读现有 frontmatter，不改旧文章。
+
+共识之后写入 to-spec（只写结果与边界，不贴代码），再纵向切成可独立验证的 ticket：
+
+- 输入关键词能返回匹配的文章标题与链接；
+- 空结果有提示和可点击的热门标签；
+- 原有页面构建与检查不受影响。
+
+每张 ticket 都能单独交付、单独验收，不用等“数据库、接口、界面”全部搭完才第一次看到效果。
+
+## 保留意见
+
+这套东西对“懂行的人”增益最大。新手用 grill-me，很可能被问到答不上来，最后又回到“你帮我决定”。另外纵向切片、深模块这些概念需要工程判断力才能用好，skill 本身不提供判断力。
+
+追问也有成本：问题太多会消耗决策精力，应集中在会改变目标、边界或方案的地方，优先回答最关键的两三个问题。
+
+## 可以先试的
+
+只装 `grill-me` 一个。下次要做功能前先让它拷问十分钟，答不上来的地方就是你还没想清楚的地方。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频从 Matt Pocock 的 skills 仓库讲起，重点拆解 grill-me 的五条规则（共识前不断追问、像心智图一样挖连锁反应、一次只问一个问题并附建议答案、共识前不准写代码），解释写代码是连续几百个微观决定、追问把“找漏洞”给 AI 而把“拍板”留给人；随后介绍 to-spec（禁止引用代码）、to-tickets（纵向切片，每张可独立验证、用户可见）、TDD、深模块与架构扫描重构、grill-with-docs；并将 Superpowers 的九步生产线与 Matt 的模块化乐高工具箱做对比，指出模型越强越不适合写死流程；最后提醒这套方法对懂行的人增益最大，skill 不提供判断力。
+
+仓库星标数、下载量与模型名称属于视频当时观察，未在本文独立核验。“给博客加搜索功能”的追问清单与纵向 ticket 是本文补充的假设案例，用于演示 grill-me 如何把模糊需求变成可执行规格。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：grill-me 拆解：五行字怎么管住一个黑盒](https://www.youtube.com/watch?v=aR97E7aKEgg)
+- [mattpocock/skills](https://github.com/mattpocock/skills)
+- [obra/superpowers](https://github.com/obra/superpowers)
+- [AI Hero](https://www.aihero.dev/)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)

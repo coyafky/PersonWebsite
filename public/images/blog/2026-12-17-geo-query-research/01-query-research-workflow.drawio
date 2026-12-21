@@ -1,0 +1,36 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="540" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="查询研究工作流：从多路数据到页面清单" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="s1" value="Search Console&lt;br&gt;Bing Webmaster" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="70" width="210" height="54" as="geometry" /></mxCell>
+    <mxCell id="s2" value="Google Ads&lt;br&gt;搜索词与关键词规划" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="255" y="70" width="210" height="54" as="geometry" /></mxCell>
+    <mxCell id="s3" value="Google Trends&lt;br&gt;趋势与季节" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="480" y="70" width="210" height="54" as="geometry" /></mxCell>
+    <mxCell id="s4" value="销售 · 客服 · 社区&lt;br&gt;AI 对话追问" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="705" y="70" width="220" height="54" as="geometry" /></mxCell>
+    <mxCell id="pool" value="查询池：去重 · 标注意图 / 实体 / 修饰词" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="220" y="162" width="520" height="48" as="geometry" /></mxCell>
+    <mxCell id="m1" value="查询分析&lt;br&gt;修饰词 · 分段" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="252" width="200" height="60" as="geometry" /></mxCell>
+    <mxCell id="m2" value="提示词模式&lt;br&gt;角色 · 约束 · 格式" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="260" y="252" width="200" height="60" as="geometry" /></mxCell>
+    <mxCell id="m3" value="问题聚类&lt;br&gt;意图 · 实体 · 场景" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="480" y="252" width="200" height="60" as="geometry" /></mxCell>
+    <mxCell id="m4" value="长尾与实体查询&lt;br&gt;Entity + 属性 + 关系" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="700" y="252" width="220" height="60" as="geometry" /></mxCell>
+    <mxCell id="trend" value="趋势与优先级：商业价值 · 意图阶段 · 缺口 · 成本" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="160" y="348" width="640" height="48" as="geometry" /></mxCell>
+    <mxCell id="out" value="页面清单：主题文章 · 产品页 · 对比页 · FAQ" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="160" y="430" width="640" height="48" as="geometry" /></mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="s1" target="pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="s2" target="pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="s3" target="pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="s4" target="pool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e5" edge="1" parent="1" source="pool" target="m1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e6" edge="1" parent="1" source="pool" target="m2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e7" edge="1" parent="1" source="pool" target="m3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e8" edge="1" parent="1" source="pool" target="m4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e9" edge="1" parent="1" source="m1" target="trend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e10" edge="1" parent="1" source="m2" target="trend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e11" edge="1" parent="1" source="m3" target="trend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e12" edge="1" parent="1" source="m4" target="trend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e13" edge="1" parent="1" source="trend" target="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,2081 @@
+---
+title: "页面元素优化：Title、Meta Description、标题层级、URL 与 Alt 文本"
+date: "2026-12-18"
+summary: "系统学习 Title Tags、Meta Descriptions、Headings、URL Slugs、Image Alt Text 与 Page Metadata。以 Google Search Central 官方规范为基础，结合 Next.js + Payload CMS 和 Shopify，建立可执行的 On-Page SEO 页面元素规范。"
+tags:
+  - "SEO"
+  - "页面优化"
+  - "Title"
+  - "Meta Description"
+status: draft
+cover: "/images/blog/2026-12-18-page-elements/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 9.2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Page elements for SEO: title tags, meta descriptions, headings, URL slugs, image alt text and page metadata."
+---
+
+
+
+> **本课核心：让每个页面都拥有清晰、准确、可理解的 HTML 页面元素，使用户和搜索引擎能够快速判断页面主题、内容结构、图片含义和页面属性。**
+
+本课根据学习路线图截图整理。截图中可以明确辨认出六个知识点：
+
+1. Title Tags — 页面标题标签。
+2. Meta Descriptions — 元描述。
+3. Headings — 标题层级。
+4. URL Slugs — URL 路径标识。
+5. Image Alt Text — 图片替代文本。
+6. Page Metadata — 页面元数据。
+
+本课主要依据 Google Search Central 官方文档，并参考 Ahrefs 的 On-Page SEO 教学资料。Google 官方规范与第三方 SEO 从业者的经验建议会明确区分，不把经验阈值误写成 Google 排名规则。
+
+实际项目案例：
+
+- **Alloy Wheels B2B：** Next.js + Payload CMS。
+- **Jewelry B2C：** Shopify。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-page-elements/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 为每个重要页面编写独立、准确的 HTML Title。
+2. 理解 Google 如何生成搜索结果中的 Title Link。
+3. 编写有信息量的 Meta Description，理解 Google 可能改写搜索摘要。
+4. 使用 H1、H2、H3 建立清晰的内容层级。
+5. 为产品、分类、文章和解决方案页面规划可读的 URL Slug。
+6. 为产品图片、工厂图片、装饰图片编写正确的 Alt Text。
+7. 区分 Title、Meta Description、Meta Robots、Canonical、Hreflang、Open Graph 等页面元数据。
+8. 使用 Next.js Metadata API 管理页面 Metadata。
+9. 使用 Shopify Liquid 管理 Title、Description、Canonical 和图片 Alt。
+10. 建立可复用的 Page Elements SEO Audit SOP。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 09B 讲「On-Page SEO」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 02. What Is On-Page SEO?｜什么是页面内部 SEO？
+
+On-Page SEO 是直接在页面内容和 HTML 结构中进行的优化工作，目标是帮助用户和搜索引擎理解页面主题、内容关系和页面用途。
+
+它包括：
+
+- 页面标题和摘要。
+- 标题层级与正文结构。
+- URL 可读性。
+- 图片替代文本。
+- 页面元数据。
+- 内部链接和内容组织等其他页面因素。
+
+本课先聚焦截图中的六个 Page Elements，不提前展开内部链接、正文内容优化、Schema Markup 等后续模块。
+
+### 2.1 Page Elements Overview
+
+| Element | 主要作用 | 主要位置 |
+|---|---|---|
+| Title Tag | 描述页面主题，影响搜索结果标题候选 | HTML `<head>` |
+| Meta Description | 为搜索摘要提供候选描述 | HTML `<head>` |
+| Headings | 组织页面内容层级 | HTML `<body>` |
+| URL Slug | 标识页面在网站中的可读路径 | URL |
+| Image Alt Text | 描述图片含义，支持无障碍访问 | `<img>` |
+| Page Metadata | 提供索引、规范 URL、语言替代、设备和社交分享等信息 | HTML `<head>` / HTTP Header |
+
+### 2.2 Page Elements Are Not a Keyword Checklist
+
+页面元素不是把同一个关键词重复填入六个位置。
+
+例如目标主题为：
+
+`17 inch forged alloy wheels`
+
+合理做法是：
+
+- Title：明确页面是 17-inch forged alloy wheels。
+- Meta Description：说明产品特点、定制能力和适用买家。
+- H1：准确描述页面主体。
+- H2：解释尺寸、工艺、规格、定制与质量控制。
+- URL：使用简洁可读的产品路径。
+- Alt：描述图片中真实可见的轮毂特征。
+- Metadata：正确设置 Canonical、Robots 和社交分享信息。
+
+这些元素需要共同表达同一个页面主题，但不应该机械重复完全相同的关键词。
+
+Google 的 SEO Starter Guide 强调：使用用户可能搜索的词汇，并将其自然放在标题、主要标题、Alt Text 等有助于理解内容的位置。它同时强调内容应以用户为中心，而不是寻找能够自动获得排名的技巧。
+
+官方参考：
+
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+---
+
+## PART 01 — Title Tags｜页面标题标签
+
+### 03. What Is a Title Tag?
+
+Title Tag 是 HTML 文档 `<head>` 中的 `<title>` 元素，用来描述网页的标题。
+
+示例：
+
+```html
+<head>
+  <title>17-Inch Forged Alloy Wheels | OEM & ODM Supplier</title>
+</head>
+```
+
+Title Tag 通常也是浏览器标签页中显示的标题，并且是 Google 生成搜索结果 Title Link 时会参考的重要来源。
+
+注意两个概念：
+
+- **HTML Title：** 网站在 HTML 中提供的 `<title>`。
+- **Google Title Link：** Google 搜索结果中实际展示的标题。
+
+两者可能不同。
+
+### 3.1 How Google Generates Title Links
+
+Google 不保证直接使用页面 `<title>` 作为搜索结果标题。
+
+Google 会综合参考：
+
+- `<title>` 元素。
+- 页面主要可见标题。
+- H1 等标题元素。
+- `og:title` 元数据。
+- 页面中显著、醒目的文字。
+- 页面中的其他文本。
+- 指向该页面的链接文字。
+- `WebSite` 结构化数据。
+
+因此，如果页面 `<title>` 写的是：
+
+`Cheap Wheels Cheap Wheels Best Wheels`
+
+但页面实际 H1 是：
+
+`Custom Forged Alloy Wheels for Automotive Brands`
+
+Google 可能认为原来的标题不准确，并选择其他内容生成 Title Link。
+
+### 3.2 Google's Title Tag Best Practices
+
+Google 官方建议：
+
+1. 每个页面都应该有明确的 `<title>`。
+2. 标题应准确描述页面内容。
+3. 标题应简洁、具有描述性。
+4. 避免模糊标题，例如仅写 `Home` 或 `Profile`。
+5. 避免关键词堆砌。
+6. 避免所有页面使用相同或高度重复的标题。
+7. 避免过时或与页面实际内容不一致的标题。
+8. 标题语言和文字系统应与页面主要内容相匹配。
+
+#### Is There a Fixed Title Character Limit?
+
+Google 没有规定 `<title>` 必须少于 60 个字符或 70 个字符。
+
+搜索结果中的 Title Link 会根据设备宽度等因素截断或调整显示。
+
+因此：
+
+- 不要把 60 字符当成 Google 官方硬性限制。
+- 不要为了长度而删除重要信息。
+- 应优先保证标题清楚、准确、独特。
+- 可以通过搜索结果预览工具辅助检查显示效果，但预览不是 Google 最终展示的保证。
+
+### 3.3 Title Tag Writing Formula
+
+可以使用以下思路：
+
+```text
+Primary Topic + Specific Differentiator + Brand
+```
+
+示例：
+
+```text
+17-Inch Forged Alloy Wheels | OEM & ODM Supplier | Brand
+```
+
+不同页面应使用不同策略：
+
+| Page Type | Title Strategy |
+|---|---|
+| Homepage | 品牌定位 + 核心业务 |
+| Category | 分类主题 + 关键产品范围 |
+| Product | 产品名称 + 关键规格或差异点 |
+| Blog | 文章主题 + 读者收益 |
+| Solution | 买家问题 + 解决方案 |
+| About | 企业名称 + 企业核心定位 |
+
+### 3.4 B2B Wheel Website Examples
+
+#### Homepage
+
+```html
+<title>
+  Custom Alloy Wheels Manufacturer & OEM Supplier | Brand
+</title>
+```
+
+#### Product Category
+
+```html
+<title>
+  Forged Alloy Wheels for Automotive Brands | Brand
+</title>
+```
+
+#### Product Detail
+
+```html
+<title>
+  FW-1701 17-Inch Forged Wheel | Custom Fitment | Brand
+</title>
+```
+
+#### Technical Article
+
+```html
+<title>
+  PCD, Offset and Center Bore Explained | Wheel Fitment Guide
+</title>
+```
+
+### 3.5 Jewelry Shopify Examples
+
+#### Collection
+
+```html
+<title>
+  Gold Hoop Earrings | Everyday Fashion Jewelry | Brand
+</title>
+```
+
+#### Product
+
+```html
+<title>
+  Minimalist Gold Hoop Earrings | Stainless Steel | Brand
+</title>
+```
+
+#### Blog
+
+```html
+<title>
+  How to Choose the Right Ring Size | Jewelry Size Guide
+</title>
+```
+
+以上都是示例。实际页面标题应根据真实材质、产品属性、品牌和目标市场撰写，不要为了 SEO 编造产品特性。
+
+### 3.6 Common Title Tag Mistakes
+
+| 错误 | 示例 | 修正方向 |
+|---|---|---|
+| 标题过于模糊 | Home | 描述品牌与核心业务 |
+| 全站重复 | Best Jewelry Store | 按页面区分 |
+| 关键词堆砌 | Cheap Gold Ring Gold Ring Buy Ring | 自然表达 |
+| 与内容不符 | 925 Sterling Silver | 实际产品是 Brass |
+| 过时 | 2023 Jewelry Trends | 更新或删除过期信息 |
+| 过度模板化 | Product \| Store | 加入真实产品区分信息 |
+
+### 3.7 Title Tag Audit Checklist
+
+- [ ] 每个重要可索引页面都有 `<title>`。
+- [ ] Title 与页面实际内容一致。
+- [ ] 重要页面标题具有唯一性。
+- [ ] 主要主题表达清晰。
+- [ ] 没有明显关键词堆砌。
+- [ ] 没有过时或错误信息。
+- [ ] Title 与 H1 没有明显冲突。
+- [ ] 页面语言与 Title 语言一致。
+- [ ] 搜索结果中的 Title Link 没有明显异常。
+
+官方资料：
+
+- [Google — Influencing Title Links in Search Results](https://developers.google.com/search/docs/appearance/title-link)
+- [Google — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+---
+
+## PART 02 — Meta Descriptions｜元描述
+
+### 04. What Is a Meta Description?
+
+Meta Description 是 HTML `<head>` 中的页面描述信息。
+
+示例：
+
+```html
+<meta
+  name="description"
+  content="Explore custom forged alloy wheels for automotive brands. Review wheel specifications, fitment options and OEM/ODM customization capabilities."
+/>
+```
+
+它的主要作用是向搜索引擎提供一段简洁的页面摘要候选内容。
+
+### 4.1 How Google Uses Meta Descriptions
+
+非常重要：
+
+**Google 通常根据页面实际内容自动生成搜索结果 Snippet。**
+
+只有在 Google 认为 Meta Description 比页面其他内容更适合描述当前搜索结果时，才可能使用它。
+
+同一个页面面对不同搜索词，也可能显示不同的 Snippet。
+
+因此：
+
+- Meta Description 不是 Google 搜索结果的强制展示文本。
+- 写好 Description 不代表 Google 一定照搬。
+- Google 可能从正文中选择更相关的句子。
+- 不要把 Meta Description 当成直接保证排名的字段。
+
+### 4.2 Meta Description Best Practices
+
+Google 官方建议：
+
+1. 为不同页面提供独特描述。
+2. 准确概括页面内容。
+3. 使用自然、清楚、对用户有帮助的语言。
+4. 对重要产品信息，可以适当加入价格、制造商或其他有价值信息。
+5. 避免只罗列关键词。
+6. 大型网站可以基于页面真实数据自动生成描述。
+
+#### Is There a Fixed Meta Description Length?
+
+Google 没有规定 Meta Description 的固定字符上限。
+
+搜索结果中的 Snippet 会根据设备宽度等因素进行截断。
+
+第三方 SEO 工具常建议控制在大约 150–160 个英文字符以内，便于编辑和预览，但这属于实操经验，不是 Google 的硬性规定。
+
+### 4.3 Meta Description Writing Formula
+
+```text
+Page Topic
+    +
+Specific Value / Differentiator
+    +
+Useful Information
+    +
+Natural Next Step
+```
+
+例如：
+
+#### Wheel Category
+
+```html
+<meta
+  name="description"
+  content="Explore forged alloy wheels for automotive brands. Compare wheel designs, fitment specifications and OEM/ODM customization options for your next project."
+/>
+```
+
+#### Wheel Product
+
+```html
+<meta
+  name="description"
+  content="Discover the FW-1701 forged alloy wheel. Review its available sizes, PCD, offset and center bore specifications, and discuss custom fitment requirements."
+/>
+```
+
+#### Jewelry Product
+
+```html
+<meta
+  name="description"
+  content="Discover minimalist gold hoop earrings with a timeless everyday design. Explore product details, available finishes and styling inspiration."
+/>
+```
+
+#### Jewelry Collection
+
+```html
+<meta
+  name="description"
+  content="Explore everyday gold hoop earrings in minimalist and statement styles. Discover versatile designs for casual outfits, gifting and daily wear."
+/>
+```
+
+以上文案仅用于教学。实际发布前应核对材质、工艺、库存、定制范围等事实。
+
+### 4.4 Meta Description vs Search Snippet
+
+```mermaid
+flowchart TD
+    A["Google Processes a Search Query"] --> B["Reads Page Content"]
+    A --> C["May Consider Meta Description"]
+    B --> D["Generates Relevant Snippet"]
+    C --> D
+    D --> E["Search Result Snippet"]
+```
+
+### 4.5 Programmatic Meta Descriptions
+
+对于有 50–100 个轮毂产品型号的网站，不必每个页面都完全手工编写，但应该基于结构化产品数据生成。
+
+例如：
+
+```yaml
+product:
+  model: "FW-1701"
+  diameter: "17 inch"
+  width: "8J"
+  construction: "Forged"
+  fitment: "Custom fitment"
+  target_customer: "Automotive brands"
+```
+
+生成描述时：
+
+```text
+Explore the FW-1701 17-inch forged alloy wheel.
+Review its 8J width, available fitment options and
+customization possibilities for automotive brands.
+```
+
+注意：
+
+- 只能使用已核实的数据。
+- 不要把所有产品描述生成成同一句话。
+- 不要自动填充不存在的价格或库存。
+- 不要将规格不完整的产品写成信息完整的产品。
+
+### 4.6 Meta Description Audit Checklist
+
+- [ ] 重要页面有 Meta Description。
+- [ ] 不同页面的描述具有区分度。
+- [ ] 描述准确反映页面内容。
+- [ ] 包含必要的产品或服务信息。
+- [ ] 没有关键词列表式堆砌。
+- [ ] 没有虚假价格或产品属性。
+- [ ] 与页面 Title 相互补充。
+- [ ] 重要页面优先人工审核。
+
+官方资料：
+
+- [Google — Control Your Snippets in Search Results](https://developers.google.com/search/docs/appearance/snippet)
+
+---
+
+## PART 03 — Headings｜页面标题层级
+
+### 05. What Are HTML Headings?
+
+Headings 是用于组织页面内容层级的 HTML 标题元素。
+
+HTML 提供六个级别：
+
+```html
+<h1>Main Heading</h1>
+<h2>Section Heading</h2>
+<h3>Subsection Heading</h3>
+<h4>Detailed Heading</h4>
+<h5>Lower-level Heading</h5>
+<h6>Lowest-level Heading</h6>
+```
+
+Headings 不只是视觉上的大字，而是页面内容的结构。
+
+### 5.1 Heading Hierarchy
+
+推荐采用逻辑层级：
+
+```text
+H1 — Page Main Topic
+  |
+  ├── H2 — Main Section A
+  |     |
+  |     ├── H3 — Subsection A1
+  |     └── H3 — Subsection A2
+  |
+  ├── H2 — Main Section B
+  |     |
+  |     ├── H3 — Subsection B1
+  |     └── H3 — Subsection B2
+  |
+  └── H2 — Main Section C
+```
+
+### 5.2 Example: Wheel Product Page
+
+```html
+<h1>FW-1701 17-Inch Forged Alloy Wheel</h1>
+
+<h2>Product Overview</h2>
+
+<h2>Technical Specifications</h2>
+  <h3>Diameter and Width</h3>
+  <h3>PCD and Center Bore</h3>
+  <h3>Offset and Load Rating</h3>
+
+<h2>Customization Options</h2>
+  <h3>Surface Finishes</h3>
+  <h3>Custom Fitment</h3>
+
+<h2>Quality Control</h2>
+
+<h2>OEM and ODM Inquiry</h2>
+```
+
+这种结构能够让买家快速找到技术参数、定制方案和询盘入口。
+
+### 5.3 Example: Jewelry Product Page
+
+```html
+<h1>Minimalist Gold Hoop Earrings</h1>
+
+<h2>Product Details</h2>
+
+<h2>Materials and Finish</h2>
+
+<h2>Dimensions and Weight</h2>
+
+<h2>Care Instructions</h2>
+
+<h2>Shipping and Returns</h2>
+```
+
+注意：这些标题必须对应页面真正提供的信息，不能为了填充结构而增加不存在的内容。
+
+### 5.4 Heading Best Practices
+
+- 使用清楚的主标题表达页面主题。
+- 使用 H2 组织主要章节。
+- 使用 H3 组织具体子主题。
+- 保持标题与下面内容一致。
+- 不要把所有文字都做成 H1。
+- 不要只为获得关键词排名而重复关键词。
+- 不要仅仅因为视觉样式而选择错误的 Heading Level。
+- 不要用空标题占位。
+
+#### Must Every Page Have Exactly One H1?
+
+建议每个主要内容页面有一个清晰、突出的主标题 H1。
+
+但需要准确区分：
+
+- 这是良好的内容组织和可访问性实践。
+- 不是 Google 宣布的“每页只能有一个 H1，否则处罚”的硬性规则。
+
+Google 能够理解不同的标题结构。重点是页面层级清楚，主要主题容易识别。
+
+### 5.5 Headings and Title Tags Are Different
+
+| Element | 位置 | 主要用途 |
+|---|---|---|
+| Title Tag | HTML Head | 浏览器标题、搜索结果标题候选 |
+| H1 | HTML Body | 页面主要可见标题 |
+| H2 | HTML Body | 主要内容章节 |
+| H3 | HTML Body | 子章节 |
+
+Title 和 H1 可以相似，但不要求逐字相同。
+
+例如：
+
+```html
+<title>
+  Custom Forged Alloy Wheels | OEM Supplier
+</title>
+
+<h1>
+  Custom Forged Alloy Wheels for Automotive Brands
+</h1>
+```
+
+### 5.6 Headings Audit Checklist
+
+- [ ] 页面有明确的主要标题。
+- [ ] H1 能表达页面主题。
+- [ ] H2 能区分主要章节。
+- [ ] H3 用于有意义的子章节。
+- [ ] 标题层级符合内容逻辑。
+- [ ] 标题没有关键词堆砌。
+- [ ] 标题没有空内容。
+- [ ] 标题与实际正文一致。
+- [ ] 移动端仍然具有良好可读性。
+
+参考：
+
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Ahrefs — On-Page SEO](https://ahrefs.com/seo/on-page-seo)
+
+---
+
+## PART 04 — URL Slugs｜URL 路径标识
+
+### 06. What Is a URL Slug?
+
+URL Slug 通常指 URL 中用于标识具体页面的可读路径部分。
+
+例如：
+
+```text
+https://example.com/wheels/forged-alloy-wheels/
+```
+
+其中：
+
+```text
+forged-alloy-wheels
+```
+
+就是页面 Slug。
+
+### 6.1 Good URL Structure
+
+Google 推荐使用简单、逻辑清楚、对人类可读的 URL 结构。
+
+推荐：
+
+```text
+/wheels/forged-alloy-wheels/
+
+/products/fw-1701-forged-wheel/
+
+/resources/pcd-wheel-fitment-guide/
+```
+
+不推荐：
+
+```text
+/page?id=839201&cat=19
+
+/products/abc_123_wheel
+
+/wheels/forgedalloywheels
+```
+
+### 6.2 Google URL Best Practices
+
+Google 官方建议：
+
+1. 使用具有描述性的 URL。
+2. 尽可能使用用户熟悉的语言。
+3. 使用连字符 `-` 分隔单词。
+4. 避免不必要的参数。
+5. 注意 URL 大小写敏感。
+6. 对多地区网站采用逻辑清楚的 URL 结构。
+7. 避免使用 URL Fragment 来实现主要内容切换。
+
+#### Hyphen vs Underscore
+
+推荐：
+
+```text
+/forged-alloy-wheels/
+```
+
+不推荐：
+
+```text
+/forged_alloy_wheels/
+```
+
+Google 建议使用连字符分隔 URL 中的词语。
+
+### 6.3 URL Slug Naming Convention
+
+建议团队采用：
+
+```text
+lowercase
++
+hyphen-separated
++
+descriptive
++
+stable
+```
+
+例如：
+
+```text
+/products/17-inch-forged-alloy-wheel/
+```
+
+不要为了包含更多关键词，写成：
+
+```text
+/products/best-cheap-top-17-inch-forged-alloy-wheel-manufacturer/
+```
+
+### 6.4 URL Architecture for Alloy Wheels
+
+```text
+/
+├── wheels/
+│   ├── cast-alloy-wheels/
+│   ├── flow-formed-wheels/
+│   └── forged-alloy-wheels/
+│
+├── products/
+│   ├── fw-1701-forged-wheel/
+│   └── fw-1702-forged-wheel/
+│
+├── solutions/
+│   ├── oem-wheel-manufacturing/
+│   └── private-label-wheels/
+│
+└── resources/
+    ├── wheel-fitment-guide/
+    └── pcd-explained/
+```
+
+### 6.5 URL Architecture for Jewelry
+
+```text
+/
+├── collections/
+│   ├── earrings/
+│   ├── necklaces/
+│   ├── rings/
+│   └── bracelets/
+│
+├── products/
+│   ├── minimalist-gold-hoop-earrings/
+│   └── freshwater-pearl-necklace/
+│
+└── blogs/
+    └── jewelry-guides/
+        └── how-to-measure-ring-size/
+```
+
+具体 Shopify URL 前缀应以实际平台路由为准。
+
+### 6.6 Important: Do Not Change Existing URLs Casually
+
+如果页面已经上线并获得外部链接或搜索流量，不要仅为了让 Slug 更漂亮就频繁修改 URL。
+
+确实需要修改时：
+
+1. 记录旧 URL。
+2. 确定新的最终 URL。
+3. 设置相关的永久重定向。
+4. 更新站内链接。
+5. 更新 Canonical。
+6. 更新 Sitemap。
+7. 在 Search Console 观察迁移结果。
+
+URL 是长期维护资产，不只是一个关键词容器。
+
+### 6.7 URL Slug Audit Checklist
+
+- [ ] Slug 能够表达页面内容。
+- [ ] 使用小写字母并保持统一。
+- [ ] 单词之间使用连字符。
+- [ ] 没有无意义的长 ID。
+- [ ] 没有不必要的参数。
+- [ ] URL 大小写规则统一。
+- [ ] URL 层级与网站架构一致。
+- [ ] 已上线 URL 不被随意更改。
+- [ ] 迁移时有 Redirect Mapping。
+
+官方资料：
+
+- [Google — URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+---
+
+## PART 05 — Image Alt Text｜图片替代文本
+
+### 07. What Is Alt Text?
+
+Alt Text 是 HTML `<img>` 元素中的 `alt` 属性，用于描述图片的含义。
+
+示例：
+
+```html
+<img
+  src="/images/17-inch-forged-wheel.webp"
+  alt="17-inch black forged alloy wheel with split-spoke design"
+/>
+```
+
+Alt Text 对两个方面非常重要：
+
+1. Accessibility：辅助屏幕阅读器理解图片。
+2. Image Understanding：帮助搜索引擎理解图片内容。
+
+### 7.1 Alt Text Is Not an Image Caption
+
+需要区分：
+
+| Element | 含义 |
+|---|---|
+| Alt Text | 图片替代文本 |
+| Caption | 页面中显示的图片说明 |
+| Filename | 图片文件名 |
+| Title Attribute | HTML title 属性 |
+| Surrounding Text | 图片周围的上下文 |
+
+它们可以共同帮助理解图片，但不是同一个字段。
+
+### 7.2 Good Alt Text Principles
+
+- 准确描述图片中实际可见的内容。
+- 根据图片所在页面的上下文描述。
+- 自然表达，不要堆砌关键词。
+- 不要把无关营销词写入 Alt。
+- 对装饰性图片使用空 Alt。
+- 不要把整个图片文件名机械复制到 Alt。
+
+### 7.3 Alloy Wheels Image Examples
+
+图片：黑色五辐轮毂正面产品摄影。
+
+```html
+<img
+  src="/images/fw-1701-front.webp"
+  alt="Black five-spoke forged alloy wheel, front view"
+/>
+```
+
+图片：轮毂 CNC 加工过程。
+
+```html
+<img
+  src="/images/wheel-cnc-machining.webp"
+  alt="CNC machining process for an aluminum alloy wheel"
+/>
+```
+
+图片：工厂检测轮毂。
+
+```html
+<img
+  src="/images/wheel-fatigue-test.webp"
+  alt="Aluminum alloy wheel undergoing fatigue testing"
+/>
+```
+
+### 7.4 Jewelry Image Examples
+
+图片：金色耳环静物图。
+
+```html
+<img
+  src="/images/gold-hoop-earrings-front.webp"
+  alt="Minimalist gold hoop earrings displayed on a neutral background"
+/>
+```
+
+图片：耳环佩戴效果。
+
+```html
+<img
+  src="/images/gold-hoop-earrings-model.webp"
+  alt="Gold hoop earrings worn on the ear"
+/>
+```
+
+图片：产品细节。
+
+```html
+<img
+  src="/images/gold-hoop-earrings-detail.webp"
+  alt="Close-up of the polished gold finish on hoop earrings"
+/>
+```
+
+### 7.5 Decorative Images
+
+不是每张图片都需要描述性 Alt。
+
+如果图片纯粹是装饰性的，不承载额外信息，可以使用：
+
+```html
+<img src="/images/decorative-divider.svg" alt="" />
+```
+
+不要把装饰图写成与页面主题无关的关键词入口。
+
+### 7.6 Image Alt and Google Image SEO
+
+Google 官方指出：
+
+- 使用标准 HTML `<img>` 元素有助于发现图片。
+- Google 可以从 `<img>` 的 `src` 属性发现图片。
+- Google 不会像处理 HTML `<img>` 那样索引 CSS Background Image。
+- 图片周围的正文、Caption、文件名和 Alt Text 都能提供上下文。
+- Alt Text 对图片理解和无障碍访问尤其重要。
+- 图片应放置在与图片主题相关的页面中。
+
+### 7.7 Image Filename Convention
+
+推荐：
+
+```text
+17-inch-black-forged-alloy-wheel.webp
+
+gold-hoop-earrings-front-view.webp
+
+wheel-cnc-machining-process.webp
+```
+
+不推荐：
+
+```text
+IMG_00123.webp
+
+DSC00087.jpg
+
+image1-final-new-2.webp
+```
+
+文件名提供的是辅助线索，不要认为只要文件名带关键词就能获得图片排名。
+
+### 7.8 Image Alt Text Audit Checklist
+
+- [ ] 有意义的产品图片具有准确 Alt。
+- [ ] 装饰性图片根据需要使用空 Alt。
+- [ ] 图片 Alt 与实际图片一致。
+- [ ] 没有关键词堆砌。
+- [ ] 图片文件名具有描述性。
+- [ ] 图片使用标准 HTML Image Element。
+- [ ] 图片附近有相关正文或 Caption。
+- [ ] 产品图库中不同图片有不同且准确的描述。
+- [ ] 图片链接的 Alt 能够表达链接目的。
+
+官方资料：
+
+- [Google — Image SEO Best Practices](https://developers.google.com/search/docs/appearance/google-images)
+
+---
+
+## PART 06 — Page Metadata｜页面元数据
+
+### 08. What Is Page Metadata?
+
+Page Metadata 是页面中用于向浏览器、搜索引擎、社交平台和其他客户端提供页面信息的元数据。
+
+大部分 HTML 页面元数据放在：
+
+```html
+<head>
+  ...
+</head>
+```
+
+截图中已经单独列出了 Title Tags 和 Meta Descriptions。
+
+因此本节的 Page Metadata 主要扩展到其他重要的 Head 信息：
+
+1. Meta Robots。
+2. Canonical URL。
+3. Hreflang。
+4. Viewport。
+5. Charset。
+6. Open Graph。
+7. HTML Language Attribute。
+
+### 8.1 Meta Robots
+
+Meta Robots 用于控制搜索引擎如何索引页面，以及如何处理页面中的链接和摘要。
+
+示例：
+
+```html
+<meta name="robots" content="noindex, nofollow" />
+```
+
+常见规则：
+
+| Directive | 含义 |
+|---|---|
+| index | 允许索引（默认行为） |
+| noindex | 不在搜索结果中显示 |
+| follow | 允许跟随页面链接（默认行为） |
+| nofollow | 不跟随页面链接 |
+| nosnippet | 不显示文本摘要 |
+| max-snippet | 限制文本摘要长度 |
+| max-image-preview | 限制图片预览大小 |
+
+注意：
+
+- 默认情况下通常不需要显式添加 `index, follow`。
+- 不要误把重要产品页设置为 `noindex`。
+- Robots Meta 必须能被爬虫读取。
+- 如果 robots.txt 阻止了页面抓取，爬虫可能无法看到页面上的 Noindex 指令。
+
+示例：
+
+```html
+<meta name="robots" content="index, follow" />
+```
+
+正常可索引页面通常不需要显式输出这条规则。
+
+官方资料：
+
+[Google — Robots Meta Tag Specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+
+### 8.2 Canonical URL
+
+Canonical 用于向搜索引擎表明一个页面的规范 URL。
+
+示例：
+
+```html
+<link
+  rel="canonical"
+  href="https://example.com/products/fw-1701/"
+/>
+```
+
+适用场景：
+
+- 参数 URL。
+- 重复内容。
+- 不同 URL 访问同一页面。
+- 产品变体 URL。
+- 网站迁移后的 URL 规范化。
+
+重要原则：
+
+- Canonical 应指向真实存在的规范页面。
+- 内部链接尽量指向规范 URL。
+- Sitemap 应保持规范 URL 一致。
+- 不要让 Canonical 与重定向目标冲突。
+- 不要用 `noindex` 替代 Canonical 来解决同站重复 URL 的规范化问题。
+
+官方资料：
+
+[Google — How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+### 8.3 Hreflang
+
+Hreflang 用于标注页面的语言和地区替代版本。
+
+例如：
+
+```html
+<link
+  rel="alternate"
+  hreflang="en-US"
+  href="https://example.com/en-us/wheels/"
+/>
+
+<link
+  rel="alternate"
+  hreflang="en-GB"
+  href="https://example.com/en-gb/wheels/"
+/>
+
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href="https://example.com/wheels/"
+/>
+```
+
+适用场景：
+
+- 英语美国站。
+- 英语英国站。
+- 德语站。
+- 西班牙语站。
+- 其他具有独立语言或地区内容的版本。
+
+实施要求：
+
+- 语言和地区代码必须正确。
+- 不同版本之间应相互引用。
+- 每个版本应有正确的 Canonical。
+- Hreflang URL 必须可访问。
+- 不要仅因为网站使用多语言，就随意添加不存在的语言版本。
+
+注意：HTML `lang` 属性与 Hreflang 不是同一机制。Google 主要根据页面可见内容判断语言，不依赖 HTML `lang` 属性进行搜索语言识别；但 `lang` 仍然有利于浏览器、辅助技术和其他工具。
+
+### 8.4 Viewport
+
+Viewport 告诉浏览器如何在移动设备上设置视口。
+
+示例：
+
+```html
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/>
+```
+
+这是响应式网页常见的基础配置。
+
+不要随意禁止用户缩放，例如设置 `user-scalable=no`，以免损害无障碍体验。
+
+### 8.5 Charset
+
+Charset 用于声明页面字符编码。
+
+推荐：
+
+```html
+<meta charset="UTF-8" />
+```
+
+可以减少字符显示异常，尤其是在中英混合页面中。
+
+### 8.6 Open Graph Metadata
+
+Open Graph Metadata 主要用于社交平台分享时生成预览卡片。
+
+例如：
+
+```html
+<meta property="og:type" content="website" />
+
+<meta
+  property="og:title"
+  content="Custom Forged Alloy Wheels"
+/>
+
+<meta
+  property="og:description"
+  content="Explore forged wheel designs and OEM/ODM customization."
+/>
+
+<meta
+  property="og:url"
+  content="https://example.com/wheels/forged/"
+/>
+
+<meta
+  property="og:image"
+  content="https://example.com/images/forged-wheels-share.jpg"
+/>
+```
+
+主要作用：
+
+- 分享标题。
+- 分享摘要。
+- 分享图片。
+- 分享页面 URL。
+- 提高社交分享展示的一致性。
+
+Open Graph 不应被误认为 Google 搜索排名的直接保证。
+
+### 8.7 HTML Language Attribute
+
+示例：
+
+```html
+<html lang="en">
+```
+
+中文页面：
+
+```html
+<html lang="zh-CN">
+```
+
+多语言页面应设置与实际主要内容相符的语言属性。
+
+需要区分：
+
+- `lang`：帮助浏览器和辅助技术识别内容语言。
+- `hreflang`：标注不同语言或地区的替代页面。
+- Google 的语言判断：主要依靠页面可见文本，而不是仅依靠 `lang` 属性。
+
+### 8.8 Meta Keywords — Important Historical Note
+
+历史上，部分网站会写：
+
+```html
+<meta
+  name="keywords"
+  content="forged wheels, alloy wheels, wheel manufacturer"
+/>
+```
+
+但 Google Search 明确不使用 Meta Keywords 进行索引和排名。
+
+因此：
+
+**不要把时间花在给 Google 填写 Meta Keywords 上。**
+
+关键词研究仍然重要，但应该用于：
+
+- 页面主题规划。
+- Title。
+- H1 / Headings。
+- 正文内容。
+- URL。
+- 图片 Alt。
+- 内部链接与锚文本。
+
+### 8.9 Complete Page Head Example
+
+下面是一个简化示例，展示页面元数据如何组合：
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>
+      Custom Forged Alloy Wheels | OEM Supplier
+    </title>
+
+    <meta
+      name="description"
+      content="Explore custom forged alloy wheels for automotive brands, including product specifications and OEM/ODM customization options."
+    />
+
+    <link
+      rel="canonical"
+      href="https://example.com/wheels/forged/"
+    />
+
+    <meta
+      name="robots"
+      content="index, follow"
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:title"
+      content="Custom Forged Alloy Wheels"
+    />
+
+    <meta
+      property="og:description"
+      content="Explore forged wheel designs and customization options."
+    />
+
+    <meta
+      property="og:image"
+      content="https://example.com/images/forged-wheels-share.jpg"
+    />
+  </head>
+  <body>
+    <h1>Custom Forged Alloy Wheels</h1>
+  </body>
+</html>
+```
+
+这是教学示例。实际页面还应根据语言版本、页面类型和业务需求添加必要字段。
+
+### 8.10 Page Metadata Audit Checklist
+
+- [ ] `<head>` 结构有效。
+- [ ] Charset 正确。
+- [ ] Viewport 正确。
+- [ ] Meta Robots 没有意外 Noindex。
+- [ ] Canonical 指向正确页面。
+- [ ] Hreflang 仅在适用时正确配置。
+- [ ] HTML lang 与页面语言一致。
+- [ ] Open Graph 信息准确。
+- [ ] 没有依赖 Meta Keywords 进行 Google SEO。
+- [ ] 不存在互相冲突的 Metadata。
+- [ ] 页面源代码中可以检查到关键 Metadata。
+
+官方资料：
+
+- [Google — Valid Page Metadata](https://developers.google.com/search/docs/crawling-indexing/valid-page-metadata)
+- [Google — Meta Tags and Attributes Supported](https://developers.google.com/search/docs/crawling-indexing/special-tags)
+- [Google — Robots Meta Tag](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- [Google — Canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+---
+
+## PART 07 — Page Elements Working Together｜六大页面元素协同
+
+### 09. Integrated Page Example
+
+假设我们要优化一个轮毂产品详情页。
+
+目标页面：
+
+```text
+https://example.com/products/fw-1701-forged-wheel/
+```
+
+六大元素应当形成一致的页面表达：
+
+| Element | Example |
+|---|---|
+| Title | FW-1701 17-Inch Forged Wheel \| Brand |
+| Meta Description | Explore the FW-1701 forged wheel, review its specifications and discuss custom fitment options. |
+| H1 | FW-1701 17-Inch Forged Alloy Wheel |
+| H2 | Product Overview / Technical Specifications / Customization |
+| URL Slug | fw-1701-forged-wheel |
+| Image Alt | Black five-spoke forged alloy wheel, front view |
+| Page Metadata | Canonical、Robots、OG、Viewport、Charset |
+
+### 9.1 Consistency Check
+
+```mermaid
+flowchart TD
+    A["Page Topic & Search Intent"] --> B["Title Tag"]
+    A --> C["Meta Description"]
+    A --> D["H1 / H2 / H3"]
+    A --> E["URL Slug"]
+    A --> F["Image Alt Text"]
+    A --> G["Page Metadata"]
+
+    B --> H["Consistent Page Representation"]
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+```
+
+如果 Title 表示产品是 Forged Wheel，但页面正文实际上是 Cast Wheel，那么问题不是缺少关键词，而是页面信息不一致。
+
+---
+
+## PART 08 — Implementation｜开发落地
+
+### 10. Next.js + Payload CMS
+
+Next.js App Router 提供 Metadata API，可以在页面中集中管理 Title、Description、Canonical、Open Graph 等信息。
+
+#### 10.1 Static Metadata
+
+```tsx
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Custom Forged Alloy Wheels | OEM Supplier",
+  description:
+    "Explore custom forged alloy wheels for automotive brands.",
+
+  alternates: {
+    canonical: "https://example.com/wheels/forged/",
+  },
+
+  openGraph: {
+    title: "Custom Forged Alloy Wheels",
+    description:
+      "Explore forged wheel designs and OEM/ODM options.",
+    url: "https://example.com/wheels/forged/",
+    images: [
+      {
+        url: "https://example.com/images/forged-wheels-share.jpg",
+      },
+    ],
+  },
+};
+```
+
+#### 10.2 Dynamic Metadata
+
+对于 Payload CMS 中的产品，可以根据产品数据生成 Metadata：
+
+```tsx
+import type { Metadata } from "next";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata(
+  { params }: Props
+): Promise<Metadata> {
+  const { slug } = await params;
+
+  const product = await getProductBySlug(slug);
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+    };
+  }
+
+  return {
+    title: `${product.name} | Custom Alloy Wheels`,
+    description: product.seoDescription,
+    alternates: {
+      canonical: `https://example.com/products/${product.slug}/`,
+    },
+  };
+}
+```
+
+`getProductBySlug` 是项目中的数据获取函数示意，需要根据实际 Payload CMS API 实现。
+
+#### 10.3 CMS Fields
+
+建议 Payload CMS 的产品集合具有以下字段：
+
+```yaml
+seo:
+  title:
+    type: text
+    required: false
+
+  description:
+    type: textarea
+    required: false
+
+  canonical_url:
+    type: text
+    required: false
+
+  robots:
+    type: select
+    options:
+      - index-follow
+      - noindex-follow
+
+  social_title:
+    type: text
+
+  social_description:
+    type: textarea
+
+  social_image:
+    type: upload
+```
+
+图片集合还应管理：
+
+```yaml
+image:
+  filename: "fw-1701-front.webp"
+  alt: "Black five-spoke forged alloy wheel, front view"
+  width: 1200
+  height: 1200
+  role: "product-front"
+```
+
+建议让普通编辑人员填写 SEO Title 和 Description；Canonical、Robots 等高风险字段由系统默认生成，并限制人工覆盖权限。
+
+### 10.4 Shopify Liquid
+
+Shopify 主题一般通过 `theme.liquid` 中的 `<head>` 区域和页面对象管理 Metadata。
+
+示例：
+
+```liquid
+<title>
+  {{ page_title }}
+  {% if current_page != 1 %}
+    - Page {{ current_page }}
+  {% endif %}
+  {% unless page_title contains shop.name %}
+    | {{ shop.name }}
+  {% endunless %}
+</title>
+
+{% if page_description != blank %}
+  <meta
+    name="description"
+    content="{{ page_description | escape }}"
+  >
+{% endif %}
+
+<link
+  rel="canonical"
+  href="{{ canonical_url }}"
+>
+```
+
+图片 Alt：
+
+```liquid
+{{ product.featured_image
+  | image_url: width: 1000
+  | image_tag:
+    alt: product.featured_image.alt
+}}
+```
+
+注意：
+
+- 主题可能已经输出 Title、Description 和 Canonical。
+- 不要重复添加多个冲突的标签。
+- 修改前检查主题源码。
+- 产品图片的 Alt 应在 Shopify 后台维护。
+- 需要检查主题对 Collection、Product、Blog 和 Article 的不同处理方式。
+
+官方参考：
+
+- [Shopify — Theme Liquid Objects](https://shopify.dev/docs/api/liquid/objects)
+- [Shopify — Theme Architecture](https://shopify.dev/docs/storefronts/themes/architecture)
+
+---
+
+## PART 09 — Page Elements Audit SOP｜页面元素审计 SOP
+
+### 11. Audit Scope
+
+每个网站至少抽查以下页面类型：
+
+1. Homepage。
+2. Category / Collection。
+3. Product Detail。
+4. Solution / Service。
+5. About。
+6. Blog Article。
+7. Contact。
+
+不要只检查首页。
+
+### 11.1 Audit Checklist
+
+#### A. Title Tags
+
+- [ ] 页面 Title 存在。
+- [ ] 页面 Title 唯一。
+- [ ] 准确表达页面主题。
+- [ ] 没有关键词堆砌。
+- [ ] 没有过时信息。
+- [ ] 与 H1 和正文一致。
+
+#### B. Meta Descriptions
+
+- [ ] 重要页面具有 Description。
+- [ ] 描述与页面内容一致。
+- [ ] 页面之间具有区分度。
+- [ ] 重要信息准确。
+- [ ] 没有关键词列表。
+- [ ] 没有虚构产品属性。
+
+#### C. Headings
+
+- [ ] 页面主标题清晰。
+- [ ] H1 / H2 / H3 结构合理。
+- [ ] 标题与内容一致。
+- [ ] 没有空标题。
+- [ ] 没有为视觉样式滥用 Heading Level。
+
+#### D. URL Slugs
+
+- [ ] URL 可读。
+- [ ] 使用一致的大小写规则。
+- [ ] 使用连字符。
+- [ ] 没有无意义参数。
+- [ ] URL 与页面主题一致。
+- [ ] 已上线 URL 不被随意修改。
+
+#### E. Image Alt Text
+
+- [ ] 重要图片具有准确 Alt。
+- [ ] 装饰图合理处理。
+- [ ] 图片 Alt 与图片真实内容一致。
+- [ ] 不堆砌关键词。
+- [ ] 产品图集具有准确的独立描述。
+
+#### F. Page Metadata
+
+- [ ] HTML Head 有效。
+- [ ] Robots 正确。
+- [ ] Canonical 正确。
+- [ ] Hreflang 正确（适用时）。
+- [ ] Viewport 正确。
+- [ ] Charset 正确。
+- [ ] OG 信息准确。
+- [ ] 没有重复或冲突标签。
+
+### 11.2 Audit Data Template
+
+```yaml
+page_audit:
+  project: "Alloy Wheels B2B"
+  url: "https://example.com/products/fw-1701/"
+  page_type: "product"
+  language: "en"
+
+  title:
+    value: ""
+    present: true
+    unique: true
+    relevant: true
+    status: "pass"
+
+  meta_description:
+    value: ""
+    present: true
+    unique: true
+    accurate: true
+    status: "pass"
+
+  headings:
+    h1: ""
+    h2: []
+    hierarchy_valid: true
+    status: "pass"
+
+  url_slug:
+    value: "fw-1701-forged-wheel"
+    readable: true
+    stable: true
+    status: "pass"
+
+  images:
+    total: 0
+    meaningful_images_with_alt: 0
+    decorative_images_handled: true
+    keyword_stuffing: false
+    status: "pass"
+
+  metadata:
+    canonical: ""
+    robots: "index, follow"
+    hreflang: []
+    viewport: true
+    charset: "UTF-8"
+    open_graph: true
+    status: "pass"
+
+  issues: []
+
+  actions:
+    - issue: ""
+      priority: "P1"
+      owner: ""
+      status: "open"
+```
+
+---
+
+## PART 10 — Practical Exercises｜实战练习
+
+### 12. Exercise A — Title Tag Writing
+
+为以下页面编写 Title：
+
+1. 轮毂工厂首页。
+2. Forged Alloy Wheels 分类页。
+3. FW-1701 产品详情页。
+4. PCD 教学博客。
+5. 饰品耳环 Collection。
+6. Gold Hoop Earrings 产品详情页。
+
+每个页面需要解释：
+
+- 核心主题。
+- 目标买家。
+- Title 为什么这样写。
+- 与页面 H1 有什么关系。
+
+### 13. Exercise B — Meta Description Writing
+
+为上述六个页面编写独立 Description。
+
+要求：
+
+- 描述真实。
+- 有明确价值。
+- 不使用关键词列表。
+- 不虚构材质或规格。
+- 不把 Google 固定展示 Description 当成前提。
+
+### 14. Exercise C — Heading Structure
+
+选择一个轮毂产品页面，输出：
+
+```text
+H1
+  H2
+    H3
+    H3
+  H2
+    H3
+  H2
+```
+
+检查它是否能帮助买家快速找到产品规格、定制方式和询盘入口。
+
+### 15. Exercise D — URL Slug
+
+给以下内容设计 Slug：
+
+- 17 英寸锻造轮毂。
+- 轮毂 PCD 教程。
+- 戒指尺寸指南。
+- 金色耳环 Collection。
+- OEM Wheel Manufacturing 解决方案。
+
+解释为什么选择该 URL 结构。
+
+### 16. Exercise E — Image Alt Text
+
+选择 10 张真实产品图：
+
+- 3 张轮毂产品图。
+- 2 张轮毂工厂图。
+- 3 张饰品产品图。
+- 2 张饰品佩戴图。
+
+分别编写：
+
+- Filename。
+- Alt Text。
+- 图片用途。
+- 是否为装饰性图片。
+
+### 17. Exercise F — Page Metadata
+
+检查一个 Next.js 页面或 Shopify 商品页的 HTML Source：
+
+- Title。
+- Description。
+- Canonical。
+- Robots。
+- Viewport。
+- Charset。
+- Open Graph。
+- Hreflang（适用时）。
+
+记录冲突、缺失和错误配置。
+
+---
+
+## PART 11 — Knowledge Check｜课后测试
+
+#### Q1. Title Tag 位于哪里？
+
+A. HTML Body  
+B. HTML Head  
+C. Footer  
+D. CSS 文件
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. Google 是否保证直接使用网站的 Title Tag 作为搜索结果标题？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** Google 会综合页面中的多种信息自动生成 Title Link。
+
+#### Q3. Meta Description 是否保证作为 Google 搜索结果 Snippet 展示？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** Google 通常根据查询和页面内容自动生成 Snippet，也可能采用 Meta Description。
+
+#### Q4. HTML Heading 的主要用途是什么？
+
+A. 仅仅改变字体大小  
+B. 组织页面内容层级  
+C. 生成 URL  
+D. 控制服务器状态码
+
+**查看答案**
+
+**答案：B。**
+
+#### Q5. Google 是否规定 Title 必须少于 60 个字符？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** Google 没有固定字符上限。
+
+#### Q6. URL 单词之间推荐使用什么分隔符？
+
+A. 下划线  
+B. 连字符  
+C. 空格  
+D. 逗号
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. 图片 Alt Text 的主要价值是什么？
+
+A. 只为堆砌关键词  
+B. 描述图片并支持无障碍访问和搜索引擎理解  
+C. 自动压缩图片  
+D. 修改图片尺寸
+
+**查看答案**
+
+**答案：B。**
+
+#### Q8. 纯装饰性图片应该如何处理 Alt？
+
+A. 堆砌关键词  
+B. 使用空 Alt（适用时）  
+C. 填写整篇文章  
+D. 一律不写 img 标签
+
+**查看答案**
+
+**答案：B。**
+
+#### Q9. Meta Keywords 是否被 Google 用作搜索排名信号？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。**
+
+#### Q10. Hreflang 和 HTML lang 是否是同一个功能？
+
+A. 是  
+B. 否
+
+**查看答案**
+
+**答案：B。** Hreflang 用于语言/地区替代页面关系，lang 用于声明元素或页面的语言。
+
+---
+
+## PART 12 — Obsidian Knowledge Base｜知识库结构
+
+### 18. Folder Structure
+
+```text
+SEO/
+└── 05-On-Page-SEO/
+    ├── 01-Page-Elements/
+    │   ├── README.md
+    │   ├── 01-Title-Tags/
+    │   ├── 02-Meta-Descriptions/
+    │   ├── 03-Headings/
+    │   ├── 04-URL-Slugs/
+    │   ├── 05-Image-Alt-Text/
+    │   ├── 06-Page-Metadata/
+    │   └── 07-Page-Elements-Audit/
+    │
+    ├── 02-Content-Optimization/
+    ├── 03-Internal-Linking/
+    └── 04-On-Page-SEO-Reports/
+```
+
+### 19. Project SEO Records
+
+```text
+projects/
+├── alloy-wheels/
+│   └── on-page-seo/
+│       ├── page-elements/
+│       │   ├── homepage.yaml
+│       │   ├── category-pages.yaml
+│       │   ├── product-pages.yaml
+│       │   └── blog-pages.yaml
+│       │
+│       └── reports/
+│           └── page-elements-audit.md
+│
+└── jewelry-shopify/
+    └── on-page-seo/
+        ├── page-elements/
+        │   ├── homepage.yaml
+        │   ├── collection-pages.yaml
+        │   ├── product-pages.yaml
+        │   └── blog-pages.yaml
+        │
+        └── reports/
+            └── page-elements-audit.md
+```
+
+建议将页面元素规范作为 CMS 和 Shopify 产品发布 SOP 的一部分，而不是每次发布时临时想标题。
+
+---
+
+## PART 13 — Official & Recommended Resources｜官方及优秀参考资料
+
+### A. Google Search Central — Official Documentation
+
+#### 01. SEO Starter Guide
+
+[Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+重点：
+
+- 页面标题。
+- 内容组织。
+- 图片优化。
+- 搜索引擎理解页面的基本方法。
+
+#### 02. Title Tags
+
+[Influencing Your Title Links in Search Results](https://developers.google.com/search/docs/appearance/title-link)
+
+重点：
+
+- Title Link 的生成机制。
+- 标题唯一性。
+- 描述性和简洁性。
+- Google 为什么会改写标题。
+
+#### 03. Meta Descriptions
+
+[Control Your Snippets in Search Results](https://developers.google.com/search/docs/appearance/snippet)
+
+重点：
+
+- Snippet 如何生成。
+- Meta Description 的作用。
+- 页面描述最佳实践。
+- 动态生成描述。
+
+#### 04. URL Slugs
+
+[URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+重点：
+
+- 可读 URL。
+- 连字符。
+- URL 参数。
+- URL 大小写。
+- 多语言 URL 结构。
+
+#### 05. Image Alt Text
+
+[Google Image SEO Best Practices](https://developers.google.com/search/docs/appearance/google-images)
+
+重点：
+
+- Alt Text。
+- Image Filename。
+- HTML Image Element。
+- Responsive Images。
+- Image Sitemap。
+
+#### 06. Page Metadata
+
+[Valid Page Metadata](https://developers.google.com/search/docs/crawling-indexing/valid-page-metadata)
+
+重点：
+
+- HTML Head 合法结构。
+- Meta 标签。
+- 页面 Metadata。
+
+#### 07. Robots Meta
+
+[Robots Meta Tag Specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+
+重点：
+
+- Index / Noindex。
+- Follow / Nofollow。
+- Snippet 控制。
+- X-Robots-Tag。
+
+#### 08. Canonical
+
+[How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+重点：
+
+- Canonical。
+- 重复 URL。
+- 自引用 Canonical。
+- Hreflang 和 Canonical 的配合。
+
+### B. Excellent Industry Guides
+
+#### 09. Ahrefs — On-Page SEO: How to Optimize for Robots and Readers
+
+[Read Ahrefs On-Page SEO Guide](https://ahrefs.com/seo/on-page-seo)
+
+推荐原因：
+
+- 将 Title、Description、Headings、URL 和 Image Optimization 组织为一套实操流程。
+- 有真实网站页面的分析示例。
+- 适合从单个页面扩展到全站审计。
+
+#### 10. Ahrefs — What Are Title Tags? How to Write Them for SEO
+
+[Read Title Tag Guide](https://ahrefs.com/blog/title-tag/)
+
+推荐原因：
+
+- 学习标题写作。
+- 理解 SERP 标题显示。
+- 发现重复标题。
+- 结合关键词和搜索意图优化标题。
+
+#### 11. Ahrefs — Meta Description Guide
+
+[Read Meta Description Guide](https://ahrefs.com/blog/meta-description/)
+
+推荐原因：
+
+- 学习摘要写作。
+- 理解搜索摘要和点击行为。
+- 了解哪些页面应该优先优化 Description。
+
+#### 12. Ahrefs — Image SEO
+
+[Read Image SEO Guide](https://ahrefs.com/blog/image-seo/)
+
+推荐原因：
+
+- 图片文件名。
+- Alt Text。
+- 图片上下文。
+- 图片搜索优化。
+
+---
+
+## 14. Key Takeaways｜本课总结
+
+本课六个知识模块：
+
+1. **Title Tags：** 每个页面都应该有清晰、独特、准确的标题。
+2. **Meta Descriptions：** 为搜索结果提供有价值的摘要候选，但 Google 可以自行生成 Snippet。
+3. **Headings：** 用语义化标题建立内容层级，让用户和搜索引擎更容易理解页面。
+4. **URL Slugs：** 使用简洁、可读、稳定的 URL 路径。
+5. **Image Alt Text：** 描述真实图片内容，同时兼顾无障碍访问和图片 SEO。
+6. **Page Metadata：** 正确配置 Robots、Canonical、Hreflang、Viewport、Charset 和社交分享信息。
+
+最重要的原则：
+
+**On-Page SEO 不是关键词填空，而是让页面的标题、内容结构、URL、图片和元数据共同、准确地表达页面主题。**
+
+---
+
+## 15. Next Lesson｜下一课
+
+完成 Page Elements 后，建议继续进入 On-Page SEO 的下一组模块：
+
+- Content Optimization — 内容优化。
+- Keyword Placement — 关键词布局。
+- Search Intent Alignment — 搜索意图匹配。
+- Internal Linking — 内部链接。
+- Anchor Text — 锚文本。
+- Content Quality & E-E-A-T — 内容质量与经验、专业性、权威性和可信度。
+
+**本课毕业实践：** 分别为一个轮毂产品详情页和一个饰品 Shopify 产品详情页制作完整的 Page Elements SEO Sheet，并由人工核验产品事实、搜索意图和最终 HTML 输出。

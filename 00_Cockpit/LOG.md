@@ -1,0 +1,167 @@
+# LOG
+
+> 倒序记录每次改动。每条写清目标、变更、证据与结果。模板见 `_Templates/tpl-log-entry.md`。
+
+## 2026-12-20 — 首页 landing page 用户旅程
+
+- 目标：让首页从内容列表变成一条清晰的首次访问路径，完成定位理解、入口选择、代表内容查看和下一步行动。
+- 数据与边界：继续使用 `getHomeData()` 和现有 published reader。新增 `HomePathway` 只保存入口标识和一条真实代表内容引用。展示组件不读取文件系统，也不复制内容模型。
+- 变更：
+  - `HomePathways.tsx` 新增 Skills、外贸专栏、视觉作品、写作四个入口卡片，入口顺序与用户旅程一致。
+  - `home-view-model.ts` 从已发布 Skills、外贸领域博客、Gallery 和精选博客中选择代表标题。
+  - `PersonalHero.tsx` 将主 CTA 改为滚动到入口分流，保留项目案例作为次 CTA，补充 AI 应用、外贸业务和视觉实验定位。
+  - `config/home-sections.ts` 调整顺序为 Hero → 入口 → 精选写作 → 实验室 → 最近更新 → 收束 CTA。
+  - `AboutContact.tsx` 改为继续下一步区块，保留已核实的邮箱和 GitHub 联系方式。
+  - `app/home.css`、`app/collage.css` 增加入口卡片的桌面、移动和拼贴视觉规则。
+  - `verify-personalwebsite` 增加 `home-journey` 路径，并为首页移动布局保存 `home-mobile.png`。
+- 证据：
+  - `npm run typecheck` 通过。
+  - `npm run lint` 通过，0 errors，7 个已有 warnings。
+  - `npm run content:audit` 通过，保留仓库已有死链与内容质量提示。
+  - `npm run build` 通过。
+  - `npm run test` 120 pass / 1 fail。既有 `lib/youtube-albums.test.ts` 仍把 `2026-12-18-rewrite` 写死，当前导入数据是 `2026-12-19-rewrite`，本次没有改动无关数据。
+  - `verify.py launch → doctor → drive home-navigation home-journey --run-id home-landing-final-2026-12-20 → cleanup`：2/2 PASS。证据保留在 `02_Evidence/screenshots/home-landing-final-2026-12-20/`。
+  - `verify.py drive all --run-id home-landing-all-2026-12-20`：8/8 PASS。证据保留在 `02_Evidence/screenshots/home-landing-all-2026-12-20/`。
+- 结果：首页首屏先讲清定位，首屏 CTA 能到四个入口，四个入口能到真实一级栏目，首页项目 CTA 能到 `/projects`。桌面和 390px 画面均无横向溢出。
+- 边界：未提交 git commit，未部署。`/_vercel/insights/script.js` 的本地 404 仍是 Vercel Analytics 注入产生的已知噪声。
+
+## 2026-12-20 — 全站搜索扩展到正文与公开文档
+
+- 目标：沿用现有搜索弹窗、快捷键和移动端入口，让读者能检索公开博客、Skills、视觉作品、项目、笔记、人物与项目文档。
+- 变更：`app/api/search/route.ts` 统一加入标签/摘要/标题/正文相关性排序、内容类型、稳定 URL 与命中上下文；新增 `lib/docs-reader.ts` 和 `/docs/[dir]/[slug]` 详情页，仅公开 `docs/research` 与 `docs/architecture`；搜索弹窗展示类型并保留既有交互；验证地图增加正文、文档和移动端覆盖。
+- 验证：`npm run typecheck` 通过，`npm run lint` 0 errors（8 个既有 warning），`npm run build` 通过。`npm run test` 119/120 通过，唯一失败是已有 YouTube fixture 日期断言（实际 `2026-12-19-rewrite`，期望 `2026-12-18-rewrite`），与本次搜索改动无关。真实浏览器验证待完成。
+- 结果：搜索系统保持单一入口，新增内容类型和正文上下文，不引入外部服务或重量级依赖。未提交 git commit 或部署。
+
+## 2026-12-19 — /gallery（视觉作品）提升为主导航一级栏目
+
+- 目标：让 `/gallery` 与 Skills、外贸专栏同级进入主导航，并同步相关详情跳转。
+- 变更：
+  - `components/site-nav.tsx` 主导航扩为 7 项（写作 / 外贸专栏 / 专栏 / Skills / 视觉作品 / 项目 / 工具），从次级导航移除重复的视觉作品入口；更新注释与路由映射。
+  - `components/section-footer.tsx` Work 组顺序调整为 Skills / 视觉作品 / 项目案例 / 实用工具，更新注释。
+  - 跳转修正：`app/api/search/route.ts` 的 gallery 搜索结果由 `/gallery#slug` 改为 `/gallery/<slug>`；`components/home/sections/LabPreview.tsx` 每个作品卡片直链详情；`lib/home-activity.ts` 的 gallery 活动项直链详情；`app/(site)/gallery/page.tsx` 补 canonical。
+  - `verify-personalwebsite`：首页导航要求包含 `/gallery` 且移动端不重复；`gallery` 增加主导航当前态/详情激活态、搜索详情链接、首页作品直链验证。
+- 证据：
+  - `npm run typecheck`、`npm run test`（120 pass）、`npm run content:audit`、`npm run build` 均通过；`npm run lint` 0 errors / 7 个已有 warnings。
+  - `verify.py launch → doctor → drive all --run-id gallery-primary-2026-12-19 → cleanup`：7/7 PASS；截图与报告保留在本地 `02_Evidence/screenshots/gallery-primary-2026-12-19/`。
+- 结果：`/gallery` 已成为主导航一级栏目，首页作品卡、搜索与最近活动都直接跳到作品详情页；既有 SkillCard/视觉样式未重做。
+
+## 2026-12-19 — /skills 恢复为一级栏目（信息架构与导航）
+
+- 目标：让 Skills 与外贸专栏同级，拥有独立卡片列表页和已有详情页，先从项目页的混合入口拆出。
+- 变更：
+  - `app/(site)/skills/page.tsx` 从重定向改为真实集合页，复用 `CollectionList`、`getSkillPosts()`（仅 published）与 `SkillCard`。
+  - `components/site-nav.tsx` 主导航新增 `/skills`（写作 / 外贸专栏 / 专栏 / Skills / 项目 / 工具）；`components/section-footer.tsx` Work 组新增 Skills。
+  - `app/(site)/projects/page.tsx` 移除重复的 AI 工作流实践区块及无用导入；`app/globals.css` 删除不再使用的 `.projects-skills-*` 规则。
+  - `verify-personalwebsite` 新增 `skills` 路径和 `features/skills.md`，功能地图从 6 条扩展到 7 条；首页导航验证要求包含 `/skills`。
+- 证据：
+  - `npm run typecheck`、`npm run test`（120 pass）、`npm run content:audit`、`npm run build` 均通过；`npm run lint` 0 errors / 7 个已有 warnings。
+  - `verify.py launch → doctor → drive all --run-id skills-ia-2026-12-19 → cleanup`：7/7 PASS（含 skills 与首页导航）；证据本地保留在 `02_Evidence/screenshots/skills-ia-2026-12-19/`。
+- 结果：Skills 已独立成列表页 + 详情页一级栏目，导航、页脚、sitemap 可达；视觉沿用现有 SkillCard，未改卡片样式。
+
+## 2026-12-19 — 验证技能与证据纳入仓库规范
+
+- 目标：把 `verify-personalwebsite`、证据边界和 `.gitignore` 约定写入仓库规范。
+- 变更：
+  - 新增 `docs/agent/verification-workflow.md`，并在 `AGENTS.md` 新增 `## Verification` 规范、在 `CLAUDE.md` / `00_Home.md` / `GOTCHAS.md` 加指针。
+  - `.gitignore` 补 `__pycache__/`、`*.py[cod]`、`.claude/settings.local.json`；删除生成的 `__pycache__`。
+  - `.pi/prompts/` 的 pstack 技能路径改指向 `.claude/skills/<name>/SKILL.md`，避免 `.agents/skills` 本地软链不入库导致克隆后失效。
+- 证据：`git status --short 02_Evidence` 只显示 `.gitkeep`；`verify-all-2026-12-19/` 31 个截图/文本/报告文件及 `proof-home/` 全部被忽略；`__pycache__` 已清理并加入忽略。
+- 结果：验证技能与证据规范完成，原始验收证据仍保留在本地。
+
+## 2026-12-19 — verify-personalwebsite 生成并完成全站关键路径验证
+
+- 目标：给独立站生成项目专属验证技能，并用真实浏览器跑通关键用户路径。
+- 变更：新增 `.claude/skills/verify-personalwebsite/`（`SKILL.md`、`features/` 6 条路径 + 索引、`scripts/verify.py`），并在 `.agents/skills/` 与 `.pi/prompts/` 接入软链和裸斜杠别名。
+- 证据：`02_Evidence/screenshots/verify-all-2026-12-19/`（31 个截图/文本/报告文件）。
+- 验证：`launch` → `doctor` → `drive home-navigation` → `drive all`（6/6 PASS）→ `cleanup`；home/navigation、search、blog、columns（含 `/notes` 重定向）、projects、gallery 全部通过。
+- 结果：应用退出后证据保留；唯一边界噪声是本地 `/_vercel/insights/script.js` 404（Vercel Analytics 平台注入）。
+
+## 2026-12-19 — Pstack 工作流脚手架
+
+- 目标：让当前项目按 pstack 的单人闭环开发，并保留现有站点契约。
+- 变更：
+  - 将 49 个 pstack Skills 安装到项目 `.claude/skills/`（`.agents/skills/` 建同名软链供跨引擎读取，`.pi/prompts/` 提供裸斜杠入口）。
+  - 新增 `00_Cockpit/`、`01_Specs/`、`02_Evidence/`、`_Templates/`。
+  - 新增 `.github/workflows/ci.yml`；补充 `.gitignore` 的 Obsidian 与验收截图忽略项。
+  - 在 `AGENTS.md` 与 `CLAUDE.md` 顶部加入 pstack 工作流入口指针。
+- 证据：Pi 命令探测确认项目 49 个 pstack Skills 均有 `/skill:<name>` 与裸斜杠别名；`npm run typecheck`、`npm run lint`（0 errors / 7 warnings）、`npm run test`（120 pass）、`npm run content:audit`、`npm run build` 均通过（exit 0）。
+- 结果：脚手架就绪；未修改 `app/`、`components/`、`lib/`、`content/` 业务代码。
+
+## 2026-12-19 — gallery 详情页移除无效标签链接
+
+- 目标：避免 gallery 详情页的图片标签预取不存在的 `/tags/...` 路由。
+- 变更：保留标签文字展示，移除指向标签页的链接。gallery 标签目前不参与全站标签聚合。
+- 证据：`npm run typecheck` 通过；`npm run test -- --test-name-pattern='gallery'` 通过（当前测试命令仍执行全套 120 项，全部通过）；源码中不再存在 gallery 详情标签链接。
+
+## 2026-12-20 — SEO-AEO Skill 拆解案例
+
+- 目标：在 Skills 一级栏目新增一篇基于公开 `SKILL.md` 的拆解实践，覆盖触发、数据形状、执行阶段、依赖、验证和维护边界。
+- 变更：
+  - 新增 `content/skills/2026-12-20-seo-aeo-keyword-research-skill-deconstruction.md`，复用现有 `skills` schema、详情页和关联博客机制。
+  - 新增 `public/diagrams/skill-execution-architecture.drawio` 与 `public/diagrams/skill-file-roadmap.drawio`，页面提供可下载入口。
+  - 更新 `verify-personalwebsite` 的 Skills 地图与脚本，要求命中特定案例、两张图和关联博客路径。
+- 来源：核对 `https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/seo-aeo-keyword-research/SKILL.md` 公开原文。未复制大段文本，示例中的搜索量和难度未当作当前实测。
+- 状态：待运行 typecheck、lint、test、content:audit、build 及真实浏览器验证；不提交、不部署。
+
+## 2026-12-20 — SEO-AEO 案例补充节点说明与 WebP 图示
+
+- 补充：增加 Skill 的目的说明，把 Skill 定义为可重复、可组合的 AI 工作节点，并用电商产品页生产 Skill 对照 Intake、文案策略、图片计划、生成编辑、QA 交付节点。
+- 来源：核对 `https://github.com/T-Chen-CN/ecommerce-product-page-production-skill/blob/main/SKILL.md`，保留原始地址，未复制完整正文。
+- 图示：保留两份 `.drawio` 可编辑源文件，同时生成对应 PNG 和 WebP，并把 WebP 以内文图片插入文章。
+- 验证：`mdx:check`（2 张图片通过）、`typecheck`（通过）、`build`（通过）；`verify.py launch → doctor → drive skills --run-id seo-aeo-skill-2026-12-20 → cleanup` 通过，观察到 3 个 Skill 卡片、2 个 draw.io 链接、2 个 WebP 图片和 4 个博客链接。全站 `drive all` 只完成 home-navigation，随后本地服务器连接被拒绝，未将其报告为全站通过。
+- 已知问题：`npm run test` 仍有 1 个既有 YouTube album 测试失败（期望 `2026-12-18-rewrite`，实际 `2026-12-19-rewrite`）；`lint` 保持既有 8 个 warnings、0 errors；本地验证唯一 console 噪声是预期的 Vercel Analytics 404。
+
+## 2026-12-20 — 根据纠偏聚焦具体 Skill 案例
+
+- 调整：将主标题从“如何拆解一个 Skill”改为“SEO-AEO Keyword Research Skill 拆解实践”，同步改写卡片摘要和开头定位。方法框架降为报告中的审阅工具，不再作为主文章主题。
+- 报告主体：先说明 `seo-aeo-keyword-research` 的问题与服务目的，再按真实执行节点记录输入、输出、工具、分支、验证和失败处理；保留电商产品页 Skill 作为第二个对照节点案例。
+- 验证：`mdx:check`、`npm run build` 通过；在 `4318` 端口运行 `launch → doctor → drive skills --run-id seo-aeo-correction-2026-12-20 → cleanup`，Skills 专项 PASS，证据保留在 `02_Evidence/screenshots/seo-aeo-correction-2026-12-20/`。
+
+## 2026-12-20 — Ecommerce Product Page Production Skill 拆解案例
+
+- 目标：把 `T-Chen-CN/ecommerce-product-page-production-skill` 作为第二个独立 Skill 实践案例发布到 `/skills` 列表和详情页，不复用 SEO-AEO 案例卡片。
+- 来源：核对 `https://github.com/T-Chen-CN/ecommerce-product-page-production-skill/blob/main/SKILL.md` 公开原文，保留原始地址，未复制完整正文。原文为 frontmatter、When To Use、五步 Workflow、五份 references 与操作说明。
+- 变更：
+  - 新增 `content/skills/2026-12-20-ecommerce-product-page-production-skill.md`，复用现有 `skills` schema 与详情页。
+  - 新增案例专属 `public/diagrams/ecommerce-product-page-execution.drawio` 与 `public/diagrams/ecommerce-product-page-file-roadmap.drawio`。
+  - 由同源 SVG 生成 PNG 并转为 WebP：`public/images/skills/ecommerce-product-page-production/ecommerce-product-page-execution.{png,webp}`、`ecommerce-product-page-file-roadmap.{png,webp}`，插入正文。
+  - 更新 `verify-personalwebsite`：`features/skills.md` 增加电商案例路径；`verify.py` 改为点击电商案例卡片进入详情，校验专属 `.drawio`、WebP 与 GitHub 来源链接。
+- 验证：`mdx:check`、`typecheck`、`lint`、`build` 通过；`VERIFY_PORT=4318 verify.py launch → doctor → drive skills --run-id ecommerce-skill-2026-12-20 → cleanup` 通过，证据保留在 `02_Evidence/screenshots/ecommerce-skill-2026-12-20/`。
+- 已知问题：`npm run test` 存在 1 个既有 YouTube album 断言失败；`lint` 为 0 errors、7 个既有 warnings；draw.io CLI 在当前环境崩溃，PNG/WebP 由同源 SVG 生成，`.drawio` 仍可在 diagrams.net 编辑。未提交 commit，未部署。
+
+## 2026-12-20 — HyperFrames 多 Skill 集合拆解案例
+
+- 目标：把 `heygen-com/hyperframes` 作为第三个独立 Skill 集合案例发布到 `/skills`，覆盖全部已发布 Skill、辅助文件、脚本、模板与文档关系。
+- 盘点：核对仓库 commit `2fcf3e3`；`skills/` 下共 10 个已发布 Skill（5 core、4 on-demand、1 community）、388 个文件，另有 `skills-manifest.json`、`skills/.claude-plugin/plugin.json`、`docs/guides/skills.mdx` 与 `registry/`。逐个阅读 10 份 `SKILL.md`，并检查各 Skill 的 references、scripts、assets/examples；仓库内部 `.claude/skills`、`.agents/skills` 未计入发布集合。
+- 变更：
+  - 新增 `content/skills/2026-12-20-hyperframes-skill-collection-teardown.md`，复用现有 `skills` schema 与详情页。
+  - 新增案例专属 `.drawio`：`public/diagrams/hyperframes-collection-execution.drawio`、`hyperframes-skill-dependencies.drawio`、`hyperframes-file-roadmap.drawio`。
+  - 由同源 SVG 生成 PNG 并转 WebP：`public/images/skills/hyperframes-collection/*.png` 与 `*.webp`，插入正文。
+  - 更新 `verify-personalwebsite/scripts/verify.py` 与 `features/skills.md`：新增 HyperFrames 案例路径断言，覆盖三张图、仓库链接与 10 个子 Skill 的 `SKILL.md` 原文链接。
+- 验证：`mdx:check`、`typecheck`、`lint`、`build` 通过；`VERIFY_PORT=4318 verify.py launch → doctor → drive skills --run-id hyperframes-collection-2026-12-20 → cleanup` 通过，证据保留在 `02_Evidence/screenshots/hyperframes-collection-2026-12-20/`。
+- 已知边界：静态拆解未执行 HyperFrames CLI、未下载 registry 模块；draw.io CLI 在当前环境崩溃，PNG/WebP 由同源 SVG 生成，`.drawio` 可在 diagrams.net 编辑；`npm run test` 仍只有既有 YouTube album 断言失败；未提交 commit，未部署。
+
+## 2026-12-20 — MarketingSkills SEO Audit 单个 Skill 拆解案例
+
+- 目标：把 `coreyhaines31/marketingskills` 中的单个 Skill `seo-audit` 作为第四个独立实践案例发布到 `/skills`，不拆整仓库、不与方法论合并。
+- 来源：核对仓库 commit `90606af` 的 `skills/seo-audit/`；通读 `SKILL.md`（v2.3.1）、`technical-seo.md`、`on-page-and-content.md`、`title-tags.md`、`international-seo.md`、`local-seo.md`、两个 local companion、`rankings-push.md`、`ai-writing-detection.md` 与 `evals/evals.json`。
+- 变更：
+  - 新增 `content/skills/2026-12-20-seo-audit-skill-teardown.md`，复用现有 `skills` schema 与详情页。
+  - 新增专属 `.drawio`：`public/diagrams/seo-audit-execution.drawio`、`seo-audit-reference-routing.drawio`、`seo-audit-file-roadmap.drawio`。
+  - 由同源 SVG 生成 PNG 并转 WebP：`public/images/skills/seo-audit/*.png` 与 `*.webp`，插入正文。
+  - 更新 `verify-personalwebsite/scripts/verify.py` 与 `features/skills.md`：新增 SEO Audit 卡片路径断言，覆盖三张图、仓库链接、目标 `SKILL.md` 与 9 个 references/companion 原文链接。
+- 验证：`mdx:check`、`typecheck`、`lint`、`build` 通过；`VERIFY_PORT=4318 verify.py launch → doctor → drive skills --run-id seo-audit-skill-2026-12-20 → cleanup` 通过，证据保留在 `02_Evidence/screenshots/seo-audit-skill-2026-12-20/`。
+- 已知边界：静态拆解未实际运行外部 SEO 工具或执行站点改动；`local-seo.md` 内文链接名与磁盘 companion 文件名不一致，报告已标明以实际路径为准；draw.io CLI 在当前环境崩溃，PNG/WebP 由同源 SVG 生成；`npm run test` 仍只有既有 YouTube album 断言失败；未提交 commit，未部署。
+
+## 2026-12-20 — MarketingSkills 53 Skill 集合拆解案例
+
+- 目标：把 `coreyhaines31/marketingskills`（commit `90606af`）作为独立 Skill 集合案例发布到 `/skills`，不合并前四个案例。
+- 清点：`skills/` 下 53 个 Skill、479 个 Skill 目录文件、53 份 `SKILL.md`、305 个 references（47,949 行）、5 个随 Skill 脚本（4 个 Skill）、63 个 assets（2 个 Skill）、53 份 `evals.json`（502 个场景）；`tools/clis` 实测 71 个 `.js` + 1 个 README（任务说明写 67 个，报告按仓库实际 71 记录），`tools/integrations` 153 个 `.md`，`tools/aisa` 4 文件、`tools/composio` 2 文件，`docs` 1、`scripts` 11、根级 `evals` 16、`tests` 186。
+- 覆盖：逐行索引 305 个 references；通读 53 个 `SKILL.md` 的 description、路由、工作流、输出、边界与 Related Skills；重点核对 product-marketing、marketing-plan、marketing-council、marketing-loops、reverse-engineer-marketing、seo-audit 等枢纽正文与关键 references；正文按 9 大分类（1 基础层 + 8 工作域）列出 53/53 行清单。
+- 变更：
+  - 新增 `content/skills/2026-12-20-marketingskills-collection-teardown.md`，复用现有 `skills` schema；与 `seo-audit` 独立案例互链。
+  - 新增 4 组 `.drawio`：`public/diagrams/marketingskills-collection-architecture.drawio`、`marketingskills-dependency-map.drawio`、`marketingskills-task-routing.drawio`、`marketingskills-file-tools-roadmap.drawio`。
+  - 由同源 SVG 生成 PNG 并转 WebP：`public/images/skills/marketingskills-collection/*.{png,webp}`。
+  - 更新 `verify-personalwebsite/scripts/verify.py` 与 `features/skills.md`：新增集合卡片详情断言、4 组 drawio/WebP、仓库链接、互链及 53/53 个 pinned `SKILL.md` 链接程序化校验。
+- 验证：`mdx:check`、`typecheck`、`lint`、`build` 通过；`VERIFY_PORT=4318 verify.py launch → doctor → drive skills --run-id marketingskills-collection-2026-12-20 → cleanup` 通过，证据保留在 `02_Evidence/screenshots/marketingskills-collection-2026-12-20/`。
+- 已知边界：静态拆解，未执行 71 个 CLI、153 个集成或外部平台操作；draw.io CLI 在当前环境崩溃，PNG/WebP 由同源 SVG 生成；`npm run test` 仍只有既有 YouTube album 断言失败；未提交 commit，未部署。

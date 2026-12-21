@@ -1,0 +1,117 @@
+---
+title: 长时间 Agent 任务怎样设置完成条件
+date: '2026-05-24'
+summary: 让 Agent 连跑 27 小时听着爽，但关键不是时长，而是它能不能自己判断“做完了没有”。本文拆开可验证 Goal、实作者与评审角色、失败上报，以及把“品味”写成 rubric 的六步方法，并给出一份给文章封面用的 rubric 案例。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=PpeCur6fEXc'
+videoId: PpeCur6fEXc
+duration: '15:59'
+sourceFile: 2026-05-24 让 agent 连跑 27 小时：把「下班心态」写死.md
+tags:
+  - goal
+  - long-running
+  - rubric
+  - Agent 循环
+originalTitle: 让 agent 连跑 27 小时：把「下班心态」写死
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+他让 AI 连跑 27 小时，中间没有人介入。开场的判断很戳人：每十分钟回去看一次“做到哪了”，那不算自动化——任务虽然从你手上移走了，但还挂在你心上，注意力仍被占着。
+
+真正决定长任务能不能撒手的，不是模型能不能坚持，而是你有没有把“什么算完成”写成它能自己检查的条件。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Addy Osmani：Loop Engineering](https://addyo.substack.com/p/loop-engineering)、[Ralph Loop](https://ghuntley.com/ralph/)、[Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 和 [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) 重组。27 小时无人值守、`/goal` 的产品形态、“context anxiety”的研究说法以及 11 种美学风格的例子来自视频转述，具体能力与产品行为会随版本变化。
+</Callout>
+
+## AI 为什么会“想下班”
+
+视频引用 Anthropic 在 2025 年底的研究，给了一个名字：**context anxiety**。模型执行时会一直看上下文窗口用了多少，快满就慌，于是莫名其妙开始收尾、交差——作者管这叫“下班心态”。
+
+`/goal` 这类功能就是对抗它的机制：你写下目标，它自己跑到达成为止。运行时通常有两个角色：
+
+- **实作者**：动手修改、运行测试/工具、记录每次改动；
+- **评审**：每一轮之后检查目标完成了没有，没完成就点出问题让它继续。
+
+这其实把 Ralph Loop 那类社区插件产品化了：不管怎样都要循环到底，直到满足明确的完成条件。
+
+![长时间 Agent 任务：可验证 Goal 交给实作者执行，评审 Agent 每轮检查，达成交付或失败上报，下方列出停止条件、context anxiety 与长任务三件套](/images/youtube/garry-chen/2026-05-24-PpeCur6fEXc/01-long-task-loop.webp)
+
+图注：长任务能否自动化，取决于三件事是否齐备：可验证目标、评审角色、失败上报。缺少任何一个，长时间运行都只是更贵的循环。
+
+## 关键在 Goal 怎么写
+
+烂 prompt 是“把项目改好一点”——“好一点”没有边界，模型只能猜，五分钟后说“我已经让它更好了”。
+
+好的 goal 里每一条都能验证。视频给的范例大意是：
+
+- 把结账页响应速度降到 0.2 秒以内，用测速工具验证；
+- 过程中其他功能保持完好，只能改结账区块的代码和相关测试；
+- 每改一次记录改了什么、测到多少、下一个最值得试的方向；
+- 测速工具跑不起来，或所有方法都试过还是达不到，就停下来汇报。
+
+拆开看就是五种信息：
+
+| 信息 | 作用 | 反例 |
+| --- | --- | --- |
+| 数字 | 给出可检查的成功线 | “快一点” |
+| 工具 | 说明用什么验证 | 让模型自己“感觉快了” |
+| 边界 | 哪些能改、哪些不能碰 | 只要结果好怎么改都行 |
+| 记录 | 每轮留下过程与下一步 | 只看最终结果 |
+| 失败条件 | 什么时候停、向谁报告 | 无限重试直到成功 |
+
+## 把品味写成 rubric 的六步
+
+“响应速度 0.2 秒”好验证，“写得好”“设计得漂亮”怎么验证？视频的方法是把品味写成 rubric：
+
+1. **先做 baseline**：别急着定标准，先让 AI 做一轮；
+2. **记录“皱眉”理由**：亲自看每一份产出，写下你皱眉的具体原因——开头没有钩子、没有具体例子、满篇破折号；
+3. **归类成维度**：把几十条理由归成几类，比如逻辑松散 / 没有人味 / 开头没钩子；
+4. **写成具体规则**：不能只写“避免 AI 味”，要写“绝对不要用破折号连接两个短句”“绝对不要用‘不是 A，而是 B’的句型”；
+5. **用多样化案例**：单一案例会造成风格坍缩——视频提到 Anthropic 曾写“博物馆级质感”，结果所有产出都变成博物馆风，后来改成列 11 种美学风格；
+6. **喂给评审 Agent 跑**：前几轮人工对照，不一致就回去改 rubric。
+
+![把品味写成 rubric 的六步：先做 baseline、记录皱眉理由、归类维度、写具体规则、用多样化案例、喂给评审 Agent 并与人工对照](/images/youtube/garry-chen/2026-05-24-PpeCur6fEXc/02-rubric-six-steps.webp)
+
+图注：rubric 表面是写给 AI 的，本质是逼你把脑子里模糊的品味写成可检查的标准。第一版通常不像你想要的，改到像为止。
+
+### 假设案例：给博客封面写一份 rubric
+
+假设你希望 Agent 批量生成文章封面，并自己筛选掉不合格的，可以这样走六步：
+
+1. **baseline**：先让它为三篇文章各做一版，不提前给标准；
+2. **皱眉理由**：你看完后记下——“标题字太小，手机上看不清”“用了真实人物照片但不像讲解者”“配色太花，和旧纸拼贴风不搭”“图中文字和文章结论不一致”；
+3. **归类维度**：可读性（小屏能否看清）、风格一致性、信息准确、构图留白；
+4. **具体规则**：例如“标题字号不得小于画面高度的 1/12”“参考图只用 `logo-mark-512.png`”“图上每句结论正文必须有原话”“标签不超过 6 字”；
+5. **多样化案例**：不要只给一张“标准封面”，给几种不同主题的合格样例，并说明哪些元素要保留、哪些必须按新主题重画；
+6. **喂给评审 Agent**：让它逐张按 rubric 打分并给出修改点，前两轮你抽查几组结果，和你的判断不一致就回改 rubric（比如发现“信息密度”维度太模糊）。
+
+## 保留意见
+
+27 小时无人值守听着爽，但成本、跑偏风险和中间产物质量都被“没人介入”这四个字盖过去了。真要跑，至少要有预算上限和阶段检查点。
+
+另外，rubric 写得好不好，取决于你看过多少“皱眉”的产出。这没法速成，只能靠反复对比——这也是为什么同一套工具，有品味的人用出来差距那么大。
+
+## 一个练习
+
+挑一个你最常做、又最讲究个人品味的事——写贴文、回客户邮件、做图——花三十分钟走一遍六步。第一版 rubric 大概不像你想要的，那就对了，改到像为止。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频以“让 Agent 连跑 27 小时无人介入”开场，指出每十分钟回看一次不算自动化；引用 Anthropic 2025 年底关于 context anxiety 的研究解释模型“下班心态”，介绍 `/goal` 由实作者与评审 Agent 两个角色配合、每轮检查目标是否达成，并把 Ralph Loop 社区玩法产品化；随后给出好 goal 的范例（数字、工具、边界、记录、失败条件）以及把品味写成 rubric 的六步（baseline、记录皱眉理由、归类维度、写具体规则、多样化案例、喂给评审并人工对照），还提到单一“博物馆级质感”导致风格坍缩的例子。保留意见包括 27 小时案例的成本与跑偏风险、需要预算上限和阶段检查点，以及 rubric 质量取决于审阅经验。
+
+“context anxiety”研究说法、27 小时演示、11 种美学风格等例子均来自视频转述，未在本文独立核验。博客封面 rubric 是本文补充的假设案例，用于演示六步方法。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：让 agent 连跑 27 小时：把「下班心态」写死](https://www.youtube.com/watch?v=PpeCur6fEXc)
+- [Addy Osmani：Loop Engineering](https://addyo.substack.com/p/loop-engineering)
+- [Geoffrey Huntley：Ralph Wiggum as a software engineer](https://ghuntley.com/ralph/)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic：Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)

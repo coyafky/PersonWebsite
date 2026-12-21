@@ -1,0 +1,1550 @@
+---
+title: "SEO 行动计划：怎么排优先级、定负责人、验证修复效果"
+date: "2026-12-18"
+summary: "学习如何评估 SEO 问题严重程度、业务影响和实施成本，分配负责人，制定修复验证步骤，并持续追踪 SEO 项目进度。"
+tags:
+  - "SEO"
+  - "行动计划"
+  - "优先级"
+  - "项目管理"
+status: draft
+cover: "/images/blog/2026-12-18-advanced-seo-action-planning/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 进阶"
+seriesOrder: 1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "An advanced SEO action-planning guide: score issues by severity, business impact, confidence and effort, assign owners, define verification steps and track project progress."
+---
+
+
+
+> Audit Areas 负责发现和诊断问题；Action Planning 负责把问题变成可以执行、分配、验收和追踪的工作任务。
+
+本课按照 SEO Roadmap 中 `Advanced SEO → Action Planning` 的六个子模块展开：
+
+1. Issue Severity — 问题严重程度；
+2. Business Impact — 业务影响；
+3. Implementation Effort — 实施工作量；
+4. Owner Assignment — 负责人分配；
+5. Validation Steps — 修复验证步骤；
+6. Progress Tracking — 进度追踪。
+
+本课以 Google Search Central 和 Search Console 官方文档为技术依据。需要特别区分：Google 提供抓取、索引、验证和效果监测工具，但并没有发布一套适用于所有网站的 SEO Issue Severity × Business Impact × Effort 官方打分公式。本文中的优先级模型是用于团队协作的项目管理方法，不是 Google 排名算法。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 01 讲「Advanced SEO」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-advanced-seo-action-planning/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+## 课程目标 Learning Objectives
+
+完成本课后，你应该能够：
+
+- 区分问题严重程度、业务影响、实施成本和优先级；
+- 判断哪些问题需要立即处理，哪些可以进入常规迭代；
+- 用统一标准对 SEO Issues 进行分级；
+- 把技术问题翻译成业务能够理解的影响；
+- 估算开发、内容、设计和运营所需工作量；
+- 为每项任务指定唯一的直接负责人；
+- 编写清晰的验收标准和验证步骤；
+- 使用 Search Console、Analytics 和业务数据追踪修复效果；
+- 建立 Cindy / Codex 可以读取、更新和汇报的 YAML + Markdown 工作流。
+
+---
+
+## PART 01 — Issue Severity｜问题严重程度
+
+### 1.1 What Is Issue Severity?
+
+Issue Severity 是问题本身的严重程度。
+
+它回答：
+
+**这个问题对网站的技术运行、搜索可访问性、索引资格或关键页面造成了多大程度的损害？**
+
+Severity 不等于 Priority。
+
+例如：
+
+- 一个全站 robots.txt 配置错误，严重程度很高；
+- 一个重要产品页面标题不够理想，严重程度可能较低；
+- 一个低流量旧页面出现 404，可能完全是预期行为；
+- 一个关键询盘页面无法提交表单，SEO 严重程度未必最高，但业务影响可能很大。
+
+因此，不能只根据爬虫工具报出的错误数量决定严重程度。
+
+### 1.2 A Practical Severity Scale
+
+建议团队统一使用四级 Severity。
+
+| Level | Name | Definition | Typical Example |
+|---|---|---|---|
+| S1 | Critical | 大范围阻断搜索访问、索引或核心业务功能 | 全站意外 noindex、重要站点返回 5xx |
+| S2 | High | 影响关键页面、核心模板或重要转化路径 | 产品详情模板 Canonical 错误 |
+| S3 | Moderate | 影响部分页面或用户体验，有明确修复价值 | 一组产品图片缺少合理 Alt |
+| S4 | Low | 影响有限，不构成核心阻断 | 少量非关键页面的描述文案可优化 |
+
+这套分级是团队内部操作标准，不是 Google 官方 Severity 分类。
+
+### 1.3 Severity Assessment Questions
+
+评估时回答：
+
+1. 是否影响整个网站？
+2. 是否影响核心页面模板？
+3. 是否影响重要 URL 的抓取？
+4. 是否影响重要页面的索引资格？
+5. 是否造成页面无法访问？
+6. 是否破坏关键用户流程？
+7. 是否存在安全、隐私或合规风险？
+8. 问题是否已经发生，还是仅仅是一个工具警告？
+
+最后一个问题非常重要：**工具 Warning 不自动等于 Confirmed Issue。**
+
+例如，Search Console 中存在未索引 URL 不一定代表错误。Google 官方说明，重复 URL、合理的 noindex、robots.txt 规则以及已经移除且没有替代页面的 404，都可能是正常状态。
+
+参考：
+https://support.google.com/webmasters/answer/7440203
+
+### 1.4 Severity vs Scope
+
+Severity 和影响范围应分别记录。
+
+| Scope | Meaning |
+|---|---|
+| Single URL | 单个 URL |
+| Page Group | 一组页面 |
+| Template | 一个页面模板 |
+| Directory | 一个目录 |
+| Subdomain | 一个子域名 |
+| Sitewide | 全站 |
+
+例如：
+
+```yaml
+issue:
+  title: "Product template outputs noindex"
+
+  severity: S1
+  scope: template
+
+  affected_urls:
+    estimate: 180
+    verified: false
+
+  evidence:
+    - rendered_html_sample
+    - crawler_export
+
+  status: investigating
+```
+
+这里的 180 是待核验的示例估算值，不应被当成已经确认的受影响 URL 数量。
+
+### 1.5 Severity Triage Rules
+
+建议采用以下处理原则：
+
+#### S1 — Critical
+
+- 立即通知项目负责人；
+- 暂停相关高风险发布；
+- 先确认影响范围；
+- 指定唯一修复负责人；
+- 建立明确的恢复和验证计划；
+- 修复后优先进行技术验证。
+
+#### S2 — High
+
+- 进入高优先级开发队列；
+- 明确依赖关系；
+- 设定修复期限；
+- 对核心页面进行回归测试。
+
+#### S3 — Moderate
+
+- 纳入当前或下一迭代；
+- 按页面数量、价值和成本排序；
+- 批量修复相同模板问题。
+
+#### S4 — Low
+
+- 放入优化 Backlog；
+- 与其他低成本优化合并；
+- 避免打断高价值工作。
+
+### 1.6 Severity Checklist
+
+- [ ] 问题已经通过证据确认；
+- [ ] 已区分 Warning 与真实故障；
+- [ ] 已确定影响范围；
+- [ ] 已确定是否影响核心模板；
+- [ ] 已确定是否影响抓取、索引或转化流程；
+- [ ] 已分配 S1–S4；
+- [ ] 已记录分级理由。
+
+---
+
+## PART 02 — Business Impact｜业务影响
+
+### 2.1 What Is Business Impact?
+
+Business Impact 评估问题对实际业务结果的影响。
+
+它回答：
+
+**如果这个问题不修复，我们可能损失什么？**
+
+SEO 不是为了单纯增加页面数量、关键词数量或排名截图。最终应该服务于企业目标。
+
+例如：
+
+- B2B：合格询盘、采购商联系、报价请求、潜在客户质量；
+- B2C：商品浏览、加购、结账、订单、营收；
+- 品牌：品牌搜索、非品牌曝光、行业认知；
+- 内容营销：有效访问、内容辅助转化、潜在客户培育。
+
+Google Search Console 能提供搜索曝光、点击、CTR 等数据，但这些指标不等于实际营收或合格询盘。业务影响需要与 Analytics、CRM 或订单数据结合分析。
+
+官方参考：
+https://support.google.com/webmasters/answer/10268906
+
+### 2.2 Business Impact Dimensions
+
+建议从六个维度评估：
+
+#### A. Organic Traffic Potential
+
+问题是否影响有实际搜索需求的页面？
+
+观察：
+
+- Organic Clicks；
+- Impressions；
+- Query Relevance；
+- Landing Page Performance；
+- Country / Device Segments。
+
+#### B. Conversion Impact
+
+页面是否处于转化路径中？
+
+例如：
+
+- B2B Contact；
+- Request a Quote；
+- OEM / ODM Inquiry；
+- Product Add to Cart；
+- Checkout；
+- Purchase。
+
+#### C. Revenue Impact
+
+如果页面恢复正常或优化成功，是否可能影响收入？
+
+注意：不能把所有 Organic Traffic 都等同于收入。应结合转化率、客单价、线索质量和销售成交情况。
+
+#### D. Strategic Importance
+
+页面是否属于企业的核心业务资产？
+
+例如：
+
+- 首页；
+- 主要产品分类；
+- 主推产品详情；
+- OEM / ODM 解决方案；
+- 核心品牌介绍；
+- 高价值商业关键词落地页。
+
+#### E. Customer Journey Impact
+
+问题是否阻断用户决策？
+
+例如：
+
+- 用户找不到产品规格；
+- 用户无法查看变体；
+- 询盘表单无法提交；
+- 配送政策不清楚；
+- 页面缺少可信的制造能力说明。
+
+#### F. Brand and Trust Impact
+
+问题是否损害企业可信度？
+
+例如：
+
+- 产品参数错误；
+- 虚构认证；
+- 失效联系方式；
+- 错误价格；
+- 过期政策；
+- 不准确的公司地址。
+
+### 2.3 Business Impact Scale
+
+| Level | Name | Definition |
+|---|---|---|
+| B1 | Critical | 直接影响核心营收、合格询盘或关键业务流程 |
+| B2 | High | 影响重要产品、分类、解决方案或获客页面 |
+| B3 | Moderate | 影响辅助流量、内容表现或次级转化 |
+| B4 | Low | 业务影响有限，或暂无明确业务价值证据 |
+
+### 2.4 B2B Example — Alloy Wheels
+
+假设轮毂网站发现：
+
+```text
+/OEM-ODM/
+```
+
+页面存在技术问题，导致 Google 无法正常读取主要内容。
+
+判断业务影响时，不能只看该页面当前有多少点击，还要考虑：
+
+- 它是否承载 OEM / ODM 核心服务介绍；
+- 是否是海外采购商了解定制能力的主要入口；
+- 是否获得相关商业关键词曝光；
+- 是否引导客户提交 RFQ；
+- 是否有其他页面可以承接相同需求。
+
+如果该页面是企业最重要的定制合作入口，即使当前流量不高，也可能具有较高的业务影响。
+
+### 2.5 B2C Example — Jewelry
+
+假设某个高销量耳饰商品页面出现价格或变体信息错误。
+
+需要判断：
+
+- 商品当前是否在售；
+- 是否有较多自然搜索曝光；
+- 是否是主要广告或社媒落地页；
+- 是否影响 Add to Cart；
+- 是否影响结账；
+- 是否有替代商品；
+- 是否造成用户投诉或退款风险。
+
+这可能是高业务影响问题，即使它并非传统意义上的 SEO 技术错误。
+
+### 2.6 Business Impact Evidence
+
+建议使用真实数据，而不是凭感觉评分。
+
+| Evidence | What It Tells Us |
+|---|---|
+| Search Console Clicks | Google 自然搜索点击 |
+| Search Console Impressions | 搜索曝光 |
+| Search Console CTR | 搜索结果点击率 |
+| Landing Page Sessions | 落地页访问 |
+| Organic Conversions | 自然流量转化 |
+| Qualified Leads | 合格询盘 |
+| Revenue | 实际收入 |
+| Assisted Conversions | 辅助转化 |
+| CRM Pipeline | 潜在客户销售管道 |
+
+Search Console Performance Report 可以按 Query、Page、Country 等维度筛选数据。平均排名是聚合指标，不应把某次手动搜索的位置当成稳定排名。
+
+参考：
+https://support.google.com/webmasters/answer/10268906
+https://support.google.com/webmasters/answer/17010961
+
+### 2.7 Business Impact Checklist
+
+- [ ] 是否关联重要页面？
+- [ ] 是否关联高价值搜索需求？
+- [ ] 是否影响询盘、加购或购买？
+- [ ] 是否影响客户决策？
+- [ ] 是否影响品牌可信度？
+- [ ] 是否有 Search Console 证据？
+- [ ] 是否有 Analytics / CRM / 订单数据？
+- [ ] 是否说明数据缺口和不确定性？
+
+---
+
+## PART 03 — Implementation Effort｜实施工作量
+
+### 3.1 What Is Implementation Effort?
+
+Implementation Effort 是完成一项修复所需的工作量。
+
+它回答：
+
+**修复这个问题需要投入多少时间、人员、技术资源和协调成本？**
+
+一个问题可能非常严重，但修复只需要修改一个配置；另一个问题可能影响有限，却需要重构整个页面模板。
+
+因此，严重程度和实施成本不能混为一谈。
+
+### 3.2 Five Effort Dimensions
+
+#### A. Technical Complexity
+
+- 是否需要修改代码？
+- 是否涉及数据库？
+- 是否涉及 CMS？
+- 是否涉及多个页面模板？
+- 是否需要修改服务器配置？
+
+#### B. Scope of Change
+
+- 单个页面；
+- 一个组件；
+- 一个模板；
+- 一个目录；
+- 整个网站。
+
+#### C. Dependencies
+
+- 是否需要设计师？
+- 是否需要开发人员？
+- 是否需要内容审核？
+- 是否依赖第三方 API？
+- 是否依赖 CMS 数据清理？
+
+#### D. Testing Requirements
+
+- 是否需要单元测试？
+- 是否需要集成测试？
+- 是否需要多设备测试？
+- 是否需要 SEO 回归测试？
+- 是否需要生产环境监控？
+
+#### E. Coordination Cost
+
+- 是否需要多个团队协作？
+- 是否需要外部供应商？
+- 是否需要业务部门确认？
+- 是否需要法律或合规审核？
+
+### 3.3 Effort Scale
+
+| Level | Name | Typical Scope |
+|---|---|---|
+| E1 | Very Low | 单一配置或简单文案修复 |
+| E2 | Low | 小型组件或少量页面修改 |
+| E3 | Medium | 一个模板或一组页面修改 |
+| E4 | High | 多模块协作、系统性改造 |
+| E5 | Very High | 架构级重构或跨系统工程 |
+
+可以根据团队实际情况，将每个级别对应到人时或开发工时，但不要把不同团队的估算标准强行混为一谈。
+
+### 3.4 Example: Three SEO Issues
+
+| Issue | Severity | Effort | Interpretation |
+|---|---|---|---|
+| 全站误配置 noindex | S1 | E1–E2 | 可能很严重，但修复本身相对简单 |
+| 产品模板 Canonical 逻辑错误 | S2 | E3 | 需要修改模板并回归测试 |
+| 全站内容体系重建 | S3 | E5 | 工作量大，应拆分为多个阶段 |
+
+以上是示意，真实工作量必须通过技术调查确认。
+
+### 3.5 Quick Wins vs Strategic Projects
+
+建议把任务分为四类：
+
+#### Quick Wins
+
+- 高业务价值；
+- 低实施成本；
+- 低依赖；
+- 可快速验证。
+
+#### Critical Fixes
+
+- 严重程度高；
+- 即使实施成本较高，也需要优先处理。
+
+#### Strategic Projects
+
+- 需要长期投入；
+- 涉及架构、内容体系或大型模板；
+- 应拆分为多个里程碑。
+
+#### Backlog Improvements
+
+- 影响有限；
+- 成本较高；
+- 当前资源不适合投入。
+
+### 3.6 Effort Estimation Template
+
+```yaml
+implementation_estimate:
+  task_id: SEO-AP-001
+
+  workstreams:
+    investigation:
+      estimate: null
+      unit: hours
+
+    development:
+      estimate: null
+      unit: hours
+
+    content:
+      estimate: null
+      unit: hours
+
+    qa:
+      estimate: null
+      unit: hours
+
+    deployment:
+      estimate: null
+      unit: hours
+
+  dependencies:
+    - technical_access
+    - staging_environment
+
+  confidence: medium
+  estimate_status: preliminary
+```
+
+不要在没有开发评估的情况下，把 Agent 猜测的工作量当成正式承诺。
+
+### 3.7 Implementation Effort Checklist
+
+- [ ] 已确认根因；
+- [ ] 已确认修改范围；
+- [ ] 已识别依赖；
+- [ ] 已识别需要的角色；
+- [ ] 已评估测试成本；
+- [ ] 已记录估算置信度；
+- [ ] 已拆分大型任务；
+- [ ] 已识别回滚风险。
+
+---
+
+## PART 04 — Owner Assignment｜负责人分配
+
+### 4.1 What Is Owner Assignment?
+
+Owner Assignment 是为每一项 SEO 修复任务分配明确的责任人。
+
+核心问题：
+
+**谁负责把任务推进到完成？谁负责提供支持？谁有权批准？谁负责验收？**
+
+最常见的失败方式是：
+
+- SEO 认为开发会修；
+- 开发认为 SEO 应该提供需求；
+- 内容人员认为设计应该修改；
+- 没有人负责最终验收。
+
+因此，每个任务必须有一个明确的 Directly Responsible Individual（DRI）。
+
+### 4.2 Typical SEO Project Roles
+
+| Role | Responsibility |
+|---|---|
+| SEO Strategist | 问题诊断、SEO 需求和优先级 |
+| SEO Analyst | 数据收集、证据和效果分析 |
+| Technical SEO | 技术审计和技术验收 |
+| Developer | 代码修改和技术实现 |
+| Designer | UI / UX 修改 |
+| Content Editor | 文案和内容修复 |
+| Product Owner | 业务决策和范围确认 |
+| QA | 测试和回归验证 |
+| Project Manager | 进度、依赖和沟通 |
+
+一个人可以承担多个角色，但职责仍然需要明确。
+
+### 4.3 RACI Matrix
+
+RACI 是一种责任分配方法：
+
+- R — Responsible：实际执行；
+- A — Accountable：最终负责；
+- C — Consulted：需要征询意见；
+- I — Informed：需要同步信息。
+
+示例：
+
+| Task | SEO | Developer | Content | Owner / Manager |
+|---|---|---|---|---|
+| Canonical 修复 | C | R | I | A |
+| Title 修改 | R | C | R | A |
+| 产品参数修复 | C | C | R | A |
+| Schema 实现 | R | R | C | A |
+| 效果监测 | R | C | I | A |
+
+建议每项任务只有一个明确的 A。多人协作不意味着责任可以模糊。
+
+### 4.4 Owner Assignment Example
+
+```yaml
+ownership:
+  task_id: SEO-AP-001
+
+  accountable:
+    role: seo_project_owner
+    person: null
+
+  responsible:
+    role: frontend_developer
+    person: null
+
+  consulted:
+    - technical_seo
+    - product_owner
+
+  informed:
+    - marketing_team
+
+  approval_required:
+    - staging_qa
+    - production_release
+```
+
+如果还没有确认真实人员，使用角色占位符，不要自动编造负责人姓名。
+
+### 4.5 Agent vs Human Responsibility
+
+对于 Cindy / Codex 工作流，建议：
+
+#### Cindy
+
+- 收集问题；
+- 整理证据；
+- 生成任务；
+- 分配建议；
+- 更新进度；
+- 生成日报和周报。
+
+#### Codex
+
+- 检查代码；
+- 定位技术根因；
+- 提出修改方案；
+- 实施获批的代码修改；
+- 运行测试；
+- 生成变更记录。
+
+#### Human Owner
+
+- 确认业务影响；
+- 批准优先级；
+- 审批生产修改；
+- 审核内容和事实；
+- 确认最终验收。
+
+Agent 可以建议负责人，但不应在没有组织授权的情况下自行假定谁有批准权限。
+
+### 4.6 Owner Assignment Checklist
+
+- [ ] 每项任务有唯一 DRI；
+- [ ] 有明确的 Accountable Owner；
+- [ ] 有必要的协作角色；
+- [ ] 已明确审批权限；
+- [ ] 已明确沟通渠道；
+- [ ] 已明确任务交付物；
+- [ ] 没有无人负责的任务。
+
+---
+
+## PART 05 — Validation Steps｜修复验证步骤
+
+### 5.1 What Is Validation?
+
+Validation 是通过测试和证据确认问题已经真正修复的过程。
+
+它回答：
+
+**我们如何证明修改有效，而且没有破坏其他功能？**
+
+要区分：
+
+- Fix Implemented：代码已经修改；
+- Technical QA Passed：技术验收通过；
+- Google Recrawled：Google 再次抓取；
+- Search Console Validation Passed：Google 对特定报告问题的验证通过；
+- Business Impact Observed：业务效果已经被观察到。
+
+这五件事不是同一件事。
+
+### 5.2 The Six-Step Validation Workflow
+
+#### Step 1 — Capture Baseline
+
+修复前记录：
+
+- URL；
+- 页面模板；
+- 当前 HTTP 状态；
+- HTML；
+- Canonical；
+- Robots Directives；
+- 页面截图；
+- Search Console 状态；
+- 相关业务指标。
+
+#### Step 2 — Define Acceptance Criteria
+
+每项任务都要定义通过条件。
+
+例如：
+
+```yaml
+acceptance_criteria:
+  - expected_canonical_is_present
+  - canonical_target_returns_200
+  - no_unintended_noindex
+  - internal_links_use_preferred_url
+  - page_content_renders_correctly
+```
+
+#### Step 3 — Validate in Staging
+
+在测试环境中检查：
+
+- 代码是否符合预期；
+- 页面是否正确渲染；
+- 移动端是否正常；
+- 是否影响其他模板；
+- 是否产生新的 SEO 错误。
+
+#### Step 4 — Production QA
+
+发布后再次检查：
+
+- 实际 URL；
+- HTML 源码；
+- Rendered DOM；
+- HTTP Header；
+- Canonical；
+- Robots；
+- Sitemap；
+- 内部链接；
+- 表单和转化流程。
+
+#### Step 5 — Search Console Validation
+
+对于 Search Console 支持验证的具体报告问题：
+
+1. 确认该问题的所有已知实例均已修复；
+2. 打开对应问题详情；
+3. 点击 Validate fix；
+4. 观察验证状态；
+5. 如果失败，检查失败 URL；
+6. 修复遗漏实例后重新验证。
+
+Google 表示验证通常可能需要约两周，也可能更久。不要在验证过程中反复重新提交。
+
+官方文档：
+https://support.google.com/webmasters/answer/9216203
+
+注意：Validate fix 不是所有 SEO 修改都适用的通用验收按钮。标题优化、内容更新或业务转化变化，需要使用相应的技术测试和数据分析来验证。
+
+#### Step 6 — Monitor Business Outcomes
+
+观察：
+
+- Indexing Changes；
+- Impressions；
+- Clicks；
+- CTR；
+- Organic Sessions；
+- Qualified Leads；
+- Add to Cart；
+- Orders；
+- Revenue。
+
+不要承诺技术修复后立即提升排名。Google 官方说明，修改反映到搜索结果的时间可能从数小时到数月不等，通常需要数周评估效果。
+
+参考：
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+### 5.3 Validation Example — Canonical Fix
+
+```yaml
+validation:
+  task_id: SEO-AP-002
+
+  pre_release:
+    canonical_before: null
+    status: completed
+
+  staging:
+    rendered_html: passed
+    canonical_target: passed
+    noindex_check: passed
+    status: passed
+
+  production:
+    http_status: passed
+    canonical: passed
+    internal_links: passed
+    sitemap: passed
+
+  search_console:
+    inspection_status: pending
+    validation_status: not_started
+
+  business_monitoring:
+    impressions: monitoring
+    clicks: monitoring
+    conversions: monitoring
+```
+
+以上状态为教学示例，实际项目必须使用真实测试结果。
+
+### 5.4 Validation Checklist
+
+- [ ] 修复前证据已保存；
+- [ ] 验收标准已定义；
+- [ ] Staging 测试通过；
+- [ ] Production QA 通过；
+- [ ] 没有新的回归错误；
+- [ ] Search Console 检查已执行（适用时）；
+- [ ] Google 验证状态已记录（适用时）；
+- [ ] 业务指标已进入监测；
+- [ ] 修复结果有证据可追溯。
+
+---
+
+## PART 06 — Progress Tracking｜进度追踪
+
+### 6.1 What Is Progress Tracking?
+
+Progress Tracking 是持续追踪 SEO 修复任务的执行状态、依赖、风险和最终结果。
+
+不能只记录：
+
+```text
+Task completed.
+```
+
+需要知道：
+
+- 任务为什么创建；
+- 当前由谁负责；
+- 已经完成什么；
+- 还剩下什么；
+- 是否被阻塞；
+- 修复是否通过验收；
+- Google 是否重新抓取；
+- 业务指标是否发生变化。
+
+### 6.2 Recommended Workflow States
+
+建议使用：
+
+```text
+New
+  |
+  v
+Investigating
+  |
+  v
+Confirmed
+  |
+  v
+Prioritized
+  |
+  v
+Approved
+  |
+  v
+In Progress
+  |
+  v
+In QA
+  |
+  v
+Released
+  |
+  v
+Validating
+  |
+  v
+Monitoring
+  |
+  v
+Verified
+  |
+  v
+Closed
+```
+
+特殊状态：
+
+- Blocked；
+- Rejected；
+- Won't Fix；
+- Reopened。
+
+不要把 Released 和 Verified 合并。发布代码不代表已经通过验收。
+
+### 6.3 Weekly Progress Review
+
+每周建议检查：
+
+1. 新发现问题数量；
+2. 已确认问题数量；
+3. P0 / P1 未解决问题；
+4. 已完成任务；
+5. QA 失败任务；
+6. 阻塞任务；
+7. 逾期任务；
+8. Google Validation 状态；
+9. 有效果数据的修复任务；
+10. 下周优先任务。
+
+### 6.4 SEO Progress Metrics
+
+#### Operational Metrics
+
+- Open Issues；
+- Confirmed Issues；
+- Resolved Issues；
+- Verified Issues；
+- Blocked Tasks；
+- Overdue Tasks；
+- Mean Time to Resolution；
+- Reopened Issues。
+
+#### Search Performance Metrics
+
+Search Console：
+
+- Impressions；
+- Clicks；
+- CTR；
+- Average Position；
+- Query Performance；
+- Page Performance；
+- Country Performance；
+- Device Performance。
+
+官方文档：
+https://support.google.com/webmasters/answer/10268906
+
+注意：Average Position 是聚合指标，建议结合点击、曝光和查询趋势分析，而不是孤立追逐排名数字。
+
+#### Business Metrics
+
+B2B：
+
+- Organic Qualified Leads；
+- RFQ Submissions；
+- Sales Accepted Leads；
+- Inquiry-to-Quotation Rate；
+- Inquiry-to-Order Rate；
+- Pipeline Value。
+
+B2C：
+
+- Organic Product Sessions；
+- Add-to-Cart Rate；
+- Checkout Initiation；
+- Purchase Conversion Rate；
+- Organic Revenue；
+- Average Order Value。
+
+### 6.5 Progress Dashboard Example
+
+| Metric | Baseline | Current | Status |
+|---|---:|---:|---|
+| Open P1 Issues | — | — | Pending |
+| Verified Fixes | — | — | Pending |
+| Blocked Tasks | — | — | Pending |
+| Organic Clicks | — | — | Monitoring |
+| Qualified Leads | — | — | Monitoring |
+| Organic Revenue | — | — | Monitoring |
+
+不要用未经测量的数字填充 Dashboard。
+
+### 6.6 Progress Tracking YAML
+
+```yaml
+seo_project:
+  name: alloy_wheels_seo
+  reporting_period: weekly
+
+  summary:
+    new_issues: 0
+    confirmed_issues: 0
+    in_progress: 0
+    blocked: 0
+    released: 0
+    verified: 0
+
+  priorities:
+    p0: 0
+    p1: 0
+    p2: 0
+    p3: 0
+
+  next_actions:
+    - task_id: SEO-AP-001
+      action: confirm_root_cause
+      owner_role: technical_seo
+      status: investigating
+
+  risks:
+    - id: RISK-001
+      description: "Waiting for production access"
+      status: open
+
+  report:
+    generated_at: null
+    reviewed_by: null
+```
+
+---
+
+## PART 07 — Issue Prioritization Framework｜综合优先级模型
+
+### 7.1 Severity ≠ Business Impact ≠ Priority
+
+这是本课最重要的概念。
+
+| Dimension | Question |
+|---|---|
+| Severity | 问题本身有多严重？ |
+| Business Impact | 对业务有多大影响？ |
+| Implementation Effort | 修复需要多少资源？ |
+| Confidence | 我们对诊断和影响判断有多确定？ |
+| Priority | 应该先做什么？ |
+
+不能把这五个维度混成一个数字。
+
+### 7.2 Recommended Priority Levels
+
+| Priority | Meaning | Typical Action |
+|---|---|---|
+| P0 | 紧急故障或重大风险 | 立即响应 |
+| P1 | 高严重度或高业务价值问题 | 优先进入当前修复周期 |
+| P2 | 有明确价值的常规优化 | 排入计划迭代 |
+| P3 | 低影响、低紧急度优化 | Backlog |
+
+P0–P3 是本团队建议采用的任务优先级，并非 Google 官方分类。
+
+### 7.3 A Practical Scoring Model
+
+可以使用以下模型辅助排序：
+
+```text
+PriorityScore = (S × B × C × R) / (E)
+```
+
+其中：
+
+- `S`：Severity，1–5；
+- `B`：Business Impact，1–5；
+- `C`：Confidence，0.2–1.0；
+- `R`：Scope Multiplier，1–3；
+- `E`：Implementation Effort，1–5。
+
+Scope Multiplier 示例：
+
+| Scope | R |
+|---|---:|
+| Single URL | 1 |
+| Page Group | 2 |
+| Core Template / Sitewide | 3 |
+
+注意：
+
+- 这是内部排序模型，不是 Google 的公式；
+- 不能用公式替代业务判断；
+- P0 紧急事件应直接触发人工升级，不需要等待评分；
+- 低置信度问题应该先调查，而不是直接投入大规模开发；
+- 分数用于同一项目内排序，不适合跨企业直接比较。
+
+### 7.4 Example Prioritization
+
+| Issue | S | B | C | R | E | Interpretation |
+|---|---:|---:|---:|---:|---:|---|
+| 全站意外 noindex | 5 | 5 | 1.0 | 3 | 1 | 立即处理 |
+| 核心产品模板 Canonical 错误 | 4 | 4 | 0.9 | 2 | 3 | 高优先级 |
+| 少量图片 Alt 缺失 | 2 | 2 | 1.0 | 1 | 2 | 常规优化 |
+| 低价值旧文章措辞优化 | 1 | 1 | 0.8 | 1 | 3 | 低优先级 |
+
+数字仅为演示，实际评分应由 SEO、业务和技术负责人共同确认。
+
+---
+
+## PART 08 — Real Business Workshop｜双业务实战
+
+### 8.1 Alloy Wheels B2B
+
+假设审计发现以下问题：
+
+#### Issue A — 产品模板误输出 noindex
+
+- Severity：S1；
+- Business Impact：B1；
+- Effort：E1–E2；
+- Owner：Technical SEO + Developer；
+- Validation：Rendered HTML + URL Inspection；
+- Priority：P0 / P1，视影响范围和紧急程度确定。
+
+#### Issue B — OEM / ODM 页面内容不足
+
+- Severity：S3；
+- Business Impact：B1；
+- Effort：E3；
+- Owner：SEO + Content + Business；
+- Validation：内容审核、查询匹配、询盘表现；
+- Priority：P1 / P2。
+
+#### Issue C — 产品图片没有准确的 Alt
+
+- Severity：S3 / S4；
+- Business Impact：B3；
+- Effort：E2；
+- Owner：Content / Product；
+- Validation：图片和 HTML 检查；
+- Priority：P2 / P3。
+
+### 8.2 Jewelry B2C
+
+#### Issue A — 商品价格与实际销售价格不一致
+
+- Severity：根据范围和实际影响评估；
+- Business Impact：B1；
+- Effort：待技术调查；
+- Owner：Product / Developer；
+- Validation：页面、结构化数据、购物车和结账价格核验。
+
+#### Issue B — Collection 页面筛选参数生成大量重复 URL
+
+- Severity：S2 / S3；
+- Business Impact：B2；
+- Effort：E3；
+- Owner：Technical SEO + Developer；
+- Validation：Crawl、Canonical、Internal Links、Search Console。
+
+#### Issue C — 低点击率的高曝光产品页面
+
+- Severity：通常不是技术故障；
+- Business Impact：需要结合商品价值和转化判断；
+- Effort：E2–E3；
+- Owner：SEO + Content；
+- Validation：标题和描述测试、查询匹配、CTR 与转化趋势。
+
+---
+
+## PART 09 — SEO Action Ticket Template｜任务模板
+
+每一项任务都必须包含：
+
+```yaml
+seo_action:
+  id: SEO-AP-001
+
+  title: "Fix product template canonical output"
+
+  project: alloy_wheels
+
+  source_audit:
+    finding_id: AUDIT-001
+    audit_area: indexability
+
+  classification:
+    severity: S2
+    business_impact: B2
+    implementation_effort: E3
+    confidence: high
+    priority: P1
+
+  affected_scope:
+    page_type: product
+    urls: []
+    estimated_url_count: null
+
+  evidence:
+    - type: crawler_export
+      location: null
+    - type: rendered_html
+      location: null
+
+  diagnosis:
+    root_cause: null
+    confirmed: false
+
+  ownership:
+    accountable: null
+    responsible: null
+    consulted: []
+    informed: []
+
+  implementation:
+    solution: null
+    dependencies: []
+    estimated_hours: null
+
+  acceptance_criteria:
+    - canonical_points_to_expected_url
+    - canonical_target_returns_200
+    - no_unintended_noindex
+    - internal_links_use_preferred_url
+
+  validation:
+    staging: pending
+    production_qa: pending
+    search_console: pending
+    business_monitoring: pending
+
+  progress:
+    status: new
+    created_at: null
+    updated_at: null
+    due_date: null
+    blockers: []
+
+  approvals:
+    business_approved: false
+    production_approved: false
+
+  closure:
+    verified: false
+    evidence: []
+    closed_at: null
+```
+
+---
+
+## PART 10 — Cindy / Codex Implementation Prompt
+
+下面的提示词可以交给本地 Agent，建立 SEO Action Planning 工作流。
+
+```text
+ROLE
+
+You are an SEO Project Operations Agent.
+
+Your job is to transform SEO audit findings into
+evidence-based, prioritized, trackable remediation tasks.
+
+PROJECTS
+
+1. Alloy Wheels B2B Website
+2. Jewelry B2C Website
+
+OBJECTIVE
+
+Build an SEO Action Planning workflow with six modules:
+
+1. Issue Severity
+2. Business Impact
+3. Implementation Effort
+4. Owner Assignment
+5. Validation Steps
+6. Progress Tracking
+
+PHASE 1 — IMPORT FINDINGS
+
+Read the existing SEO audit reports.
+
+Preserve:
+- finding IDs
+- URLs
+- evidence
+- affected page types
+- diagnosis
+- source references
+
+Do not invent missing data.
+
+PHASE 2 — CLASSIFY ISSUES
+
+Assign:
+- Severity: S1–S4
+- Business Impact: B1–B4
+- Effort: E1–E5
+- Confidence: low / medium / high
+- Priority: P0–P3
+
+Explain every classification.
+
+Do not treat third-party crawler warnings
+as confirmed Google indexing errors.
+
+PHASE 3 — BUSINESS IMPACT
+
+For Alloy Wheels:
+- qualified inquiries
+- RFQ submissions
+- OEM / ODM leads
+- product page performance
+- sales pipeline
+
+For Jewelry:
+- product sessions
+- add-to-cart
+- checkout
+- purchases
+- revenue
+
+Use real available data.
+Mark missing data as unknown.
+
+PHASE 4 — IMPLEMENTATION ESTIMATION
+
+Break down:
+- investigation
+- development
+- content
+- design
+- QA
+- deployment
+
+Record dependencies and estimation confidence.
+
+PHASE 5 — OWNER ASSIGNMENT
+
+Create a RACI structure.
+
+Each task must have:
+- one accountable owner
+- one directly responsible owner
+- consulted roles
+- informed roles
+
+Do not fabricate employee names.
+
+PHASE 6 — VALIDATION PLAN
+
+For each task define:
+- baseline evidence
+- acceptance criteria
+- staging tests
+- production tests
+- Search Console checks
+- business KPI monitoring
+
+Distinguish:
+- implemented
+- technically validated
+- Google validated
+- business outcome observed
+
+PHASE 7 — PROGRESS TRACKING
+
+Use these statuses:
+
+New
+Investigating
+Confirmed
+Prioritized
+Approved
+In Progress
+In QA
+Released
+Validating
+Monitoring
+Verified
+Closed
+
+Also support:
+Blocked
+Rejected
+Won't Fix
+Reopened
+
+PHASE 8 — DELIVERABLES
+
+Create:
+
+action-planning/
+├── README.md
+├── severity-framework.md
+├── business-impact-framework.md
+├── effort-estimation.md
+├── owner-assignment.md
+├── validation-playbook.md
+├── progress-tracking.md
+├── action-backlog.yaml
+├── owners.yaml
+├── validation-register.yaml
+└── weekly-report.md
+
+PHASE 9 — HUMAN APPROVAL
+
+Do not automatically:
+- edit production code
+- change canonical URLs
+- modify robots.txt
+- change noindex
+- redirect URLs
+- delete content
+- disavow backlinks
+- modify business profiles
+
+Present the plan for approval first.
+
+FINAL REPORT
+
+Generate:
+1. P0 / P1 critical tasks
+2. Quick wins
+3. Strategic projects
+4. Blocked tasks
+5. Owner assignments
+6. Validation requirements
+7. Weekly progress summary
+
+All findings must be evidence-based.
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后考试
+
+1. Issue Severity 和 Business Impact 有什么区别？
+2. 为什么一个低流量页面的 404 不一定是严重问题？
+3. 为什么全站 noindex 可能属于 S1？
+4. 为什么严重程度高不代表实施成本一定高？
+5. 什么是 Quick Win？
+6. 为什么每个任务需要唯一 DRI？
+7. RACI 中 R 和 A 有什么区别？
+8. 为什么代码修改完成不代表 SEO 修复完成？
+9. Search Console 的 Validate fix 适用于什么情况？
+10. Google 验证成功是否代表排名立即提升？
+11. Search Console 的 Impressions、Clicks、CTR 分别是什么？
+12. 为什么平均排名不能单独作为 SEO 成功指标？
+13. B2B 轮毂网站应该重点追踪哪些业务指标？
+14. 饰品 B2C 网站应该重点追踪哪些业务指标？
+15. 为什么低置信度问题需要先调查？
+16. 什么是 Regression Testing？
+17. 为什么要保留修复前的 Baseline？
+18. 什么情况下应该将任务标记为 Blocked？
+19. 为什么 Released 和 Verified 应当分开？
+20. 什么情况下可以将一个 SEO Action 正式关闭？
+
+---
+
+## PART 12 — Graduation Project｜毕业实践
+
+为轮毂 B2B 和饰品 B2C 两个网站分别完成一次 Action Planning。
+
+### Required Deliverables
+
+每个项目至少选择 10 个真实审计问题，并完成：
+
+- Severity 分级；
+- Business Impact 评估；
+- Implementation Effort 估算；
+- Priority 排序；
+- Owner Assignment；
+- Validation Plan；
+- Progress Tracking。
+
+最终输出：
+
+```text
+SEO-Action-Planning/
+├── Alloy-Wheels/
+│   ├── Severity.md
+│   ├── Business-Impact.md
+│   ├── Implementation-Effort.md
+│   ├── Owner-Assignment.yaml
+│   ├── Action-Backlog.yaml
+│   └── Validation-Register.yaml
+│
+├── Jewelry/
+│   ├── Severity.md
+│   ├── Business-Impact.md
+│   ├── Implementation-Effort.md
+│   ├── Owner-Assignment.yaml
+│   ├── Action-Backlog.yaml
+│   └── Validation-Register.yaml
+│
+└── Reports/
+    ├── Weekly-Report.md
+    ├── Critical-Issues.md
+    ├── Quick-Wins.md
+    └── Final-Action-Plan.md
+```
+
+### Graduation Acceptance Criteria
+
+- 每个问题都有证据；
+- 每个问题都有严重程度和业务影响；
+- 每个问题都有工作量估算；
+- 每个任务有明确负责人；
+- 每个任务有验收标准；
+- 每个修复都有验证证据；
+- 每周可以追踪状态；
+- 没有未经批准的生产修改。
+
+---
+
+## PART 13 — Official Documentation｜官方学习资源
+
+### Google Search Central
+
+1. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+2. [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+3. [Debugging Your Pages](https://developers.google.com/search/help/debug)
+4. [Troubleshoot Google Search Crawling Errors](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors)
+
+### Google Search Console
+
+5. [Page Indexing Report](https://support.google.com/webmasters/answer/7440203)
+6. [URL Inspection Tool](https://support.google.com/webmasters/answer/12482179)
+7. [Validation Details](https://support.google.com/webmasters/answer/9216203)
+8. [Search Performance Report](https://support.google.com/webmasters/answer/10268906)
+9. [Performance Report: Common Tasks](https://support.google.com/webmasters/answer/17010961)
+
+### Important Official Principles
+
+- Google 不保证所有 URL 都会被索引；
+- 不应该将所有未索引 URL 视为错误；
+- 修复后 Google 需要重新抓取页面；
+- Search Console 的验证有自己的状态和时间周期；
+- 搜索表现应结合点击、曝光、CTR 和页面数据分析；
+- Google 搜索效果不保证因为某项修改而立即改善。
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+| Module | Core Question |
+|---|---|
+| Issue Severity | 问题有多严重？ |
+| Business Impact | 对业务有多大影响？ |
+| Implementation Effort | 修复需要多少资源？ |
+| Owner Assignment | 谁负责完成？ |
+| Validation Steps | 如何证明修复成功？ |
+| Progress Tracking | 如何持续追踪？ |
+
+完整工作闭环：
+
+**Audit → Diagnose → Prioritize → Assign → Implement → Validate → Monitor → Verify**
+
+SEO 团队的成熟度，不仅体现在能发现多少问题，更体现在能否将问题变成有负责人、有证据、有验收标准的可执行工作。
+
+---
+
+## Next Lesson — Advanced SEO 02
+
+**Large Site SEO｜大型网站 SEO**
+
+下一模块建议进入：
+
+1. Large Site Architecture；
+2. Crawl Budget Management；
+3. Faceted Navigation；
+4. Parameterized URLs；
+5. Large-scale Indexation；
+6. Log File Analysis；
+7. Template-level SEO；
+8. Programmatic SEO；
+9. Large-scale Content Governance；
+10. Enterprise SEO Monitoring。
+
+实践目标：建立适用于数百、数千乃至更多 URL 的 SEO 管理体系。

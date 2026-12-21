@@ -1,0 +1,100 @@
+---
+title: 模型行为变化后怎样调整指令
+date: '2026-04-28'
+summary: 模型升级后同一份 prompt 输出不如以前，是变笨还是变难合作？作者用一周体验说明：模型把以前偷偷替你做掉的补全还给了你。本文拆解字面执行带来的收益与代价、token 变贵的隐藏账单，以及补意图、分工、跨模型 review 与设收手点四条调整。
+status: published
+topic: tools
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=WOMdoiy9Qas'
+videoId: WOMdoiy9Qas
+duration: '20:57'
+sourceFile: 2026-04-28 4.7 变难用，不是变笨：行为改变与它的代价.md
+tags:
+  - 模型行为
+  - 提示词
+  - 成本
+  - 模型评测
+originalTitle: 4.7 变难用，不是变笨：行为改变与它的代价
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+升级之后，社群最集中的抱怨是“变难用”：同一份 prompt，输出不如以前；写东西发干，代码改得不够多。
+
+视频作者用了一周后给了另一个解释：模型没变笨，它把以前偷偷替你做掉的工作还给了你。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)、[Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)、[Claude Code：Costs](https://code.claude.com/docs/en/costs) 和 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents) 重组。文中的模型版本、Notion/Rakuten 数据、tokenizer 倍数、Karpathy 与 Simon Willison 的说法均来自视频转述与当时版本，未在本文独立核验。
+</Callout>
+
+## 变笨 vs 变难合作
+
+变笨是能力退步，benchmark 会全面下滑；变难合作是行为改变，分数可能上升而体感变差。
+
+视频引了两组数据：Notion 测出 4.7 在多步骤任务上比 4.6 提升 14%、tool error 降到三分之一；Rakuten 内部 SWE benchmark 上，4.7 解决的 production task 是 4.6 的三倍。
+
+![变笨 vs 变难合作：旧模型会偷偷补全，新模型按字面执行；以及它没变笨的数据、三个体感痛点与隐藏的 token 成本](/images/youtube/garry-chen/2026-04-28-WOMdoiy9Qas/01-behavior-change.webp)
+
+图注：模型把以前偷偷替你做掉的补全工作还给了你：控制权增加，但定义“什么叫好”的责任也回到使用者身上。
+
+Anthropic 文档写得很直白：模型不会推测你没提的需求。以前对 4.6 说“把文章变成三句话”，它会加粗体标题、挑重点高亮、补一句适合发社群的收尾；对 4.7 说同样的话，它真的只给三句话。
+
+好处是可控：写 production prompt 最怕模型自己加戏，pipeline 慢慢漂走，你还查不出是哪一步。坏处是门槛：prompt 写得烂，以前会被兜住，现在原样还给你。视频引 Karpathy 的说法——越强的模型越不需要细节指挥，你要给成功标准，让它自己想；但这也把“定义什么叫好”推回使用者。
+
+体感上的三个痛点都源于此：写作少了铺陈；重构只改你点名的那个 function；长任务走到未交代处会停下或跳过。再往下是“成品感”消失——丢半成品进去，拿回的还是半成品，只是它处理过的部分更精确。
+
+## 变贵不在标价
+
+4.7 与 4.6 同价，但新 tokenizer 让同样输入多算约 35%，Simon Willison 实测 4.7 自己的 system prompt 膨胀到 1.46 倍。依赖长 prompt、多轮调用的工作流感受最明显。
+
+这一条常被忽略，却会直接改写成本模型：按 token 估预算的人，升级当天就该重算。
+
+## 四条调整
+
+![模型行为变化后的四条调整：补意图、按任务分工、跨模型 review、流程化并设收手点，以及重构函数与社群短帖的旧新写法对比和保留意见](/images/youtube/garry-chen/2026-04-28-WOMdoiy9Qas/02-four-adjustments.webp)
+
+图注：你能握住的只有两件：把意图说清楚，把 review 变成流程。
+
+1. **补意图，不是加字数**：把目标、范围、验收条件讲清，而不是多写“认真一点”；
+2. **按任务分工**：深度 coding 与知识整合、terminal、网页研究各有更合适的工具；
+3. **跨模型 review**：同一模型审自己用的是同一套假设，盲点原样保留；模型更自信后，自我审核反而更不可靠；
+4. **review 流程化并设收手点**：视频作者的经验是两轮，到点就停，交给下一层或人。
+
+## 假设案例：重构一个函数与写一条社群短帖
+
+**重构一个函数**
+
+- 旧写法：“帮我重构这个模块。”
+- 新写法：“只重构 `parseOrder` 和它直接调用的两个私有函数；保持公开 API 与返回结构不变；先补现有测试再改；跑 `npm test` 与 `typecheck`；完成后用两轮 review 检查行为是否变化，两轮后停止。”
+
+**写一条社群短帖**
+
+- 旧写法：“把文章变成三句话。”
+- 新写法：“目标读者是产品经理；语气克制、不用问句；第一句给结论，第二句给一个具体数据，第三句给行动；不要标题、不要链接、不要标签。”
+
+同样的补意图思路也适用于 Agent 工具调用：把“帮我整理一下”改成目标、输入范围、输出格式与停止条件，模型才不会在未交代处停在半成品。
+
+## 保留意见
+
+四条里最不确定的是分工表。它建立在厂商 benchmark 的强弱对比上，而 benchmark 测的是上限，不是你每天那几十个任务的平均值。真正该做的是拿自己的任务跑一遍，而不是照抄他的分工。
+
+## 一个更硬的判断
+
+把“模型能力”当成会波动的变量，而不是常量。今天某个模型在某个轴上强，明天下一代可能把这块补上、另一块退步；你能握住的只有两件：**把意图说清楚，把 review 变成流程。** 前者决定它第一次交给你多少分，后者决定你敢不敢让它交。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频解释社群抱怨“4.7 变难用”：不是变笨，而是行为改变，把以前默认补全的工作还给了使用者；引用 Notion（多步骤任务 +14%、tool error 降到 1/3）与 Rakuten（production task 为 3 倍）数据说明能力未必退步；引用 Anthropic 文档说明模型不会推测未提需求，并用“把文章变成三句话”对比 4.6 与 4.7；列出三个体感痛点（写作少铺陈、重构只改点名 function、长任务遇未交代处停下）与 tokenizer 多算约 35%、system prompt 膨胀 1.46 倍的成本变化；给出四条调整（补意图、按任务分工、跨模型 review、流程化并设两轮收手点），保留意见提醒分工表建立在 benchmark 上，应拿自己的任务实测。
+
+模型版本、Notion/Rakuten 数据、tokenizer 倍数、Karpathy 与 Simon Willison 的说法均来自视频转述，未在本文独立核验。“重构函数”和“社群短帖”的旧新写法是本文补充的假设案例，用于演示怎样补意图而非加字数。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：4.7 变难用，不是变笨：行为改变与它的代价](https://www.youtube.com/watch?v=WOMdoiy9Qas)
+- [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
+- [Claude Code：Costs](https://code.claude.com/docs/en/costs)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)

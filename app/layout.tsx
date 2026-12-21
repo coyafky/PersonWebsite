@@ -8,6 +8,9 @@ import "./portfolio.css";
 import "./mdx.css";
 import "./home.css";
 import "./gallery.css";
+import "./daily-log.css";
+import "./facebook-album.css";
+import "./international-trade.css";
 // 拼贴艺术风覆盖层：必须最后引入，才能压住上面各表的圆角/渐变/柔光阴影
 import "./collage.css";
 

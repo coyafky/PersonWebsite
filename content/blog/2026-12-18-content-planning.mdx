@@ -1,0 +1,1933 @@
+---
+title: "内容规划：选题研究、编辑日历、内容形式与发布优先级"
+date: "2026-12-18"
+summary: "系统学习 Topic Research、Editorial Calendars、Content Formats、Funnel Stages、Publishing Priorities 与 Content Briefs。以 Google Search Central 官方内容原则为基础，结合 Ahrefs 和 HubSpot 的内容规划案例，建立适用于轮毂 B2B 与饰品 B2C 独立站的可执行内容规划体系。"
+tags:
+  - "SEO"
+  - "内容规划"
+  - "编辑日历"
+  - "选题"
+status: draft
+cover: "/images/blog/2026-12-18-content-planning/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 11.1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Content planning for SEO: topic research, editorial calendars, content formats, funnel stages, publishing priorities and content briefs."
+---
+
+
+
+> **本课核心：在开始写文章、拍视频或制作页面之前，先决定应该为谁创作什么内容、为什么创作、采用什么形式、何时发布，以及如何判断它是否完成了业务目标。**
+
+根据本次路线图截图，`Content Planning` 包含六个子模块：
+
+1. Topic Research — 主题研究。
+2. Editorial Calendars — 内容日历。
+3. Content Formats — 内容形式。
+4. Funnel Stages — 营销漏斗阶段。
+5. Publishing Priorities — 发布优先级。
+6. Content Briefs — 内容简报。
+
+截图下方还出现 `Content Creation`，它属于后续节点。本课聚焦于创作之前的规划，不把写作、设计、拍摄和编辑流程混为一谈。
+
+本课的 Google 官方依据主要是：
+
+- Google Search Central — SEO Starter Guide。
+- Google Search Central — Creating Helpful, Reliable, People-First Content。
+- Google Search Essentials。
+
+行业实践参考：
+
+- Ahrefs — How to Create a Content Plan in 6 Easy Steps。
+- Ahrefs — How to Create an SEO Content Strategy。
+- Ahrefs — How to Create a Content Calendar That Works for You。
+- Ahrefs — How to Build an SEO Topical Map。
+- HubSpot — How to Build a Content Marketing Plan in 7 Steps。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-content-planning/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 00. Official Principles vs Industry Frameworks｜官方原则与行业方法的边界
+
+学习内容规划时，需要区分 Google 官方搜索原则和营销团队使用的管理框架。
+
+| 概念 | 来源性质 | 正确理解 |
+|---|---|---|
+| 内容应对目标受众有帮助、可靠、以人为本 | Google 官方指导 | 内容规划的质量底线 |
+| 内容应体现原创信息、经验、分析或实用价值 | Google 官方自评原则 | 不应只改写已有搜索结果 |
+| 内容应有明确主题、易读结构和适当更新 | Google 官方指导 | 内容质量与维护要求 |
+| Topic Cluster / Topical Map | SEO 行业规划方法 | 用于组织主题与页面，不是 Google 公布的排名公式 |
+| TOFU / MOFU / BOFU | 营销行业框架 | 用于规划不同购买阶段的内容 |
+| Editorial Calendar | 内容运营管理方法 | 用于安排主题、负责人、状态和发布日期 |
+| Publishing Priority Score | 团队自定义决策模型 | 用于分配有限资源，不是 Google 指标 |
+| Content Brief | 编辑与生产流程工具 | 把策略转化为作者可执行的任务 |
+
+Google 并没有规定网站必须采用某一种编辑日历、漏斗模型、内容比例或内容简报格式。它们是帮助团队有纪律地生产有价值内容的工作方法。
+
+官方重点是：内容是否真正帮助受众、是否可靠、是否原创，以及是否让读者获得满意的体验。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 11A 讲「Content Strategy」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 从业务目标和受众问题出发，发现值得制作的内容主题。
+2. 区分 Topic、Keyword、Search Intent 和 Content Piece。
+3. 建立 Topic Map，并识别主题之间的层级和内容缺口。
+4. 建立可执行的 Editorial Calendar。
+5. 根据搜索意图、受众偏好和业务目标选择 Content Format。
+6. 使用 TOFU / MOFU / BOFU 规划不同购买阶段的内容。
+7. 建立透明、可复核的 Publishing Priority 评分方法。
+8. 编写能交给作者、设计师或 AI Agent 执行的 Content Brief。
+9. 为轮毂 B2B 与饰品 B2C 站点建立不同的内容规划体系。
+10. 使用 Markdown + YAML 管理内容计划、状态和交付记录。
+
+---
+
+## 02. What Is Content Planning?｜什么是内容规划？
+
+Content Planning 是在内容制作之前，对内容主题、受众、形式、发布渠道、时间、优先级和执行责任进行规划的过程。
+
+它回答六个问题：
+
+| 问题 | 对应模块 |
+|---|---|
+| 我们应该讲什么？ | Topic Research |
+| 什么时候发布？ | Editorial Calendars |
+| 用什么形式表达？ | Content Formats |
+| 这篇内容服务购买旅程的哪个阶段？ | Funnel Stages |
+| 哪些内容应该先做？ | Publishing Priorities |
+| 执行人员具体应该怎么做？ | Content Briefs |
+
+### 2.1 Content Strategy vs Content Planning vs Content Creation
+
+这三个概念不要混淆。
+
+| 层级 | 核心问题 | 主要交付 |
+|---|---|---|
+| Content Strategy | 为什么做、为谁做、如何支持业务 | 内容战略、受众、定位、目标 |
+| Content Planning | 做什么、何时做、先做什么、由谁做 | Topic Map、Calendar、Priority、Brief |
+| Content Creation | 如何把内容实际制作出来 | Article、Video、Image、Landing Page |
+
+一个完整流程：
+
+```text
+Business Goals
+      |
+      v
+Content Strategy
+      |
+      v
+Content Planning
+      |
+      +--> Topic Research
+      +--> Editorial Calendar
+      +--> Content Formats
+      +--> Funnel Stages
+      +--> Publishing Priorities
+      +--> Content Briefs
+      |
+      v
+Content Creation
+      |
+      v
+Review & Approval
+      |
+      v
+Publishing & Distribution
+      |
+      v
+Measurement & Refresh
+```
+
+### 2.2 Why Planning Matters
+
+没有规划时，团队容易出现：
+
+- 看到一个关键词就立即写文章。
+- 不同文章反复解释相同主题。
+- 只发布流量型文章，却没有产品和转化内容。
+- 一个月集中发布，之后长期停更。
+- 作者不知道文章的目标受众和核心结论。
+- 内容制作完成，却没有图片、内部链接或 CTA。
+- 无法判断文章是否带来了合格询盘或销售。
+
+内容日历本身不保证内容成功。它的作用是把已经经过战略筛选的内容机会，转化为可执行的生产安排。
+
+---
+
+## PART 01 — Topic Research｜主题研究
+
+### 03. What Is Topic Research?
+
+Topic Research 是发现、验证和组织受众真正关心的主题的过程。
+
+它不是简单收集关键词，也不是把竞争对手网站的文章标题全部复制下来。
+
+一个好的主题通常需要同时考虑：
+
+1. Audience Relevance — 是否与目标受众有关？
+2. Search Demand — 是否存在真实搜索需求？
+3. Search Intent — 用户希望解决什么问题？
+4. Business Relevance — 是否与产品或服务有关？
+5. Content Opportunity — 我们能否提供有价值的内容？
+6. Evidence — 是否有真实资料、经验或数据支持？
+
+### 3.1 Topic vs Keyword vs Search Intent
+
+| 概念 | 解释 | 示例 |
+|---|---|---|
+| Topic | 一个相对完整的主题 | Wheel Fitment |
+| Keyword | 用户输入搜索引擎的具体词语 | wheel fitment guide |
+| Search Intent | 用户搜索背后的需求 | 学习如何确认轮毂适配 |
+| Content Piece | 我们实际制作的页面或内容 | Wheel Fitment Guide 文章 |
+
+一个 Topic 可以对应很多关键词，但不意味着每个关键词都需要单独制作一个页面。
+
+例如：
+
+```text
+Topic: Wheel Offset
+│
+├── what is wheel offset
+├── wheel offset meaning
+├── positive wheel offset
+├── negative wheel offset
+├── how to measure wheel offset
+└── wheel offset fitment
+```
+
+先判断这些查询是否属于同一个搜索需求，再决定应由一篇综合指南覆盖，还是拆分为不同页面。
+
+### 3.2 Topic Research Sources
+
+#### A. Google Search
+
+通过实际搜索观察：
+
+- 自动补全建议。
+- 相关搜索。
+- 搜索结果页面类型。
+- 排名页面的内容角度。
+- 用户可能继续提出的问题。
+
+#### B. Google Search Console
+
+如果网站已有数据，可以研究：
+
+- 已获得展示的查询。
+- 有展示但点击偏低的主题。
+- 已有排名但内容不完整的页面。
+- 用户使用的实际语言和词汇。
+- 同一个 URL 获得的相关查询。
+
+#### C. Competitor Research
+
+研究竞争对手：
+
+- 核心分类。
+- 博客主题。
+- 高流量页面。
+- 产品与内容之间的关系。
+- 竞争对手没有充分解释的问题。
+
+竞争对手内容只是研究线索，不能直接当作我们应该复制的内容清单。
+
+#### D. Customer Research
+
+从真实客户问题发现主题：
+
+- RFQ 和询盘。
+- 销售聊天记录。
+- 客户常见异议。
+- 售前咨询。
+- 售后问题。
+- 产品评论。
+- 采购人员的技术问题。
+
+#### E. Industry Research
+
+例如轮毂业务：
+
+- 轮毂制造商技术资料。
+- 汽车适配数据库。
+- 行业标准和检测文件。
+- 展会资料。
+- 产品规格表。
+- 供应商实际制造经验。
+
+例如饰品业务：
+
+- 材料供应商资料。
+- 镀层工艺资料。
+- 尺寸和佩戴问题。
+- 产品评价。
+- 季节性购买场景。
+- 真实用户使用反馈。
+
+### 3.3 Topic Research Workflow
+
+```text
+Define Target Audience
+        |
+        v
+List Audience Questions
+        |
+        v
+Collect Search Queries
+        |
+        v
+Study Search Results
+        |
+        v
+Research Competitors
+        |
+        v
+Review Customer Questions
+        |
+        v
+Group Related Topics
+        |
+        v
+Check Existing Website Pages
+        |
+        v
+Identify Content Gaps
+        |
+        v
+Create Topic Map
+```
+
+### 3.4 Topic Map Example — Alloy Wheels
+
+```text
+Alloy Wheels
+│
+├── Wheel Basics
+│   ├── Wheel Diameter
+│   ├── Wheel Width
+│   ├── PCD
+│   ├── Center Bore
+│   └── Offset / ET
+│
+├── Manufacturing
+│   ├── Gravity Casting
+│   ├── Low Pressure Casting
+│   ├── Flow Forming
+│   └── Forging
+│
+├── Quality & Testing
+│   ├── Radial Fatigue Test
+│   ├── Cornering Fatigue Test
+│   ├── Impact Test
+│   └── Coating Inspection
+│
+├── Fitment
+│   ├── Vehicle Compatibility
+│   ├── Bolt Pattern
+│   ├── Offset Selection
+│   └── Load Rating
+│
+└── OEM / ODM
+    ├── Custom Design
+    ├── Tooling
+    ├── Private Label
+    └── Production Cooperation
+```
+
+### 3.5 Topic Map Example — Jewelry
+
+```text
+Fashion Jewelry
+│
+├── Materials
+│   ├── Stainless Steel
+│   ├── Brass
+│   ├── Sterling Silver
+│   └── Gold Plating
+│
+├── Product Types
+│   ├── Earrings
+│   ├── Necklaces
+│   ├── Rings
+│   └── Bracelets
+│
+├── Buying Guides
+│   ├── Ring Size
+│   ├── Necklace Length
+│   └── Earring Types
+│
+├── Styling
+│   ├── Everyday Jewelry
+│   ├── Layering
+│   └── Gift Guides
+│
+└── Care
+    ├── Cleaning
+    ├── Storage
+    └── Plating Maintenance
+```
+
+### 3.6 Topic Research Template
+
+```yaml
+topic:
+  id: "TOPIC-WHEEL-OFFSET-001"
+  name: "Wheel Offset"
+  parent_topic: "Wheel Specifications"
+
+audience:
+  segment: "Automotive aftermarket buyers"
+  persona: "Wheel distributor / fitment specialist"
+  knowledge_level: "Beginner to intermediate"
+
+research:
+  seed_keywords:
+    - "wheel offset"
+    - "what is wheel offset"
+    - "positive vs negative offset"
+
+  questions:
+    - "What does ET mean?"
+    - "How does offset affect fitment?"
+    - "How do I check original vehicle specifications?"
+
+  search_intent: "Informational"
+  competitor_pages: []
+  customer_evidence: []
+
+business:
+  relevance: 3
+  product_connection: "Wheel product specifications"
+  desired_action: "View products or request fitment support"
+
+content_opportunity:
+  existing_page: null
+  content_gap: ""
+  unique_value: ""
+  evidence_needed: []
+
+decision:
+  status: "researching"
+  priority: "P1"
+```
+
+### 3.7 Topic Research Checklist
+
+- [ ] 主题与目标受众有关。
+- [ ] 找到了真实用户问题。
+- [ ] 检查了搜索结果和意图。
+- [ ] 研究了竞争页面。
+- [ ] 检查了现有网站内容。
+- [ ] 识别了内容缺口。
+- [ ] 确认有能力提供准确、有价值的信息。
+- [ ] 确认了主题与业务的关系。
+
+---
+
+## PART 02 — Editorial Calendars｜内容日历
+
+### 04. What Is an Editorial Calendar?
+
+Editorial Calendar（编辑日历 / 内容日历）是用于管理未来内容生产和发布的计划。
+
+它不仅是一张发布日期表，更是团队的内容生产计划。
+
+Ahrefs 对内容日历的解释包含宏观发布安排，以及每一项内容的具体信息，例如主题、作者、协作者、状态、截止日期、形式和渠道。
+
+### 4.1 Content Backlog vs Editorial Calendar
+
+两者要区分：
+
+| Content Backlog | Editorial Calendar |
+|---|---|
+| 所有待研究的内容机会 | 已经决定安排的内容 |
+| 可以包含未经验证的想法 | 应有明确的计划 |
+| 没有确定发布日期也可以存在 | 通常包含计划日期 |
+| 用于积累与筛选 | 用于执行与协调 |
+
+不要把所有关键词直接塞进发布日历。先研究，再决定是否进入正式计划。
+
+### 4.2 Essential Calendar Fields
+
+建议每条内容至少包含：
+
+| 字段 | 说明 |
+|---|---|
+| Content ID | 唯一编号 |
+| Working Title | 工作标题 |
+| Topic | 主题 |
+| Primary Keyword | 主要关键词 |
+| Search Intent | 搜索意图 |
+| Audience | 目标受众 |
+| Funnel Stage | 漏斗阶段 |
+| Content Format | 内容形式 |
+| Channel | 发布渠道 |
+| Business Goal | 业务目标 |
+| Owner | 负责人 |
+| Due Date | 截止日期 |
+| Publish Date | 发布日期 |
+| Status | 当前状态 |
+| CTA | 行动引导 |
+| Target URL | 目标 URL |
+
+### 4.3 Recommended Content Status
+
+```text
+IDEA
+  ↓
+RESEARCHING
+  ↓
+APPROVED
+  ↓
+BRIEFING
+  ↓
+IN PRODUCTION
+  ↓
+IN REVIEW
+  ↓
+APPROVED FOR PUBLISHING
+  ↓
+SCHEDULED
+  ↓
+PUBLISHED
+  ↓
+MONITORING
+  ↓
+REFRESH REQUIRED
+```
+
+状态必须有明确含义，避免出现“完成了”但实际上没有审核、没有上线的情况。
+
+### 4.4 Monthly Editorial Calendar Example
+
+下面是一个示例计划，不代表必须遵循固定发布频率。
+
+| Week | Topic | Format | Funnel | Channel |
+|---|---|---|---|---|
+| Week 1 | Wheel PCD Guide | SEO Article | TOFU | Website |
+| Week 1 | Forged vs Flow Formed | Comparison Guide | MOFU | Website |
+| Week 2 | OEM Wheel Manufacturing | Service Page | BOFU | Website |
+| Week 2 | Wheel Quality Testing | Technical Article | MOFU | Website |
+| Week 3 | Gold Plated Jewelry Care | Guide | TOFU | Jewelry Blog |
+| Week 3 | Ring Size Guide | Buying Guide | MOFU | Jewelry Blog |
+| Week 4 | New Earrings Collection | Product / Collection | BOFU | Shopify |
+| Week 4 | Everyday Jewelry Styling | Editorial Article | TOFU | Jewelry Blog |
+
+### 4.5 Editorial Calendar Operating Rules
+
+1. 先确定战略，再安排日期。
+2. 计划中必须考虑实际生产能力。
+3. 为研究、写作、设计、审核预留时间。
+4. 同一主题的不同内容要避免无意义重复。
+5. 为重要内容安排更新和复核。
+6. 发布后保留 URL 和状态记录。
+7. 每周检查进度，每月复盘内容组合。
+
+### 4.6 Markdown + YAML Calendar Record
+
+```yaml
+---
+content_id: "SEO-2026-001"
+title: "Wheel PCD Measurement Guide"
+topic: "Wheel Specifications"
+primary_keyword: "wheel PCD"
+search_intent: "Informational"
+funnel_stage: "TOFU"
+format: "Technical Guide"
+channel:
+  - "Website Blog"
+owner: "SEO Team"
+status: "briefing"
+priority: "P1"
+due_date: "2026-12-20"
+publish_date: "2026-12-24"
+target_url: "/resources/wheel-pcd-guide/"
+cta: "Explore wheel products"
+---
+
+# Content Plan
+
+## Objective
+帮助读者理解 PCD 的定义和测量方式。
+
+## Required Assets
+- PCD diagram
+- Measurement illustration
+- Specification table
+
+## Internal Links
+- Wheel Offset Guide
+- Center Bore Guide
+- Wheel Fitment Guide
+
+## Review
+- Technical review: pending
+- SEO review: pending
+- Human approval: pending
+```
+
+---
+
+## PART 03 — Content Formats｜内容形式
+
+### 05. What Is a Content Format?
+
+Content Format 指内容以什么形式呈现。
+
+不要把 Content Topic 和 Content Format 混淆。
+
+同一个主题可以用不同形式表达。
+
+例如：
+
+Topic：Wheel Offset
+
+可以制作：
+
+- 详细博客文章。
+- 规格示意图。
+- 解释视频。
+- Offset 计算器。
+- FAQ。
+- 产品适配说明。
+
+### 5.1 Common Content Formats
+
+| Format | 适用场景 | 示例 |
+|---|---|---|
+| How-to Guide | 教学步骤 | How to Measure Wheel PCD |
+| Definition Article | 解释概念 | What Is Wheel Offset? |
+| Comparison Article | 对比选择 | Forged vs Flow Formed |
+| Listicle | 清单与建议 | 10 Jewelry Styling Ideas |
+| Case Study | 真实案例 | Custom Wheel Project |
+| Product Page | 产品展示 | Forged Wheel FW-1701 |
+| Category Page | 产品集合 | Gold Hoop Earrings |
+| FAQ | 常见问题 | Jewelry Care FAQs |
+| Infographic | 视觉解释 | Wheel Specification Diagram |
+| Video | 动态演示 | Wheel Manufacturing Process |
+| Calculator / Tool | 交互计算 | Wheel Fitment Calculator |
+| Downloadable Guide | 资料下载 | OEM Project Checklist |
+
+### 5.2 How to Choose a Format
+
+根据四个因素决定：
+
+#### A. Search Intent
+
+用户想学习，通常需要指南、解释或教程。
+
+用户想比较，可能需要对比文章、表格或选型工具。
+
+用户想购买，通常需要产品详情、分类页和购买信息。
+
+#### B. Topic Complexity
+
+简单概念可以用短文章或图解。
+
+复杂技术主题可能需要：
+
+- 长篇技术指南。
+- 流程图。
+- 规格表。
+- 视频演示。
+- 专家审核。
+
+#### C. Audience Preference
+
+采购经理可能更重视：
+
+- 产品规格。
+- 工厂能力。
+- 认证和检测。
+- 案例。
+- 下载资料。
+
+饰品消费者可能更重视：
+
+- 产品图片。
+- 尺寸信息。
+- 穿搭场景。
+- 材质和保养。
+- 评价与购买政策。
+
+#### D. Business Objective
+
+内容形式要服务于页面目标。
+
+例如，询盘转化页面不能只有一篇长博客，还应提供：
+
+- 产品信息。
+- 定制流程。
+- 合作方式。
+- CTA。
+- 联系入口。
+
+### 5.3 Example: One Topic, Multiple Formats
+
+Topic：Wheel Manufacturing
+
+```text
+Wheel Manufacturing
+│
+├── Blog
+│   └── How Alloy Wheels Are Manufactured
+│
+├── Comparison
+│   └── Casting vs Forging
+│
+├── Video
+│   └── Wheel Production Process
+│
+├── Infographic
+│   └── Manufacturing Workflow
+│
+├── Landing Page
+│   └── Manufacturing Capabilities
+│
+└── Case Study
+    └── Custom OEM Wheel Project
+```
+
+Topic：Gold Plated Jewelry
+
+```text
+Gold Plated Jewelry
+│
+├── Educational Guide
+│   └── What Is Gold Plating?
+│
+├── Comparison
+│   └── Gold Plated vs Gold Filled
+│
+├── Video
+│   └── Jewelry Care Demonstration
+│
+├── Infographic
+│   └── Jewelry Care Checklist
+│
+├── Product Collection
+│   └── Gold Plated Earrings
+│
+└── FAQ
+    └── How to Maintain Gold Plated Jewelry
+```
+
+### 5.4 Do Not Choose Formats Only for Variety
+
+不是每个主题都需要同时制作博客、视频、信息图和 PDF。
+
+选择能够最好解决用户问题的形式，并确保团队能够持续维护。
+
+Google 并没有规定某种内容形式天然比其他形式更容易排名。应以用户需求、内容质量和页面目的为依据。
+
+---
+
+## PART 04 — Funnel Stages｜营销漏斗阶段
+
+### 06. What Is a Content Funnel?
+
+Content Funnel 是按照潜在客户的认知和决策阶段规划内容的营销模型。
+
+常见三阶段：
+
+1. TOFU — Top of Funnel：认知阶段。
+2. MOFU — Middle of Funnel：考虑阶段。
+3. BOFU — Bottom of Funnel：决策阶段。
+
+这是一种营销规划模型，不是 Google 搜索算法中的分类。
+
+### 6.1 TOFU — Awareness
+
+用户刚刚意识到问题，正在了解概念和解决方案。
+
+常见问题：
+
+- What is it?
+- Why does it matter?
+- How does it work?
+- What should I know?
+
+内容形式：
+
+- Educational Articles。
+- Beginner Guides。
+- Explainer Videos。
+- Infographics。
+- Glossaries。
+
+轮毂示例：
+
+- What Is Wheel PCD?
+- What Does ET Mean on Wheels?
+- How Are Alloy Wheels Manufactured?
+
+饰品示例：
+
+- What Is Gold Plated Jewelry?
+- Different Types of Earrings。
+- How to Measure Ring Size。
+
+### 6.2 MOFU — Consideration
+
+用户已经理解问题，开始比较不同方案和供应商。
+
+常见问题：
+
+- Which option is better?
+- What are the differences?
+- What should I compare?
+- Which supplier is suitable?
+
+内容形式：
+
+- Comparison Articles。
+- Buying Guides。
+- Technical Specifications。
+- Case Studies。
+- Product Demonstrations。
+- Supplier Evaluation Guides。
+
+轮毂示例：
+
+- Forged vs Flow Formed Wheels。
+- How to Evaluate an Alloy Wheel Manufacturer。
+- Wheel Quality Testing Standards。
+
+饰品示例：
+
+- Stainless Steel vs Brass Jewelry。
+- Gold Plated vs Gold Filled。
+- How to Choose Everyday Earrings。
+
+### 6.3 BOFU — Decision
+
+用户已经接近购买或合作决策，需要确认产品、价格、交付和信任条件。
+
+常见问题：
+
+- Can you manufacture this?
+- What is the MOQ?
+- What is the lead time?
+- How can I request a quotation?
+- What are the product specifications?
+
+内容形式：
+
+- Product Pages。
+- Category Pages。
+- Service Landing Pages。
+- Case Studies。
+- Quote Request Pages。
+- Sample Request Pages。
+- Detailed Product Catalogs。
+
+轮毂示例：
+
+- OEM / ODM Wheel Manufacturing。
+- Custom Forged Wheels。
+- Request a Wheel Quotation。
+- Manufacturing Capability Page。
+
+饰品示例：
+
+- Product Detail Pages。
+- New Collection Pages。
+- Shipping and Returns。
+- Product Material and Size Details。
+
+### 6.4 Funnel Content Map
+
+| Stage | User State | Content Goal | CTA |
+|---|---|---|---|
+| TOFU | 了解问题 | 教育和吸引 | Read Guide |
+| MOFU | 比较方案 | 建立信任 | View Comparison |
+| BOFU | 准备决策 | 促成行动 | Request Quote / Buy Now |
+
+### 6.5 Avoid a TOFU-Only Strategy
+
+很多网站会大量发布信息型博客，却缺少：
+
+- 产品分类。
+- 产品详情。
+- 服务能力。
+- 真实案例。
+- 报价入口。
+- 购买指南。
+
+这样可能获得访问量，却没有清晰的商业转化路径。
+
+规划时要确保每个重要受众阶段都有适当内容，但不必强行要求每个主题都制作三种漏斗内容。
+
+### 6.6 Example: B2B Wheel Buyer Journey
+
+```text
+TOFU
+"What is wheel offset?"
+        |
+        v
+MOFU
+"How to choose a wheel manufacturer?"
+        |
+        v
+MOFU
+"Forged vs Flow Formed"
+        |
+        v
+BOFU
+"OEM / ODM Manufacturing"
+        |
+        v
+BOFU
+"Request a Quotation"
+        |
+        v
+Sales Conversation
+```
+
+### 6.7 Example: Jewelry Consumer Journey
+
+```text
+TOFU
+"How to choose hoop earrings"
+        |
+        v
+MOFU
+"Gold plated vs stainless steel"
+        |
+        v
+MOFU
+"Jewelry care guide"
+        |
+        v
+BOFU
+"Gold Hoop Earrings Collection"
+        |
+        v
+Product Detail
+        |
+        v
+Add to Cart / Purchase
+```
+
+---
+
+## PART 05 — Publishing Priorities｜发布优先级
+
+### 07. Why Prioritize Content?
+
+内容机会通常远远多于团队可以完成的数量。
+
+如果团队同时有 100 个主题，就必须决定：
+
+- 哪些应该先做？
+- 哪些与收入或询盘更相关？
+- 哪些容易提供独特价值？
+- 哪些可以较快完成？
+- 哪些需要等待技术资料或专家确认？
+
+发布优先级是资源分配问题，不是单纯按照搜索量排序。
+
+### 7.1 Six Evaluation Dimensions
+
+建议从六个维度评估：
+
+#### A. Business Relevance
+
+主题与产品、服务和业务目标的相关程度。
+
+#### B. Audience Relevance
+
+目标客户是否真正关心这个问题。
+
+#### C. Search Opportunity
+
+是否有真实搜索需求，以及是否存在可争取的搜索机会。
+
+#### D. Content Gap
+
+现有网站是否缺少相关内容，竞争页面是否存在可改进的地方。
+
+#### E. Differentiation Potential
+
+我们能否提供竞争对手没有充分提供的经验、数据、图片、案例或专业解释。
+
+#### F. Production Feasibility
+
+团队是否具备资料、人员、图片和技术条件完成内容。
+
+### 7.2 Example Priority Score
+
+以下是团队内部决策模型，不是 Google 指标。
+
+每项评分 1–5 分：
+
+| Dimension | Weight |
+|---|---:|
+| Business Relevance | 25% |
+| Audience Relevance | 20% |
+| Search Opportunity | 20% |
+| Content Gap | 15% |
+| Differentiation Potential | 10% |
+| Production Feasibility | 10% |
+
+公式：
+
+```text
+PriorityScore = Σ(i=1..6) Score_i × Weight_i
+```
+
+由于每项评分为 1–5，最终分数也在 1–5 之间。
+
+#### Example
+
+| Dimension | Score | Weight | Weighted Score |
+|---|---:|---:|---:|
+| Business Relevance | 5 | 25% | 1.25 |
+| Audience Relevance | 5 | 20% | 1.00 |
+| Search Opportunity | 3 | 20% | 0.60 |
+| Content Gap | 4 | 15% | 0.60 |
+| Differentiation | 5 | 10% | 0.50 |
+| Feasibility | 4 | 10% | 0.40 |
+| **Total** | | | **4.35 / 5** |
+
+建议内部优先级：
+
+- P0：必须优先处理的核心业务内容。
+- P1：高价值且具备执行条件。
+- P2：有价值，但可以排在核心内容之后。
+- P3：暂缓、观察或需要更多证据。
+
+阈值应根据团队能力调整，不要把示例分数误认为行业标准。
+
+### 7.3 Business Priority Overrides
+
+有些内容搜索量不大，但对业务非常重要。
+
+例如：
+
+- OEM / ODM 合作说明。
+- 产品质量检测流程。
+- 供应商能力介绍。
+- 样品申请流程。
+- 重要产品技术参数。
+
+这类页面可能是 BOFU 内容，即使搜索量低，也可能值得优先制作。
+
+反过来，高搜索量主题如果与产品没有明显关系，也不一定应该优先。
+
+### 7.4 Publishing Priority YAML
+
+```yaml
+content_id: "SEO-2026-010"
+topic: "OEM Wheel Manufacturing"
+
+scores:
+  business_relevance: 5
+  audience_relevance: 5
+  search_opportunity: 3
+  content_gap: 4
+  differentiation: 5
+  feasibility: 4
+
+weights:
+  business_relevance: 0.25
+  audience_relevance: 0.20
+  search_opportunity: 0.20
+  content_gap: 0.15
+  differentiation: 0.10
+  feasibility: 0.10
+
+priority_score: 4.35
+priority: "P1"
+
+decision:
+  status: "approved"
+  reason: "Strong commercial relevance and available manufacturing evidence"
+  blockers: []
+```
+
+---
+
+## PART 06 — Content Briefs｜内容简报
+
+### 08. What Is a Content Brief?
+
+Content Brief 是在正式创作之前，为作者、编辑、设计师或 AI Agent 提供的任务说明。
+
+它应该告诉执行者：
+
+- 为谁写？
+- 为什么写？
+- 用户要解决什么问题？
+- 主要关键词是什么？
+- 应该覆盖哪些主题？
+- 需要哪些资料和证据？
+- 采用什么结构？
+- 应该链接到哪些页面？
+- 最终希望用户采取什么行动？
+- 如何验收？
+
+Content Brief 是把策略变成执行任务的桥梁。
+
+### 8.1 Content Brief vs Article Outline
+
+| Content Brief | Article Outline |
+|---|---|
+| 说明整体任务和背景 | 说明文章结构 |
+| 包含受众、目标和意图 | 包含 H1 / H2 / H3 |
+| 包含关键词和业务关联 | 包含具体章节 |
+| 包含资料和证据要求 | 组织内容顺序 |
+| 包含 CTA 和链接要求 | 指导正文写作 |
+
+通常先做 Content Brief，再根据它形成 Article Outline。
+
+### 8.2 Essential Content Brief Fields
+
+| Field | Description |
+|---|---|
+| Content ID | 内容唯一编号 |
+| Working Title | 工作标题 |
+| Primary Topic | 核心主题 |
+| Primary Keyword | 主要关键词 |
+| Secondary Keywords | 次要关键词 |
+| Search Intent | 搜索意图 |
+| Target Audience | 目标受众 |
+| Funnel Stage | 漏斗阶段 |
+| Business Objective | 业务目标 |
+| Unique Value | 独特价值 |
+| SERP Observations | 搜索结果观察 |
+| Required Sections | 必须覆盖的内容 |
+| Evidence Requirements | 证据要求 |
+| Internal Links | 内部链接 |
+| External Sources | 外部参考 |
+| CTA | 行动引导 |
+| Format | 内容形式 |
+| Owner | 负责人 |
+| Reviewer | 审核人员 |
+| Acceptance Criteria | 验收标准 |
+
+### 8.3 Content Brief Example — Alloy Wheels
+
+```yaml
+---
+content_id: "WHEELS-BLOG-001"
+title: "Forged vs Flow Formed Wheels: Key Differences"
+content_type: "blog"
+status: "briefing"
+priority: "P1"
+---
+
+strategy:
+  business: "Alloy Wheels B2B"
+  objective: "Educate buyers and support product evaluation"
+  audience:
+    - "Wheel distributors"
+    - "Automotive aftermarket brands"
+    - "Importers"
+  funnel_stage: "MOFU"
+
+seo:
+  primary_topic: "Forged vs Flow Formed Wheels"
+  primary_keyword: "forged vs flow formed wheels"
+  secondary_keywords:
+    - "forged wheels manufacturing"
+    - "flow formed wheels"
+    - "wheel manufacturing process"
+  search_intent: "Commercial investigation"
+
+content:
+  format: "Comparison Guide"
+  unique_value:
+    - "Explain the manufacturing differences accurately"
+    - "Use verified technical information"
+    - "Explain which factors buyers should compare"
+
+  required_sections:
+    - "What are forged wheels?"
+    - "What are flow formed wheels?"
+    - "Manufacturing process comparison"
+    - "Weight and strength considerations"
+    - "Cost and production considerations"
+    - "How buyers should evaluate suppliers"
+
+evidence:
+  required:
+    - "Verified manufacturing process descriptions"
+    - "Approved technical specifications"
+    - "Applicable testing references"
+  forbidden:
+    - "Unsupported strength claims"
+    - "Invented performance percentages"
+    - "Unverified certification claims"
+
+links:
+  internal:
+    - "/wheels/forged/"
+    - "/wheels/flow-formed/"
+    - "/solutions/oem-odm/"
+    - "/manufacturing/quality-control/"
+
+conversion:
+  cta: "Discuss your custom wheel project"
+  target: "/contact/"
+
+review:
+  technical_review: true
+  seo_review: true
+  human_approval: true
+```
+
+### 8.4 Content Brief Example — Jewelry
+
+```yaml
+---
+content_id: "JEWELRY-BLOG-001"
+title: "How to Care for Gold Plated Jewelry"
+content_type: "blog"
+status: "briefing"
+priority: "P1"
+---
+
+strategy:
+  business: "Jewelry B2C"
+  objective: "Educate customers and support purchase confidence"
+  audience:
+    - "First-time jewelry buyers"
+    - "Everyday jewelry users"
+  funnel_stage: "TOFU / MOFU"
+
+seo:
+  primary_topic: "Gold Plated Jewelry Care"
+  primary_keyword: "how to care for gold plated jewelry"
+  search_intent: "Informational"
+
+content:
+  format: "Practical Guide"
+  required_sections:
+    - "What is gold plating?"
+    - "How to store gold plated jewelry"
+    - "How to clean jewelry safely"
+    - "What to avoid"
+    - "When to ask the supplier for material details"
+
+evidence:
+  required:
+    - "Supplier-confirmed material information"
+    - "Verified care instructions"
+  forbidden:
+    - "Unsupported claims about plating lifespan"
+    - "Guarantees that all products are waterproof"
+
+links:
+  internal:
+    - "/collections/gold-jewelry/"
+    - "/pages/jewelry-materials/"
+    - "/pages/jewelry-care/"
+
+conversion:
+  cta: "Explore the collection"
+  target: "/collections/gold-jewelry/"
+
+review:
+  product_fact_check: true
+  seo_review: true
+  human_approval: true
+```
+
+### 8.5 Content Brief Acceptance Criteria
+
+- [ ] 目标受众明确。
+- [ ] 主题与业务目标相关。
+- [ ] 搜索意图经过检查。
+- [ ] 关键词归属清晰。
+- [ ] 文章独特价值明确。
+- [ ] 章节要求足够具体。
+- [ ] 需要的资料和证据列出。
+- [ ] 内部链接目标有效。
+- [ ] CTA 与漏斗阶段匹配。
+- [ ] 负责人和审核人明确。
+- [ ] 验收标准可执行。
+
+---
+
+## PART 07 — Integrated Workflow｜六个模块如何协作
+
+### 09. Complete Content Planning Pipeline
+
+```text
+01 Topic Research
+        |
+        v
+Collect Topics and Evidence
+        |
+        v
+02 Editorial Calendar
+        |
+        v
+Assign Dates and Owners
+        |
+        v
+03 Content Formats
+        |
+        v
+Select the Best Presentation
+        |
+        v
+04 Funnel Stages
+        |
+        v
+Map the Buyer Journey
+        |
+        v
+05 Publishing Priorities
+        |
+        v
+Rank and Approve Opportunities
+        |
+        v
+06 Content Briefs
+        |
+        v
+Prepare Production Instructions
+        |
+        v
+Content Creation
+```
+
+实际运营中，这六项不是必须严格单向执行。例如，在研究主题时就可能发现某个主题更适合视频；在分配发布优先级时，也可能需要重新调整日历。
+
+### 9.1 Example End-to-End Record
+
+```yaml
+content_id: "WHEEL-2026-001"
+
+topic:
+  name: "Wheel Fitment"
+  parent: "Wheel Specifications"
+
+audience:
+  persona: "Automotive wheel distributor"
+
+seo:
+  primary_keyword: "wheel fitment guide"
+  search_intent: "Informational"
+
+planning:
+  format: "Comprehensive Guide"
+  funnel_stage: "TOFU"
+  priority: "P1"
+  publish_date: "2027-01-10"
+
+brief:
+  required_assets:
+    - "Wheel fitment diagram"
+    - "PCD illustration"
+    - "Offset illustration"
+    - "Center bore illustration"
+
+  internal_links:
+    - "/resources/wheel-pcd-guide/"
+    - "/resources/wheel-offset-guide/"
+    - "/resources/center-bore-guide/"
+
+conversion:
+  cta: "Explore wheel products"
+
+workflow:
+  status: "briefing"
+  owner: "Content Team"
+  reviewer: "Technical Reviewer"
+```
+
+---
+
+## PART 08 — Business Practice｜企业实战
+
+### 10. Alloy Wheels B2B: First 12 Content Opportunities
+
+下面是规划示例，正式发布前仍需验证目标市场的搜索需求、SERP 和现有页面。
+
+| Priority | Topic | Format | Funnel |
+|---|---|---|---|
+| P0 | OEM / ODM Wheel Manufacturing | Landing Page | BOFU |
+| P0 | Alloy Wheel Product Categories | Category Pages | BOFU |
+| P1 | Wheel PCD Guide | Technical Guide | TOFU |
+| P1 | Wheel Offset Guide | Technical Guide | TOFU |
+| P1 | Forged vs Flow Formed Wheels | Comparison | MOFU |
+| P1 | Wheel Manufacturing Process | Guide / Video | MOFU |
+| P1 | Wheel Quality Testing | Technical Article | MOFU |
+| P1 | Custom Wheel Design Process | Service Guide | BOFU |
+| P2 | Center Bore Guide | Technical Guide | TOFU |
+| P2 | Wheel Load Rating | Technical Guide | TOFU |
+| P2 | Private Label Wheel Cooperation | Landing Page | BOFU |
+| P2 | Custom Wheel Project Case Study | Case Study | BOFU |
+
+#### What Makes the Content Different?
+
+不能只重复其他轮毂网站已经写过的通用知识。
+
+应尽可能加入：
+
+- 真实产品规格。
+- 经确认的制造工艺。
+- 工厂现场图片。
+- 实际检测记录。
+- 真实合作流程。
+- 可公开的项目案例。
+- 技术人员审核。
+- 采购人员常见问题。
+
+如果某项数据尚未得到供应商确认，就在内容 Brief 中标记为待核实，不要让 AI 自行补齐。
+
+### 11. Jewelry B2C: First 12 Content Opportunities
+
+| Priority | Topic | Format | Funnel |
+|---|---|---|---|
+| P0 | Main Jewelry Collections | Collection Pages | BOFU |
+| P0 | Product Detail Optimization | Product Pages | BOFU |
+| P1 | Ring Size Guide | Buying Guide | MOFU |
+| P1 | Gold Plated Jewelry Care | Practical Guide | TOFU |
+| P1 | Jewelry Materials Guide | Educational Guide | TOFU |
+| P1 | How to Choose Hoop Earrings | Buying Guide | MOFU |
+| P1 | Necklace Length Guide | Visual Guide | MOFU |
+| P2 | Everyday Jewelry Styling | Editorial Article | TOFU |
+| P2 | Jewelry Layering Guide | Visual Guide | TOFU |
+| P2 | Gift Guide | Buying Guide | MOFU |
+| P2 | Matching Jewelry Sets | Collection / Editorial | MOFU |
+| P2 | Jewelry Storage Guide | Practical Guide | TOFU |
+
+#### Jewelry Content Differentiation
+
+应优先补充：
+
+- 真实产品照片。
+- 实际尺寸。
+- 材料说明。
+- 供应商确认的镀层信息。
+- 佩戴场景。
+- 保养说明。
+- 产品搭配建议。
+
+不要编造防水、低敏、镀层寿命或材质检测等承诺。
+
+---
+
+## PART 09 — Measurement｜内容规划的结果如何衡量？
+
+### 12. Content Planning KPIs
+
+规划阶段不应该只看搜索量。
+
+建议根据内容目标设置指标：
+
+| Goal | KPI |
+|---|---|
+| Search Visibility | Impressions |
+| Search Engagement | Clicks / CTR |
+| Organic Discovery | Organic Sessions |
+| Content Engagement | Engaged Sessions |
+| Product Discovery | Product Clicks |
+| Lead Generation | Qualified Leads |
+| B2B Conversion | RFQs / Qualified Inquiries |
+| B2C Conversion | Add to Cart / Purchase |
+| Content Operations | On-time Publishing Rate |
+| Content Quality | Review Pass Rate |
+
+#### Important Distinction
+
+- Impressions 和 Clicks 可通过 Google Search Console 观察。
+- Organic Sessions、Engagement 和部分转化事件通常需要 GA4 或其他分析系统。
+- B2B 合格询盘需要 CRM 或人工确认。
+- B2C 购买数据需要结合 Shopify 订单与分析数据。
+
+不能把博客访问量直接等同于业务收入。
+
+### 12.1 Review Cycle
+
+建议：
+
+- 每周：检查生产状态和延期任务。
+- 每月：检查内容发布情况和主要表现。
+- 每季度：检查 Topic Map、内容缺口和业务优先级。
+- 内容发生重大事实变化时：及时复核和更新，不必等到固定周期。
+
+---
+
+## PART 10 — AI-Assisted Content Planning｜AI 辅助内容规划
+
+### 13. AI Agent's Role
+
+AI 可以辅助：
+
+- 收集搜索主题。
+- 整理客户问题。
+- 分析竞争对手内容结构。
+- 聚类关键词。
+- 生成 Topic Map 初稿。
+- 草拟 Editorial Calendar。
+- 对主题进行优先级评分。
+- 创建 Content Brief。
+- 检查内容计划中的缺项。
+
+但 AI 不应该自行决定：
+
+- 未经验证的产品技术参数。
+- 不存在的客户案例。
+- 虚构的工厂能力。
+- 未经确认的认证。
+- 未经供应商确认的材料承诺。
+- 需要人工批准的商业承诺。
+
+### 13.1 AI Content Planning Prompt
+
+```text
+ROLE
+
+You are an SEO Content Strategist and Content Operations Planner.
+
+PROJECT
+
+Create a content planning system for the supplied business website.
+
+BUSINESS CONTEXT
+
+[Insert business and product information]
+
+TARGET AUDIENCE
+
+[Insert buyer personas]
+
+BUSINESS GOALS
+
+[Insert lead generation, sales, awareness or education goals]
+
+TASKS
+
+1. Research topics based on audience needs.
+2. Separate topics, keywords and search intents.
+3. Review existing website pages.
+4. Identify content gaps.
+5. Build a hierarchical Topic Map.
+6. Recommend suitable content formats.
+7. Map content to TOFU, MOFU and BOFU where appropriate.
+8. Score topics using an explicit business-priority model.
+9. Create a realistic Editorial Calendar.
+10. Generate a detailed Content Brief for each approved topic.
+
+SOURCE RULES
+
+- Prefer official documentation and primary sources.
+- Cite sources for factual claims.
+- Separate verified facts from assumptions.
+- Never invent technical specifications.
+- Do not copy competitor content.
+- Identify information that requires human verification.
+
+OUTPUT
+
+- topic-research.md
+- topic-map.md
+- editorial-calendar.md
+- publishing-priorities.md
+- content-briefs/
+- source-register.md
+
+FORMAT
+
+Use Markdown with YAML frontmatter.
+
+Every content record must have:
+- content_id
+- topic
+- target_audience
+- primary_keyword
+- search_intent
+- funnel_stage
+- format
+- priority
+- owner
+- status
+- target_publish_date
+- evidence_requirements
+
+QUALITY CONTROL
+
+Before finalizing:
+1. Check for duplicate topics.
+2. Check for keyword cannibalization risks.
+3. Check business relevance.
+4. Check evidence availability.
+5. Check production feasibility.
+6. Flag all unverified claims.
+7. Submit the plan for human approval.
+```
+
+---
+
+## PART 11 — Obsidian Knowledge Base｜知识库结构
+
+### 14. Recommended Folder Structure
+
+```text
+SEO/
+└── 06-Content-Strategy/
+    ├── README.md
+    │
+    ├── 01-Topic-Research/
+    │   ├── Topic-Research-SOP.md
+    │   ├── Topic-Map-Template.md
+    │   └── Research-Records/
+    │
+    ├── 02-Editorial-Calendars/
+    │   ├── Editorial-Calendar-SOP.md
+    │   ├── Calendar-Template.md
+    │   └── Monthly-Plans/
+    │
+    ├── 03-Content-Formats/
+    │   ├── Content-Format-Library.md
+    │   ├── Blog-Article.md
+    │   ├── Case-Study.md
+    │   ├── Video.md
+    │   └── Landing-Page.md
+    │
+    ├── 04-Funnel-Stages/
+    │   ├── TOFU.md
+    │   ├── MOFU.md
+    │   ├── BOFU.md
+    │   └── Funnel-Content-Map.md
+    │
+    ├── 05-Publishing-Priorities/
+    │   ├── Priority-Scoring-Model.md
+    │   └── Approved-Topics.md
+    │
+    ├── 06-Content-Briefs/
+    │   ├── Content-Brief-Template.md
+    │   └── Brief-Records/
+    │
+    └── 07-Performance-Reviews/
+        ├── Monthly-Review.md
+        └── Quarterly-Review.md
+```
+
+### 15. Business Project Records
+
+```text
+projects/
+├── alloy-wheels/
+│   └── seo/
+│       └── content-strategy/
+│           ├── topic-map.md
+│           ├── editorial-calendar.md
+│           ├── publishing-priorities.md
+│           ├── content-briefs/
+│           ├── source-register.md
+│           └── performance-reviews/
+│
+└── jewelry/
+    └── seo/
+        └── content-strategy/
+            ├── topic-map.md
+            ├── editorial-calendar.md
+            ├── publishing-priorities.md
+            ├── content-briefs/
+            ├── source-register.md
+            └── performance-reviews/
+```
+
+建议将每个内容项目保存为独立 Markdown 文件，使用稳定的 `content_id` 连接研究、Brief、生产记录和发布后的表现报告。
+
+---
+
+## PART 12 — Knowledge Check｜课后测试
+
+#### Q1. Content Planning 最核心的任务是什么？
+
+A. 直接写文章。  
+B. 决定内容主题、形式、时间、优先级和执行要求。  
+C. 只研究竞争对手。  
+D. 只安排发布日期。
+
+#### Q2. Topic 和 Keyword 的区别是什么？
+
+A. 完全相同。  
+B. Topic 是主题，Keyword 是具体搜索查询。  
+C. Keyword 一定比 Topic 更宽泛。  
+D. Topic 只能用于博客。
+
+#### Q3. Content Backlog 与 Editorial Calendar 有什么区别？
+
+A. 没有区别。  
+B. Backlog 收集机会，Calendar 管理已规划的内容。  
+C. Calendar 只用于社交媒体。  
+D. Backlog 必须有发布日期。
+
+#### Q4. 选择 Content Format 时，应该优先考虑什么？
+
+A. 哪种形式最容易制作。  
+B. 竞争对手用了什么。  
+C. 搜索意图、受众需求、主题复杂度和业务目标。  
+D. 每个主题都制作视频。
+
+#### Q5. TOFU 代表什么？
+
+A. 决策阶段。  
+B. 认知阶段。  
+C. 付款阶段。  
+D. 售后阶段。
+
+#### Q6. BOFU 内容常见的目标是什么？
+
+A. 只提供基础概念。  
+B. 帮助用户完成购买或合作决策。  
+C. 增加无关流量。  
+D. 只增加文章数量。
+
+#### Q7. Publishing Priority 应只按照搜索量排序吗？
+
+A. 是。  
+B. 否，应结合业务价值、受众相关性、机会和执行条件。  
+
+#### Q8. Content Brief 最重要的作用是什么？
+
+A. 代替最终文章。  
+B. 把内容策略转化为可执行的生产任务。  
+C. 只用于填写关键词。  
+D. 只用于安排发布时间。
+
+#### Q9. Google 是否要求使用 TOFU / MOFU / BOFU？
+
+A. 是，属于排名要求。  
+B. 否，这是营销团队常用的规划模型。
+
+#### Q10. AI 生成的技术内容是否可以直接发布？
+
+A. 不需要审核。  
+B. 只要文字通顺即可。  
+C. 必须根据风险核实事实、资料和商业承诺，并经过必要的人工审核。  
+D. 只需要添加关键词。
+
+---
+
+## PART 13 — Official & Recommended Resources｜官方与优秀参考资料
+
+### A. Google Search Central — Official
+
+#### 01. SEO Starter Guide
+
+[Google — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+重点：
+
+- 如何组织网站内容。
+- 如何让用户和搜索引擎理解页面。
+- 如何制作有趣、有用、原创的内容。
+- 如何考虑用户使用的搜索词。
+- 如何持续维护内容。
+
+#### 02. Creating Helpful, Reliable, People-First Content
+
+[Google — People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+
+重点：
+
+- People-first Content。
+- Originality。
+- Experience and Expertise。
+- Content Quality。
+- Who / How / Why。
+- 避免以搜索引擎流量为唯一目的的大量低价值内容。
+
+#### 03. Google Search Essentials
+
+[Google — Search Essentials](https://developers.google.com/search/docs/essentials)
+
+重点：
+
+- 技术要求。
+- Spam Policies。
+- 核心 SEO 最佳实践。
+- 内容与搜索系统的基本关系。
+
+### B. Ahrefs — Practical SEO Content Planning
+
+#### 04. How to Create a Content Plan in 6 Easy Steps
+
+[Ahrefs — Content Planning](https://ahrefs.com/blog/content-planning/)
+
+**本课最直接的实操参考。**
+
+重点：
+
+- Content Strategy。
+- Topic Prioritization。
+- Content Planning。
+- Content Calendar。
+- Content Plan Template。
+
+#### 05. How to Create an SEO Content Strategy
+
+[Ahrefs — SEO Content Strategy](https://ahrefs.com/blog/seo-content-strategy/)
+
+重点：
+
+- Search Traffic Potential。
+- Business Potential。
+- Ranking Potential。
+- Search Intent。
+- Topic Clustering。
+
+#### 06. How to Create a Content Calendar That Works for You
+
+[Ahrefs — Content Calendar](https://ahrefs.com/blog/content-calendar/)
+
+重点：
+
+- Editorial Calendar。
+- 内容状态。
+- 负责人。
+- 发布计划。
+- 生产流程。
+- 日历案例。
+
+#### 07. How to Build an SEO Topical Map
+
+[Ahrefs — SEO Topical Map](https://ahrefs.com/blog/seo-topical-map/)
+
+重点：
+
+- Topic Hierarchy。
+- Main Topics。
+- Subtopics。
+- Business Potential。
+- Traffic Potential。
+- 内容主题地图。
+
+#### 08. How to Create Great Content for Search
+
+[Ahrefs — Great Content](https://ahrefs.com/blog/how-to-write-great-content/)
+
+重点：
+
+- 内容研究。
+- 内容结构。
+- Content Brief。
+- 原创价值。
+- 内容质量。
+
+### C. HubSpot — Content Marketing Operations
+
+#### 09. How to Build a Content Marketing Plan in 7 Steps
+
+[HubSpot — Content Marketing Plan](https://blog.hubspot.com/marketing/content-marketing-plan)
+
+重点：
+
+- Content Goals。
+- Audience。
+- Content Types。
+- Distribution。
+- Editorial Calendar。
+- Workflow。
+- Funnel Stage。
+- 绩效衡量。
+
+HubSpot 的示例尤其适合学习如何把目标、内容形式、渠道、负责人、发布日期和漏斗阶段放在同一套运营计划中。
+
+---
+
+## 16. Key Takeaways｜本课总结
+
+本课六个模块：
+
+1. **Topic Research：** 找到真实受众需求，并建立主题地图。
+2. **Editorial Calendars：** 将内容机会变成可执行的发布计划。
+3. **Content Formats：** 根据搜索意图和用户需求选择表达形式。
+4. **Funnel Stages：** 让内容覆盖认知、考虑和决策阶段。
+5. **Publishing Priorities：** 把有限的生产资源投入更有价值的内容。
+6. **Content Briefs：** 将策略转化为作者、设计师和 AI Agent 可以执行的任务。
+
+最重要的原则：
+
+**不要从“今天要写什么文章”开始，而应该从“我们的目标客户需要什么信息，以及这项信息如何支持业务”开始。**
+
+---
+
+## 17. Graduation Practice｜毕业实践
+
+分别为两个业务建立一套基础 Content Planning 系统。
+
+### Project A — Alloy Wheels B2B
+
+必须交付：
+
+- 1 份受众与业务目标说明。
+- 1 份 Alloy Wheels Topic Map。
+- 至少 20 个候选主题。
+- TOFU / MOFU / BOFU 分类。
+- 1 份发布优先级评分表。
+- 1 份未来 4 周 Editorial Calendar。
+- 5 份完整 Content Brief。
+- 1 份资料与证据来源清单。
+
+### Project B — Jewelry B2C
+
+必须交付：
+
+- 1 份消费者受众说明。
+- 1 份 Jewelry Topic Map。
+- 至少 20 个候选主题。
+- 内容形式与渠道规划。
+- TOFU / MOFU / BOFU 分类。
+- 1 份发布优先级评分表。
+- 1 份未来 4 周 Editorial Calendar。
+- 5 份完整 Content Brief。
+- 1 份产品事实核验清单。
+
+### Graduation Acceptance Criteria
+
+- [ ] 内容与真实业务目标有关。
+- [ ] 主题有受众或搜索证据。
+- [ ] 没有大量重复主题。
+- [ ] 内容形式符合用户需求。
+- [ ] 漏斗规划合理。
+- [ ] 优先级评分有明确依据。
+- [ ] Brief 可以交给其他执行者使用。
+- [ ] 技术和产品事实有来源。
+- [ ] 发布计划符合实际生产能力。
+- [ ] 所有最终计划经过人工批准。
+
+---
+
+## 18. Next Lesson｜下一课
+
+路线图中的下一个节点是：
+
+**Content Creation — 内容创作**
+
+建议下一课重点学习：
+
+1. Content Production Workflow。
+2. SEO Article Writing。
+3. Content Outline Development。
+4. AI-Assisted Content Creation。
+5. Original Research & First-Hand Experience。
+6. Visual Asset Production。
+7. Expert Review & Fact Checking。
+8. Content Editing & Quality Assurance。
+9. Publishing Workflow。
+10. Content Repurposing。
+
+**下一阶段目标：** 将本课建立的 Topic Map、Editorial Calendar 和 Content Brief 真正转化为可以发布的 SEO 内容，并建立 AI Agent + 人工审核的内容生产 SOP。

@@ -1,0 +1,42 @@
+---
+title: "Agent 工具设计：从接口、MCP 到主动工具发现"
+date: "2026-12-23"
+summary: "梳理工具分类、ACI、参数保真、MCP、Skill Hub 和层次化工具组织，建立可解释、可审计的工具接口。"
+tags:
+  - "AI Agent"
+  - "工具调用"
+  - "MCP"
+  - "Skill"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 4
+domains: [ai-native]
+format: tutorial
+englishSummary: "梳理工具分类、ACI、参数保真、MCP、Skill Hub 和层次化工具组织，建立可解释、可审计的工具接口。"
+---
+<Callout type="info" title="工具是 Agent 与世界的接口">工具设计要同时考虑模型理解、参数传递、执行权限、结果反馈和失败恢复。接口越模糊，错误越难定位。</Callout>
+
+## 工具、执行器与 Skill
+
+专用工具表达清晰能力，通用执行器提供更宽的操作面，Skill 负责把多个动作组织成任务流程。三者不是互相替代的层级。
+
+## MCP 的价值
+
+MCP 可以统一工具、资源和提示等原语的连接方式，但接入第三方能力仍要检查来源、权限、数据范围和维护状态。协议统一不等于工具天然安全。
+
+```mermaid
+flowchart LR
+  A[Agent] --> B[Skill 编排]
+  B --> C[工具描述]
+  C --> D[MCP 或直接接口]
+  D --> E[外部系统]
+  E --> F[结构化反馈]
+  F --> A
+```
+
+图：工具调用必须有可理解的描述和可验证的反馈。
+
+## 工具太多怎么办
+
+可以用层次化目录、按任务加载、主动发现和权限分组降低工具选择成本。参数名、单位、枚举和错误结构要保持稳定，避免模型传递时丢失信息。

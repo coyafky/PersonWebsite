@@ -1,0 +1,132 @@
+---
+title: 模型升级后怎样清理提示词补丁
+date: '2026-10-03'
+summary: 很多以前管用的写法，换到新模型上会让它更慢、更贵。本文把 Opus 5.5 提示指南里最实用的几条拆开：调低 effort 后如何自测、删掉“think step by step”与要求输出推理过程、写死停止条件与 checklist 文件，以及升级后清理提示词的验证清单。
+status: published
+topic: workflow
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=xs6-p7fFYH8'
+videoId: xs6-p7fFYH8
+duration: '10:47'
+sourceFile: 2026-10-03 Opus 5.5 提示词指南：把旧补丁删掉.md
+tags:
+  - Opus 5.5
+  - 提示词
+  - effort
+  - subagent
+  - 提示词维护
+originalTitle: Opus 5.5 提示词指南：把旧补丁删掉
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+Anthropic 每代模型都会配一份 Prompting Guide。视频作者读完 Opus 5.5 那份后，总结出 13 条，核心判断只有一句：很多以前管用的写法，换到新模型上会让它更慢、更贵。
+
+这和“提示词负债”是同一件事：模型升级后，旧补丁需要重新对照，而不是原样继续叠。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)、[Anthropic：Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)、[Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)、[Claude Code：Best practices](https://code.claude.com/docs/en/best-practices) 和 [Claude Code：Memory](https://code.claude.com/docs/en/memory) 重组。视频中的模型名称、默认 effort 值、官方评测结论、界面行为与限时活动均来自视频转述和当时版本，本文没有独立复现；模型更新后请以当前官方指南为准。
+</Callout>
+
+## 先改三处：effort、停止条件、checklist
+
+视频说新模型的默认 effort 从 high 变成 medium，但上一代开 high 的效果，新一代用 medium 在写代码和文书上已经打平甚至超过。原因是同一等级下每轮思考量更大；如果你还按老习惯手动拉到 xhigh 或 max，只会觉得它变慢、token 烧得更多。
+
+作者建议别照搬旧设置：拿自己每周都会做的任务，用 low / medium / high 各跑一次，再把三份结果放在一起比较。要调整深度就动 effort 参数，而不是继续加“仔细思考”。
+
+![模型升级后先改三处：effort 别照搬旧习惯、停止条件要写死、checklist 写进文件，以及要删掉的旧习惯和一次讲完讲清终点](/images/youtube/garry-chen/2026-10-03-xs6-p7fFYH8/01-effort-and-stop.webp)
+
+图注：模型越强，越不需要教它怎么走，而是把“什么算完成”定义清楚。停止规则与破坏性操作确认要同时写好。
+
+另一个细节：视频提到新版本对话中途调整 effort 不会清空缓存，云平台暂时不适用——这属于具体产品行为，使用前看当前文档。
+
+## 一次讲完，讲清终点
+
+视频说官方最前面的建议是：在同一条消息里把任务讲完整，定义终点，然后放手。新模型进步最大的就是多步骤长任务，比如把一个小改动套用到整个项目直到所有测试通过。
+
+标准范例有三块：
+
+1. **任务本身**：要改什么；
+2. **终点状态**：每个功能都换好、旧的删掉、测试全过；
+3. **停止条件**：只有测试失败且自己解释不出原因时才停下来问。
+
+三样讲清楚，中间过程不用管。
+
+## 删掉这些旧习惯
+
+- **“think step by step”“think carefully”**：模型回答前本来就会思考，想多久它能自己判断；要调整深度用 effort 参数，不要加形容词。
+- **要求“把推理过程写出来”**：视频说新模型有安全策略会拒绝这类请求；你需要理由就直接问“用三句话解释为什么选这个做法”。
+- **把步骤写死**：像“先检索哪些资料、按什么顺序查”这类旧流程，换成终点与边界，让模型自己决定路径。
+
+## 两个容易忽略的工程点
+
+### 停止规则
+
+新模型会边做边汇报，长任务里有时光顾着报告忘了继续：写一大段总结就停住、客气地问要不要继续、列一堆不影响推进的选项。官方建议在 `CLAUDE.md` 里写死：不需要介入的步骤直接连续做，进度报告和下一步动作放在同一条消息里，只有“没有指示无法继续”或“要做破坏性操作”之前才准停。放权的同时，破坏性指令的确认要一直开着。
+
+### checklist 写进文件
+
+长任务会被压缩摘要，聊天记录里的清单容易丢；让它把清单写进独立文件，做完打勾，停下来了你看一眼文件就知道还剩几项。
+
+## subagent 与时间预算
+
+大范围审计、系统搬迁这类活，可以直接让它拆给 subagent，一个服务一个分身。但有个前提：**分身回报时要先检查证据再接受**，否则分身的错会一路带进最终结果。
+
+另一个技巧是给时间预算：估得出就写“二十分钟内完成”，估不出就写“时间很重要，能省则省”。视频说官方测试里这两种说法都能让它更快完工，有明确预算的版本质量甚至接近单 Agent 慢慢做。这和调低 effort 不是一回事——降 effort 是少想，给预算是让更多 Agent 并行抢时间。
+
+## 模型升级后的清理与验证清单
+
+![模型升级后的清理与验证清单：分类、删补丁、自测、继续观察四步，下方是可保留的工程实践、subagent 与时间预算、顺手同步和保留意见](/images/youtube/garry-chen/2026-10-03-xs6-p7fFYH8/02-upgrade-cleanup.webp)
+
+图注：删补丁之后必须用同一批真实任务持续对照，而不是只信官方指南。effort 降级带来的质量损失往往延迟出现。
+
+### 假设案例：升级后给博客助手做一次提示词大扫除
+
+假设你有一个帮助写博客的 Agent，旧 system prompt 里有这些条款：
+
+- “仔细思考，分三步：先列大纲、再写正文、最后自查”；
+- “think step by step，把推理过程完整写出来”；
+- “每次回复前重读全部历史，确认没有遗漏”；
+- “effort 永远拉满，保证质量”；
+- “不要删除任何文件，发布前必须人工确认”。
+
+升级模型后这样清理：
+
+1. **分类**：前三类属于 Workflow Control 或旧习惯；最后一条属于安全与验收边界，必须保留。
+2. **删补丁**：删掉“仔细思考”“分步骤指令”“输出推理过程”；需要解释理由时改成“用三句话解释为什么这样改”；把“重读全部历史”换成必要的上下文与检索要求。
+3. **改成终点与停止条件**：写入“交付符合站点 MDX 规范、`mdx:check` 与 `images:check` 通过的文章草稿；缺少必要事实时停下来问，不要编造；遇到删除或发布动作先停下确认”。
+4. **自测**：拿三篇真实文章分别用 low / medium / high 各跑一次，比较改稿次数、耗时与 token，而不是只看哪一次看起来最认真。
+5. **持续观察**：第一周别急着下结论；如果一周后发现深度下降或漏项，恢复一档再测，确认是不是 effort 降级造成的。
+
+## 两个顺手更新
+
+- **只维护一份规则文件**：视频提到 Claude Code 能读 `AGENTS.md`，但 `CLAUDE.md` 存在时优先级更高；用两份工具的人最好只维护一份 or 让另一份引用它。
+- **限时活动**：视频提到订阅用户有一次免费的用量重置，并提醒在十月二十三号前用掉。这类活动有时效性，这里只作为原视频记录保留，不代表当前仍然有效。
+
+## 保留意见
+
+官方的“medium 就够”是在他们的评测集上得出的，具体到你的任务仍要自测；effort 降级带来的质量损失往往是延迟出现的，第一周不容易发现。
+
+另外，每代模型的指南都会更新，不要把这 13 条当成永久规则。把它当成一次“升级后清理旧补丁”的提醒，比死记具体参数更有用。
+
+## 可以马上做的
+
+打开你的 `CLAUDE.md`，删掉“仔细思考”这类形容词，换成停止条件与破坏性操作的规则；再把 effort 降到 medium 跑一天，看有没有真的变差。若用的是旧版触发命令或参数，先确认当前工具是否仍支持。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频总结 Opus 5.5 提示指南的 13 条，核心是很多旧写法会让新模型更慢、更贵。主要内容包括：默认 effort 从 high 降到 medium，建议用自己的高频任务在 low / medium / high 间对比；一次讲完任务、终点状态与停止条件；删掉“think step by step”“think carefully”等形容词，改为调整 effort；安全策略可能拒绝“输出推理过程”的请求，需要理由时改为要求三句话解释；停止规则写进 `CLAUDE.md`，不需要介入的步骤连续做，只有无法继续或破坏性操作前才停；checklist 写进独立文件避免被摘要丢失；大范围任务拆给 subagent 但先验证据；给时间预算以加快并行；只维护一份 CLAUDE.md / AGENTS.md；另提到订阅用户限时用量重置活动。
+
+模型名称、默认参数、官方评测结论、功能行为与限时活动均来自视频转述和当时产品版本，未在本文独立核验，可能已经变化。博客助手提示词大扫除是本文补充的假设案例，用于演示分类、删补丁、写终点与停止条件、用真实任务持续对照。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：Opus 5.5 提示词指南：把旧补丁删掉](https://www.youtube.com/watch?v=xs6-p7fFYH8)
+- [Anthropic：Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Anthropic：Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+- [Anthropic：Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
+- [Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)
+- [Claude Code：Memory](https://code.claude.com/docs/en/memory)

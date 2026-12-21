@@ -1,0 +1,131 @@
+---
+title: 任务定义怎样影响 AI 执行结果
+date: '2026-06-11'
+summary: 写 prompt 和定义任务是两种能力，前者是地板，后者决定高度。本文把任务 brief 拆成目标、背景、素材、边界、完成定义五个栏位，讲清思考、探索、决定、执行四个阶段该怎样交办，并给出一份可直接套用的博客草稿 brief 案例。
+status: published
+topic: practice
+channel: Gary Chen AI
+lang: zh
+sourceUrl: 'https://www.youtube.com/watch?v=KNP9Mr1rUQY'
+videoId: KNP9Mr1rUQY
+duration: '20:26'
+sourceFile: 2026-06-11 你不是不会写 Prompt，是不会定义任务.md
+tags:
+  - 任务定义
+  - brief
+  - 管理
+  - 需求追问
+originalTitle: 你不是不会写 Prompt，是不会定义任务
+updated: '2026-12-19'
+editorialVersion: 2026-12-19-rewrite
+---
+
+写 prompt 和定义任务是两种能力：前者是地板，后者决定高度。
+
+过去我们按“实习生”对待 AI——每一步写清楚、规定格式、不许乱发挥，因为不写它就出错。现在模型更像一个 senior partner，交办方式也该换：给大方向、给背景、给边界，剩下的它自己判断。
+
+<Callout type="info" title="本文的证据边界">
+本文以 Gary Chen AI 的视频笔记为起点，并参考 [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)、[Claude Code 最佳实践](https://code.claude.com/docs/en/best-practices)、[OpenAI：Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) 和 [Microsoft WorkLab：2024 Work Trend Index](https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part) 重组。视频引用的微软与 LinkedIn 2024 年调研结论属于转述，未在本文独立核验；文中的“实习生到 senior partner”是交办方式的比喻，不代表模型无需验证。
+</Callout>
+
+## 任务 brief 的五个栏位
+
+| 栏位 | 要回答的问题 |
+| --- | --- |
+| 目标 | 这份成品要拿来干什么？ |
+| 背景 | 一个聪明的陌生人接手前需要知道什么？ |
+| 素材 | 要它根据什么做？ |
+| 边界 | 做出什么我会说“这不是我要的”？ |
+| 完成定义 | 什么东西出现在眼前就可以收工？ |
+
+![任务 brief 的五个栏位：目标、背景、素材、边界、完成定义，以及成本判断](/images/youtube/garry-chen/2026-06-11-KNP9Mr1rUQY/01-brief-five-fields.webp)
+
+图注：五句问完，prompt 基本自己就长出来了。写 prompt 是地板，定义任务决定高度；同样的 brief 给 AI、给下属、给外包都成立。
+
+### 成本判断：值不值得先写十分钟
+
+视频给了一个很实用的判断：**做错了重来贵不贵？**
+
+- 会拿去开会、会自己跑半小时、要交到别人手上的 → 值得先花十分钟写 brief；
+- 随口查个资料、一次性的小问题 → 不用。
+
+## 先判断自己在哪个阶段
+
+动手前有四个阶段：思考、探索、决定、执行。
+
+![先判断自己在哪个阶段：思考、探索、决定、执行四个阶段，以及常见错误、AI 补不了这一层和为什么是管理能力](/images/youtube/garry-chen/2026-06-11-KNP9Mr1rUQY/02-four-stages.webp)
+
+图注：思考、探索、决定、执行混在一起，会得到一份看起来完整、其实没对准的稿子，然后误以为是自己 prompt 写得不够好。
+
+| 阶段 | 问题状态 | 适合怎样用 AI |
+| --- | --- | --- |
+| 思考 | 问题还没厘清 | 当 thinking partner，帮你把问题问清楚 |
+| 探索 | 比较选项 | 列出方案、比较取舍，不急着收敛 |
+| 决定 | 收敛方向 | 写清边界、取舍和理由 |
+| 执行 | 把东西做出来 | 写完整 brief，交给 AI 执行 |
+
+最常见的错误是：还在思考阶段就叫 AI 写完整 draft，得到一份看起来完整、其实没对准的稿子。
+
+## AI 不会替你补这一层
+
+你可以在 prompt 里加“不确定先问我”，有些产品也内建了反问。但 AI 问你的问题——“这份简报给 CFO 还是客户”“你说的‘好一点’是哪一块”——答案只能从你脑子里出来。
+
+它可以让 brief 从申论题变成填空题，空格还是你填。
+
+视频作者还有一句很值得记：**模型会挑战你的内容，但不会质疑你的意图。** 你喂它模糊，它就还你 generic——它是一面镜子。
+
+## 为什么说这是管理能力
+
+公司里 AI 用得最好的往往不是技术最强的工程师，而是带过人的主管，因为他们习惯先想清楚再交办。
+
+同一份“目标 / 背景 / 素材 / 边界 / 完成定义”的 brief，给 AI、给下属、给外包，写法是一样的。你在练的其实是思考力和沟通力，AI 只是把缺这两件事的代价照得特别清楚。
+
+视频还引用了微软与 LinkedIn 2024 年的 Work Trend Index：AI 用得好的人，差别不在 prompt 多花哨，而在动手前会先停一下想清楚怎么交办。
+
+## 假设案例：给“把访谈整理成博客草稿”写一份 brief
+
+假设你刚做完一场用户访谈，想让 AI 整理成一篇博客草稿：
+
+| 栏位 | 可以这样写 |
+| --- | --- |
+| 目标 | 产出一篇面向产品经理的站内博客 draft，用于说明用户访谈如何转成设计决策 |
+| 背景 | 站点读者熟悉 AI 工具但不懂交互设计；文章会发在个人网站，语气克制、不写营销腔 |
+| 素材 | 附访谈文字稿、三条关键原话、两张现场截图，以及站点的 frontmatter 规范 |
+| 边界 | 不编造受访者身份与数据；不把假设写成事实；没有确认的引用不要加引号；不使用空泛的“赋能/闭环”表达 |
+| 完成定义 | MDX 通过 `mdx:check`；含摘要、小节标题、一张图与图注；正文 1500–2500 字；文末列出三个仍需作者确认的问题 |
+
+在“思考阶段”，你还可以先不给完成定义，只让 AI 当 thinking partner：“这场访谈里哪些冲突值得写？三个可能的角度各是什么？”确定角度之后，再进入执行阶段写上面这份 brief。
+
+## 保留意见
+
+五栏位对复杂任务有效，但对探索性任务反而会过早收敛——你还没想清楚方向，写“完成定义”只会把自己锁死。所以先判阶段，再决定要不要写 brief，这一步不能省。
+
+另外，“AI 不会问”说得稍绝对。现在的 Agent 确实会反问，但反问质量有限，经常问一些你早就说过的细节。把它当辅助可以，当依赖不行。
+
+## 下次下指令前
+
+先在心里过五句：
+
+1. 要干什么？
+2. 谁知道背景？
+3. 根据什么？
+4. 什么算越界？
+5. 什么算完成？
+
+写下来更好。这五分钟的投入，通常能省掉三轮返工。
+
+<Accordion title="展开原始视频笔记与个人补充">
+
+原视频提出“写 prompt 和定义任务是两种能力，前者是地板、后者决定高度”，用“从实习生到 senior partner”的交办方式变化说明要给方向、背景和边界；给出任务 brief 的五个栏位（目标、背景、素材、边界、完成定义）与“做错了重来贵不贵”的成本判断；提醒先判断自己处于思考、探索、决定还是执行阶段，不要把思考阶段的问题直接丢去写完整 draft；强调 AI 可以把 brief 从申论题变填空题，但答案仍要从人脑里出来，且模型会挑战内容但不会质疑意图；指出这其实是管理能力，并引用微软与 LinkedIn 2024 年 Work Trend Index 说明提前想清楚怎么交办的重要性；最后保留意见提醒探索性任务不要过早写完成定义。
+
+视频对微软与 LinkedIn 调研的转述未在本文独立核验。“把访谈整理成博客草稿”的五栏位 brief 是本文补充的假设案例，用于演示目标、背景、素材、边界与完成定义如何落地。
+
+</Accordion>
+
+## 参考资料
+
+- [Gary Chen AI：你不是不会写 Prompt，是不会定义任务](https://www.youtube.com/watch?v=KNP9Mr1rUQY)
+- [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)
+- [OpenAI：Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [Microsoft WorkLab：2024 Work Trend Index](https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part)

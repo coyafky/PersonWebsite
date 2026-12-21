@@ -1,0 +1,132 @@
+---
+title: "生成式搜索生态：AI 搜索、助手、AI Overviews 与 RAG 怎么一起工作"
+date: "2026-12-17"
+summary: "同一个采购问题，在 ChatGPT、Perplexity 和 Google 上得到的答案可能完全不同。因为 AI 搜索、对话助手、AI Overviews 和答案引擎背后，是「检索 + 生成」的不同组合。这篇把生成式搜索的产品版图、RAG 的三段流水线和跨平台观察方法讲清楚，帮你判断网站该争的是排名、提及还是引用。"
+tags:
+  - "GEO"
+  - "AI 搜索"
+  - "RAG"
+status: draft
+lang: zh
+series: "GEO 实战"
+seriesOrder: 1
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Ask the same sourcing question on ChatGPT, Perplexity and Google and you may get three different answers. AI search engines, conversational assistants, AI Overviews and answer engines each combine retrieval and generation differently. This piece maps the generative search landscape, walks through the three stages of RAG, and explains why a site should care about mentions and citations, not just rankings."
+---
+
+拿同一个采购问题去问三个 AI：`OEM alloy wheels manufacturer`。
+
+ChatGPT 点名了几家供应商，Perplexity 给出带编号的引用链接，Google 在蓝色链接上方生成了一段 AI Overviews。三个答案长得不一样，引用的来源也不一样。
+
+它们不是同一个东西换了三张皮。**AI 搜索、对话助手、AI Overviews、答案引擎，各自的检索范围、来源选择和呈现方式都不同。** 搞清楚它们的区别，才知道 GEO 到底在优化什么。
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 GEO 课程「Discovery」模块的生成式搜索生态讲义。平台能力描述整理自各平台公开的官方说明与文档；各家产品更新很快，动手前以官方最新说明为准。
+</Callout>
+
+## 一句话总结
+
+> 生成式搜索 = 检索 + 生成。注意到：网站要争的不只是「排在前面」，而是「被检索到、被提起、被引用、最终被点击」。
+
+## 一、AI 搜索、助手、AI Overviews、答案引擎不是一回事
+
+| 形态 | 代表产品 | 它做什么 |
+| --- | --- | --- |
+| AI 搜索 | ChatGPT Search、Perplexity、Google AI Mode | 先搜索再组织答案，通常附来源链接 |
+| 对话助手 | ChatGPT、Microsoft Copilot 等 | 多轮对话，可能用网页搜索，也可能用内置知识库或你的文件 |
+| AI Overviews | Google 搜索结果页顶部的生成摘要 | 从 Google 索引里选支撑来源，和传统结果同页出现 |
+| 答案引擎 | 直接给出答案的搜索产品 | 用一段整理好的答案替代一列链接 |
+| RAG 系统 | 企业知识库、客服机器人、站内问答 | 检索私有或公开资料，再交给模型生成 |
+
+最容易被混在一起的是「AI 搜索」和「对话助手」。**搜索产品每次都要去外面找资料；对话助手不一定。** 它可能调用网页搜索，也可能用模型自己的知识，或者用你上传的文件。来源不同，结果里的「可验证程度」也完全不同。参见 [OpenAI 关于 ChatGPT 联网搜索的说明](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)。
+
+### 传统搜索和 AI 搜索的差别
+
+传统搜索给你十条链接，排序逻辑围绕网页。生成式搜索把问题拆开、去多个来源找片段、再写成一段话，用户看到的是**答案**，不是页面列表。网页的角色从「被点开的终点」变成了「答案的素材来源之一」。
+
+## 二、RAG：答案背后的三段流水线
+
+大多数生成式搜索体验，底层都绕不开检索增强生成（RAG，Retrieval-Augmented Generation）：先去资料库或网页里找相关片段，再把片段和问题一起交给大模型组织答案。
+
+![生成式搜索 RAG 架构图：用户提问先被改写与扩展，再去搜索索引、公开网页与文档、品牌知识库三路召回，经片段排序和上下文注入，由大模型生成带引用的回答](/images/blog/2026-12-17-geo-generative-search-landscape/01-rag-pipeline.webp)
+
+图：生成式搜索的答案来自一条三段流水线。检索不到你，模型就不会引用你。
+
+三段分别是：
+
+1. **索引（Indexing）**：把文档清洗、切块、转成可检索的表示，存进索引。
+2. **检索（Retrieval）**：按问题召回相关片段，排序，取最有用的一小部分放进上下文。
+3. **生成（Generation）**：模型根据上下文组织答案，并标注引用。
+
+经典 RAG 和现在的 Agentic Retrieval（代理式检索）还差一层：前者检索一次就生成；后者可以自己决定再搜一次、换个来源、调用工具。微软的 [RAG 概念文档](https://learn.microsoft.com/azure/foundry/concepts/retrieval-augmented-generation) 对这两段有清晰说明。
+
+### RAG 常见的失败点
+
+- 页面抓不到，或者 JavaScript 渲染后正文不在 HTML 里。
+- 页面没进索引，或者重复内容被合并。
+- 段落太长、没有小标题，检索时切不成有用的片段。
+- 数据自相矛盾：官网上一个说法，电商详情页另一个说法。
+- 信息只藏在图片里，文本检索根本读不到。
+
+这几条都指向同一件事：**不是写得好看就行，得让机器能切、能读、能验证。**
+
+## 三、Google 的 AI Overviews 与查询扩展
+
+AI Overviews 出现在 Google 搜索结果页顶部，AI Mode 则是一种更偏对话的搜索模式。两者可能共用同一套索引和来源选择原则，但呈现和交互不同。
+
+Google 的生成式搜索有一个关键机制：查询扩展（Query Fan-out）。它会把一个宽泛的问题拆成多个更具体的子查询，分别去检索，再把结果合成一段回答。所以你的页面可能**在某个具体子查询上被选中**，而不是在用户原始那句长问题上有排名。参见 [Google AI Overviews 与 AI Mode 的官方更新](https://blog.google/products-and-platforms/products/search/ai-mode-ai-overviews-updates/) 和 [AI Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)。
+
+想被生成式搜索引用，基本资格和传统搜索没有本质区别：可抓取、可索引、页面有有用且独特的内容。不同之处在于，**答案会挑段落**，所以清晰的标题、直接的回答句、可核对的事实更能被摘走。
+
+Google 也给网站提供了生成式 AI 的内容控制选项，站长可以选择内容是否参与 AI 相关展示。参见 [Google 生成式 AI 内容控制说明](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)。
+
+## 四、提及、引用、点击是三件不同的事
+
+看 AI 搜索结果时，把这三个词分开数：
+
+- **提及（Mention）**：答案里出现了你的品牌名，但没给链接。
+- **引用（Citation）**：答案里引用了你的页面，并附了链接。
+- **点击（Click）**：用户真的点进来了。
+
+一个品牌可能被提及很多次，却没人点；也可能有 20 条引用链接，但大部分用户看完答案就关掉页面。这就是零点击问题。**搜索可见性不等于流量**，但被记住、被比较、被点名，也可能带来后续的直接访问和询盘。衡量 GEO 时必须把这三个层次分开，别只盯 Σ 流量一条曲线。
+
+## 五、跨平台看：别假设各家选同一批来源
+
+同一个品牌，在 Google AI Overviews、ChatGPT Search、Perplexity、Microsoft Copilot / Bing 上的表现可能完全不同。原因包括：背后的索引不同、实时联网策略不同、来源选择偏好不同、引用展示方式不同。
+
+做跨平台观察，至少固定这几项：
+
+| 记录项 | 说明 |
+| --- | --- |
+| 提问原文 | 同一个 Prompt 反复用 |
+| 平台与地区 | 分开记，别混在一起 |
+| 有没有提到你 | 提及与否 |
+| 引用了谁 | 域名和具体页面 |
+| 你的位置 | 在前几来源，还是没出现 |
+| 有没有链接 | 引用链接是否存在 |
+
+单次查询说明不了什么。**固定一组 Prompt，重复测、定期测**，才看得出趋势。
+
+## 六、这对网站意味着什么
+
+1. 先把基本面做对：可抓取、可索引、每页有独特内容。
+2. 把核心答案写成可以直接摘走的段落：小标题加一两句结论。
+3. 维护一致的品牌与产品事实，跨官网、社媒、第三方资料保持一致。
+4. 把 AI 搜索当成观察对象，而不是玄学：固定 Prompt、记录来源、按平台复盘。
+5. 别只看流量：提及、引用、点击、询盘分开记。
+
+GEO 不是另一套魔法。它是在传统搜索的基本盘上，多争一步：**当别人拿你的内容当答案素材时，你希望那一段既准确，又能代表你。**
+
+## 参考资料
+
+- [Google：AI Mode 与 AI Overviews 更新](https://blog.google/products-and-platforms/products/search/ai-mode-ai-overviews-updates/)
+- [Google：AI Optimization Guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google：Generative AI content controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)
+- [Google：Generative AI attribution & factuality](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality)
+- [Google：Visual Elements Gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)
+- [OpenAI：Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)
+- [Microsoft Learn：Retrieval-Augmented Generation](https://learn.microsoft.com/azure/foundry/concepts/retrieval-augmented-generation)
+- [Microsoft：How web search works in Copilot](https://support.microsoft.com/en-gb/microsoft-365-copilot/how-web-search-works-in-microsoft-365-copilot-chat-and-agents)
+- [Perplexity Help：What is Pro Search](https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search)
+- [Bing Webmaster Tools：AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)

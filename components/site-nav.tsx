@@ -10,23 +10,30 @@ import { triggerSearch } from "@/lib/search-events";
  * H01 — Header / Navigation
  *
  * 2026-12-13 结构调整：个人页退场、实验室并入项目、笔记收敛为专栏。
- * 主位 4 项（写作 / 专栏 / 项目 / 工具）；研究、视觉作品、时间线、标签
- * 退到次级导航但保持可达；不造 404。
+ * 2026-12-19：/skills 与 /gallery（视觉作品）恢复为主导航一级栏目。
+ * 主位 7 项（写作 / 外贸专栏 / 专栏 / Skills / 视觉作品 / 项目 / 工具）；
+ * Daily Log、YouTube、研究、时间线、标签退到次级导航但保持可达；不造 404。
  *
  * 路由映射（全部指向真实存在的路由）：
- *   Writing → /blog   Columns → /columns   Projects → /projects   Tools → /tools
+ *   Writing → /blog   Trade → /international-trade   Columns → /columns
+ *   Skills → /skills   Gallery → /gallery   Projects → /projects   Tools → /tools
  */
 const primaryNav = [
   { href: "/blog", label: "写作" },
+  { href: "/international-trade", label: "外贸专栏" },
   { href: "/columns", label: "专栏" },
+  { href: "/skills", label: "Skills" },
+  { href: "/gallery", label: "视觉作品" },
   { href: "/projects", label: "项目" },
   { href: "/tools", label: "工具" },
 ];
 
 /** 次级入口：主位放不下，但在菜单/页脚必须可达。 */
 const secondaryNav = [
+  { href: "/daily-log", label: "Daily Log" },
+  { href: "/facebook-marketing", label: "Facebook 海外营销" },
+  { href: "/youtube", label: "YouTube 学习笔记" },
   { href: "/research", label: "研究" },
-  { href: "/gallery", label: "视觉作品" },
   { href: "/timeline", label: "时间线" },
   { href: "/tags", label: "标签索引" },
 ];

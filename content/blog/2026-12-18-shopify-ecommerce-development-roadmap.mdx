@@ -1,0 +1,112 @@
+---
+title: "Shopify 电商建站路线图：从商业模式到增长与 AI 自动化"
+date: "2026-12-18"
+summary: "系统学习 Shopify 的商业模式、商品数据、主题开发、Liquid、结账、物流、SEO、转化、分析和 AI 运营，建立可持续的独立站能力。"
+tags: ["Shopify", "跨境电商", "Liquid", "Shopify CLI", "CRO", "SEO"]
+status: draft
+lang: zh
+series: "Shopify 电商工程与运营"
+seriesOrder: 1
+domains: [ecommerce, creative-production]
+format: playbook
+englishSummary: "A Shopify learning roadmap covering business model, product data, themes, Liquid, checkout, logistics, SEO, CRO, analytics and AI operations."
+---
+
+<Callout type="info" title="素材边界">本文整理自 Downloads 中的 Shopify 学习路线图。价格、材料、物流、税务和平台功能必须以真实业务资料与当前官方文档为准。</Callout>
+
+## Shopify 不只是装修工具
+
+Shopify 是托管式 Commerce Platform。它把商品目录、主题前台、订单、库存、支付、结账、物流、Markets、销售渠道、应用、API 和分析放在同一套系统中。
+
+```mermaid
+flowchart TB
+  A[Shopify Admin] --> B[商品与 Collections]
+  A --> C[Theme 与 Storefront]
+  A --> D[订单 库存 物流]
+  A --> E[客户与营销]
+  A --> F[Markets 与支付]
+  A --> G[分析与自动化]
+  B --> H[消费者体验]
+  C --> H
+  D --> H
+  F --> H
+  H --> I[购买 留存 推荐]
+  I --> G
+```
+
+图：Shopify 的价值在于把商品、体验、交易、履约和数据连成一个经营系统。
+
+## 先选对扩展路径
+
+Shopify 原生能力、Theme Editor、Liquid 主题开发和 Headless Commerce 是不同层级。起步阶段应先用原生功能和有边界的主题定制，再根据真实需求决定是否引入 App 或独立前端。
+
+如果只是因为“可以写代码”就把平台已有功能重新开发，维护成本会快速上升。Headless 需要额外承担 Storefront API、缓存、部署、SEO 和监控。
+
+## 六层学习路线
+
+### 1. Ecommerce Business
+
+先明确目标市场、商业模式、选品、供应链、定价、利润、物流和合规。品牌定位要能回答服务谁、卖什么、为什么选择你、有什么证据和怎样交付。
+
+### 2. Store Foundation
+
+掌握 Products、Variants、Collections、Metafields、Metaobjects、Markets、支付、物流、政策和订单流程。商品数据是后续 SEO、广告和分析的基础。
+
+### 3. Theme Development
+
+理解 Theme Architecture、Liquid、JSON Templates、Sections、Blocks、CSS、JavaScript 和 Shopify CLI。先读懂主题，再修改局部组件，避免直接覆盖现有结构。
+
+### 4. Conversion 与 Growth
+
+产品页、购物车、Checkout、移动端体验、图片优化、Core Web Vitals、SEO、GEO、社媒、广告和 Email 都应围绕购买意图组织。
+
+### 5. Operations 与 Intelligence
+
+把订单、库存、客户、归因、UTM、GA4、Search Console、Flow 和应用集成起来。分析不只看销售额，还要看退货、折扣、复购和库存覆盖。
+
+### 6. AI-native Operations
+
+让 Agent 在明确权限、审批、测试和日志要求下参与商品、页面、分析和 SEO 工作。AI 的作用是减少重复劳动，治理仍然需要负责人。
+
+## 商品资料先于页面文案
+
+每个商品至少要有稳定的产品 ID、类型、系列、真实材质、尺寸、变体、库存来源、图片、价格、供应商资料和 SEO 信息。产品声明必须能追溯到主数据或供应商资料。
+
+不要让模型自行补齐尺寸、库存、材质或耐用性。缺失信息应标记为待确认。
+
+## Unit Economics 要算完整
+
+基础毛利公式是：
+
+`毛利 = 净收入 - 商品成本`
+
+更完整的订单贡献还要扣除包装、履约、运费补贴、支付费用、可变营销成本和退货成本。只看采购价与售价的差额，会高估真实利润。
+
+## 主题与转化要一起验收
+
+产品页应同时检查标题、卖点、规格、图片、变体、库存、配送、退换、评价、CTA 和移动端首屏。页面上线前还要确认购物车、结账、追踪事件和错误状态。
+
+## 建议的学习顺序
+
+```mermaid
+flowchart LR
+  A[商业模式与定位] --> B[商品数据与供应链]
+  B --> C[主题与页面]
+  C --> D[结账与履约]
+  D --> E[SEO 与转化]
+  E --> F[分析与自动化]
+  F --> G[AI Agent 治理]
+```
+
+图：先理解业务和数据，再做页面，最后接入增长、自动化和 AI。
+
+## 完成路线图的验收标准
+
+- 能设计商品、变体、Collections 和 Metafields。
+- 能阅读并修改 Liquid 主题。
+- 能用 Shopify CLI 建立本地预览与版本管理。
+- 能完成产品页、集合页和主页的移动端验收。
+- 能解释支付、物流、Markets、SEO 和分析之间的关系。
+- 能让 AI 在审批、权限和测试边界内参与工作。
+
+可继续阅读站内的 [Shopify 图片与海外账号](/blog/2026-12-03-shopify-images-and-overseas-accounts) 以及下一篇 [Shopify AI Agent 运营方法](/blog/2026-12-18-shopify-ai-operations-claude-code)。

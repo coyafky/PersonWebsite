@@ -1,0 +1,1546 @@
+---
+title: "关键词映射：把关键词分配到页面，避免内部竞争"
+date: "2026-12-18"
+summary: "依据 SEO 学习路线图，系统学习 Page Assignments、Topic Clusters、Primary Keywords、Supporting Keywords、Cannibalization Checks 与 Content Prioritization 六个关键词映射模块。结合 Google Search Central 官方文档、轮毂 B2B 和饰品 B2C 案例，建立 Keyword-to-Page Map、内容优先级和关键词蚕食审查流程。"
+tags:
+  - "SEO"
+  - "关键词研究"
+  - "关键词映射"
+  - "页面规划"
+status: draft
+cover: "/images/blog/2026-12-18-keyword-mapping/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 7.3
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "Keyword mapping: assign keywords to pages, organize topic clusters, choose primary and supporting keywords, and avoid cannibalization."
+---
+
+
+
+> **本课核心：将已经发现并评估过的关键词，分配给网站中最合适的页面。明确每个页面的主题、主关键词、辅助关键词、内部链接关系和建设优先级，避免页面重复竞争，并把关键词研究转化为可执行的网站内容计划。**
+
+在前两课中，我们已经完成：
+
+- **07A — Keyword Discovery：** 通过 Seed Keywords、Search Suggestions、Related Searches、Question Keywords、Keyword Modifiers 和 Topic Expansion 发现关键词。
+- **07B — Keyword Evaluation：** 通过 Search Volume、Keyword Difficulty、Search Intent、Business Relevance、Ranking Potential 和 Conversion Value 评估关键词。
+
+现在进入第三个阶段：
+
+**07C — Keyword Mapping：关键词映射。**
+
+本课依据用户提供的路线图截图。截图中能够完整辨认的六个子模块是：
+
+1. Page Assignments — 页面分配。
+2. Topic Clusters — 主题集群。
+3. Primary Keywords — 主关键词。
+4. Supporting Keywords — 辅助关键词。
+5. Cannibalization Checks — 关键词蚕食检查。
+6. Content Prioritization — 内容优先级。
+
+截图左侧还显示下一个较大的主题为 Technical SEO，并露出 Site Architecture 节点。本课先聚焦 Keyword Mapping 六项，不把后续 Technical SEO 内容混入本课。
+
+---
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-keyword-mapping/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+### 01. Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+1. 将合格关键词分配到首页、分类页、产品页、解决方案页和博客页。
+2. 根据搜索意图、页面任务和主题关系建立 Topic Clusters。
+3. 为每个目标页面确定一个清晰的 Primary Keyword 或主主题。
+4. 选择与页面主题和用户任务一致的 Supporting Keywords。
+5. 识别关键词蚕食风险，并区分真正的意图冲突与正常的关键词重叠。
+6. 根据商业价值、搜索机会、排名可行性、内容成本和依赖关系安排建设顺序。
+7. 建立可以由 SEO、内容、设计和开发团队共同维护的 Keyword-to-Page Map。
+8. 为 Alloy Wheels B2B 和 Jewelry B2C 建立不同的页面映射策略。
+
+---
+
+### 02. What Is Keyword Mapping?｜什么是关键词映射？
+
+Keyword Mapping 是把关键词或关键词集群与网站具体 URL、页面类型和页面任务建立对应关系的过程。
+
+它需要回答：
+
+- 这个关键词应该由哪个页面承接？
+- 这个页面的核心主题是什么？
+- 哪个词是主关键词？
+- 哪些词是辅助关键词？
+- 是否已经有其他页面承担相同任务？
+- 页面之间应该如何相互链接？
+- 哪些页面应该先做？
+
+例如，轮毂业务发现以下关键词：
+
+```text
+alloy wheel manufacturer
+OEM alloy wheels
+custom alloy wheels
+private label alloy wheels
+alloy wheel supplier
+```
+
+我们不能简单地为每一个关键词创建一个独立页面。
+
+如果这些查询的主要搜索意图相近，而且一个完整的 OEM / Supplier 解决方案页面能够有效满足用户需求，那么可以将它们分配到同一个页面集群中。
+
+相反：
+
+```text
+what is wheel offset
+wheel offset calculator
+wheel offset vs backspacing
+```
+
+虽然都围绕 Wheel Offset，但用户的任务可能分别是理解概念、进行计算和比较技术参数。需要通过目标 SERP 和页面实际功能，判断它们应该由一个完整指南承接，还是由不同页面承接。
+
+#### Keyword Mapping 的重要原则
+
+**一个页面应该有清晰的主要任务；一个关键词集群应该有明确的主要页面归属。**
+
+这是一种便于网站规划和内容治理的工作方法，不是 Google 公布的排名公式，也不代表 Google 要求每个关键词只能出现于一个 URL。
+
+Google 能理解页面与多个相关查询之间的语义关系。不要为了机械遵守关键词数量而牺牲内容质量。
+
+---
+
+### 03. The Six-Part Keyword Mapping Framework｜六个模块
+
+```mermaid
+flowchart TD
+    A["Qualified Keyword Database"] --> B["Page Assignments"]
+    B --> C["Topic Clusters"]
+    C --> D["Primary Keywords"]
+    D --> E["Supporting Keywords"]
+    E --> F["Cannibalization Checks"]
+    F --> G["Content Prioritization"]
+    G --> H["Keyword-to-Page Map"]
+    H --> I["SEO Content Roadmap"]
+```
+
+六个模块的职责：
+
+| 模块 | 核心任务 | 主要产出 |
+|---|---|---|
+| Page Assignments | 决定关键词归属哪个页面 | 页面分配表 |
+| Topic Clusters | 建立主题和子主题关系 | Topic Cluster Map |
+| Primary Keywords | 确定页面核心目标 | 主关键词记录 |
+| Supporting Keywords | 组织同页面相关查询 | 辅助关键词列表 |
+| Cannibalization Checks | 检查页面间意图冲突 | 蚕食审查记录 |
+| Content Prioritization | 安排页面建设顺序 | 内容优先级路线图 |
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 07C 讲「Keyword Research」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+## PART 01 — Page Assignments｜页面分配
+
+### 04. What Are Page Assignments?｜什么是页面分配？
+
+Page Assignments 是将关键词集群分配到具体网站页面的过程。
+
+在实际网站中，不同页面承担不同的任务：
+
+| Page Type | 页面任务 | 典型关键词 |
+|---|---|---|
+| Homepage | 介绍企业和核心业务 | alloy wheel supplier |
+| Category Page | 展示某一类产品 | forged alloy wheels |
+| Product Page | 展示具体产品或型号 | 17 inch forged wheel |
+| Solution Page | 解释服务和合作方案 | OEM alloy wheels |
+| Technical Guide | 解释专业知识 | what is wheel offset |
+| Comparison Article | 帮助用户比较选择 | cast vs forged wheels |
+| FAQ Page / Section | 解答高频问题 | wheel MOQ, lead time |
+| About / Factory Page | 介绍企业、团队和能力 | alloy wheel manufacturing partner |
+
+页面类型不能只由关键词中的某个单词决定，还要看：
+
+1. Search Intent：用户搜索时想完成什么任务。
+2. SERP Page Type：目标市场实际排名的页面类型。
+3. Business Goal：页面希望实现什么商业目标。
+4. Content Capability：企业能否提供足够的真实信息。
+5. Existing URL：网站是否已经有合适的页面。
+
+### 4.1 从关键词到页面的分配步骤
+
+#### Step 1 — 建立 Qualified Keyword List
+
+使用上一课的评估结果，先筛选：
+
+- 与业务相关的关键词。
+- 搜索意图明确的关键词。
+- 有现实排名机会的关键词。
+- 有商业价值或明确辅助价值的关键词。
+
+#### Step 2 — 按搜索任务分组
+
+不要只按照单词相似度分组。
+
+例如：
+
+```text
+alloy wheel manufacturer
+OEM alloy wheels
+custom alloy wheels supplier
+private label alloy wheels
+```
+
+如果实际 SERP 和客户任务表明这些查询都在寻找制造或定制合作伙伴，可以先放入一个候选集群。
+
+#### Step 3 — 检查现有页面
+
+搜索网站现有 URL：
+
+- 是否已有 OEM 页面？
+- 是否已有 Supplier 页面？
+- 是否已有产品分类页？
+- 是否已有相关博客？
+- 页面是否已经获得 Search Console 展示？
+
+优先评估是否可以优化已有页面，而不是默认新建页面。
+
+#### Step 4 — 确定目标 URL
+
+每个关键词集群应记录：
+
+- Primary URL。
+- Page Type。
+- Primary Keyword。
+- Supporting Keywords。
+- Search Intent。
+- Page Status。
+
+#### Step 5 — 记录分配理由
+
+不要只写一个 URL。
+
+还要说明为什么这个页面最适合承接该关键词集群，以及需要补充什么内容。
+
+### 4.2 Alloy Wheels B2B Page Assignment 示例
+
+以下为网站规划示例，不是实时 SERP 结论：
+
+| Keyword Cluster | Target Page | Page Type |
+|---|---|---|
+| alloy wheel supplier / manufacturer | `/` 或 `/about/`，视企业定位决定 | Homepage / Company |
+| OEM alloy wheels / custom wheel development | `/solutions/oem-odm/` | Solution Page |
+| forged alloy wheels | `/wheels/forged/` | Category Page |
+| flow formed wheels | `/wheels/flow-formed/` | Category Page |
+| wheel offset / PCD / center bore | `/guides/wheel-specifications/` | Technical Guide |
+| cast vs forged wheels | `/blog/cast-vs-forged-wheels/` | Comparison Article |
+| wheel fatigue testing | `/quality-testing/` | Quality / Technical Page |
+
+注意：如果企业定位是多工厂合作的供应链整合方，首页的核心主题应该准确反映真实业务角色。不要为了匹配 `manufacturer` 而虚构自有工厂或制造能力。
+
+### 4.3 Jewelry B2C Page Assignment 示例
+
+| Keyword Cluster | Target Page | Page Type |
+|---|---|---|
+| fashion jewelry / jewelry store | `/` | Homepage |
+| gold earrings / hoop earrings | `/collections/earrings/` | Collection Page |
+| gold plated earrings | `/collections/gold-plated-earrings/` | Collection Page |
+| stainless steel jewelry | `/collections/stainless-steel-jewelry/` | Collection Page |
+| specific ring model | `/products/product-handle/` | Product Page |
+| how to measure ring size | `/blogs/guides/ring-size-guide/` | Guide |
+| jewelry care / plating durability | `/blogs/guides/jewelry-care/` | Guide |
+
+不是每一个材料词都应该创建独立分类页。只有当产品集合、用户需求和页面内容足够明确时，才应该建立独立页面。
+
+### 4.4 Page Assignment YAML
+
+```yaml
+page_assignment:
+  id: "MAP-WHEEL-001"
+  business: "Alloy Wheels B2B"
+
+  page:
+    page_type: "Solution Page"
+    title: "OEM & ODM Alloy Wheel Solutions"
+    url: "/solutions/oem-odm/"
+    status: "Planned"
+
+  keyword_cluster:
+    topic: "OEM Wheel Development"
+    primary_keyword: "OEM alloy wheels"
+
+    supporting_keywords:
+      - "custom alloy wheels"
+      - "private label alloy wheels"
+      - "OEM wheel supplier"
+
+  intent:
+    primary: "Commercial"
+    secondary: "Transactional"
+
+  assignment_reason: >
+    The page explains OEM and ODM cooperation,
+    customization scope, development process,
+    quality controls, and inquiry requirements.
+
+  owner: ""
+  planned_date: ""
+```
+
+---
+
+## PART 02 — Topic Clusters｜主题集群
+
+### 05. What Are Topic Clusters?｜什么是主题集群？
+
+Topic Cluster 是围绕一个核心主题组织多个相关页面的内容结构。
+
+通常包含：
+
+- Pillar Page：核心支柱页面。
+- Cluster Pages：围绕核心主题展开的子主题页面。
+- Internal Links：页面之间有意义的内部链接。
+
+Topic Cluster 的目标不是简单增加页面数量，而是帮助用户从总体主题深入到具体问题，同时建立清晰的网站内容关系。
+
+#### 5.1 Pillar Page 与 Cluster Pages
+
+假设核心主题是：
+
+`Alloy Wheel Manufacturing`
+
+可以建立：
+
+**Pillar Page**
+
+```text
+/alloy-wheel-manufacturing/
+```
+
+**Cluster Pages**
+
+```text
+/alloy-wheel-manufacturing/gravity-casting/
+/alloy-wheel-manufacturing/low-pressure-casting/
+/alloy-wheel-manufacturing/flow-forming/
+/alloy-wheel-manufacturing/forging/
+/alloy-wheel-manufacturing/cnc-machining/
+```
+
+这些 URL 只是信息架构示例。实际是否需要独立页面，要看用户需求、内容深度和业务价值。
+
+### 5.2 Alloy Wheels B2B Topic Cluster
+
+```mermaid
+flowchart TD
+    A["Alloy Wheels Knowledge & Supply"] --> B["Products"]
+    A --> C["Manufacturing"]
+    A --> D["Specifications & Fitment"]
+    A --> E["Quality & Testing"]
+    A --> F["OEM / ODM"]
+
+    B --> B1["Forged Wheels"]
+    B --> B2["Flow Formed Wheels"]
+    B --> B3["Cast Wheels"]
+
+    C --> C1["Gravity Casting"]
+    C --> C2["Low Pressure Casting"]
+    C --> C3["Forging Process"]
+
+    D --> D1["PCD"]
+    D --> D2["Offset / ET"]
+    D --> D3["Center Bore"]
+    D --> D4["Wheel Load Rating"]
+
+    E --> E1["Fatigue Testing"]
+    E --> E2["Impact Testing"]
+    E --> E3["Air Leakage Testing"]
+
+    F --> F1["Custom Specifications"]
+    F --> F2["Private Label"]
+    F --> F3["MOQ & Lead Time"]
+```
+
+#### 5.3 Jewelry B2C Topic Cluster
+
+```mermaid
+flowchart TD
+    A["Fashion Jewelry"] --> B["Product Categories"]
+    A --> C["Materials"]
+    A --> D["Style & Occasions"]
+    A --> E["Sizing"]
+    A --> F["Jewelry Care"]
+
+    B --> B1["Earrings"]
+    B --> B2["Necklaces"]
+    B --> B3["Rings"]
+    B --> B4["Bracelets"]
+
+    C --> C1["Stainless Steel"]
+    C --> C2["Brass"]
+    C --> C3["Sterling Silver"]
+    C --> C4["Gold Plating"]
+
+    D --> D1["Minimalist"]
+    D --> D2["Vintage"]
+    D --> D3["Everyday Wear"]
+    D --> D4["Gift Jewelry"]
+
+    E --> E1["Ring Size"]
+    E --> E2["Necklace Length"]
+    E --> E3["Bracelet Length"]
+
+    F --> F1["Cleaning"]
+    F --> F2["Tarnishing"]
+    F --> F3["Plating Durability"]
+```
+
+### 5.4 Topic Cluster 的内部链接
+
+Pillar Page 应该在合适的位置链接到相关 Cluster Pages。
+
+Cluster Pages 也应该在上下文适合时链接回核心页面或其他相关页面。
+
+例如：
+
+- Forged Wheels 页面链接到 Manufacturing Guide。
+- Manufacturing Guide 链接到 Forged Wheels 产品分类。
+- Wheel Offset Guide 链接到 Fitment / Specification 页面。
+- Jewelry Care Guide 链接到对应的产品分类或护理说明。
+
+内部链接不是为了机械重复关键词，而是帮助用户继续完成相关任务。
+
+Google 官方说明，内部链接可以帮助 Google 发现网站页面，并通过锚文本理解目标页面的内容。每个重要页面都应至少能从网站中的其他页面通过可抓取链接访问。
+
+参考：
+
+[Google — Link Best Practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+
+### 5.5 Topic Cluster YAML
+
+```yaml
+topic_cluster:
+  id: "CLUSTER-WHEEL-001"
+  business: "Alloy Wheels B2B"
+
+  pillar:
+    title: "Alloy Wheel Manufacturing"
+    url: "/alloy-wheel-manufacturing/"
+    primary_keyword: "alloy wheel manufacturing"
+
+  cluster_pages:
+    - title: "Gravity Casting"
+      url: "/manufacturing/gravity-casting/"
+      primary_keyword: "gravity casting wheels"
+
+    - title: "Low Pressure Casting"
+      url: "/manufacturing/low-pressure-casting/"
+      primary_keyword: "low pressure cast wheels"
+
+    - title: "Flow Forming"
+      url: "/manufacturing/flow-forming/"
+      primary_keyword: "flow formed wheels"
+
+    - title: "Forging"
+      url: "/manufacturing/forging/"
+      primary_keyword: "forged wheels"
+
+  internal_links:
+    pillar_to_clusters: true
+    clusters_to_pillar: true
+    contextual_cross_links: true
+
+  review_status: "Planned"
+```
+
+---
+
+## PART 03 — Primary Keywords｜主关键词
+
+### 06. What Are Primary Keywords?｜什么是主关键词？
+
+Primary Keyword 是一个页面重点服务的核心查询或核心主题。
+
+它应该能够准确概括：
+
+- 页面主要内容。
+- 页面目标受众。
+- 页面搜索意图。
+- 页面希望完成的任务。
+
+例如：
+
+页面：
+
+`/solutions/oem-odm/`
+
+Primary Keyword：
+
+`OEM alloy wheels`
+
+页面：
+
+`/guides/wheel-offset/`
+
+Primary Keyword：
+
+`wheel offset`
+
+页面：
+
+`/collections/hoop-earrings/`
+
+Primary Keyword：
+
+`hoop earrings`
+
+#### 6.1 如何选择 Primary Keyword？
+
+建议按照以下顺序：
+
+1. 页面业务任务是什么？
+2. 页面主要服务哪类用户？
+3. 用户会用什么查询找到这个页面？
+4. 搜索结果中主要出现什么类型的页面？
+5. 哪个关键词最能概括页面内容？
+6. 这个关键词是否已经分配给其他更合适的 URL？
+
+#### 6.2 Primary Keyword 不等于关键词密度目标
+
+不要将 Primary Keyword 机械地重复几十次。
+
+Google 的 Search Essentials 建议使用用户实际会搜索的词语，并在标题、主标题、图片 Alt 和链接文字等合适位置清晰表达页面内容。
+
+但这不意味着要为了关键词密度牺牲自然语言和阅读体验。
+
+参考：
+
+[Google Search Essentials](https://developers.google.com/search/docs/essentials)
+
+### 6.3 页面关键词配置示例
+
+```yaml
+page:
+  url: "/solutions/oem-odm/"
+  title: "OEM & ODM Alloy Wheel Solutions"
+
+  keyword_strategy:
+    primary_keyword: "OEM alloy wheels"
+
+    primary_intent: "Commercial"
+
+    primary_topic: "OEM Wheel Development"
+
+  seo:
+    title_tag: "OEM Alloy Wheels | Custom Wheel Development"
+    h1: "OEM & ODM Alloy Wheel Solutions"
+    meta_description: ""
+
+  content_requirements:
+    - "OEM / ODM capabilities"
+    - "Customization scope"
+    - "Development workflow"
+    - "Quality inspection"
+    - "MOQ and lead time"
+    - "Inquiry process"
+```
+
+### 6.4 Primary Keyword 的验收标准
+
+- [ ] 能准确概括页面核心主题。
+- [ ] 与页面的主要搜索意图一致。
+- [ ] 与页面实际内容相符。
+- [ ] 与业务目标相关。
+- [ ] 已检查现有 URL 是否存在重叠。
+- [ ] 在 Title 和 H1 中自然体现主题。
+- [ ] 不需要通过重复关键词制造所谓的 SEO 密度。
+
+---
+
+## PART 04 — Supporting Keywords｜辅助关键词
+
+### 07. What Are Supporting Keywords?｜什么是辅助关键词？
+
+Supporting Keywords 是帮助主页面覆盖相关子需求、属性、问题和表达方式的关键词。
+
+它们通常围绕同一个核心主题，并能够由同一个页面合理回答。
+
+例如：
+
+Primary Keyword：
+
+`OEM alloy wheels`
+
+Supporting Keywords：
+
+```text
+custom alloy wheels
+private label alloy wheels
+OEM wheel development
+custom wheel specifications
+alloy wheel supplier
+OEM wheel manufacturing process
+```
+
+这些关键词可以在同一个 OEM 解决方案页面中根据内容结构自然出现。
+
+但如果某个辅助关键词代表完全不同的用户任务，可能就应该创建独立页面。
+
+### 7.1 Supporting Keywords 的四种来源
+
+#### A. Semantic Variants
+
+语义相关表达：
+
+```text
+OEM alloy wheels
+custom OEM wheels
+custom alloy wheel development
+```
+
+#### B. Attributes
+
+产品或服务属性：
+
+```text
+wheel size
+PCD
+offset
+center bore
+load rating
+finish
+```
+
+#### C. Questions
+
+用户常见问题：
+
+```text
+What is the OEM MOQ?
+Can wheel specifications be customized?
+What is the production lead time?
+```
+
+#### D. Related Subtopics
+
+相关子主题：
+
+```text
+wheel testing
+surface finishing
+private label packaging
+quality control
+```
+
+### 7.2 Supporting Keywords 与页面结构
+
+例如：
+
+`/solutions/oem-odm/`
+
+| 页面区块 | 主题 | Supporting Keywords |
+|---|---|---|
+| Hero | OEM Wheel Solutions | OEM alloy wheels |
+| Capabilities | Customization | custom wheel specifications |
+| Process | Development | OEM wheel development |
+| Quality | Testing | wheel quality inspection |
+| Commercial | Cooperation | MOQ, lead time |
+| CTA | Inquiry | request OEM quotation |
+
+这样关键词不再是孤立的词表，而是和页面内容结构相结合。
+
+### 7.3 轮毂与饰品示例
+
+**Alloy Wheels**
+
+```yaml
+primary_keyword: "wheel offset"
+
+supporting_keywords:
+  - "positive wheel offset"
+  - "negative wheel offset"
+  - "wheel offset measurement"
+  - "wheel offset vs backspacing"
+  - "wheel offset fitment"
+```
+
+**Jewelry**
+
+```yaml
+primary_keyword: "gold plated earrings"
+
+supporting_keywords:
+  - "gold plated hoop earrings"
+  - "gold plated earrings care"
+  - "gold plated earrings materials"
+  - "gold plated earrings durability"
+  - "gold plated earring styles"
+```
+
+注意：以上辅助词需要结合实际 SERP 和页面内容判断。不要把所有查询强行塞进一个页面。
+
+---
+
+## PART 05 — Cannibalization Checks｜关键词蚕食检查
+
+### 08. What Is Keyword Cannibalization?｜什么是关键词蚕食？
+
+Keyword Cannibalization 通常用于描述一个网站内部多个页面针对相同或高度重叠的查询、主题和搜索意图竞争的情况。
+
+例如，轮毂网站同时有：
+
+```text
+/blog/oem-alloy-wheels/
+/solutions/oem-alloy-wheels/
+/manufacturing/oem-wheel-production/
+```
+
+如果三个页面的主要任务都只是解释 OEM 轮毂供应服务，它们可能产生定位重叠。
+
+但必须注意：
+
+**两个页面出现相同关键词，并不自动意味着关键词蚕食。**
+
+例如：
+
+- 一个页面是 OEM 解决方案页。
+- 一个页面是 OEM 合作流程指南。
+
+它们可能使用相同的行业术语，但用户任务不同，内容也不同。
+
+真正需要检查的是：
+
+1. 是否存在高度相似的搜索意图？
+2. 是否存在高度重叠的页面主题？
+3. Google 是否在相同查询下反复切换展示 URL？
+4. 两个页面是否都缺少清晰的定位？
+5. 是否有足够理由保留两个页面？
+
+### 8.1 Keyword Cannibalization 的常见原因
+
+#### A. Duplicate Content
+
+不同 URL 发布了相同或非常相似的内容。
+
+#### B. Overlapping Search Intent
+
+多个页面服务同一种用户任务。
+
+#### C. Poor Keyword Mapping
+
+创建页面时没有统一的关键词归属记录。
+
+#### D. Repeated Blog Topics
+
+博客持续发布相似文章，却没有明确的主题差异。
+
+#### E. Category / Product Overlap
+
+分类页和产品页在内容、标题和搜索任务上高度重叠。
+
+### 8.2 如何发现潜在蚕食？
+
+#### Method 1 — Google Search Console
+
+在 Performance Report 中：
+
+1. 选择一个目标查询。
+2. 点击 Queries。
+3. 选择具体关键词。
+4. 切换到 Pages。
+5. 查看哪些 URL 获得了展示和点击。
+6. 比较各 URL 的时间趋势。
+
+如果多个页面在同一个查询下获得曝光，需要进一步判断它们是否有意图重叠。
+
+多个 URL 获得展示本身并不是问题的充分证据。
+
+#### Method 2 — Ahrefs / Semrush
+
+使用 Position Tracking 或相关关键词报告，查看同一关键词是否对应多个网站 URL。
+
+Semrush 的 Keyword Mapping 指南也建议定期检查多个页面是否在相同关键词上竞争，并更新页面分配表。
+
+参考：
+
+[Semrush — Keyword Mapping for SEO](https://www.semrush.com/blog/keyword-mapping/)
+
+#### Method 3 — Site Search
+
+可以使用 Google 搜索语法作为人工检查线索：
+
+```text
+site:example.com "OEM alloy wheels"
+```
+
+这只能帮助发现可能相关的已索引页面，不是完整的蚕食检测工具。
+
+#### Method 4 — Internal Keyword Map Audit
+
+检查自己的 Keyword-to-Page Map：
+
+- 是否有多个 Primary URL？
+- 是否有相同的页面任务？
+- 是否有重复的内容主题？
+- 是否有页面没有明确定位？
+
+### 8.3 发现重叠之后如何处理？
+
+| 情况 | 建议处理 |
+|---|---|
+| 内容几乎重复，且用户任务相同 | 考虑合并并设置 301 重定向 |
+| 两个页面主题不同、任务不同 | 保留并明确定位 |
+| 同一内容存在多个 URL | 评估 canonical 或重定向 |
+| 分类页和产品页定位不清 | 重新设计页面任务和内容 |
+| 旧页面失去价值 | 评估更新、合并或移除 |
+| 多语言地区页面 | 结合 canonical 与 hreflang 规范处理 |
+
+#### 特别注意：Canonical 不等于解决所有 Keyword Cannibalization
+
+Google 官方对 Canonicalization 的定义是：从重复或高度相似的 URL 中选择代表性 URL。
+
+Google 将 Redirect 和 `rel="canonical"` 视为较强信号，Sitemap 收录则是较弱信号。
+
+Canonical 不是用来解决两个真正不同页面之间的搜索意图竞争的万能工具。
+
+如果两个页面承担不同用户任务，不应该仅仅因为关键词相似，就强行把一个页面 canonical 到另一个页面。
+
+官方资料：
+
+- [Google — What is Canonicalization?](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+- [Google — How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+### 8.4 Cannibalization Audit YAML
+
+```yaml
+cannibalization_audit:
+  id: "CANNIBAL-WHEEL-001"
+
+  keyword: "OEM alloy wheels"
+
+  pages:
+    - url: "/solutions/oem-odm/"
+      page_type: "Solution"
+      role: "Primary Target"
+
+    - url: "/blog/oem-alloy-wheels/"
+      page_type: "Blog"
+      role: "Potential Overlap"
+
+  checks:
+    same_intent: "Needs Review"
+    content_similarity: "Needs Review"
+    gsc_multiple_urls: "Not Checked"
+    ranking_url_switching: "Not Checked"
+
+  decision:
+    action: "Pending"
+    rationale: ""
+    redirect_target: ""
+    canonical_target: ""
+
+  reviewed_at: ""
+  reviewer: ""
+```
+
+---
+
+## PART 06 — Content Prioritization｜内容优先级
+
+### 09. What Is Content Prioritization?｜什么是内容优先级？
+
+Content Prioritization 是根据商业价值、搜索机会、内容难度、资源投入和项目依赖关系，决定哪些页面先建设、哪些页面后建设。
+
+企业通常有很多关键词和页面需求，但团队时间有限。
+
+因此，不可能同时完成所有页面。
+
+必须回答：
+
+- 哪些页面最接近收入或询盘？
+- 哪些页面是网站基础页面？
+- 哪些页面有较好的搜索机会？
+- 哪些页面能够由现有资料快速完成？
+- 哪些页面依赖产品图片、供应商资料或技术验证？
+- 哪些页面完成后能够支持其他页面？
+
+### 9.1 六个优先级判断维度
+
+| 维度 | 说明 |
+|---|---|
+| Business Impact | 对询盘、订单和业务目标的影响 |
+| Search Opportunity | 搜索需求与竞争机会 |
+| Ranking Potential | 现阶段排名可行性 |
+| Content Readiness | 是否有资料、图片和专业证据 |
+| Implementation Effort | 设计、开发和内容成本 |
+| Dependency | 是否是其他页面或功能的前置条件 |
+
+### 9.2 建议使用 P0 / P1 / P2
+
+#### P0 — Essential Pages
+
+必须优先完成的页面：
+
+- Homepage。
+- 核心产品分类页。
+- 核心解决方案页。
+- 联系和询盘入口。
+- 基础导航与重要内部链接。
+
+#### P1 — High-Value Pages
+
+高价值增长页面：
+
+- 核心产品详情页。
+- OEM / ODM 专题页。
+- 高价值技术指南。
+- 关键产品材料和工艺内容。
+- 重要的比较型文章。
+
+#### P2 — Supporting Content
+
+辅助内容：
+
+- 长尾问题文章。
+- 非核心产品指南。
+- 次级使用场景文章。
+- 低优先级的补充主题。
+
+这只是项目管理建议，不代表 Google 对页面优先级的官方分类。
+
+### 9.3 Content Prioritization Scoring
+
+可以建立一个内部评分模型：
+
+```text
+PriorityScore = (BusinessImpact × SearchOpportunity × Readiness) / (ImplementationEffort)
+```
+
+其中：
+
+- BusinessImpact：1–5。
+- SearchOpportunity：1–5。
+- Readiness：1–5。
+- ImplementationEffort：1–5。
+
+分数越高，通常越值得优先投入。
+
+但这只是简化的团队决策工具，不能替代依赖关系分析。
+
+例如：
+
+一个首页的直接搜索量可能不如某篇产品指南，但首页是整个网站导航和业务定位的基础页面，因此应该先完成。
+
+### 9.4 Alloy Wheels B2B Content Roadmap 示例
+
+| Page | Business Impact | Priority |
+|---|---|---|
+| Homepage | 高 | P0 |
+| OEM / ODM Solutions | 高 | P0 |
+| Core Wheel Categories | 高 | P0 |
+| Contact / Inquiry | 高 | P0 |
+| Manufacturing Process | 高 | P1 |
+| Quality Testing | 高 | P1 |
+| Wheel Specifications Guide | 中高 | P1 |
+| Cast vs Forged Comparison | 中 | P2 |
+| General Automotive News | 低 | P2 |
+
+### 9.5 Jewelry B2C Content Roadmap 示例
+
+| Page | Business Impact | Priority |
+|---|---|---|
+| Homepage | 高 | P0 |
+| Earrings Collection | 高 | P0 |
+| Rings Collection | 高 | P0 |
+| Core Product Pages | 高 | P0 |
+| Jewelry Materials Guide | 中高 | P1 |
+| Ring Size Guide | 中高 | P1 |
+| Jewelry Care Guide | 中高 | P1 |
+| Seasonal Gift Guide | 中 | P2 |
+| General Fashion News | 低 | P2 |
+
+### 9.6 Content Prioritization YAML
+
+```yaml
+content_priority:
+  id: "PRIORITY-WHEEL-001"
+
+  page:
+    title: "OEM & ODM Alloy Wheel Solutions"
+    url: "/solutions/oem-odm/"
+    type: "Solution Page"
+
+  scoring:
+    business_impact: 5
+    search_opportunity: 4
+    content_readiness: 4
+    implementation_effort: 3
+
+  dependencies:
+    - "Company Positioning"
+    - "OEM Capability Evidence"
+    - "Product Specification Data"
+
+  priority: "P0"
+  status: "Planned"
+
+  owner: ""
+  target_date: ""
+  notes: ""
+```
+
+---
+
+## PART 07 — Keyword-to-Page Mapping Database｜关键词映射数据库
+
+### 10. The Master Keyword Map
+
+完成前六个模块之后，应该建立一份统一的 Keyword-to-Page Map。
+
+建议每一行代表一个目标页面，而不是简单地让每个关键词占据一个页面。
+
+推荐字段：
+
+| Field | Description |
+|---|---|
+| page_id | 页面唯一编号 |
+| page_title | 页面标题 |
+| page_type | 页面类型 |
+| url | 目标 URL |
+| topic_cluster | 所属主题集群 |
+| primary_keyword | 主关键词 |
+| supporting_keywords | 辅助关键词 |
+| intent | 搜索意图 |
+| business_value | 商业价值 |
+| priority | 优先级 |
+| cannibalization_status | 蚕食检查状态 |
+| page_status | 页面建设状态 |
+| owner | 负责人 |
+| last_reviewed | 最近审核日期 |
+
+#### 10.1 Master Map YAML 示例
+
+```yaml
+keyword_mapping:
+  id: "MAP-WHEEL-001"
+  business: "Alloy Wheels B2B"
+
+  page:
+    title: "OEM & ODM Alloy Wheel Solutions"
+    url: "/solutions/oem-odm/"
+    type: "Solution Page"
+
+  topic_cluster: "OEM Wheel Development"
+
+  primary_keyword:
+    keyword: "OEM alloy wheels"
+    intent: "Commercial"
+
+  supporting_keywords:
+    - "custom alloy wheels"
+    - "private label alloy wheels"
+    - "OEM wheel development"
+    - "custom wheel specifications"
+
+  cannibalization:
+    status: "Not Reviewed"
+    competing_urls: []
+
+  content:
+    priority: "P0"
+    status: "Planned"
+    owner: ""
+
+  technical:
+    indexable: true
+    canonical_url: ""
+    sitemap_included: false
+
+  review:
+    last_reviewed: ""
+    notes: ""
+```
+
+---
+
+## PART 08 — Google Search Central 官方实践｜映射之后如何落地？
+
+### 11. Google 官方资料与 Keyword Mapping 的关系
+
+这里需要区分：
+
+- Keyword Mapping 是 SEO 从业者用于组织关键词、页面和内容计划的工作方法。
+- Google Search Central 提供的是页面组织、可抓取链接、URL 结构、重复内容和电商网站导航等官方技术与内容建议。
+
+Google 并没有发布一条要求“每个关键词必须分配到一个独立 URL”的排名规则。
+
+#### 11.1 Organize Your Site
+
+Google 建议以逻辑方式组织网站，让用户和搜索引擎理解页面之间的关系。
+
+官方资料：
+
+[SEO Starter Guide — Organize Your Site](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+
+重点：
+
+- 使用清晰、可理解的 URL。
+- 让相关主题页面有合理的组织方式。
+- 对较大的网站，可以使用目录组织相似主题。
+- 避免不必要的重复内容。
+
+#### 11.2 Internal Links
+
+Google 建议使用可以抓取的链接，让搜索引擎能够发现其他页面。
+
+推荐使用：
+
+```html
+<a href="/wheels/forged/">Forged Wheels</a>
+```
+
+不要只依赖没有真实 `href` 地址的 JavaScript 点击事件作为页面导航。
+
+同时，锚文本应该清楚描述目标页面，而不是在所有位置都机械地使用相同关键词。
+
+官方资料：
+
+[Google — Link Best Practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+
+#### 11.3 Ecommerce Site Structure
+
+对于饰品 Shopify 商城或未来的电商目录网站，Google 官方特别强调导航结构和页面之间的链接关系。
+
+常见路径：
+
+```text
+Homepage
+  └── Category
+        └── Subcategory
+              └── Product
+```
+
+Google 建议重要产品能够通过网站导航和分类页面被发现，而不应只依赖站内搜索框。
+
+官方资料：
+
+[Google — Help Google Understand Your Ecommerce Website Structure](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)
+
+#### 11.4 Canonicalization
+
+如果多个 URL 提供相同或高度相似的内容，需要研究 Canonicalization。
+
+Google 提到的主要信号包括：
+
+1. Redirects。
+2. `rel="canonical"`。
+3. Sitemap Inclusion。
+
+这些信号的强度不同，而且 Google 最终仍可能根据自己的判断选择 Canonical URL。
+
+官方资料：
+
+[Google — Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+
+#### 11.5 Descriptive URL Structure
+
+建议使用能够帮助用户理解页面内容的 URL。
+
+例如：
+
+```text
+/guides/wheel-offset/
+```
+
+通常比：
+
+```text
+/page?id=12345
+```
+
+更易读。
+
+Google 官方也提供了电商网站 URL 结构指南，特别涉及产品变体、查询参数和重复 URL 的处理。
+
+官方资料：
+
+[Google — URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+---
+
+## PART 09 — Practical SOP｜关键词映射执行流程
+
+### 12. Keyword Mapping SOP
+
+#### Step 1 — Import Qualified Keywords
+
+- [ ] 导入 07B 的 Qualified Keyword Database。
+- [ ] 按业务、市场和语言分类。
+- [ ] 保留搜索量、KD、意图和商业价值。
+- [ ] 去除明显无关词。
+
+#### Step 2 — Review Existing Website Pages
+
+- [ ] 导出全部现有 URL。
+- [ ] 记录页面类型。
+- [ ] 检查 Title 和 H1。
+- [ ] 查看 Search Console 页面表现。
+- [ ] 标记现有页面是否可以优化。
+
+#### Step 3 — Assign Keywords to Pages
+
+- [ ] 按 Search Intent 分配。
+- [ ] 按页面任务分配。
+- [ ] 为每个页面确定主要主题。
+- [ ] 指定 Primary Keyword。
+- [ ] 添加合理的 Supporting Keywords。
+- [ ] 记录分配理由。
+
+#### Step 4 — Build Topic Clusters
+
+- [ ] 确定 Pillar Pages。
+- [ ] 确定 Cluster Pages。
+- [ ] 建立主题层级。
+- [ ] 规划内部链接。
+- [ ] 检查是否存在没有明确归属的主题。
+
+#### Step 5 — Run Cannibalization Checks
+
+- [ ] 检查重复 URL。
+- [ ] 检查相似页面。
+- [ ] 检查 Search Console 中同一查询对应的页面。
+- [ ] 检查意图是否重叠。
+- [ ] 决定保留、合并、重写或重定向。
+
+#### Step 6 — Prioritize Content
+
+- [ ] 评估商业价值。
+- [ ] 评估搜索机会。
+- [ ] 评估排名可行性。
+- [ ] 评估资料准备情况。
+- [ ] 评估开发和内容成本。
+- [ ] 检查依赖关系。
+- [ ] 设置 P0 / P1 / P2。
+
+#### Step 7 — Publish the Master Keyword Map
+
+- [ ] 每个页面有唯一 page_id。
+- [ ] 每个页面有明确 URL。
+- [ ] 记录 Primary Keyword。
+- [ ] 记录 Supporting Keywords。
+- [ ] 记录 Topic Cluster。
+- [ ] 记录页面优先级。
+- [ ] 记录负责人和状态。
+
+#### Step 8 — Review After Publishing
+
+- [ ] 检查页面是否正常访问。
+- [ ] 检查页面是否允许索引。
+- [ ] 检查内部链接。
+- [ ] 检查 Sitemap。
+- [ ] 使用 Search Console 观察实际查询。
+- [ ] 根据表现更新映射。
+
+---
+
+## PART 10 — Local Knowledge Base Structure｜本地知识库结构
+
+### 13. Obsidian / Markdown Folder Structure
+
+```text
+SEO/
+└── 03-Keyword-Research/
+    ├── README.md
+    │
+    ├── 01-Keyword-Discovery/
+    │   ├── seed-keywords/
+    │   ├── search-suggestions/
+    │   ├── related-searches/
+    │   ├── question-keywords/
+    │   ├── keyword-modifiers/
+    │   └── topic-expansion/
+    │
+    ├── 02-Keyword-Evaluation/
+    │   ├── search-volume/
+    │   ├── keyword-difficulty/
+    │   ├── search-intent/
+    │   ├── business-relevance/
+    │   ├── ranking-potential/
+    │   └── conversion-value/
+    │
+    ├── 03-Keyword-Mapping/
+    │   ├── README.md
+    │   ├── master-keyword-map/
+    │   ├── page-assignments/
+    │   ├── topic-clusters/
+    │   ├── primary-keywords/
+    │   ├── supporting-keywords/
+    │   ├── cannibalization-audits/
+    │   └── content-prioritization/
+    │
+    ├── 04-Topic-Clusters/
+    ├── 05-SEO-Content-Roadmap/
+    └── 06-Reports/
+```
+
+### 13.1 Naming Convention
+
+建议使用：
+
+```text
+YYYY-MM-DD_business_market_topic_owner.md
+```
+
+例如：
+
+```text
+2026-12-15_wheels_us_keyword-map_feng.md
+2026-12-15_jewelry_us_topic-clusters_feng.md
+```
+
+---
+
+## PART 11 — Practical Exercises｜课后实战
+
+### 14. Exercise A — Page Assignments
+
+选择 30 个轮毂 B2B 关键词，分别分配到：
+
+- Homepage。
+- Product Category。
+- Product Detail。
+- OEM / ODM Solution。
+- Technical Guide。
+- Blog Article。
+- Contact / Inquiry。
+
+要求说明每个分配的原因。
+
+### Exercise B — Topic Clusters
+
+分别建立：
+
+1. Alloy Wheels Topic Cluster。
+2. Jewelry Topic Cluster。
+
+每个核心主题至少包含 5 个一级子主题，并继续扩展二级主题。
+
+### Exercise C — Primary Keywords
+
+为 10 个页面指定 Primary Keyword。
+
+检查：
+
+- 是否准确反映页面主题？
+- 是否符合搜索意图？
+- 是否与其他页面重复？
+- 是否有实际内容支持？
+
+### Exercise D — Supporting Keywords
+
+为每个页面配置 3–10 个候选 Supporting Keywords。
+
+检查这些词是否能够由同一页面自然、完整地满足。
+
+### Exercise E — Cannibalization Audit
+
+从现有网站选取至少 10 个关键词，使用 Search Console 的 Query / Page 维度进行检查。
+
+输出：
+
+- 目标关键词。
+- 相关 URL。
+- 各 URL 的展示和点击。
+- 搜索意图。
+- 内容重叠情况。
+- 处理决定。
+
+### Exercise F — Content Prioritization
+
+建立 P0 / P1 / P2 页面计划。
+
+至少记录：
+
+- Business Impact。
+- Search Opportunity。
+- Ranking Potential。
+- Content Readiness。
+- Implementation Effort。
+- Dependencies。
+
+### Exercise G — Final Deliverables
+
+```text
+keyword-mapping-report.md
+master-keyword-map.yaml
+page-assignments.yaml
+topic-clusters.yaml
+primary-keywords.yaml
+supporting-keywords.yaml
+cannibalization-audit.yaml
+content-prioritization.yaml
+```
+
+---
+
+## PART 12 — Knowledge Check｜知识测试
+
+#### Q1. Keyword Mapping 的主要目的是什么？
+
+A. 让每个关键词都创建一个页面  
+B. 将关键词集群分配到合适的页面  
+C. 只优化 Title  
+D. 增加关键词密度
+
+**查看答案**
+
+**答案：B。**
+
+#### Q2. Topic Cluster 通常包含什么？
+
+A. Pillar Page、Cluster Pages 和内部链接  
+B. 只有关键词列表  
+C. 只有外链  
+D. 只有产品图片
+
+**查看答案**
+
+**答案：A。**
+
+#### Q3. Primary Keyword 是什么？
+
+A. 页面必须重复最多的词  
+B. 能够代表页面核心主题和主要搜索任务的关键词  
+C. 搜索量最大的行业词  
+D. 只能用于首页的词
+
+**查看答案**
+
+**答案：B。**
+
+#### Q4. Supporting Keywords 应该如何选择？
+
+A. 无论相关性如何，全部添加  
+B. 选择与页面主题和用户任务相关的辅助查询  
+C. 只选择 KD 最低的词  
+D. 每个词都创建一个 URL
+
+**查看答案**
+
+**答案：B。**
+
+#### Q5. 两个页面出现相同关键词就一定发生蚕食吗？
+
+A. 是  
+B. 否，需要检查搜索意图、页面主题和实际表现  
+C. 只要标题相同就一定发生  
+D. 只要 URL 不同就一定发生
+
+**查看答案**
+
+**答案：B。**
+
+#### Q6. Canonical 的主要作用是什么？
+
+A. 自动提升排名  
+B. 在重复或高度相似的 URL 中指示首选规范 URL  
+C. 解决所有关键词蚕食  
+D. 自动合并不同主题页面
+
+**查看答案**
+
+**答案：B。**
+
+#### Q7. Content Prioritization 主要考虑什么？
+
+A. 只考虑搜索量  
+B. 商业价值、搜索机会、资源成本和依赖关系  
+C. 只考虑文章长度  
+D. 只考虑外链数量
+
+**查看答案**
+
+**答案：B。**
+
+---
+
+## PART 13 — Key Takeaways｜本课总结
+
+截图中的六个模块：
+
+1. **Page Assignments：** 决定关键词应该由哪个页面承接。
+2. **Topic Clusters：** 建立核心主题与相关子主题之间的结构。
+3. **Primary Keywords：** 确定页面的核心目标关键词。
+4. **Supporting Keywords：** 补充页面相关的查询和子主题。
+5. **Cannibalization Checks：** 检查页面之间是否存在搜索意图和内容定位冲突。
+6. **Content Prioritization：** 根据商业价值和执行资源安排页面建设顺序。
+
+本课最重要的结论：
+
+**关键词研究的最终产出不应该只是一份 Excel 关键词表，而应该是一份可以指导网站架构、页面设计、内容生产、内部链接和后续 SEO 维护的 Keyword-to-Page Map。**
+
+---
+
+## 14. Official & Recommended Resources｜官方与推荐资料
+
+### A. Google Search Central
+
+1. [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)  
+   学习网站组织、描述性 URL、内容组织和重复内容。
+
+2. [Link Best Practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)  
+   学习可抓取链接、锚文本和内部链接。
+
+3. [Help Google Understand Your Ecommerce Website Structure](https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure)  
+   学习电商网站导航、分类页、产品页和内部链接结构。
+
+4. [Canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)  
+   学习重复 URL、Canonical 选择和规范化。
+
+5. [How to Specify a Canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)  
+   学习 Redirect、Canonical Link 和 Sitemap 等规范化信号。
+
+6. [URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)  
+   学习描述性 URL、参数和电商产品变体 URL。
+
+7. [Google Search Essentials](https://developers.google.com/search/docs/essentials)  
+   学习 Google Search 的核心内容与技术要求。
+
+### B. Semrush
+
+8. [Keyword Mapping for SEO: Guide and Template](https://www.semrush.com/blog/keyword-mapping/)  
+   学习关键词与页面映射、Cannibalization 检查和关键词映射表的维护。
+
+---
+
+## 15. Next Lesson｜下一阶段
+
+完成 Keyword Discovery、Keyword Evaluation 和 Keyword Mapping 后，截图中左侧已经开始进入下一个主要阶段：
+
+### Technical SEO — 技术 SEO
+
+截图中还能辨认出：
+
+**Site Architecture — 网站架构**
+
+因此，下一阶段建议从 Site Architecture 开始，学习：
+
+1. Website Hierarchy：网站层级结构。
+2. URL Architecture：URL 架构。
+3. Navigation Architecture：导航结构。
+4. Internal Linking Architecture：内部链接架构。
+5. Breadcrumb Navigation：面包屑导航。
+6. XML Sitemap：XML 网站地图。
+7. Crawl Depth：抓取深度。
+8. Orphan Pages：孤立页面。
+9. Category / Product Hierarchy：分类与产品层级。
+10. SEO-friendly Site Architecture：搜索友好的网站架构。
+
+**下一阶段实践项目：**
+
+将轮毂 B2B 和饰品 B2C 两个独立站的 Keyword-to-Page Map 转化为完整 Sitemap，明确每一个页面的 URL、父级页面、子级页面、主关键词、页面类型、内部链接和索引策略。
+
+这样我们就从关键词研究真正走向网站架构设计。

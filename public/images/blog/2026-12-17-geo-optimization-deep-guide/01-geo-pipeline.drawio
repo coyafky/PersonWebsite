@@ -1,0 +1,31 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ebe4d6;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="960" height="520" as="geometry" />
+    </mxCell>
+    <mxCell id="title" value="GEO 四层流水线：从搜索资格到被答案吸收" style="text;html=1;align=left;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#2d2d2d;" vertex="1" parent="1">
+      <mxGeometry x="30" y="16" width="900" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="site" value="&lt;b&gt;网站内容&lt;/b&gt;&lt;br&gt;页面 · 产品数据 · 文档" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="190" width="170" height="76" as="geometry" /></mxCell>
+    <mxCell id="l1" value="&lt;b&gt;1 搜索资格&lt;/b&gt;&lt;br&gt;可抓取 · 可索引&lt;br&gt;可渲染 · 有独特内容" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#f39c12;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="240" y="180" width="180" height="96" as="geometry" /></mxCell>
+    <mxCell id="l2" value="&lt;b&gt;2 被检索到&lt;/b&gt;&lt;br&gt;查询扩展 · 召回&lt;br&gt;实体与段落结构" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="445" y="180" width="170" height="96" as="geometry" /></mxCell>
+    <mxCell id="l3" value="&lt;b&gt;3 来源选择&lt;/b&gt;&lt;br&gt;权威 · 证据&lt;br&gt;一致性 · 来源类型" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=14;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="640" y="180" width="170" height="96" as="geometry" /></mxCell>
+    <mxCell id="l4" value="&lt;b&gt;4 引用与答案吸收&lt;/b&gt;&lt;br&gt;被列出来源 · 被写进答案" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e6f0e4;strokeColor=#3f7d5a;strokeWidth=1.5;fontSize=14;fontColor=#24573c;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="640" y="360" width="170" height="76" as="geometry" /></mxCell>
+    <mxCell id="fail1" value="抓不到 / 没索引 / 重复页" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=12;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="235" y="62" width="190" height="42" as="geometry" /></mxCell>
+    <mxCell id="fail2" value="没被召回 / 没有可摘段落" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=12;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="435" y="62" width="190" height="42" as="geometry" /></mxCell>
+    <mxCell id="fail3" value="证据不足 / 信息矛盾" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbe4e0;strokeColor=#d93d2b;strokeWidth=1.5;fontSize=12;fontColor=#8f2418;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="630" y="62" width="190" height="42" as="geometry" /></mxCell>
+    <mxCell id="out" value="AI 答案里的提及、引用与点击" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#fbf7ef;strokeColor=#2d2d2d;strokeWidth=1.5;fontSize=13;fontColor=#2d2d2d;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="620" y="462" width="210" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="e1" edge="1" parent="1" source="site" target="l1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e2" edge="1" parent="1" source="l1" target="l2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e3" edge="1" parent="1" source="l2" target="l3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e4" edge="1" parent="1" source="l3" target="l4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="e5" edge="1" parent="1" source="l4" target="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2d2d2d;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="ef1" edge="1" parent="1" source="l1" target="fail1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#d93d2b;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="ef2" edge="1" parent="1" source="l2" target="fail2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#d93d2b;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="ef3" edge="1" parent="1" source="l3" target="fail3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 4;strokeColor=#d93d2b;strokeWidth=1.5;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>

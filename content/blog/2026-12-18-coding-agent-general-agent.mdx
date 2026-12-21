@@ -1,0 +1,42 @@
+---
+title: "Coding Agent 与通用 Agent：代码为什么是元能力"
+date: "2026-12-23"
+summary: "理解 Coding Agent 的搜索、编辑、执行、验证与恢复循环，以及代码如何成为通用 Agent 的思考工具和业务约束。"
+tags:
+  - "AI Agent"
+  - "Coding Agent"
+  - "代码生成"
+  - "Harness"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 5
+domains: [ai-native]
+format: playbook
+englishSummary: "理解 Coding Agent 的搜索、编辑、执行、验证与恢复循环，以及代码如何成为通用 Agent 的思考工具和业务约束。"
+---
+<Callout type="info" title="代码是可执行的中间表示">代码不仅是输出物，也可以成为 Agent 组织思考、表达业务规则、调用工具和验证结果的中间表示。</Callout>
+
+## Coding Agent 的五步循环
+
+搜索相关文件，编辑代码，运行命令，观察结果，再根据失败恢复。文件系统提供工作空间，测试和检查提供外部反馈。
+
+```mermaid
+flowchart LR
+  A[理解任务] --> B[搜索与定位]
+  B --> C[编辑文件]
+  C --> D[运行检查]
+  D --> E{结果是否满足}
+  E -- 否 --> B
+  E -- 是 --> F[交付与记录]
+```
+
+图：Coding Agent 的核心不是一次生成，而是由外部结果驱动的循环。
+
+## 代码也能约束业务
+
+把规则写进 schema、测试、校验器和数据结构，比只写在提示词中更容易复现。多媒体生成、页面构建和数据处理都可以用代码把输入、输出和验收固定下来。
+
+## 安全边界
+
+文件写入、命令执行、网络访问、密钥读取和部署都需要明确权限。失败恢复要保留现场，避免为了“跑通”而删除证据或扩大权限。

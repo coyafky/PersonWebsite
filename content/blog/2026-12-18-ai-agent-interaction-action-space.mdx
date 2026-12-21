@@ -1,0 +1,42 @@
+---
+title: "Agent 交互扩展：异步事件、语音、Computer Use 与 VLA"
+date: "2026-12-22"
+summary: "从观测空间和动作空间出发，理解事件驱动、语音交互、Computer Use 和机器人 VLA 如何扩展 Agent 与世界的接口。"
+tags:
+  - "AI Agent"
+  - "Computer Use"
+  - "语音交互"
+  - "异步系统"
+status: published
+lang: zh
+series: "深入理解 AI Agent：设计原理与工程实践"
+seriesOrder: 6
+domains: [ai-native]
+format: tutorial
+englishSummary: "从观测空间和动作空间出发，理解事件驱动、语音交互、Computer Use 和机器人 VLA 如何扩展 Agent 与世界的接口。"
+---
+<Callout type="info" title="交互就是观测与动作空间的扩展">Agent 的能力取决于它能观察到什么、能做什么，以及这些接口是否及时、可靠和可验证。</Callout>
+
+## 从同步请求到异步事件
+
+邮件、Webhook、定时任务和消息通知会让世界主动找上门。异步系统需要事件 ID、幂等处理、重试、超时、状态和人工接管。
+
+```mermaid
+flowchart LR
+  A[邮件 / Webhook / 定时器] --> B[事件接入层]
+  B --> C[标准化事件]
+  C --> D[Agent 处理]
+  D --> E[工具动作]
+  E --> F[结果与通知]
+  F --> G[审计与恢复]
+```
+
+图：不同来源应先统一成事件，再进入 Agent 处理链。
+
+## 语音和 Computer Use
+
+语音扩展输入输出通道，Computer Use 扩展视觉观察和界面动作，机器人 VLA 则把动作连接到物理环境。接口越接近真实世界，延迟、安全和失败恢复越重要。
+
+## 可靠异步的检查
+
+确认事件不会重复执行，失败可重试，长任务有状态，用户能看到进度，危险动作能暂停并转交人工。

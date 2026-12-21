@@ -1,0 +1,99 @@
+---
+title: "如何用 Claude Code 和 AI Agent 运营 Shopify：从项目记忆到安全执行"
+date: "2026-12-18"
+summary: "建立 Shopify 项目记忆、CLI 与 MCP 环境、商品上新、促销、销售分析和 SEO 审计流程，让 AI Agent 在权限、审批、日志和测试边界内工作。"
+tags: ["Shopify", "AI Agent", "Claude Code", "MCP", "电商运营"]
+status: draft
+lang: zh
+series: "Shopify 电商工程与运营"
+seriesOrder: 2
+domains: [ecommerce, ai-native]
+format: playbook
+englishSummary: "A governed Shopify AI operations workflow covering project memory, CLI and MCP setup, product work, promotions, analytics and SEO audits."
+---
+
+<Callout type="warning" title="先在低风险环境验证">本文来自一份 Shopify AI 实战教程。工具名称、安装方式和 API 能力会变化。先在 Development Store 或测试主题中验证，再考虑受控写入生产环境。</Callout>
+
+## AI 运营的核心不是“让 Agent 自己做完”
+
+AI 可以准备商品、生成文案、分析销售、设计促销、搭建落地页和提出 SEO 建议。真正的工程问题是如何让它理解业务、使用正确资料，并且在每次写入前留下可审计证据。
+
+```mermaid
+flowchart LR
+  A[项目规则与资料] --> B[Agent 读取与规划]
+  B --> C[只读检查]
+  C --> D[人工审批]
+  D --> E[受控写入]
+  E --> F[预览与测试]
+  F --> G[日志与复盘]
+  G --> A
+```
+
+图：AI 运营要形成“规则、只读、审批、写入、验证、记录”的闭环。
+
+## 先建立项目工作区
+
+建议把项目规则、店铺登记、品牌资料、商品原图、处理图片、供应商资料、任务、工作流和日志分开保存。产品原图只读，处理后的图片进入独立目录，避免 Agent 混用素材。
+
+`CLAUDE.md` 或 `AGENTS.md` 负责入口规则，具体商品规范、SEO 规则和供应商资料放在独立文件中。`PROGRESS.md` 记录任务进度，`API_AUDIT_LOG.md` 记录工具动作，`DECISIONS.md` 记录长期决策，`INCIDENT_LOG.md` 记录异常。
+
+日志只写操作摘要和验证证据，不写 Token、Secret 或客户个人信息。工具没有暴露 endpoint 时，应如实记录工具动作，不要自行编造 API 地址。
+
+## 工具环境先做只读盘点
+
+接入 Shopify CLI、MCP 或 AI Toolkit 前，先检查版本、来源、维护状态、连接的店铺、权限范围和只读测试结果。不要因为教程展示过某个工具，就把它变成所有店铺的固定依赖。
+
+创建 Custom App 也应先证明现有官方集成无法满足需求，再讨论 scopes、审批和回收方式。认证通过官方交互流程完成，凭证不进入聊天和项目文件。
+
+## 商品上新要从真实资料开始
+
+Agent 可以准备标题、描述、变体结构、SEO 摘要、图片 alt、Collection 建议和 Metafields 数据包。但人工必须核验图片对应关系、颜色、尺寸、库存、价格、材质和产品声明。
+
+缺失资料标记为待确认。新商品默认创建为 Draft，完成后台字段检查和前台 Preview 后，再提交发布审批。
+
+## Bundle 与促销先写方案
+
+“购买两件指定商品，节省 20%”看似简单，实际需要定义参与商品、是否允许混合变体、折扣作用于商品还是订单、叠加规则、时间范围、市场、币种、退款处理和折后毛利。
+
+如果创建动作可能立即生效，Agent 第一步只应生成本地促销方案，等待人工批准后再写入平台。课程中的“8 周库存覆盖”只是示例，不是所有商品的默认阈值。
+
+## Listicle 页面要借鉴结构，保留原创
+
+参考页面截图可以帮助 Agent 理解模块、图片比例、标题层级和 CTA。实现时仍要使用本店真实商品、原创文案和有授权的素材，不复制竞品图片、评价、品牌资产或页面文本。
+
+推荐顺序是参考分析、页面结构、文案草稿、图片匹配、非发布主题实现、桌面与移动端检查、追踪检查、人工审批和上线。
+
+## 销售分析不只看收入
+
+除了销售额和畅销商品，还可以分析产品转化率、退货率、折扣使用、退款原因、客户投诉、复购、库存覆盖和同期变化。AI 应把指标转成可验证的问题，例如某个商品是否收入高但退货也高，某个折扣是否带来增量。
+
+订单与客户反馈结合时，先做权限核验和脱敏，优先使用聚合数据。
+
+## SEO 要先生成计划
+
+不要直接让 Agent “优化整个网站”。更稳妥的流程是先审计商品页、集合页、Title、Meta、H1、Alt Text、Canonical、Robots、Sitemap、Redirect、内容意图和转化影响，再由负责人批准具体改动。
+
+批量修改 URL、Canonical、Robots 或主题模板前，必须保留回滚方案和回归测试。
+
+## 多 Agent 要按职责拆分
+
+| Agent | 职责 |
+| --- | --- |
+| Product Ops | 商品资料、变体、Draft 上新 |
+| Merchandising & CRO | Bundle、促销、Listicle |
+| Analytics | 销售、退货、库存与客户反馈 |
+| SEO & GEO | 搜索优化与内容结构 |
+| Store Maintenance | 主题、导航、性能和日常维护 |
+
+拆分职责可以减少上下文混乱，但每个 Agent 仍要遵守同一套权限、审批、日志和测试规则。
+
+## 安全执行清单
+
+- 先确认当前店铺和环境。
+- 先做只读检查，再提出写入计划。
+- 写入动作前明确对象、范围和影响。
+- 生产主题、价格、促销、权限和 SEO 批量修改需要人工批准。
+- 完成后检查后台结果、前台预览、日志和回滚方式。
+- 任务结束后更新进度、决策和审计记录。
+
+这篇文章与 [Shopify 电商建站路线图](/blog/2026-12-18-shopify-ecommerce-development-roadmap)配套，前者负责平台与业务基础，本文负责 AI 运营治理。

@@ -1,0 +1,43 @@
+---
+title: "图标、按钮与反馈状态：让每次交互都得到回应"
+date: "2026-12-18"
+summary: "从图标尺寸、CTA 层级到悬停、按下、禁用、加载、校验和成功状态，建立用户能够理解的交互反馈。"
+tags:
+  - "UI/UX"
+  - "按钮设计"
+  - "交互反馈"
+  - "图标"
+status: draft
+lang: zh
+series: "UI/UX 设计与界面工程"
+seriesOrder: 7
+domains: [creative-production]
+format: tutorial
+englishSummary: "Design icons, button hierarchy and feedback states so every user action is recognizable, responsive and confirmable."
+---
+<Callout type="info" title="每一次交互都需要回应">用户点击、输入、选择、提交或等待时，界面都要让人知道发生了什么，以及下一步是否可继续。</Callout>
+
+## 图标与按钮先建立识别规则
+
+图标尺寸、线宽和对齐应与文字系统协调。按钮要区分主要、次要、幽灵和危险操作。文案应说明动作结果，不能只依赖图标让用户猜测。
+
+## 状态是组件的一部分
+
+一个按钮至少要考虑默认、悬停、按下、聚焦、禁用和加载。输入框要有空值、输入中、错误、成功和提交中的反馈。状态越完整，组件越接近真实可用。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Default
+  Default --> Hover
+  Hover --> Pressed
+  Pressed --> Loading
+  Loading --> Success
+  Loading --> Error
+  Default --> Disabled
+```
+
+图：交互状态应形成可理解的状态机，而不是零散的视觉样式。
+
+## 反馈要及时且可解释
+
+复制成功可以用 Toast 或按钮状态变化确认。提交失败要说明问题和修正方式。加载时要保留任务上下文，避免用户以为页面失去响应。

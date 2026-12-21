@@ -1,0 +1,2020 @@
+---
+title: "SEO 审计六大领域：可索引性、技术、内容、链接、本地与结构化数据"
+date: "2026-12-18"
+summary: "系统学习 Indexability、Technical、Content、Link Profile、Local 和 Structured Data 六大 SEO 审计领域，结合 Google Search Central 官方文档与 B2B/B2C 实战。"
+tags:
+  - "SEO"
+  - "SEO 审计"
+  - "审计领域"
+status: draft
+cover: "/images/blog/2026-12-18-seo-audit-areas/cover.webp"
+coverAlt: "旧纸拼贴风的 SEO 工作流程封面，展示从问题研究到内容、验证和迭代的闭环"
+lang: zh
+series: "SEO 基础"
+seriesOrder: 24.2
+domains: [digital-marketing]
+format: tutorial
+englishSummary: "The six SEO audit areas: indexability, technical, content, link profile, local and structured data, with Google Search Central references."
+---
+
+
+
+> Audit Planning 决定如何开展审计；Audit Areas 决定具体检查什么。本课把网站审计拆成六个领域：索引资格、技术 SEO、内容质量、外部链接画像、本地 SEO 和结构化数据。
+
+本课根据 SEO Roadmap 中 `SEO Audits → Audit Areas` 的六个子模块展开：
+
+1. Indexability Review — 索引资格审查；
+2. Technical Review — 技术 SEO 审查；
+3. Content Review — 内容审查；
+4. Link Profile Review — 外部链接画像审查；
+5. Local Review — 本地 SEO 审查；
+6. Structured Data Review — 结构化数据审查。
+
+本课以 Google Search Central、Google Business Profile 官方政策和 Search Console 文档为主要依据。第三方 SEO 工具用于发现线索和组织数据，不能代替 Google 的实际抓取、索引或排名判断。
+
+---
+
+<Callout type="info" title="这篇文章的依据">
+本文整理自 SEO Foundations 课程第 24 讲「SEO Audits」的讲义。文中的轮毂 B2B 与饰品 B2C 案例为演示业务；操作规则以 Google Search Central 官方文档为准。
+</Callout>
+
+![SEO 工作流程架构图：从问题与目标，经研究与结构、内容与技术，进入验证与迭代，再回到下一轮优化](/images/blog/2026-12-18-seo-audit-areas/01-seo-workflow.webp)
+
+图注：这张图把本文的核心工作链压缩成四步，具体方法和案例见正文。
+
+
+## 课程导航
+
+| Part | Audit Area | 核心问题 |
+|---|---|---|
+| 01 | Indexability Review | 页面是否具备被索引的资格？Google 选择了哪个 URL？ |
+| 02 | Technical Review | 网站技术实现是否妨碍抓取、渲染、访问和使用？ |
+| 03 | Content Review | 内容是否准确、原创、有用，并满足用户任务？ |
+| 04 | Link Profile Review | 网站获得了哪些外部链接？是否存在操纵链接的风险？ |
+| 05 | Local Review | 如果业务符合资格，本地信息和 Google Business Profile 是否准确？ |
+| 06 | Structured Data Review | 结构化数据是否真实、有效、符合 Google 功能政策？ |
+
+### Learning Objectives｜学习目标
+
+完成本课后，你应该能够：
+
+- 区分 Crawling、Indexing、Indexability 和 Ranking；
+- 使用 Search Console、URL Inspection、Sitemaps 和爬虫数据检查索引问题；
+- 检查 HTTP 状态码、重定向、Canonical、JavaScript、移动端和 Core Web Vitals；
+- 使用 Google 的 people-first 内容原则评估内容，而不是单纯看字数或关键词密度；
+- 分析 referring domains、link relevance、anchor text 和 link spam 风险；
+- 判断企业是否符合 Google Business Profile 资格；
+- 检查 JSON-LD、Schema 类型、属性、页面可见内容和富媒体搜索结果资格；
+- 将六类审计发现整理成证据充分、优先级清晰的修复任务。
+
+---
+
+## PART 01 — Indexability Review｜索引资格审查
+
+### 1.1 Indexability 是什么？
+
+Indexability 指一个 URL 是否具备进入搜索引擎索引的条件。
+
+需要区分四个概念：
+
+- **Discovery**：搜索引擎是否发现 URL；
+- **Crawling**：搜索引擎是否访问 URL 并获取内容；
+- **Indexability**：页面是否允许并具备被索引的条件；
+- **Indexing**：搜索引擎是否实际将页面纳入索引。
+
+一个页面可以被发现，但尚未被抓取；可以被抓取，但因为 `noindex` 而不应进入索引；也可以技术上允许索引，但 Google 最终仍选择不收录，或选择另一个 Canonical URL。
+
+因此：
+
+**Indexable ≠ Indexed。**
+
+Google 不保证任何特定 URL 一定会被抓取或编入索引。Sitemap 也不能保证索引或提高排名。
+
+官方参考：
+- Google Search Crawling and Indexing FAQ：https://developers.google.com/search/help/crawling-index-faq
+- Block Search Indexing with noindex：https://developers.google.com/search/docs/crawling-indexing/block-indexing
+
+### 1.2 Indexability Audit 的检查对象
+
+建议逐项检查：
+
+1. HTTP Status Code；
+2. Robots.txt；
+3. Meta Robots；
+4. X-Robots-Tag；
+5. Canonical URL；
+6. XML Sitemap；
+7. Internal Links；
+8. Duplicate / Near-Duplicate URLs；
+9. Google-selected Canonical；
+10. Search Console Indexing Status。
+
+### 1.3 HTTP Status Code Review
+
+| Status | Meaning | Audit Interpretation |
+|---|---|---|
+| 200 | OK | 页面成功响应，继续检查内容与索引指令 |
+| 301 | Permanent Redirect | 检查目标 URL 是否正确 |
+| 302 | Temporary Redirect | 检查临时重定向是否符合真实意图 |
+| 304 | Not Modified | 缓存验证响应，不能简单当作错误 |
+| 401 | Unauthorized | 检查页面是否本应公开 |
+| 403 | Forbidden | 检查访问权限和服务器规则 |
+| 404 | Not Found | 确认是否真实不存在、是否仍被内部链接引用 |
+| 410 | Gone | 表示资源已永久移除 |
+| 429 | Too Many Requests | 检查请求频率限制 |
+| 5xx | Server Error | 检查服务器稳定性和可用性 |
+
+不要看到 404 就一律重定向首页。先判断旧 URL 是否有真实替代页面；没有相关替代内容时，返回适当的 404 或 410 可能更准确。
+
+### 1.4 Robots.txt vs Meta Robots vs X-Robots-Tag
+
+这是 SEO 中最容易混淆的知识点之一。
+
+| Mechanism | Main Function | Scope |
+|---|---|---|
+| robots.txt | 控制爬虫是否允许抓取 URL | URL 路径或资源规则 |
+| meta robots | 控制 HTML 页面索引和搜索展示 | 单个 HTML 页面 |
+| X-Robots-Tag | 通过 HTTP Header 控制索引和搜索展示 | HTML 与非 HTML 资源 |
+
+#### robots.txt
+
+用于抓取控制，不是可靠的索引移除机制。
+
+如果 URL 被 robots.txt 阻止，Google 可能无法读取页面中的 `noindex`。
+
+#### Meta Robots
+
+例如：
+
+```html
+<meta name="robots" content="noindex, follow">
+```
+
+表示页面不应出现在搜索结果中，但允许爬虫跟随页面链接。
+
+#### X-Robots-Tag
+
+适用于 PDF、图片等非 HTML 资源：
+
+```http
+X-Robots-Tag: noindex
+```
+
+**重要：** 如果需要 Google 读取 `noindex`，就不能同时用 robots.txt 阻止 Googlebot 抓取包含该指令的 URL。
+
+官方文档：
+https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+
+### 1.5 Canonical Review
+
+Canonical 用于向搜索引擎表达一组重复或高度相似页面中，哪个 URL 是首选版本。
+
+例如：
+
+```text
+/products/wheels
+/products/wheels?sort=price
+/products/wheels?utm_source=email
+```
+
+如果这些 URL 的主要内容相同，网站需要明确它们的规范化关系。
+
+常见检查项：
+
+- 是否存在自引用 Canonical；
+- Canonical 是否指向正确页面；
+- 是否指向 404；
+- 是否指向 noindex 页面；
+- 是否指向重定向 URL；
+- Sitemap 是否使用首选 Canonical；
+- 内部链接是否指向规范 URL；
+- 多语言页面是否错误地全部指向同一个语言版本。
+
+Google 将 Redirect、`rel="canonical"` 和 Sitemap 作为不同强度的规范化信号；Canonical 是提示，不是强制命令，Google 可能选择不同的规范 URL。
+
+官方文档：
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+### 1.6 XML Sitemap Review
+
+检查：
+
+- Sitemap 是否可以访问；
+- 是否返回有效 XML；
+- 是否只包含希望被索引的 Canonical URL；
+- 是否包含 404 或重定向 URL；
+- 是否包含 noindex 页面；
+- `lastmod` 是否真实反映重大更新；
+- Sitemap Index 是否正常；
+- 多语言 Sitemap 是否正确表达语言关系。
+
+Sitemap 是 URL 发现和规范化提示的一部分，不是收录保证。
+
+### 1.7 Search Console Indexing Review
+
+重点查看：
+
+- Page Indexing；
+- Sitemaps；
+- URL Inspection；
+- Crawl Stats（适用时）；
+- Manual Actions；
+- Security Issues。
+
+常见状态包括：
+
+- Crawled - currently not indexed；
+- Discovered - currently not indexed；
+- Duplicate, Google chose different canonical than user；
+- Alternate page with proper canonical tag；
+- Excluded by ‘noindex’ tag；
+- Blocked by robots.txt；
+- Not found (404)；
+- Server error (5xx)。
+
+这些状态需要结合 URL 用途、页面质量、内部链接、服务器响应和 Sitemap 判断。不能把每一个未索引 URL 都视为错误。
+
+### 1.8 URL Inspection: Indexed Version vs Live Test
+
+URL Inspection 中需要区分：
+
+- Indexed URL：Google 已知的索引版本信息；
+- Live Test：对当前页面进行实时可访问性测试。
+
+实时测试通过不代表页面必然进入索引；索引版本也可能与当前刚修改的页面不同。
+
+建议抽样检查：
+
+1. 首页；
+2. 重要分类页；
+3. 核心产品页；
+4. OEM / ODM 页面；
+5. 重要博客；
+6. 多语言页面；
+7. 最近改版的页面。
+
+### 1.9 Indexability Audit Example
+
+```yaml
+indexability_finding:
+  id: IDX-001
+  url: "https://example.com/products/model-a"
+
+  expected:
+    indexable: true
+    canonical: "https://example.com/products/model-a"
+
+  observed:
+    meta_robots: "noindex"
+    sitemap_included: true
+    internal_links: 12
+
+  evidence:
+    - crawl_export
+    - rendered_html
+    - url_inspection
+
+  diagnosis:
+    type: conflicting_indexing_directives
+    status: confirmed
+
+  recommendation:
+    - confirm_business_indexing_intent
+    - correct_template_robots_configuration
+    - validate_after_deployment
+```
+
+以上是教学示例，不代表任何实际网站。
+
+### 1.10 Indexability Audit Checklist
+
+- [ ] 重要页面返回预期 HTTP 状态码；
+- [ ] robots.txt 没有误阻止重要页面；
+- [ ] Meta Robots 没有意外 noindex；
+- [ ] X-Robots-Tag 配置正确；
+- [ ] Canonical 指向预期 URL；
+- [ ] Sitemap 只包含合适的 URL；
+- [ ] 内部链接指向规范 URL；
+- [ ] 重复页面关系清晰；
+- [ ] Search Console 状态已抽样核验；
+- [ ] 关键页面的索引状态符合业务预期。
+
+---
+
+## PART 02 — Technical Review｜技术 SEO 审查
+
+### 2.1 Technical Review 是什么？
+
+Technical Review 是对网站底层实现和技术环境的审计。
+
+它关注的是：网站是否能够稳定、正确地向搜索引擎和用户提供页面内容。
+
+主要检查：
+
+1. HTTP Status Codes；
+2. Redirects；
+3. Canonical；
+4. Robots Directives；
+5. JavaScript Rendering；
+6. Mobile Experience；
+7. HTTPS；
+8. Core Web Vitals；
+9. Page Speed；
+10. Broken Links；
+11. Server Response；
+12. International Technical Setup。
+
+其中，Indexability Review 更集中于页面是否具备索引资格；Technical Review 则检查导致问题的技术实现和整个网站的运行质量。两个模块会有交集，但审计问题和修复任务应避免重复登记。
+
+### 2.2 HTTP and Redirect Review
+
+检查：
+
+- HTTP 是否重定向到 HTTPS；
+- www 与 non-www 是否统一；
+- 是否存在重定向循环；
+- 是否存在 Redirect Chains；
+- 是否存在无意义的跨域跳转；
+- 重要旧 URL 是否有正确的替代目标；
+- 服务器是否频繁返回 5xx；
+- 404 页面是否返回真实 404 状态码。
+
+示例：
+
+```text
+A → B → C → D
+```
+
+这是一个多跳重定向链。应评估是否可以让 A 直接指向最终目标 D。
+
+但不要只为了减少跳数就改变正确的业务路由。
+
+### 2.3 JavaScript SEO Review
+
+对 Next.js、React、Vue 网站，重点检查：
+
+- 初始 HTML 是否含有核心内容；
+- 页面是否能正确完成渲染；
+- Googlebot 是否可以访问必要的 JS 和 CSS；
+- 内部链接是否使用可抓取的链接形式；
+- 关键内容是否仅在用户交互后出现；
+- Meta Robots 与 Canonical 是否在渲染前后保持一致；
+- JS 错误是否导致页面内容缺失；
+- 产品规格和结构化数据是否正确生成。
+
+推荐对比：
+
+- View Source；
+- Rendered DOM；
+- Browser Console；
+- Screaming Frog HTML Crawl；
+- Screaming Frog JavaScript Crawl；
+- Search Console URL Inspection。
+
+官方文档：
+https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+
+### 2.4 Core Web Vitals Review
+
+Core Web Vitals 当前包含三个核心指标：
+
+| Metric | Measures | Good Threshold |
+|---|---|---:|
+| LCP | Largest Contentful Paint，加载性能 | ≤ 2.5 s |
+| INP | Interaction to Next Paint，交互响应 | ≤ 200 ms |
+| CLS | Cumulative Layout Shift，视觉稳定性 | ≤ 0.1 |
+
+这些是 Google 建议的良好用户体验阈值，通常按第 75 百分位数评估，并区分移动端和桌面端。
+
+#### LCP
+
+检查：
+
+- 首屏主图是否过大；
+- 服务器响应是否过慢；
+- 是否错误延迟加载首屏关键图片；
+- 字体和关键 CSS 是否阻塞渲染；
+- 是否存在不必要的第三方脚本。
+
+#### INP
+
+检查：
+
+- JavaScript 主线程是否繁忙；
+- 复杂交互是否造成长任务；
+- 事件处理是否过重；
+- 第三方脚本是否影响交互。
+
+#### CLS
+
+检查：
+
+- 图片是否声明宽高；
+- 字体加载是否导致布局变化；
+- 广告或弹窗是否突然插入；
+- 页面是否动态改变组件尺寸。
+
+工具：
+
+- PageSpeed Insights：https://pagespeed.web.dev/
+- Search Console Core Web Vitals；
+- Chrome DevTools；
+- Chrome UX Report。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/core-web-vitals
+
+### 2.5 Mobile Experience Review
+
+检查：
+
+- Responsive Layout；
+- Viewport；
+- Mobile Navigation；
+- Font Size；
+- Button Size；
+- Form Usability；
+- Image Scaling；
+- Horizontal Overflow；
+- Sticky Elements；
+- Mobile Product Gallery；
+- Mobile Checkout。
+
+不要只用桌面截图判断网站体验。应该在真实移动设备或可信的移动端测试环境中检查核心流程。
+
+### 2.6 Server and Resource Review
+
+检查：
+
+- DNS 和 TLS；
+- TTFB；
+- HTTP/2 或 HTTP/3 支持情况；
+- 图片格式与压缩；
+- CSS / JS 资源；
+- CDN；
+- 缓存；
+- 第三方脚本；
+- 服务器错误日志；
+- 静态资源可用性。
+
+TTFB 是诊断服务器响应的指标之一，不应单独当成 Google 排名因子。
+
+### 2.7 Technical Audit Example
+
+```yaml
+technical_finding:
+  id: TECH-001
+
+  title: "Large hero image delays LCP"
+
+  page_type: homepage
+
+  evidence:
+    tool: pagespeed_insights
+    device: mobile
+    metric: LCP
+    observed: null
+
+  diagnosis:
+    status: requires_validation
+    possible_causes:
+      - oversized_hero_image
+      - render_blocking_resources
+      - slow_server_response
+
+  recommendation:
+    - inspect_lcp_element
+    - optimize_image_delivery
+    - review_priority_loading
+    - remeasure_field_data
+```
+
+不要在没有实际测试数据的情况下填写虚构的性能数值。
+
+### 2.8 Technical Review Checklist
+
+- [ ] HTTP / HTTPS 统一；
+- [ ] www / non-www 统一；
+- [ ] Redirect Chains 和 Loops 已检查；
+- [ ] 404 / 5xx 已核验；
+- [ ] Canonical 与实际页面一致；
+- [ ] JavaScript 内容可正常渲染；
+- [ ] 移动端导航与交互正常；
+- [ ] LCP、INP、CLS 已测量；
+- [ ] 图片与字体加载策略合理；
+- [ ] 服务器响应和资源错误已检查。
+
+---
+
+## PART 03 — Content Review｜内容审查
+
+### 3.1 Content Review 是什么？
+
+Content Review 是评估网站内容是否真正满足目标受众需求、提供独特价值、保持事实准确并实现页面目的的过程。
+
+它不是简单检查：
+
+- 文章有多少字；
+- 关键词出现多少次；
+- 是否有 H1；
+- 是否使用 AI 写作。
+
+Google 的核心建议是 People-first Content：优先创建帮助真实用户的内容，而不是为了操纵搜索排名批量制造内容。
+
+官方文档：
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+### 3.2 Six Content Review Dimensions
+
+#### A. Search Intent Alignment
+
+检查页面是否满足用户搜索意图。
+
+例如：
+
+| Query | Expected Content |
+|---|---|
+| alloy wheel manufacturer | 制造商和供应能力介绍 |
+| forged vs cast wheels | 技术比较和选购信息 |
+| custom wheel offset | ET 定制说明和适配知识 |
+| gold hoop earrings | 商品集合页 |
+| how to clean gold plated jewelry | 教学文章 |
+
+如果用户希望找到产品，而页面只提供一篇宽泛的行业介绍，就可能存在意图错配。
+
+#### B. Topic Coverage
+
+检查：
+
+- 主题是否完整；
+- 核心问题是否回答；
+- 是否解释关键术语；
+- 是否提供真实案例；
+- 是否覆盖用户决策需要的信息；
+- 是否存在重要内容缺口。
+
+不要为了追求全面而加入无关内容。
+
+#### C. Originality and Added Value
+
+检查：
+
+- 是否提供原创数据；
+- 是否有实际产品图片；
+- 是否有制造过程记录；
+- 是否有专业人员审核；
+- 是否有真实测试和案例；
+- 是否只是重写其他网站已有内容。
+
+Google 的 Helpful Content 指南特别强调原创信息、完整描述、深入分析以及相较其他搜索结果的额外价值。
+
+#### D. Accuracy and Expertise
+
+检查：
+
+- 技术数据是否准确；
+- 规格是否经过核验；
+- 作者和审核人员是否真实；
+- 是否有可靠来源；
+- 是否存在夸大宣传；
+- 是否有过时信息。
+
+#### E. Readability and Structure
+
+检查：
+
+- 标题是否清楚；
+- 段落是否易读；
+- 表格是否帮助比较；
+- 图片是否支持理解；
+- 目录和导航是否合理；
+- 术语是否得到解释；
+- CTA 是否符合页面目的。
+
+#### F. Content Freshness
+
+检查：
+
+- 产品信息是否过期；
+- 价格和库存是否准确；
+- 法规和标准是否更新；
+- 旧链接是否失效；
+- 文章是否需要更新；
+- 更新时间是否真实反映实质变化。
+
+不要仅仅修改发布日期来制造内容更新的假象。
+
+### 3.3 E-E-A-T: How to Use It Correctly
+
+E-E-A-T 指：
+
+- Experience；
+- Expertise；
+- Authoritativeness；
+- Trustworthiness。
+
+它是评估内容质量的概念框架，不是一个单独的排名分数，也不应把它误称为单一排名因子。
+
+建议从实际证据入手：
+
+| Dimension | Evidence |
+|---|---|
+| Experience | 实际产品、项目和使用经验 |
+| Expertise | 专业人员、技术解释和审核 |
+| Authoritativeness | 行业认可、专业引用、可信资源 |
+| Trustworthiness | 公司信息、联系方式、准确性和透明度 |
+
+Google 强调 Trust 是 E-E-A-T 中最重要的部分，并建议从 Who、How、Why 的角度检查内容。
+
+### 3.4 B2B Content Review: Alloy Wheels
+
+轮毂产品页面应该审查：
+
+- Wheel Size；
+- Diameter；
+- Width；
+- PCD；
+- ET / Offset；
+- Center Bore；
+- Bolt Pattern；
+- Load Rating；
+- Weight；
+- Material；
+- Manufacturing Process；
+- Finish；
+- Vehicle Fitment；
+- OEM / ODM Capability。
+
+重点不是把这些词全部塞入页面，而是确保采购商能够准确判断产品是否符合需求。
+
+示例：
+
+```yaml
+content_audit:
+  page_type: product_detail
+
+  product:
+    model: "FH-1105"
+    size: "17x7.5"
+    offset: "ET40"
+    pcd: "100-114.3"
+    center_bore: "73.1"
+    load_rating_kg: 690
+
+  review:
+    specification_accuracy: pending
+    unique_description: pending
+    product_images: pending
+    fitment_information: pending
+    inquiry_cta: pending
+```
+
+以上字段用于展示审计结构；实际参数应以产品技术资料为准。
+
+### 3.5 B2C Content Review: Jewelry
+
+饰品商品页面应该审查：
+
+- Material；
+- Plating；
+- Dimensions；
+- Weight；
+- Color Variants；
+- Stone Details；
+- Product Photography；
+- Care Instructions；
+- Shipping Information；
+- Return Policy；
+- Product Reviews；
+- Variant Accuracy。
+
+特别注意材质和电镀信息不能夸大。例如不能将普通合金电镀产品描述成实心黄金。
+
+### 3.6 Content Audit Matrix
+
+| Check | Pass Condition |
+|---|---|
+| Intent | 内容满足目标搜索意图 |
+| Accuracy | 数据经过核实 |
+| Originality | 提供独特信息或价值 |
+| Completeness | 回答主要用户问题 |
+| Expertise | 有可信的专业证据 |
+| Readability | 易于阅读和理解 |
+| Freshness | 重要信息仍然有效 |
+| Conversion | 页面有清晰的下一步行动 |
+
+### 3.7 Content Review Checklist
+
+- [ ] 搜索意图匹配；
+- [ ] 内容主题完整；
+- [ ] 原创信息充分；
+- [ ] 事实和产品数据准确；
+- [ ] 作者和专业背景真实；
+- [ ] 页面结构清晰；
+- [ ] 图片和视频有实际价值；
+- [ ] 没有关键词堆砌；
+- [ ] 没有无意义的批量生成页面；
+- [ ] CTA 与用户任务匹配。
+
+---
+
+## PART 04 — Link Profile Review｜外部链接画像审查
+
+### 4.1 What Is a Link Profile?
+
+Link Profile 是指网站从外部互联网获得的链接整体情况。
+
+一个网站的外部链接可能来自：
+
+- 行业媒体；
+- 专业协会；
+- 合作伙伴；
+- 供应商；
+- 客户；
+- 博客；
+- 新闻报道；
+- 行业目录；
+- 论坛；
+- 社交媒体；
+- 低质量自动化链接网络。
+
+审计的目的不是简单追求更多 Backlinks，而是理解链接来源、上下文、相关性和风险。
+
+### 4.2 Six Link Profile Review Dimensions
+
+#### A. Referring Domains
+
+检查：
+
+- 有多少独立域名引用网站；
+- 哪些域名最重要；
+- 是否存在大量低质量域名；
+- 新增和丢失域名趋势；
+- 是否存在异常增长；
+- 链接是否指向重要页面。
+
+注意：Referring Domains 数量不等于链接质量，也不是 Google 的公开排名评分。
+
+#### B. Link Relevance
+
+检查来源网站是否与业务领域相关。
+
+轮毂行业的相关来源可能包括：
+
+- Automotive Aftermarket；
+- Wheel & Tire Media；
+- Automotive Distributors；
+- Industry Associations；
+- Automotive Trade Shows；
+- Technical Publications。
+
+饰品行业的相关来源可能包括：
+
+- Jewelry Publications；
+- Fashion Media；
+- Accessories Blogs；
+- Retail Industry Publications；
+- Jewelry Trade Associations。
+
+相关性应该结合链接上下文判断，而不是只根据域名中是否包含关键词判断。
+
+#### C. Link Placement
+
+检查链接出现的位置：
+
+- 正文编辑性引用；
+- 资源列表；
+- 新闻报道；
+- 作者介绍；
+- 赞助内容；
+- 广告；
+- 页脚；
+- 评论区；
+- 用户生成内容。
+
+要判断链接是否自然、是否提供读者价值、是否正确标记付费或用户生成链接。
+
+#### D. Anchor Text Patterns
+
+检查：
+
+- Brand Anchors；
+- Naked URLs；
+- Generic Anchors；
+- Topical Anchors；
+- Exact-match Anchors；
+- Repeated Commercial Anchors。
+
+如果大量外部链接使用完全相同的商业关键词作为锚文本，需要调查来源和获取方式。
+
+但不要因为某个锚文本出现次数高，就直接认定网站违规。需要结合链接来源和实际行为判断。
+
+#### E. Link Quality Signals
+
+建议人工核查：
+
+- 网站是否真实存在；
+- 页面是否可访问；
+- 内容是否有实际价值；
+- 是否与主题相关；
+- 链接是否在合理上下文中；
+- 网站是否存在明显垃圾内容；
+- 链接是否通过付费或自动化方式获取；
+- 是否存在不自然的站群模式。
+
+第三方工具的 Domain Rating、Domain Authority、Toxicity Score 等指标属于工具自己的估算或分类，不是 Google 官方评分。
+
+#### F. Risk Assessment
+
+检查：
+
+- Paid Links；
+- Automated Link Building；
+- Excessive Link Exchanges；
+- Private Blog Networks；
+- Low-quality Directory Links；
+- Hidden Links；
+- Manipulative Guest Posts；
+- Spammy Widgets。
+
+Google 的 Link Spam 政策明确禁止以操纵排名为目的创建链接。
+
+官方文档：
+https://developers.google.com/search/docs/essentials/spam-policies
+
+### 4.3 Sponsored Links and Link Attributes
+
+对于广告或赞助链接，可以使用：
+
+```html
+<a href="https://example.com"
+   rel="sponsored">
+  Sponsored resource
+</a>
+```
+
+用户生成内容链接可以使用：
+
+```html
+<a href="https://example.com"
+   rel="ugc">
+  Community contribution
+</a>
+```
+
+`nofollow` 也可以用于不希望传递链接背书的情况。
+
+Google 推荐根据链接性质使用相应属性，而不是对所有外链统一添加 nofollow。
+
+参考：
+https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+
+### 4.4 Disavow Links: Do Not Use It Casually
+
+这是外链审计中非常重要的风险控制原则。
+
+Google 明确表示，大多数网站不需要使用 Disavow Links Tool。
+
+通常只有在以下条件同时成立时，才应考虑：
+
+1. 存在相当数量的垃圾、人工或低质量外链；
+2. 这些链接已经导致，或很可能导致 Manual Action。
+
+应该优先尝试移除违反政策的链接，再根据实际情况考虑 Disavow。
+
+不要因为第三方工具给某个链接标注 Toxic，就把所有这类链接直接加入 Disavow 文件。
+
+官方说明：
+https://support.google.com/webmasters/answer/2648487
+
+### 4.5 Link Profile Audit Workflow
+
+```text
+Export Backlinks
+       |
+       v
+Normalize Domains & URLs
+       |
+       v
+Group by Referring Domain
+       |
+       v
+Review Link Context
+       |
+       v
+Check Anchor Patterns
+       |
+       v
+Identify Manipulative Schemes
+       |
+       v
+Validate Manual Actions
+       |
+       v
+Create Link Action Register
+```
+
+### 4.6 Link Audit Example
+
+```yaml
+link_finding:
+  id: LINK-001
+
+  source_domain: "example-industry-media.com"
+  target_url: "https://example.com/oem-odm"
+
+  placement: editorial_article
+  anchor_type: branded
+
+  relevance:
+    status: relevant
+    reason: "Automotive manufacturing topic"
+
+  acquisition:
+    type: earned
+    verified: true
+
+  risk:
+    level: low
+
+  action:
+    type: retain
+    reason: "Relevant editorial reference"
+```
+
+这只是教学结构，不代表真实域名或真实链接。
+
+### 4.7 Link Profile Review Checklist
+
+- [ ] 导出外链和 Referring Domains；
+- [ ] 检查新增与丢失链接；
+- [ ] 检查来源网站真实性；
+- [ ] 检查链接上下文；
+- [ ] 检查锚文本分布；
+- [ ] 检查商业付费链接；
+- [ ] 检查自动化链接模式；
+- [ ] 查看 Search Console Manual Actions；
+- [ ] 不滥用 Disavow；
+- [ ] 制定可追踪的链接获取策略。
+
+---
+
+## PART 05 — Local Review｜本地 SEO 审查
+
+### 5.1 Local SEO 是什么？
+
+Local SEO 是面向特定地理区域的搜索优化。
+
+常见搜索：
+
+- wheel repair near me；
+- jewelry store in New York；
+- auto parts supplier in Los Angeles；
+- local jewelry manufacturer；
+- alloy wheel shop near me。
+
+Local SEO 涉及：
+
+- Google Business Profile；
+- Local Landing Pages；
+- NAP Consistency；
+- Local Citations；
+- Reviews；
+- Local Business Schema；
+- Local Search Performance。
+
+但要先区分：
+
+**并不是所有拥有公司官网的企业，都有资格创建 Google Business Profile。**
+
+### 5.2 Google Business Profile Eligibility
+
+Google 的官方资格要求之一是：企业必须在公布的营业时间内与客户发生面对面接触。
+
+例如：
+
+- 客户可以实际到访的门店；
+- 在客户所在地提供服务的服务区域企业；
+- 符合政策要求的实体业务。
+
+纯线上品牌、纯线上组织以及不符合面对面服务条件的业务不具备资格。
+
+官方资格文档：
+https://support.google.com/business/answer/13763036
+
+#### 对跨境 B2B 业务的特别提醒
+
+如果企业是：
+
+- 外贸中间商；
+- 线上采购服务；
+- 只通过邮件或网络联系客户；
+- 没有符合条件的客户接待地点；
+
+不要为了本地 SEO 随意创建 Google Business Profile。
+
+如果企业有真实的工厂或办公室，并且该地点符合 Google 对客户面对面接触、地址和代表权限的要求，再评估是否可以创建。
+
+### 5.3 Three Local Ranking Factors
+
+Google 官方公开说明，本地结果主要考虑：
+
+1. Relevance；
+2. Distance；
+3. Prominence。
+
+#### Relevance
+
+企业资料与用户搜索需求的匹配程度。
+
+#### Distance
+
+企业位置与搜索者或指定地点之间的距离。
+
+#### Prominence
+
+企业在现实世界和网络中的知名程度，可能涉及网站链接、媒体信息、评价等信号。
+
+Google 不允许通过付费购买本地自然排名。
+
+官方参考：
+https://support.google.com/business/answer/7091
+
+### 5.4 Google Business Profile Review
+
+对于符合资格的企业，检查：
+
+- Business Name；
+- Primary Category；
+- Additional Categories；
+- Address；
+- Service Area；
+- Phone；
+- Website；
+- Opening Hours；
+- Business Description；
+- Photos；
+- Products / Services；
+- Reviews；
+- Ownership and Verification。
+
+公司名称必须与现实世界中使用的名称一致，不要为了关键词排名在名称中随意堆砌服务词。
+
+### 5.5 NAP Consistency
+
+NAP 指：
+
+- Name；
+- Address；
+- Phone。
+
+检查：
+
+- 官网；
+- Google Business Profile；
+- 行业目录；
+- 商业协会；
+- 社交主页；
+- 地图平台；
+- 合作伙伴资料。
+
+需要保证企业身份和联系方式准确一致。
+
+不同国家的电话号码、地址格式和语言形式可能不同，不应机械要求所有格式完全相同；核心是信息能够准确对应同一真实实体。
+
+### 5.6 Local Landing Pages
+
+如果企业确实服务多个地区，可以建立真实有价值的地区页面。
+
+例如：
+
+```text
+/locations/new-york/
+/locations/los-angeles/
+/locations/chicago/
+```
+
+但不能只替换城市名，批量生成内容几乎完全相同的地区页面。
+
+真正有价值的地区页面应包含：
+
+- 实际服务范围；
+- 当地客户需求；
+- 真实项目或服务信息；
+- 当地联系方式（如适用）；
+- 交付和服务说明；
+- 有用的本地资源。
+
+### 5.7 Local Citations and Reviews
+
+检查：
+
+- 是否出现在相关行业目录；
+- 企业名称是否准确；
+- 地址和联系方式是否有效；
+- 是否存在重复资料；
+- 客户评价是否真实；
+- 是否有及时、专业的回复；
+- 是否存在诱导评价或虚假评价。
+
+不要购买虚假评价，也不要通过不当方式要求客户只留下正面评价。
+
+### 5.8 Local Review Checklist
+
+- [ ] 企业是否符合 GBP 资格；
+- [ ] Business Profile 信息是否真实；
+- [ ] 主要分类是否准确；
+- [ ] 地址和服务范围是否准确；
+- [ ] NAP 是否一致；
+- [ ] 地区页面是否提供真实价值；
+- [ ] 行业目录资料是否准确；
+- [ ] 评价是否真实合规；
+- [ ] 本地搜索表现是否按地区分析；
+- [ ] 没有虚构办公地点或服务区域。
+
+---
+
+## PART 06 — Structured Data Review｜结构化数据审查
+
+### 6.1 Structured Data 是什么？
+
+Structured Data 是使用标准化格式描述网页内容的数据。
+
+它帮助搜索引擎理解页面中描述的实体和属性。
+
+常见技术格式：
+
+- JSON-LD；
+- Microdata；
+- RDFa。
+
+Google 推荐使用 JSON-LD，但是否使用某一种格式并不意味着一定会显示富媒体搜索结果。
+
+### 6.2 Schema.org vs Google Search Features
+
+需要理解三个层次：
+
+1. Schema.org Vocabulary：定义实体类型和属性；
+2. Structured Data Implementation：在页面中实际添加标记；
+3. Google Rich Result Eligibility：是否满足 Google 某种搜索展示功能的资格。
+
+有 Schema.org 标记不等于 Google 支持该类型的富媒体展示。
+
+有效的 Schema 也不保证一定显示 Rich Results。
+
+### 6.3 Common Structured Data Types
+
+| Schema Type | Typical Use |
+|---|---|
+| Organization | 公司组织信息 |
+| LocalBusiness | 符合条件的本地业务 |
+| Product | 单个商品或产品 |
+| Article | 文章 |
+| BreadcrumbList | 面包屑导航 |
+| WebSite | 网站实体信息 |
+| Person | 人物实体 |
+| VideoObject | 视频内容 |
+| Event | 活动 |
+| Offer | 商品或服务报价信息 |
+
+必须按照页面实际内容和 Google 对具体搜索功能的支持情况选择类型。
+
+### 6.4 Organization Schema Review
+
+适用于描述公司组织实体。
+
+检查：
+
+- `@type`；
+- `name`；
+- `url`；
+- `logo`；
+- `sameAs`；
+- `contactPoint`；
+- `address`（如果适用）；
+- 实体信息是否与页面一致。
+
+示例：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Example Manufacturing",
+  "url": "https://example.com/",
+  "logo": "https://example.com/logo.png"
+}
+```
+
+不要把示例中的公司信息直接复制到真实网站。
+
+### 6.5 Product Schema Review
+
+对于 B2C 饰品商品页面，可以检查：
+
+- `name`；
+- `image`；
+- `description`；
+- `sku`；
+- `brand`；
+- `offers`；
+- `price`；
+- `priceCurrency`；
+- `availability`；
+- `aggregateRating`（仅在真实、符合规则时）。
+
+Google 的 Product 搜索功能有特定适用范围。Product Rich Results 主要适用于单个产品页面或同一产品的不同变体，而不是普通商品集合列表。
+
+对于 Merchant Listings，还需要遵守相应的商品数据要求。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+
+### 6.6 Article Schema Review
+
+对于博客内容：
+
+- `headline`；
+- `image`；
+- `author`；
+- `datePublished`；
+- `dateModified`；
+- `publisher`；
+- `mainEntityOfPage`（适用时）。
+
+需要确保标记的数据与用户看到的页面内容一致。
+
+### 6.7 BreadcrumbList Review
+
+面包屑结构可以表达页面在网站层级中的位置。
+
+示例：
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Products",
+      "item": "https://example.com/products/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Model A"
+    }
+  ]
+}
+```
+
+注意：Google 搜索结果中的面包屑展示不一定完全照搬页面中的标记。
+
+### 6.8 Structured Data Validation
+
+建议建立四层验证：
+
+#### Layer 1 — Syntax Validation
+
+检查 JSON-LD 是否是合法 JSON。
+
+#### Layer 2 — Schema Vocabulary Validation
+
+检查类型、属性和数据类型是否符合 Schema.org 定义。
+
+工具：
+https://validator.schema.org/
+
+#### Layer 3 — Google Rich Results Test
+
+检查是否满足 Google 支持的富媒体搜索结果功能要求。
+
+工具：
+https://search.google.com/test/rich-results
+
+#### Layer 4 — Search Console Monitoring
+
+检查：
+
+- Enhancements；
+- Rich Result Reports；
+- Invalid Items；
+- Valid Items；
+- Manual Actions；
+- URL Inspection。
+
+注意：Rich Results Test 通过不保证 Google 一定展示富媒体结果。
+
+### 6.9 Structured Data Quality Rules
+
+Google 的通用结构化数据政策要求：
+
+- 数据必须真实；
+- 标记内容必须与页面可见内容一致；
+- 不得标记虚假评价；
+- 不得标记与页面无关的实体；
+- 不得误导用户；
+- 必须遵守具体搜索功能的内容政策；
+- 页面必须允许 Googlebot 正常访问。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+### 6.10 Review Schema Special Warning
+
+不要将自己企业官网中的自我评价，直接标记为可以获得 Google 星级评价展示的 Review / AggregateRating。
+
+Google 对自有 LocalBusiness 或 Organization 的 Self-serving Reviews 有明确限制。
+
+另外，不要汇总其他网站的评分，再将其标记成自己网站上的真实用户评分。
+
+官方文档：
+https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+
+### 6.11 Structured Data Audit Example
+
+```yaml
+structured_data_audit:
+  url: "https://example.com/products/earrings-a"
+
+  expected_types:
+    - Product
+    - BreadcrumbList
+
+  checks:
+    json_syntax: pending
+    schema_properties: pending
+    rich_result_eligibility: pending
+    visible_content_match: pending
+    price_accuracy: pending
+    availability_accuracy: pending
+    image_validity: pending
+
+  evidence:
+    - rendered_html
+    - schema_validator
+    - rich_results_test
+
+  status: requires_validation
+```
+
+### 6.12 Structured Data Review Checklist
+
+- [ ] Schema 类型符合页面目的；
+- [ ] JSON-LD 语法正确；
+- [ ] 属性类型符合 Schema 定义；
+- [ ] 标记内容在页面中真实可见；
+- [ ] 商品价格和库存准确；
+- [ ] 图片 URL 可访问；
+- [ ] 没有虚假评价；
+- [ ] Google Rich Results Test 已检查；
+- [ ] Search Console 报告已检查；
+- [ ] 结构化数据没有被 robots 或 noindex 意外阻止。
+
+---
+
+## PART 07 — Six Audit Areas Comparison｜六大审计领域对比
+
+| Area | Main Question | Main Tools |
+|---|---|---|
+| Indexability | 是否具备索引资格？ | GSC, URL Inspection, Crawler |
+| Technical | 技术实现是否正常？ | Screaming Frog, PSI, DevTools |
+| Content | 内容是否真正满足用户需求？ | SERP, GSC, Manual Review |
+| Link Profile | 外链来源是否真实、相关、合规？ | GSC Links, Ahrefs, Semrush |
+| Local | 本地资料是否准确且符合资格？ | Google Business Profile, Maps |
+| Structured Data | 标记是否真实、有效、符合政策？ | Rich Results Test, Schema Validator |
+
+### 7.1 How the Six Areas Connect
+
+```text
+                  SEO AUDIT
+                      |
+      +---------------+----------------+
+      |               |                |
+  Indexability     Technical         Content
+      |               |                |
+      +---------------+----------------+
+                      |
+                Link Profile
+                      |
+                  Local SEO
+                      |
+               Structured Data
+                      |
+             Validated Findings
+                      |
+             Prioritized Backlog
+                      |
+              Remediation & QA
+```
+
+同一个问题可能涉及多个领域，但应确定一个主要归属，其他领域作为关联标签。
+
+例如：
+
+- Product Page 被 noindex：主要归入 Indexability；
+- JS 导致 Product Schema 丢失：主要归入 Technical 或 Structured Data，按主要根因分类；
+- 博客内容缺乏独特价值：Content；
+- 大量付费操纵外链：Link Profile；
+- 企业地址不符合 GBP 资格：Local；
+- Product Price 与页面显示不一致：Structured Data / Content。
+
+---
+
+## PART 08 — Business Practice｜双业务实战
+
+### 8.1 Alloy Wheels B2B Audit
+
+优先检查：
+
+#### Indexability
+
+- 产品详情页是否可索引；
+- 分类页是否可发现；
+- OEM / ODM 页面是否正确设置 Canonical；
+- 重要博客是否被错误 noindex。
+
+#### Technical
+
+- Next.js 页面渲染；
+- 产品图片加载；
+- PCD / ET / CB 信息是否正常输出；
+- 移动端产品详情体验；
+- 询盘表单是否正常。
+
+#### Content
+
+- 产品参数是否准确；
+- 工厂能力是否真实；
+- OEM / ODM 内容是否具体；
+- 是否提供制造过程和检测证据；
+- 内容是否符合海外采购商的决策流程。
+
+#### Link Profile
+
+- 汽车行业媒体；
+- 轮毂行业协会；
+- 展会资源；
+- 真实供应链合作伙伴；
+- 行业技术文章。
+
+#### Local
+
+- 先判断实际经营主体是否符合 Google Business Profile 资格；
+- 不要把供应商工厂地址冒充为自己的客户接待地点；
+- 如果有符合条件的实体经营地点，再进行本地资料审计。
+
+#### Structured Data
+
+- Organization；
+- Product（适用时）；
+- BreadcrumbList；
+- Article；
+- 其他与实际页面和 Google 搜索功能相符的类型。
+
+### 8.2 Jewelry B2C Audit
+
+优先检查：
+
+#### Indexability
+
+- Collection 页面；
+- Product 页面；
+- 产品变体 URL；
+- Filter 参数；
+- Blog 页面。
+
+#### Technical
+
+- Shopify 商品模板；
+- 变体图片切换；
+- 移动端购物；
+- 页面加载性能；
+- Add to Cart 和 Checkout。
+
+#### Content
+
+- 材质；
+- 电镀；
+- 尺寸；
+- 产品图片；
+- 变体；
+- 使用和保养说明；
+- 配送和退货政策。
+
+#### Link Profile
+
+- Fashion Media；
+- Jewelry Blogs；
+- 真实产品测评；
+- 品牌合作；
+- 时尚行业资源。
+
+#### Local
+
+- 如果只是线上零售品牌，不应假设有 GBP 资格；
+- 如果有符合要求的实体零售门店，则审查本地资料和门店页面。
+
+#### Structured Data
+
+- Product；
+- Offer；
+- Brand；
+- BreadcrumbList；
+- Article；
+- Review（符合具体政策时）。
+
+---
+
+## PART 09 — Audit Findings Register｜审计发现登记表
+
+建议六个审计领域使用统一的数据结构。
+
+```yaml
+finding:
+  id: AUDIT-AREA-001
+
+  project: alloy_wheels
+
+  area: indexability
+  category: canonical
+
+  title: "Canonical points to unexpected URL"
+
+  affected_scope:
+    page_type: product
+    urls_affected: null
+
+  observation:
+    description: "Crawler found an unexpected canonical target."
+
+  evidence:
+    - source: site_crawl
+      reference: "crawl-export.csv"
+    - source: url_inspection
+      reference: "inspection-log.md"
+
+  validation:
+    status: pending
+    notes: null
+
+  impact:
+    level: high
+    reason: null
+
+  priority: P1
+
+  recommendation:
+    summary: "Review canonical generation in product template."
+
+  owner: web_development
+  due_date: null
+
+  verification:
+    - recrawl
+    - inspect_rendered_html
+    - sample_url_inspection
+
+  status: open
+```
+
+推荐使用以下状态：
+
+- Open；
+- Investigating；
+- Confirmed；
+- Approved；
+- In Progress；
+- Resolved；
+- Verified；
+- Won't Fix。
+
+### 9.1 Audit Evidence Standard
+
+每一个审计问题必须明确：
+
+1. Observation：观察到了什么；
+2. Evidence：证据在哪里；
+3. Diagnosis：真正的原因是什么；
+4. Impact：影响了什么；
+5. Recommendation：建议怎么处理；
+6. Validation：如何确认修复成功。
+
+不要把工具警告直接当作已经验证的技术问题。
+
+---
+
+## PART 10 — Cindy / Codex Implementation Prompt｜本地 Agent 实施提示词
+
+```text
+ROLE
+
+You are a Senior SEO Technical Auditor.
+
+PROJECTS
+
+1. Alloy Wheels B2B Website
+2. Jewelry B2C Website
+
+OBJECTIVE
+
+Execute an evidence-based SEO Audit across six areas:
+
+1. Indexability Review
+2. Technical Review
+3. Content Review
+4. Link Profile Review
+5. Local Review
+6. Structured Data Review
+
+IMPORTANT
+
+Do not make production changes during the audit phase.
+
+PHASE 1 — INDEXABILITY
+
+Inspect:
+- HTTP status
+- robots.txt
+- meta robots
+- X-Robots-Tag
+- canonical
+- XML sitemap
+- internal discovery
+- duplicate URLs
+- Search Console indexing states
+
+Distinguish:
+- discovered
+- crawled
+- indexable
+- indexed
+
+Do not assume every unindexed URL is an error.
+
+PHASE 2 — TECHNICAL
+
+Inspect:
+- redirects
+- redirect chains
+- redirect loops
+- 404 / 5xx
+- JavaScript rendering
+- mobile rendering
+- Core Web Vitals
+- image loading
+- resource errors
+- server response
+
+Use HTML and rendered crawl comparisons where appropriate.
+
+PHASE 3 — CONTENT
+
+Evaluate:
+- search intent
+- topic coverage
+- originality
+- accuracy
+- expertise evidence
+- readability
+- freshness
+- page purpose
+- conversion relevance
+
+Use Google's people-first content guidance.
+
+Do not optimize by word count alone.
+
+Do not fabricate expertise, authors, product data or customer cases.
+
+PHASE 4 — LINK PROFILE
+
+Collect:
+- referring domains
+- backlinks
+- anchor text
+- link placement
+- relevance
+- new and lost links
+- suspicious link patterns
+
+Review Search Console manual actions.
+
+Do not automatically disavow links based on third-party toxicity scores.
+
+PHASE 5 — LOCAL
+
+First determine whether the actual business is eligible
+for a Google Business Profile.
+
+If eligible, inspect:
+- business name
+- category
+- address
+- service area
+- contact details
+- hours
+- reviews
+- local citations
+- local landing pages
+
+Do not create fictitious locations or profiles.
+
+PHASE 6 — STRUCTURED DATA
+
+Inspect:
+- JSON-LD syntax
+- schema types
+- required properties
+- recommended properties
+- visible-content consistency
+- Product prices and availability
+- BreadcrumbList
+- Organization
+- Article
+- Review eligibility
+
+Use:
+- Schema.org Validator
+- Google Rich Results Test
+- Search Console
+
+Do not mark up fake reviews or invisible content.
+
+PHASE 7 — FINDINGS
+
+For every finding record:
+- ID
+- Audit area
+- URL
+- Page type
+- Evidence
+- Root cause
+- Impact
+- Priority
+- Recommendation
+- Owner
+- Validation method
+
+Separate confirmed findings from hypotheses.
+
+PHASE 8 — DELIVERABLES
+
+Create:
+
+01-indexability-review.md
+02-technical-review.md
+03-content-review.md
+04-link-profile-review.md
+05-local-review.md
+06-structured-data-review.md
+
+Also create:
+
+audit-findings.yaml
+audit-evidence-register.yaml
+audit-priority-backlog.yaml
+audit-summary.md
+
+PHASE 9 — HUMAN APPROVAL
+
+Present all findings before making changes.
+
+Do not:
+- alter robots.txt
+- add noindex
+- change canonical
+- redirect URLs
+- remove content
+- disavow links
+- edit schema in production
+- create or modify Business Profiles
+
+without explicit approval.
+
+FINAL OUTPUT
+
+Provide two separate audit reports:
+- Alloy Wheels B2B
+- Jewelry B2C
+
+Include evidence, root causes, priority,
+business impact and validation requirements.
+```
+
+---
+
+## PART 11 — Knowledge Check｜课后考试
+
+### 基础理解
+
+1. Crawling、Indexability 和 Indexing 有什么区别？
+2. robots.txt 和 Meta Robots 的用途有什么不同？
+3. 为什么 Sitemap 不能保证页面被索引？
+4. Canonical 是命令还是提示？
+5. 为什么 HTML Only 与 JavaScript Rendering 需要对比？
+
+### 技术审计
+
+6. 301 和 302 有什么区别？
+7. 什么是 Redirect Chain？
+8. LCP、INP、CLS 分别衡量什么？
+9. 为什么移动端不能只通过桌面端截图审计？
+10. TTFB 是否等同于 Google 排名因子？
+
+### 内容与外链
+
+11. People-first Content 是什么？
+12. E-E-A-T 是不是一个单独的排名分数？
+13. 为什么内容字数不是 Google 规定的排名标准？
+14. Referring Domains 和 Backlinks 有什么区别？
+15. 为什么不能根据 Toxicity Score 自动 Disavow？
+16. 什么样的付费链接需要正确标记？
+
+### 本地与结构化数据
+
+17. Google Business Profile 的基本资格要求是什么？
+18. 本地排名的三个主要公开因素是什么？
+19. Schema.org 与 Google Rich Results 有什么区别？
+20. 为什么结构化数据通过测试不代表一定显示富媒体结果？
+
+---
+
+## PART 12 — Graduation Project｜毕业实践
+
+为轮毂 B2B 和饰品 B2C 两个网站分别执行六大领域审计。
+
+每个网站至少完成：
+
+- 10 个索引资格检查；
+- 10 个技术检查；
+- 10 个内容检查；
+- 10 个外链画像检查；
+- 本地资格判断和相关检查；
+- 5 个结构化数据检查（按页面适用情况）。
+
+最终交付：
+
+```text
+SEO-Audit-Project/
+├── Alloy-Wheels/
+│   ├── 01-Indexability/
+│   ├── 02-Technical/
+│   ├── 03-Content/
+│   ├── 04-Link-Profile/
+│   ├── 05-Local/
+│   └── 06-Structured-Data/
+│
+├── Jewelry/
+│   ├── 01-Indexability/
+│   ├── 02-Technical/
+│   ├── 03-Content/
+│   ├── 04-Link-Profile/
+│   ├── 05-Local/
+│   └── 06-Structured-Data/
+│
+└── Reports/
+    ├── Findings.yaml
+    ├── Evidence-Register.yaml
+    ├── Priority-Backlog.yaml
+    └── Final-Audit-Report.md
+```
+
+毕业验收标准：
+
+- 每个问题有证据；
+- 每个问题有根因或待验证假设；
+- 每个问题有影响评估；
+- 每个问题有优先级；
+- 每个修复有验收方式；
+- 没有未经批准的生产环境修改。
+
+---
+
+## PART 13 — Official Documentation & Learning Resources
+
+### A. Indexability & Technical SEO
+
+1. Google Search Crawling and Indexing FAQ  
+   https://developers.google.com/search/help/crawling-index-faq
+
+2. Robots Meta Tags Specifications  
+   https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+
+3. Block Search Indexing with noindex  
+   https://developers.google.com/search/docs/crawling-indexing/block-indexing
+
+4. Canonicalization  
+   https://developers.google.com/search/docs/crawling-indexing/canonicalization
+
+5. JavaScript SEO Basics  
+   https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+
+6. Core Web Vitals  
+   https://developers.google.com/search/docs/appearance/core-web-vitals
+
+### B. Content Review
+
+7. Creating Helpful, Reliable, People-First Content  
+   https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+8. Google Search Spam Policies  
+   https://developers.google.com/search/docs/essentials/spam-policies
+
+9. Search Quality Rater Guidelines  
+   https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf
+
+### C. Link Profile Review
+
+10. Google Link Best Practices  
+    https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+
+11. Google Spam Policies — Link Spam  
+    https://developers.google.com/search/docs/essentials/spam-policies
+
+12. Disavow Links Tool  
+    https://support.google.com/webmasters/answer/2648487
+
+### D. Local SEO
+
+13. Google Business Profile Eligibility  
+    https://support.google.com/business/answer/13763036
+
+14. Improve Local Ranking  
+    https://support.google.com/business/answer/7091
+
+15. Business Representation Guidelines  
+    https://support.google.com/business/answer/3038177
+
+### E. Structured Data
+
+16. General Structured Data Guidelines  
+    https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+17. Product Structured Data  
+    https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+
+18. Organization Structured Data  
+    https://developers.google.com/search/docs/appearance/structured-data/organization
+
+19. Local Business Structured Data  
+    https://developers.google.com/search/docs/appearance/structured-data/local-business
+
+20. Review Snippet Structured Data  
+    https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+
+21. Rich Results Test  
+    https://search.google.com/test/rich-results
+
+22. Schema Markup Validator  
+    https://validator.schema.org/
+
+---
+
+## PART 14 — Key Takeaways｜本课总结
+
+六大审计领域分别回答六个不同的问题：
+
+| Area | 核心问题 |
+|---|---|
+| Indexability Review | Google 是否能够并应该索引这个页面？ |
+| Technical Review | 网站技术实现是否正常？ |
+| Content Review | 内容是否真正帮助用户？ |
+| Link Profile Review | 外部链接是否真实、相关、合规？ |
+| Local Review | 本地业务资料是否准确并符合资格？ |
+| Structured Data Review | 结构化数据是否真实、有效、符合政策？ |
+
+最终形成：
+
+**Inspect → Collect Evidence → Diagnose → Prioritize → Remediate → Validate**
+
+SEO 审计不是单纯找错，而是通过证据理解网站为什么没有实现预期的搜索和业务表现。
+
+---
+
+## Next Lesson — SEO Foundations 24 · Part 03
+
+**Audit Reporting & Remediation｜审计报告与问题修复**
+
+建议下一部分进入：
+
+1. Audit Findings Documentation；
+2. Root Cause Analysis；
+3. SEO Issue Prioritization；
+4. Developer Ticket Creation；
+5. Remediation Planning；
+6. Technical QA；
+7. Post-fix Validation；
+8. Search Performance Monitoring；
+9. Regression Testing；
+10. SEO Audit Reporting。
+
+**实践目标：** 把本课六大审计领域发现的问题，转化为 Cindy / Codex 可以执行、开发人员可以验收、管理者可以追踪的完整 SEO Remediation Workflow。

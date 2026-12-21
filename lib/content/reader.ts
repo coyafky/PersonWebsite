@@ -24,10 +24,37 @@ import {
   courseNoteSchema,
   learningSchema,
   schemaByKind,
+  youtubeNoteSchema,
+  type YoutubeNote,
+  shopifyCourseNoteSchema,
+  type ShopifyCourseNote,
 } from "./schemas.ts";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 const SUPPORTED_EXTENSIONS = new Set([".md", ".mdx"]);
+
+/** YouTube albums use their own content directory and keep source attribution. */
+export async function getGarryChenNotes(includeDrafts = false): Promise<YoutubeNote[]> {
+  const directory = path.join(CONTENT_ROOT, "youtube", "garry-chen");
+  if (!(await fileExists(directory))) return [];
+  const files = (await fs.readdir(directory)).filter((name) => name.endsWith(".mdx"));
+  const notes = await Promise.all(files.map(async (name) => {
+    const parsed = matter(await fs.readFile(path.join(directory, name), "utf8"));
+    return youtubeNoteSchema.parse({ ...parsed.data, slug: toSlug(name), body: parsed.content.trim() });
+  }));
+  return byNewestDate(notes.filter((note) => includeDrafts || note.status === "published"));
+}
+
+export async function getShopifyCourseNotes(includeDrafts = false): Promise<ShopifyCourseNote[]> {
+  const directory = path.join(CONTENT_ROOT, "youtube", "shopify-course");
+  if (!(await fileExists(directory))) return [];
+  const files = (await fs.readdir(directory)).filter(name => name.endsWith(".mdx"));
+  const notes = await Promise.all(files.map(async name => {
+    const parsed = matter(await fs.readFile(path.join(directory, name), "utf8"));
+    return shopifyCourseNoteSchema.parse({ ...parsed.data, slug: toSlug(name), body: parsed.content.trim() });
+  }));
+  return notes.filter(note => includeDrafts || note.status === "published").sort((a, b) => a.order - b.order);
+}
 
 const statusProbeSchema = z.object({
   status: contentStatusSchema.default("draft"),
