@@ -28,7 +28,7 @@ Preconditions:
 
 ## Gotchas
 
-- `/notes` is a permanent redirect implemented by the page module, not a rendered page; assert the final pathname `/columns`.
+- `/notes` is a permanent redirect implemented by `next.config.mjs`, not a rendered page; assert the final pathname `/columns`.
 - Column topic URLs are percent-encoded for non-ASCII tags; compare paths as URLs, not decoded display labels.
 - The columns index has many links with dates and counts; use the href prefix and the first visible card, not inner-text equality.
-- Notes content under `content/notes/` is archived and not part of the public navigation; do not expect `/notes/<collection>` to work as a separate route.
+- Notes content under `content/notes/` is archived, excluded from the sitemap and search, and not part of the public navigation; do not expect `/notes/<collection>` to work as a separate route.

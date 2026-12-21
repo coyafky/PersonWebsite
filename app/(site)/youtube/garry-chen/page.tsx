@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getGarryChenNotes } from "@/lib/content/reader";
+import { getGarryChenNotes } from "@/modules/youtube/service";
 import { GARRY_CHEN_ALBUM, YOUTUBE_TOPICS } from "@/lib/youtube-albums";
 import { buildUrl } from "@/lib/metadata";
 import { NoteDirectory } from "@/components/youtube/note-directory";

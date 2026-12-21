@@ -8,15 +8,11 @@
  */
 import { DOMAINS, type DomainSlug } from "../../config/content-domains.ts";
 import { domainsForCollection } from "../../config/collection-domains.ts";
-import {
-  getBlogPosts,
-  getGalleryPosts,
-  getNoteCollections,
-  getNoteCollectionNotes,
-  getProjectPosts,
-  getSkillPosts,
-} from "./index.ts";
-import type { NoteKind } from "./reader.ts";
+import { getBlogPosts } from "../../modules/blog/service.ts";
+import { getNoteCollections, getNoteCollectionNotes } from "../../modules/notes/archive-service.ts";
+import { getProjectPosts } from "../../modules/projects/service.ts";
+import { getGalleryPosts, getSkillPosts } from "./index.ts";
+import type { NoteKind } from "../../modules/notes/archive-service.ts";
 
 export type DomainContentRef = {
   kind: "blog" | "notes" | "projects" | "skills" | "gallery";

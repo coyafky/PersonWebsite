@@ -1,23 +1,16 @@
 import type { MetadataRoute } from "next";
-import {
-  getBlogPosts,
-  getGalleryPosts,
-  getNoteCollections,
-  getNoteCollectionNotes,
-  getProjectPosts,
-  getSkillPosts,
-  getGarryChenNotes,
-  getShopifyCourseNotes,
-} from "@/lib/content";
+import { getGalleryPosts, getSkillPosts } from "@/lib/content";
+import { getBlogPosts } from "@/modules/blog";
+import { getProjectPosts } from "@/modules/projects/service";
+import { getGarryChenNotes, getShopifyCourseNotes } from "@/modules/youtube/service";
 import { buildUrl } from "@/lib/metadata";
 import { getRoles } from "@/lib/content/role-reader";
 import { getDomainSummaries } from "@/lib/content/domains";
 import { TOOLS } from "@/lib/tools/registry";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // /career 已合并到 /about（app/(site)/career/page.tsx 仅 307 跳转）。
-  // 不暴露 /career 条目，避免搜索引擎索引跳转链。
-  // /diary 与 /weekly 已下架（内容已归档，路由只剩 308 跳转桩），同样不产出条目。
+  // /career、/about、/diary、/weekly 已下架（内容已归档或入口退场），
+  // 旧路径由 next.config.mjs 做一步 308，不产出 sitemap 条目。
   const [blog, projects, skills, gallery, roles] = await Promise.all([
     getBlogPosts(),
     getProjectPosts(),
@@ -32,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /**
    * 静态页的 lastModified 以前清一色用 `new Date()` —— 每次构建都宣称
    * 「全站刚刚更新」，对搜索引擎是噪音。改为：站点级页面取真实内容的最新日期，
-   * 只有确实没有内容可依据的页面（/about、/tools 列表）才退回构建时间。
+   * 只有确实没有内容可依据的页面（/tools 列表）才退回构建时间。
    */
   const latestContentDate = [...blog, ...projects, ...skills, ...gallery]
     .map((item) => item.date)
@@ -45,13 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: buildUrl("/"), lastModified: contentDate(), changeFrequency: "weekly", priority: 1 },
-    { url: buildUrl("/about"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: buildUrl("/blog"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.8 },
     { url: buildUrl("/timeline"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
     { url: buildUrl("/projects"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
     { url: buildUrl("/gallery"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
     { url: buildUrl("/skills"), lastModified: contentDate(), changeFrequency: "monthly", priority: 0.8 },
-    { url: buildUrl("/notes"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
     { url: buildUrl("/tools"), lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: buildUrl("/research"), lastModified: contentDate(), changeFrequency: "weekly", priority: 0.7 },
   ];
@@ -83,32 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
-
-  // Notes：集合简介页 + 笔记详情页。
-  // 旧的 /learning、/book-list、/course-list 三个入口已合并到 /notes，
-  // 它们只剩 308 重定向桩，所以这里**不产出**任何旧路径条目（避免索引跳转链）。
-  const noteCollections = await getNoteCollections();
-  const noteIndexUrls: MetadataRoute.Sitemap = [];
-  const noteDetailUrls: MetadataRoute.Sitemap = [];
-
-  for (const collection of noteCollections) {
-    noteIndexUrls.push({
-      url: buildUrl(`/notes/${collection.collection}`),
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    });
-
-    const notes = await getNoteCollectionNotes(collection.kind, collection.collection);
-    for (const note of notes) {
-      noteDetailUrls.push({
-        url: buildUrl(`/notes/${collection.collection}/${note.slug}`),
-        lastModified: new Date(note.date),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      });
-    }
-  }
 
   const galleryUrls: MetadataRoute.Sitemap = gallery.map((item) => ({
     url: buildUrl(`/gallery/${item.slug}`),
@@ -145,8 +110,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogUrls,
     ...projectUrls,
     ...skillUrls,
-    ...noteIndexUrls,
-    ...noteDetailUrls,
     ...toolUrls,
     ...galleryUrls,
     ...roleUrls,

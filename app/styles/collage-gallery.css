@@ -1,0 +1,90 @@
+/* ═══ 画廊详情：提示词块
+   原样式刻意用 `background: var(--muted)` 做「深色代码纸」——它借了
+   旧 token 的深灰。拼贴层把 --muted 改成了浅灰绿（可读性需要），
+   于是这些块变成脏灰块。这里改成规范里的墨色纸，回到原设计意图。 */
+
+.gallery-prompt-text {
+  background: var(--color-ink);
+  color: #f4efe4;
+  border-radius: 2px;
+  box-shadow: var(--paper-lift-sm);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  padding: 16px;
+}
+
+.gallery-prompt-text--short {
+  background: #3a3733;
+}
+
+/* 画廊标签：剪下来的标签条 */
+.gallery-entry-tags a {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 0 !important;
+  clip-path: var(--cut-tag);
+  background: var(--color-clipping-orange);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 rgba(45, 45, 45, 0.2);
+  rotate: 1deg;
+  transition: rotate var(--transition-fast), background var(--transition-fast);
+}
+
+.gallery-entry-tags li:nth-child(3n + 2) a {
+  background: var(--color-clipping-blue);
+  color: #fff;
+  rotate: -1.2deg;
+}
+
+.gallery-entry-tags li:nth-child(3n + 3) a {
+  background: var(--color-clipping-violet);
+  color: #fff;
+  rotate: 0.6deg;
+}
+
+.gallery-entry-tags a:hover {
+  background: var(--color-clipping-red);
+  color: #fff;
+  rotate: 0deg;
+}
+
+.gallery-prompt-block h2,
+.gallery-prompt-head {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.gallery-entry-meta,
+.gallery-references-meta,
+.gallery-prompt-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* 复制按钮：贴在代码纸右上角的小纸条 */
+.code-copy-btn {
+  border-radius: 0 !important;
+  clip-path: var(--cut-tag);
+  background: var(--color-clipping-orange);
+  /* 它会继承代码块 pre 的米色字，压在浅橙纸片上只有 1.70:1 → 必须显式压墨色 */
+  color: var(--color-ink) !important;
+  fill: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 rgba(45, 45, 45, 0.24);
+}
+
+.code-copy-btn:hover {
+  background: var(--color-clipping-red);
+  color: #fff;
+}
+

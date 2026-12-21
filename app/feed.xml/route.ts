@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { getBlogPosts } from "@/lib/content";
+import { getBlogPosts } from "@/modules/blog";
 import { buildUrl } from "@/lib/metadata";
 
 export const dynamic = "force-dynamic";

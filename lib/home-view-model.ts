@@ -4,7 +4,9 @@
  * 职责：把「内容加载 + 精选策略」收敛到一处，让路由只做 composition。
  * 视图不得访问文件系统（规格第 2 节）—— 所有 IO 都在这里，由 reader 提供。
  */
-import { getBlogPosts, getGalleryPosts, getProjectPosts, getSkillPosts } from "./content/index.ts";
+import { getBlogPosts } from "../modules/blog/service.ts";
+import { getProjectPosts } from "../modules/projects/service.ts";
+import { getGalleryPosts, getSkillPosts } from "./content/index.ts";
 import {
   getLastUpdated,
   getLearningTopics,

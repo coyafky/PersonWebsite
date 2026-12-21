@@ -8,15 +8,10 @@
  * 3. 日期必须如实标注 `published` / `updated`，不得伪造成「最近更新」。
  * 4. 同一内容只出现一次，跨类型按日期统一排序。
  */
-import {
-  getBlogPosts,
-  getGalleryPosts,
-  getNoteCollections,
-  getNoteCollectionNotes,
-  getProjectPosts,
-  getSkillPosts,
-  type NoteKind,
-} from "./content/index.ts";
+import { getBlogPosts } from "../modules/blog/service.ts";
+import { getNoteCollections, getNoteCollectionNotes, type NoteKind } from "../modules/notes/archive-service.ts";
+import { getProjectPosts } from "../modules/projects/service.ts";
+import { getGalleryPosts, getSkillPosts } from "./content/index.ts";
 
 export type ActivityKind = "note" | "article" | "project" | "skill" | "gallery";
 

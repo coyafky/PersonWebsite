@@ -1,6 +1,6 @@
 # Search
 
-Search lets a reader find published blogs, Skills, visual works, projects, notes, people, and public project documents from the global header, open a result, and see a complete empty state for a query with no matches.
+Search lets a reader find published blogs, Skills, visual works, projects, people, and public project documents from the global header, open a result, and see a complete empty state for a query with no matches.
 
 ## Sub-features
 
@@ -10,7 +10,6 @@ Search lets a reader find published blogs, Skills, visual works, projects, notes
 - `search-open-result` navigates to the clicked result and closes the dialog.
 - `search-empty` shows the no-results message for a query with no matches.
 - `search-blog-body` matches a term that appears only in published blog正文 and opens the blog URL.
-- `search-note-body` matches a term that appears only in a published note正文 and opens the note URL.
 - `search-document-body` matches a term in `docs/research` or `docs/architecture` and opens a stable `/docs/...` URL.
 - `search-mobile-entry` opens the same dialog from the visible mobile header search button.
 
@@ -19,7 +18,7 @@ Search lets a reader find published blogs, Skills, visual works, projects, notes
 - Click the magnifier button labeled `搜索全站（⌘K 或 Ctrl+K）` in the site header.
 - Or press Ctrl+K / Cmd+K anywhere in the site layout without a focused text field.
 - Type a query such as `AI` in the search box, choose a result, or type an absent term such as `zzzz-no-such-term-987`.
-- For full-text checks, use a distinctive body term from a published blog and note, plus a phrase from `docs/research/visual-writing-tools.md`.
+- For full-text checks, use a distinctive body term from a published blog, plus a phrase from `docs/research/visual-writing-tools.md`.
 
 ## Driving it with verify.py
 
@@ -32,7 +31,7 @@ Preconditions:
 - **Open a result.** Click the first `.search-results a`; wait for the URL to leave `/` and reach a content route. The dialog is closed and `search-opened-result.png` captures the destination page.
 - **Keyboard open and empty state.** Return to `/`, press `Control+k`, wait for `dialog.search-overlay[open]`, fill `zzzz-no-such-term-987`, and wait for `[role="status"]` to contain `没有找到相关内容`. `search-empty.png` is captured.
 - **Escape close.** Press Escape and verify the dialog has no `open` attribute and is not visible.
-- **Full-text and document coverage.** Query a distinctive正文 term for a blog, note, and public document. Confirm each result exposes its type label, context excerpt, and stable URL, then open the result and verify the destination heading.
+- **Full-text and document coverage.** Query a distinctive正文 term for a blog and a public document. Confirm each result exposes its type label, context excerpt, and stable URL, then open the result and verify the destination heading. Notes are archived and must not appear in search results.
 - **Mobile entry.** Set a narrow viewport, open the visible `button.search-trigger`, and verify `dialog.search-overlay[open]` before searching.
 
 ## Gotchas

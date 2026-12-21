@@ -1,29 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import {
-  cycleRepeat,
-  collectTracks,
-  loadRootHandle,
-  matchesQuery,
-  pickDirectory,
-  playAt,
-  saveRootHandle,
-  seek,
-  setError,
-  setLibrary,
-  setRootName,
-  setScanning,
-  setVolume,
-  skip,
-  sortTracks,
-  supportsFileSystemAccess,
-  toggle,
-  toggleShuffle,
-  useClock,
-  usePlayback,
-} from "@/lib/tools/music-player";
-import { formatDuration, formatSize } from "@/lib/tools/music-scan";
+import { cycleRepeat, playAt, seek, setError, setLibrary, setRootName, setScanning, setVolume, skip, toggle, toggleShuffle, useClock, usePlayback } from "@/lib/tools/music-player";
+import { collectTracks, formatDuration, formatSize, matchesQuery, sortTracks } from "@/lib/tools/music-scan";
+import { loadRootHandle, pickDirectory, saveRootHandle, supportsFileSystemAccess } from "@/lib/tools/music-handles";
 
 /**
  * /tools/music 的控制器。

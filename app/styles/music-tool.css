@@ -1,0 +1,419 @@
+.entry-card-gallery-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── 本地音乐工具 ───────────────────────────────────────────────────── */
+
+.tool-panel--music {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+@media (max-width: 860px) {
+  .tool-panel--music {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-readout--sm {
+  font-size: clamp(34px, 6vw, 52px);
+}
+
+.tool-readout-unit {
+  margin-left: var(--space-2);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 我最初写的是 `box-shadow: inset 3px 0 0 var(--accent)`，以为是"阴影"就没问题
+   —— 但 impeccable 判定成同一个 [side-tab] 反模式：换了个画法，还是那条竖条。
+   现在靠**字重**表达"这是错误、比普通说明更该看"：正文色而不是次级色。 */
+.tool-error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-border);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.tool-block--grow {
+  min-width: 0;
+}
+
+/* 曲目列表：365 首必须能滚，而不是把页面撑长 */
+.music-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 440px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.music-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.music-row:hover {
+  background: var(--surface-soft);
+}
+
+.music-row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.music-row.is-active {
+  background: var(--surface-soft);
+}
+
+.music-row.is-active .music-row-title {
+  color: var(--accent);
+}
+
+.music-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.music-row-title {
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-row-meta {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-row-size {
+  flex: none;
+  font-size: var(--text-meta);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-empty {
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* 播放条：横跨整行，贴在工具面板底部 */
+.music-player {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.music-player-now {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.music-player-title {
+  overflow: hidden;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-player-meta {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-player-progress {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.music-time {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-seek,
+.music-volume input {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--accent);
+}
+
+.music-player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.music-volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 160px;
+  margin-left: auto;
+}
+
+.music-volume-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── 常驻悬浮播放条（Operate 模式）─────────────────────────────────────
+   设计依据 .claude/skills/impeccable/reference/operate.md：
+   fixed 定位逃离容器、状态齐全、动效 200ms、标签用正文字体、
+   accent 只在激活态、作为 toolbar 用第二中性层 + 抬升。
+   ─────────────────────────────────────────────────────────────────── */
+
+.music-np {
+  position: fixed;
+  z-index: 60; /* 高于 .site-header 的 50，低于浮层层级 */
+  inset: auto 0 16px 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none; /* 外层不吃点击，只有内层吃 */
+  animation: music-np-in 200ms ease both;
+}
+
+@keyframes music-np-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.music-np-inner {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(180px, 260px) auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(var(--container), 100%);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  /* 第二中性层：比内容面稍重，加上抬升 —— 读得出"浮在内容之上" */
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px rgba(17, 19, 15, 0.1),
+    0 14px 32px -14px rgba(17, 19, 15, 0.28);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.music-np-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.music-np-title {
+  overflow: hidden;
+  /* 正文字体 —— 不用站点那套窄体展示字（operate.md 的 Don't） */
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-np-meta {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-np-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.music-np-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.music-np-btn:hover:not(:disabled) {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.music-np-btn:active:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.music-np-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.music-np-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 只有"播放/暂停"这一颗用实心深色 —— 全站 .button.primary 的做法。
+   注意不是 accent：operate.md 明确反对把高饱和色铺到控件上。 */
+.music-np-btn--primary {
+  width: 38px;
+  height: 38px;
+  background: var(--text);
+  color: #ffffff;
+}
+
+.music-np-btn--primary:hover:not(:disabled) {
+  background: #333333;
+  color: #ffffff;
+}
+
+.music-np-progress {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.music-np-time {
+  font-size: var(--text-meta);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-np-seek,
+.music-np-volume input {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--accent);
+}
+
+.music-np-seek:disabled {
+  opacity: 0.4;
+}
+
+.music-np-volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 110px;
+}
+
+.music-np-volume-label {
+  flex: none;
+  font-size: var(--text-meta);
+  color: var(--muted);
+}
+
+.music-np-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.music-np-close:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.music-np-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* 播放条可见时给页脚让出空间，别把它盖住。
+   用 :has() 就不需要 JS 去改 body 的 padding。 */
+body:has(.music-np) .site-footer {
+  padding-bottom: 112px;
+}
+
+/* 窄屏：结构性地砍掉次要控件，不是把字缩小 */
+@media (max-width: 860px) {
+  .music-np-volume {
+    display: none;
+  }
+
+  .music-np-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .music-np-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-np {
+    animation: none;
+  }
+
+  .music-np-btn,
+  .music-np-close {
+    transition: none;
+  }
+}
+

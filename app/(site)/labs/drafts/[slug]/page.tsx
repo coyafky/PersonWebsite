@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/article-layout";
 import { MdxContent } from "@/components/mdx-content";
-import { getBlogPosts } from "@/lib/content";
+import { getBlogPosts } from "@/modules/blog";
 import { extractHeadings } from "@/lib/content/headings";
 import Image from "next/image";
 import { getImageMeta } from "@/lib/image-manifest";

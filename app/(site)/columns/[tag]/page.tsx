@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CollectionList } from "@/components/collection-list";
-import { EntryCardBlog } from "@/components/entry-card-blog";
 import { Pagination } from "@/components/pagination";
-import { getBlogColumn, getBlogColumns } from "@/lib/content/columns";
+import { EntryCardBlog, getBlogColumn, getBlogColumns } from "@/modules/blog";
 import { buildUrl } from "@/lib/metadata";
 
 const PAGE_SIZE = 10;

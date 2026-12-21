@@ -1,7 +1,7 @@
 import { CollectionList } from "@/components/collection-list";
 import { EntryCardProject } from "@/components/entry-card-project";
 import { portfolioCases } from "@/lib/portfolio";
-import { getProjectPosts } from "@/lib/content";
+import { getProjectPosts } from "@/modules/projects/service";
 
 export const metadata = {
   title: "项目案例",

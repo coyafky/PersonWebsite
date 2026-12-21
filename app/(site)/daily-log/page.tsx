@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionList } from "@/components/collection-list";
 import { DailyLog } from "@/components/daily-log";
-import { getBlogPosts } from "@/lib/content";
+import { getBlogPosts } from "@/modules/blog";
 import { groupDailyLogDays, groupDailyLogMonths, toDailyLogEntries, longestWritingStreak } from "@/lib/daily-log";
 import { buildUrl } from "@/lib/metadata";
 

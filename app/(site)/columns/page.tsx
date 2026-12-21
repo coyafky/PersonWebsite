@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CollectionList } from "@/components/collection-list";
-import { getBlogColumns } from "@/lib/content/columns";
+import { getBlogColumns } from "@/modules/blog";
 import { buildUrl } from "@/lib/metadata";
 
 export const metadata: Metadata = {

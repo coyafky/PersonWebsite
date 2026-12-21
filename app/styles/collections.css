@@ -1,0 +1,548 @@
+/* ── Collection List — generic page skeleton ────────────────────────── */
+
+.collection-list {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.collection-list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-bottom: var(--space-2);
+}
+
+.collection-list-heading {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 780px;
+}
+
+.collection-list-title {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 48px);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.0475em;
+  color: var(--text);
+}
+
+.collection-list-description {
+  margin: 0;
+  max-width: 680px;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.collection-list-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.collection-list-body {
+  display: grid;
+  gap: 0;
+}
+
+/* ── Blog Entry Card — list style with border-bottom ────────────────── */
+
+.entry-card-blog {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.entry-card-blog:first-child {
+  padding-top: var(--space-2);
+}
+
+.entry-card-blog:last-child {
+  border-bottom: 0;
+}
+
+.entry-card-blog-link {
+  display: grid;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* 有封面时把博客条目压成横向信息条：左侧只保留一个方形视觉锚点，
+   右侧给标题和摘要留出连续的阅读宽度。没有封面的卡片继续沿用上面的
+   单列文字布局。 */
+.entry-card-blog-link--with-cover {
+  grid-template-columns: clamp(144px, 18vw, 190px) minmax(0, 1fr);
+  grid-template-areas:
+    "cover header"
+    "cover summary";
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  align-items: start;
+}
+
+.entry-card-blog-link:hover .entry-card-blog-title,
+.entry-card-blog-link:focus-visible .entry-card-blog-title {
+  color: var(--accent);
+}
+
+.entry-card-blog-link:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+.entry-card-blog-header {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entry-card-blog-date {
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.entry-card-blog-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.entry-card-blog-summary {
+  margin: 0;
+  max-width: 720px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.entry-card-blog-tags {
+  margin: 0;
+}
+
+/* 列表卡片缩略图：与详情页封面同为 16:9，跟随卡片栅格宽度自适应。
+   只有传了 cover 才渲染这个节点 —— 没有封面的卡片仍是纯文字布局，
+   DOM 里不会多出任何空容器。 */
+.entry-card-blog-cover {
+  grid-area: cover;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-border);
+  background: var(--surface-soft);
+}
+
+.entry-card-blog-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-card-blog-link--with-cover .entry-card-blog-header {
+  grid-area: header;
+}
+
+.entry-card-blog-link--with-cover .entry-card-blog-summary {
+  grid-area: summary;
+}
+
+/* ── Weekly Timeline ────────────────────────────────────────────────── */
+
+/* 时间轴的竖脊线。原为 `border-left: 1px solid rgba(0,0,0,0.08)` ——
+   1px 中性线，impeccable 没报（不到"粗色边"的程度，时间轴竖线也是正当用法），
+   但它确实违反本站"用阴影当边框、不写 border"的约定。
+   改用 inset 阴影：位置与边框盒左边缘一致，**像素级等价**，配色换成暖色系。 */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  padding-left: var(--space-6);
+  margin-left: var(--space-2);
+  box-shadow: inset 1px 0 0 rgba(17, 19, 15, 0.09);
+}
+
+.entry-card-weekly {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.entry-card-weekly-marker {
+  position: absolute;
+  top: 0.45rem;
+  left: calc(-1 * var(--space-6) - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+  border-radius: var(--radius-pill);
+  transition: background var(--transition-fast);
+}
+
+.entry-card-weekly:hover .entry-card-weekly-marker,
+.entry-card-weekly:focus-within .entry-card-weekly-marker {
+  background: var(--accent);
+}
+
+.entry-card-weekly-link {
+  display: grid;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.entry-card-weekly-link:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+.entry-card-weekly-header {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entry-card-weekly-week {
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.entry-card-weekly-title {
+  margin: 0;
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.entry-card-weekly-link:hover .entry-card-weekly-title,
+.entry-card-weekly-link:focus-visible .entry-card-weekly-title {
+  color: var(--accent);
+}
+
+.entry-card-weekly-highlights {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.entry-card-weekly-highlights li {
+  margin: 0;
+}
+
+.entry-card-weekly-mood {
+  margin: 0;
+  color: var(--accent);
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* ── Projects Grid ─────────────────────────────────────────────────── */
+
+.entry-card-project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.entry-card-project {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius-card);
+  transition: transform 200ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 200ms ease;
+}
+
+.entry-card-project:hover,
+.entry-card-project:focus-within {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-3px);
+}
+
+.entry-card-project-featured {
+  grid-column: 1 / -1;
+}
+
+.entry-card-project-cover {
+  margin: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+}
+
+.entry-card-project-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.entry-card-project-link {
+  display: grid;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.entry-card-project-link:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+.entry-card-project-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.entry-card-project-title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  transition: color var(--transition-fast);
+}
+
+.entry-card-project-link:hover .entry-card-project-title,
+.entry-card-project-link:focus-visible .entry-card-project-title {
+  color: var(--accent);
+}
+
+.entry-card-project-period {
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.entry-card-project-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.entry-card-project-impact {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.entry-card-project-impact li {
+  margin: 0;
+}
+
+.entry-card-project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  box-shadow: inset 0 1px 0 rgba(17, 19, 15, 0.08);
+}
+
+.entry-card-project-stack-item {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+/* ── Skills — workflow evidence cards ──────────────────────────────── */
+.skill-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.skill-card {
+  min-width: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.skill-card:hover,
+.skill-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.skill-card-link {
+  display: grid;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.skill-card-link:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.skill-card-cover,
+.skill-card-flow {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.skill-card-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  color: var(--accent);
+  background: var(--surface-soft);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.skill-card-flow span:first-child,
+.skill-card-flow span:last-child {
+  color: var(--text-secondary);
+}
+
+.skill-card-flow span:last-child { text-align: right; }
+
+.skill-card-content {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.skill-card-meta,
+.skill-card-attribution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.skill-card-label {
+  color: var(--accent);
+}
+
+.skill-card-content h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.skill-card-summary,
+.skill-card-attribution { margin: 0; }
+.skill-card-summary { color: var(--text-secondary); line-height: 1.65; }
+.skill-card-attribution { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--hairline); }
+.skill-card-cta { color: var(--accent); font-size: 14px; font-weight: 600; }
+
+.skill-brief,
+.skill-io {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: var(--space-6) 0;
+  background: var(--hairline);
+}
+
+.skill-brief > div,
+.skill-io > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+}
+
+.skill-brief span,
+.skill-io span {
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: var(--text-meta);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.skill-brief strong { font-size: var(--text-base); line-height: 1.5; }
+.skill-brief-wide { grid-column: 1 / -1; }
+.skill-source { color: var(--text-secondary); font-size: 14px; }
+.skill-source a,
+.skill-related a { color: var(--accent); }
+.skill-io { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skill-io p { margin: 0; line-height: 1.6; }
+
+.skill-evidence,
+.skill-related {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--hairline);
+}
+
+.skill-evidence h2,
+.skill-related h2 { margin: 0; font-size: 24px; }
+.skill-evidence h3 { margin: 0; font-size: 16px; }
+.skill-evidence-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.skill-evidence ul { margin: var(--space-3) 0 0; padding-left: var(--space-5); line-height: 1.7; }
+.skill-related > div { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+

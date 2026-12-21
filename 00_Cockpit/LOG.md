@@ -2,6 +2,87 @@
 
 > 倒序记录每次改动。每条写清目标、变更、证据与结果。模板见 `_Templates/tpl-log-entry.md`。
 
+## 2026-12-22 — 博客 MDX 富化 Skill 与数据库指南示范
+
+- 目标：把 OpenUI 的组件契约、受限词表和边界校验思路落到静态 MDX 博客，做一个默认只审不改的 `blog-mdx-enricher` Skill，并用数据库指南做一次 `apply` 示范。
+- 变更：
+  - 新增 `.claude/skills/blog-mdx-enricher/`（`SKILL.md` 与 `references/{component-matrix,audit-template,openui-notes}.md`）及 `.pi/prompts/blog-mdx-enricher.md`，不引入 OpenUI 运行时或新依赖。
+  - `content/blog/2026-12-18-database-systems-one-hour-guide.mdx` 应用 3 处富化：查询处理链路 Mermaid 流程图、`EXPLAIN ANALYZE` warning Callout、建议项目目录 `FileTree`。
+  - `app/styles/article-extras.css` 修复宽 Mermaid 图居中溢出导致左半被裁的问题，改为容器左对齐、SVG `margin-inline: auto`。
+  - 审计报告 `02_Evidence/audits/blog-mdx-enricher-2026-12-22-database-systems.md` 更新为 `applied`。
+- 证据：
+  - `npm run mdx:check -- content/blog/2026-12-18-database-systems-one-hour-guide.mdx` 通过（2 种组件 · 4 张图片）。
+  - `npm run build` 通过，生成 485 个静态页面；`npm run lint` 0 errors / 6 个既有 warnings。
+  - 真实浏览器验收（1440×1000 与 390×844）：Mermaid SVG 无错误、FileTree 30 条、warning Callout 正常、可键盘聚焦、无页面级横向溢出；报告在 `02_Evidence/screenshots/mdx-enrichment-2026-12-22/browser-report.json`。
+  - `verify.py drive all --run-id mdx-enrichment-2026-12-22-verify`：8/8 PASS。
+  - `npm run test` 120 pass / 1 fail；唯一失败仍是既有 YouTube album 日期断言，与本次改动无关。
+- 结果：`blog-mdx-enricher` 可用，数据库指南示范已落地并通过浏览器与全站回归验证；随 2026-12-22 批次提交并部署。
+
+## 2026-12-22 — UI 红线 1–3：首页间距、页脚边距与工具网格
+
+- 目标：先修截图红线中影响最大的三项：首页重复 padding、页脚文字贴边与移动端断行、工具页网格空列与页脚距离。
+- 变更：
+  - `app/styles/collage-home.css` 删除 `.collage-home` 对 `.home-writing` / `.home-lab` 的重复 `padding-top`；`.site-footer` 增加 32px 左右内边距。
+  - `app/styles/collage-responsive.css` 给移动页脚 20px 左右内边距，并调整三列比例与间距，避免链接换行。
+  - `app/styles/tools.css` 工具网格 `auto-fill` 改 `auto-fit`，通过 `.tools-page` 与 `:has()` 解除工具页多余最小高度并收紧顶部留白。
+- 证据：
+  - 首页桌面 `.home-writing` 起点 1233→1137px，页高 3670→3526px；AI 实验室标题 1499→1355px；移动页高 6416→6303px。
+  - 工具三卡 289→389px 铺满 1200px，卡到页脚 254→80px，页高 1503→1274px。
+  - 页脚桌面左右各 32px；移动左右各 20px、15 个链接全部单行，页脚高 742→709px。
+  - `verify.py drive all --run-id ui-fixes-2026-12-22-verify`：8/8 PASS；对比图在 `02_Evidence/screenshots/ui-fixes-2026-12-22/`。
+- 结果：红线第 1、2、3 项已修复；第 4、5、6 项仍留待后续。随 2026-12-22 批次提交并部署。
+
+## 2026-12-21 — 拆分混杂大文件并补齐领域模块
+
+- 目标：在不改变现有页面行为与编辑风格的前提下，拆分过大的 CSS、通用内容读取层、工具页和多个路由页。
+- 变更：
+  - CSS：`app/globals.css`（7,430 行）、`app/collage.css`（2,248 行）、`app/home.css`（1,847 行）按栏目拆为 `app/styles/` 下 28 个文件，并由 `app/layout.tsx` 保持原顺序引入；删除旧 About/About v2/Fluid Orb 等废样式 598 行。
+  - 数据层：`lib/content/reader.ts` 从 902 行降到 207 行，只留底层文件解析与通用集合读取；新增 `modules/notes/archive-service.ts`、`modules/projects/service.ts`、`modules/youtube/service.ts`、`lib/content/taxonomy.ts`，分别承接归档笔记、项目、YouTube 与标签聚合。
+  - 页面：工具页拆出 `modules/tools/{content.tsx,registry.tsx,shared.ts,components/notification-setting.tsx}`；标签页内容拆到 `modules/tags/components/tag-sections.tsx`；外贸页拆到 `modules/international-trade/{content.ts,components/trade-sections.tsx}`；人物详情拆到 `modules/research/components/role-detail.tsx`；项目详情拆出 `modules/projects/{detail.ts,components/project-article.tsx}`；MDX 拆分出 `components/mdx/{mdx-elements.tsx,mdx-components.ts}`。
+  - 工具：音乐播放器拆出 `lib/tools/{music-types.ts,music-handles.ts}`，扫描逻辑归入 `lib/tools/music-scan.ts`；Pomodoro/Countdown 共用通知设置与通知/键盘辅助函数。
+  - 文档：`00_Cockpit/GOTCHAS.md` 与 `docs/agent/mermaid-mobile-readability.md` 更新样式位置说明。
+- 证据：
+  - `npm run typecheck` 通过。
+  - `npm run lint` 通过，0 errors / 6 个既有 warnings（比之前少 1 个，来自已移除的 EntryCardWeekly 导入）。
+  - `npm run build` 通过，生成 485 个静态页面。
+  - `npm run test` 120 pass / 1 fail；唯一失败仍是既有 YouTube album 日期断言（期望 `2026-12-18-rewrite`，实际 `2026-12-20-rewrite`）。
+  - `verify.py launch → doctor → drive all --run-id refactor-large-mixed-files-2026-12-21 → cleanup`：8/8 PASS；证据在 `02_Evidence/screenshots/refactor-large-mixed-files-2026-12-21/`。
+  - 工具页真实浏览器冒烟：`/tools/pomodoro` 与 `/tools/countdown` 点击开始后计时正常启动（24:59、04:59），`/tools/music` 正常渲染，无 pageerror。
+- 结果：主要混杂大文件已按领域拆分，行为级验证通过；随 2026-12-22 批次提交并部署。
+
+## 2026-12-21 — Phase 1 博客模块边界与归档笔记下线
+
+- 目标：保留当前编辑风格，把博客域收敛到 `modules/blog`，并将归档笔记彻底移出 sitemap 与搜索。
+- 变更：
+  - 新增 `modules/blog/`：`service.ts`（博客列表、分页、详情、归档、专栏、项目反链）、`components/entry-card-blog.tsx`、`components/post-nav.tsx`、`index.ts`。
+  - 从 `lib/content/reader.ts` 移出博客查询，并删除 `lib/content/columns.ts`、`components/entry-card-blog.tsx`、`components/post-nav.tsx`；所有博客页面、feed、sitemap、搜索、首页 view model 改为从 `@/modules/blog` 读取。
+  - `app/sitemap.ts` 移除 `/notes`、笔记集合与详情 URL，以及已退场的 `/about`。
+  - `app/api/search/route.ts` 移除 notes 索引与 `"笔记"` 结果类型；`content/notes` 内容保持原位归档。
+  - `verify-personalwebsite` 的 search 文档与脚本增加断言：sitemap 不含 `/notes`，搜索 API 不返回 `/notes` 或 `"笔记"`。
+- 证据：
+  - `npm run typecheck` 通过；`npm run lint` 通过，0 errors / 7 个既有 warnings。
+  - `npm run build` 通过，生成 485 个静态页面。
+  - `npm run test` 120 pass / 1 fail；唯一失败仍是既有 YouTube album 日期断言，与本次改动无关。
+  - `verify.py launch → doctor → drive all --run-id blog-module-notes-archive-2026-12-21 → cleanup`：8/8 PASS；报告中 `notes_sitemap_excluded=true`、`notes_search_excluded=true`。
+- 结果：博客域已有独立 service/组件边界，视觉与路由保持原样；归档笔记不再进入 sitemap 或搜索，`/notes/*` 仍由 `next.config.mjs` 一步 308 到 `/columns`。随 2026-12-22 批次提交并部署。
+
+## 2026-12-21 — Phase 0 清理死代码与旧路由跳转桩
+
+- 目标：在 ShipAny 式博客重构前先减后加，只借结构与模块边界，不引入 ShipAny 的 SaaS 后端。第一批只删无引用组件和旧路由跳转桩，归档内容暂留。
+- 变更：
+  - 删除 7 个零引用组件：`components/about/AboutHero.tsx`、`components/about/ProjectRail.tsx`、`components/featured-projects.tsx`、`components/fluid-orb.tsx`、`components/hero-section.tsx`、`components/print-profile.tsx`、`components/theme-provider.tsx`。
+  - 删除 19 个纯跳转页面文件，把跳转收进 `next.config.mjs` 的 15 条 308 规则：`/about`、`/career`、`/diary/*`、`/weekly/*`、`/learning/*`、`/book-list/*`、`/course-list/*`、`/notes/*`、`/research/roles`。
+  - 保留真实详情页 `/research/roles/[slug]` 和归档内容 `content/diary`、`content/weekly`、`content/career`，留待后续阶段处理。
+  - `verify-personalwebsite` 的 `columns` 特性文档补充说明，跳转改由 `next.config.mjs` 实现。
+- 证据：
+  - `npm run typecheck` 通过。
+  - `npm run lint` 通过，0 errors，7 个既有 warnings。
+  - `npm run build` 通过，生成 485 个静态页面。
+  - `npm run test` 120 pass / 1 fail；唯一失败仍是既有 `lib/youtube-albums.test.ts` 日期断言（期望 `2026-12-18-rewrite`，实际 `2026-12-20-rewrite`），与本次清理无关。
+  - `verify.py launch → doctor → drive all --run-id dead-code-cleanup-2026-12-21 → cleanup`：8/8 PASS，证据留在 `02_Evidence/screenshots/dead-code-cleanup-2026-12-21/`。
+  - 16 条旧路径冒烟检查全部返回一步 308 到正确目标：`/about`、`/career`、`/diary*`、`/weekly*`、`/learning*`、`/book-list*`、`/course-list*`、`/notes*`、`/research/roles`。
+- 结果：无引用组件与跳转桩已移除，旧 URL 继续以一步 308 可达；随 2026-12-22 批次提交并部署。下一阶段进入博客模块边界与内容模型设计。
+
 ## 2026-12-20 — 首页 landing page 用户旅程
 
 - 目标：让首页从内容列表变成一条清晰的首次访问路径，完成定位理解、入口选择、代表内容查看和下一步行动。

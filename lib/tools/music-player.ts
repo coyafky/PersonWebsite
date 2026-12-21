@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { compareTracks, matchesQuery, parseTrackPath, shouldSkipDirectory, isAudioFileName, type TrackMeta } from "./music-scan";
+import type { ClockState, PlaybackState, PlayerTrack, RepeatMode } from "./music-types";
 
 /**
  * 本地音乐播放器内核。
@@ -19,60 +19,7 @@ import { compareTracks, matchesQuery, parseTrackPath, shouldSkipDirectory, isAud
  * 会跟着每秒重渲染 4 次。分开之后只有播放条订阅"时钟"。
  */
 
-const IDB_NAME = "alma-tools";
-const IDB_STORE = "fs-handles";
-const IDB_KEY = "music-root";
-
 /* ── 类型 ───────────────────────────────────────────────────────────── */
-
-export type PlayerTrack = TrackMeta & {
-  id: string;
-  name: string;
-  sizeBytes: number;
-  file: File;
-};
-
-export type RepeatMode = "off" | "all" | "one";
-
-export type PlaybackState = {
-  tracks: PlayerTrack[];
-  /** -1 表示没在播 */
-  index: number;
-  isPlaying: boolean;
-  /** 当前这首解码失败（格式不支持 / 文件坏了）—— 组件必须能表达这个状态 */
-  failed: boolean;
-  volume: number;
-  shuffle: boolean;
-  repeat: RepeatMode;
-  rootName: string | null;
-  scanning: { active: boolean; found: number };
-  error: string | null;
-};
-
-export type ClockState = {
-  currentTime: number;
-  duration: number;
-};
-
-type DirHandleLike = {
-  kind: "directory";
-  name: string;
-  values: () => AsyncIterableIterator<
-    { kind: "file"; name: string; getFile: () => Promise<File> } | DirHandleLike
-  >;
-  queryPermission?: (d: { mode: "read" }) => Promise<PermissionState>;
-  requestPermission?: (d: { mode: "read" }) => Promise<PermissionState>;
-};
-
-declare global {
-  interface Window {
-    showDirectoryPicker?: (options?: {
-      mode?: "read" | "readwrite";
-      id?: string;
-      startIn?: string;
-    }) => Promise<DirHandleLike>;
-  }
-}
 
 /* ── 极简外部 store（useSyncExternalStore 要求快照引用稳定）────────────── */
 
@@ -273,88 +220,7 @@ export function resetPlaybackQueue(): void {
 
 /* ── 扫描 ───────────────────────────────────────────────────────────── */
 
-export async function collectTracks(
-  root: DirHandleLike,
-  onProgress: (found: number) => void,
-  cancel: { cancelled: boolean },
-): Promise<PlayerTrack[]> {
-  const out: PlayerTrack[] = [];
-
-  const walk = async (dir: DirHandleLike, prefix: string): Promise<void> => {
-    for await (const entry of dir.values()) {
-      if (cancel.cancelled) return;
-      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-
-      if (entry.kind === "directory") {
-        // 跳过 Music_副本（256 首重复）与系统目录
-        if (shouldSkipDirectory(entry.name)) continue;
-        await walk(entry as DirHandleLike, rel);
-        continue;
-      }
-      if (!isAudioFileName(entry.name)) continue;
-
-      const file = await entry.getFile();
-      out.push({ id: rel, name: entry.name, sizeBytes: file.size, file, ...parseTrackPath(rel) });
-      if (out.length % 25 === 0) onProgress(out.length);
-    }
-  };
-
-  await walk(root, "");
-  onProgress(out.length);
-  return out;
-}
-
-export function sortTracks(tracks: PlayerTrack[]): PlayerTrack[] {
-  const collator = new Intl.Collator("zh-Hans", { numeric: true });
-  return [...tracks].sort((a, b) => compareTracks(a, b, collator));
-}
-
-export { matchesQuery };
-
 /* ── IndexedDB：记住上次选的文件夹 ───────────────────────────────────── */
-
-function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(IDB_NAME, 1);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-export async function saveRootHandle(handle: DirHandleLike): Promise<void> {
-  try {
-    const db = await openDb();
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE, "readwrite");
-      tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-    db.close();
-  } catch {
-    // 隐私模式 / 配额满 → 忽略，只是下次要重选
-  }
-}
-
-export async function loadRootHandle(): Promise<DirHandleLike | null> {
-  try {
-    const db = await openDb();
-    const value = await new Promise<unknown>((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE, "readonly");
-      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    db.close();
-    return (value as DirHandleLike) ?? null;
-  } catch {
-    return null;
-  }
-}
 
 /* ── React 订阅 ─────────────────────────────────────────────────────── */
 
@@ -364,17 +230,4 @@ export function usePlayback(): PlaybackState {
 
 export function useClock(): ClockState {
   return useSyncExternalStore(subscribeClock, getClock, getClock);
-}
-
-/**
- * 弹出文件夹选择框。必须在**用户手势**里调用，否则浏览器直接拒。
- * 只申请 mode: "read" —— 连写入能力都不要。
- */
-export async function pickDirectory(): Promise<DirHandleLike | null> {
-  if (typeof window === "undefined" || !window.showDirectoryPicker) return null;
-  return window.showDirectoryPicker({ mode: "read", id: "music-root" });
-}
-
-export function supportsFileSystemAccess(): boolean {
-  return typeof window !== "undefined" && typeof window.showDirectoryPicker === "function";
 }

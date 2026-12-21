@@ -1,0 +1,349 @@
+/* ── Mermaid ────────────────────────────────────────────────────────── */
+
+.markdown-body .mermaid {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-height: 80px;
+  margin: 28px 0;
+  padding: 18px;
+  overflow-x: auto;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius-card);
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body .mermaid-loading {
+  color: var(--muted);
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 13px;
+}
+
+.markdown-body .mermaid-loading::after {
+  content: "rendering…";
+}
+
+.markdown-body .mermaid svg {
+  /* 尺寸由 Mermaid 组件按 viewBox 归属：宽图（>480px）在组件里钉成固有尺寸，
+     由这里的外层容器（已有 overflow-x: auto）横向滚动，避免整图压扁导致文字不可读
+     （实测最宽一张 viewBox 2414px，压到 375px 屏上字号只剩 2px）。
+     自动外边距在有空间时居中；宽图溢出时归零，滚动从最左端开始，不能被居中裁掉左半。 */
+  max-width: none;
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+  margin-inline: auto;
+}
+
+.markdown-body .mermaid svg[data-fit="1"] {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+.markdown-body pre.mermaid-error {
+  margin: 28px 0;
+  padding: 14px var(--space-4);
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+}
+
+.markdown-body pre.mermaid-error code {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text);
+}
+
+.markdown-body .mermaid-error-message {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Tables (GFM) ───────────────────────────────────────────────────── */
+
+.markdown-table-wrap {
+  width: 100%;
+  margin: var(--space-5) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown-body table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.markdown-body thead {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-body th {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.markdown-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-body tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.markdown-body table code {
+  font-size: 0.9em;
+}
+
+.markdown-body th code,
+.markdown-body td code {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+
+.tabs {
+  margin: 28px 0;
+}
+
+.tabs-empty {
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.tabs-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tabs-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  z-index: 4;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: min(100%, 720px);
+  margin-bottom: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius-pill);
+  padding: 5px;
+}
+
+.tabs-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  padding: 0 14px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.tabs-trigger:hover,
+.tabs-trigger:focus-visible {
+  background: var(--surface-soft);
+  color: var(--text);
+  outline: none;
+}
+
+.tabs-trigger.active {
+  background: var(--text);
+  color: #FFFFFF;
+}
+
+.tabs-panel {
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.tabs-panel > :first-child {
+  margin-top: 0;
+}
+
+.tabs-panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Article Reading Progress + TOC ─────────────────────────────────── */
+
+.article-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+
+.article-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 80ms linear;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 2.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  align-items: start;
+}
+
+.article-layout__content {
+  min-width: 0;
+}
+
+.article-toc {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.article-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.article-toc li[data-level="3"] {
+  padding-left: 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.article-toc a {
+  /* 给 .article-toc__marker 当定位基准 */
+  position: relative;
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.article-toc a:hover {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.article-toc a[aria-current="location"] {
+  color: var(--accent);
+  font-weight: 600;
+  /* 底从这里移走了 —— 交给 .article-toc__marker 承载。
+     原因是这块底既是「当前项标记」也是「hover 高亮」（见上面 a:hover），
+     而作为当前项标记时它应该「滑过去」而不是各画各的再硬切。
+     hover 那条保持原样：即时反馈，不参与滑动。 */
+}
+
+/* 当前项的位置标记。颜色 / 圆角 / 尺寸与原来那条 background 逐字相同
+   （inset:0 + 同一个 --radius），静止时是像素级一致的 ——
+   这里只加运动，不加任何新视觉。
+   framer-motion 的 layoutId 会让同一个元素在项与项之间迁移，并插值
+   位置与尺寸（二级项和三级项的字号/缩进不同，所以两者都在变）。 */
+.article-toc__marker {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+/* 文字要盖在标记之上。两者都是 positioned，DOM 里靠后的画在上面。 */
+.article-toc__label {
+  position: relative;
+}
+
+.article-toc__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+  border: none;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+}
+
+.article-toc__toggle:hover {
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+}
+
+.article-toc-panel[data-open="false"] {
+  display: none;
+}
+
+.article-toc-panel[data-open="true"] {
+  position: relative;
+  margin-bottom: var(--space-4);
+  background: var(--surface);
+  box-shadow: var(--shadow-border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+}
+
+.article-toc-panel[data-open="true"] .article-toc {
+  position: static;
+  max-height: none;
+  font-size: 0.875rem;
+}
+
+.heading-anchor {
+  text-decoration: none;
+  color: inherit;
+}
+

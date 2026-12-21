@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   UI/UX 学习地图工作台（/labs/ui-roadmap）
+   ───────────────────────────────────────────────────────────────────────
+   只服务这一个评估页：不进导航、不进 sitemap、noindex。
+   画布在 640px 以下不挂载，改为同一份数据的列表（见组件里的注释）。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ui-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) 0 var(--space-9);
+}
+
+.ui-roadmap-note {
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.ui-roadmap-canvas {
+  width: 100%;
+  height: min(70vh, 620px);
+  /* React Flow 的默认色走 light-dark()，会跟着 color-scheme 变。
+     本站是明确的浅色纸面体系，这里把它钉死，避免画布掉进深色。 */
+  color-scheme: light;
+  --xy-background-color: var(--surface-soft);
+  --xy-edge-stroke-default: rgba(45, 45, 45, 0.4);
+  --xy-handle-background-color-default: #2d2d2d;
+  --xy-handle-border-color-default: var(--surface);
+  --xy-controls-button-background-color-default: var(--surface);
+  --xy-controls-button-background-color-hover-default: var(--surface-hover);
+  --xy-controls-button-color-default: var(--text);
+  --xy-controls-button-border-color-default: var(--surface-hover);
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-border);
+  overflow: hidden;
+}
+
+.ui-roadmap-canvas .react-flow {
+  background: var(--surface-soft);
+}
+
+.ui-roadmap-canvas .react-flow__attribution {
+  display: none;
+}
+
+.ui-roadmap-list {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .ui-roadmap-canvas {
+    display: none;
+  }
+
+  .ui-roadmap-list {
+    display: block;
+  }
+
+  .ui-roadmap-list section + section {
+    margin-top: var(--space-5);
+  }
+
+  .ui-roadmap-tier {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .ui-roadmap-tier span {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-meta);
+    font-weight: 400;
+  }
+
+  .ui-roadmap-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-roadmap-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--surface-hover);
+    font-size: var(--text-sm);
+  }
+
+  .ui-roadmap-list em {
+    color: var(--muted);
+    font-size: var(--text-meta);
+    font-style: normal;
+  }
+}
+
+.ui-roadmap-panel {
+  position: relative;
+  max-width: 62ch;
+  padding: var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-border-strong);
+}
+
+.ui-roadmap-panel h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+}
+
+.ui-roadmap-panel h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.ui-roadmap-panel ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+.ui-roadmap-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 2px 8px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+
+.ui-roadmap-close:hover {
+  color: var(--text);
+}
+
+.ui-roadmap-en {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-meta);
+}
+
+.ui-roadmap-status,
+.ui-roadmap-pending,
+.ui-roadmap-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.ui-roadmap-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}

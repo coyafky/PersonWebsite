@@ -47,7 +47,7 @@ mermaid 渲染后写的是：
 - **同一张图在桌面能完整显示，在手机自动横滚** —— 不是全局开关，是逐图按视口判定
 - 判定用 CSS 像素，与设备像素比无关
 
-### 2. 样式层（`app/globals.css`）
+### 2. 样式层（`app/styles/article-extras.css`）
 
 ```css
 .markdown-body .mermaid svg {

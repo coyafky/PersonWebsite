@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CollectionList } from "@/components/collection-list";
-import { getAllTags } from "@/lib/content";
-import type { TagCount } from "@/lib/content/reader";
+import { getAllTags, type TagCount } from "@/lib/content";
 
 export const metadata = {
   title: "Tags · Personal Website",

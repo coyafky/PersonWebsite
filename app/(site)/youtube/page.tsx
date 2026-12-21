@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getGarryChenNotes } from "@/lib/content/reader";
+import { getGarryChenNotes } from "@/modules/youtube/service";
 import { buildUrl } from "@/lib/metadata";
 export const metadata: Metadata = { title: "YouTube 学习笔记", description: "按创作者和主题阅读 YouTube 视频整理笔记，追溯原视频，在阅读中建立自己的理解。", alternates: { canonical: buildUrl("/youtube") } };
 export default async function YoutubePage() {

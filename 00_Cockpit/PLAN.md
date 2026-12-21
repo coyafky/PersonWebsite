@@ -6,11 +6,17 @@
 ## 进行中
 
 - [x] 首页 landing page：围绕用户旅程重排入口、代表内容和 CTA，并补首页验证证据
-- [ ] 收口当前工作区尚未提交的视觉与内容改动（提交前分别跑 `typecheck` / `lint` / `test` / `content:audit` / `build`）
+- [x] 收口当前工作区尚未提交的视觉与内容改动（提交前分别跑 `typecheck` / `lint` / `test` / `content:audit` / `build`）
 - [x] 扩展全站搜索到博客、笔记正文和公开项目文档，并更新浏览器验证地图
+- [x] 2026-12-21 Phase 0 清理死代码与旧路由跳转桩，归档内容暂留
+- [x] 2026-12-21 Phase 1 博客模块边界 `modules/blog`（保留当前编辑风格）并把归档笔记从 sitemap/搜索移除
+- [x] 2026-12-21 拆分混杂大文件：CSS 模块化、reader 分层、工具/标签/外贸/人物/项目/MDX 拆分
+- [x] 2026-12-22 UI 红线 1–3：首页间距、页脚边距、工具页网格与留白
+- [x] 2026-12-22 新增 `blog-mdx-enricher` Skill 并完成数据库指南 `apply` 示范
 
 ## 待排期（来自现有 CLAUDE.md 状态）
 
+- [ ] 博客页后续重构（保持编辑风格，基于 `modules/blog` 模块边界继续收敛页面与内容展示）
 - [ ] 组件间距 rhythm pass：清理 12 / 18 / 22 / 28 等 off-scale 间距值
 - [ ] projects 页面展示优化
 - [ ] 内容持续填充（生成内容保持 `status: draft`，由 Coya 手动改 `published`）

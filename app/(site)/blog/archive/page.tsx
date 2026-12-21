@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CollectionList } from "@/components/collection-list";
-import { getBlogArchive } from "@/lib/content";
+import { getBlogArchive } from "@/modules/blog";
 
 export const metadata = {
   title: "Blog Archive · Personal Website",

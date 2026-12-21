@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getShopifyCourseNotes } from "@/lib/content/reader";
+import { getShopifyCourseNotes } from "@/modules/youtube/service";
 import { buildUrl } from "@/lib/metadata";
 import { SHOPIFY_COURSE_TOPICS } from "@/lib/youtube-albums";
 import { NoteDirectory } from "@/components/youtube/note-directory";

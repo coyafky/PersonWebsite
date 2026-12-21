@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { notify, readNotifyPermission, shouldIgnoreKey } from "@/modules/tools/shared";
+import { NotificationSetting } from "@/modules/tools/components/notification-setting";
 import { playChime, primeChime } from "@/lib/tools/chime";
 import { formatClock } from "@/lib/tools/format";
 import { useCountdown } from "@/lib/tools/use-countdown";
@@ -39,35 +41,6 @@ function splitMs(ms: number) {
   };
 }
 
-function shouldIgnoreKey(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null;
-  if (!el || !el.tagName) return false;
-  return (
-    el.tagName === "INPUT" ||
-    el.tagName === "TEXTAREA" ||
-    el.tagName === "SELECT" ||
-    el.tagName === "BUTTON" ||
-    el.isContentEditable === true
-  );
-}
-
-function notify(title: string, body: string): void {
-  if (typeof window === "undefined" || !("Notification" in window)) return;
-  if (Notification.permission !== "granted") return;
-  try {
-    new Notification(title, { body });
-  } catch {
-    // 非安全上下文下可能抛错 → 忽略
-  }
-}
-
-/** 读当前通知权限；浏览器不支持时返回 "unsupported" */
-function readNotifyPermission(): NotificationPermission | "unsupported" {
-  if (typeof window === "undefined" || !("Notification" in window)) {
-    return "unsupported";
-  }
-  return Notification.permission;
-}
 
 export function CountdownTimer() {
   const [meta, setMeta] = useToolState<CountdownMeta>("countdown:meta", INITIAL_META);
@@ -274,29 +247,14 @@ export function CountdownTimer() {
         </section>
 
         <section className="tool-block">
-          <h3 className="tool-block-title">提示</h3>
-          <label className="tool-switch">
-            <input
-              checked={soundOn}
-              onChange={(event) =>
-                setMeta((prev) => ({ ...prev, soundOn: event.target.checked }))
-              }
-              type="checkbox"
-            />
-            <span>结束时响一声</span>
-          </label>
-
-          {permission === "unsupported" ? (
-            <p className="tool-note">当前浏览器不支持桌面通知。</p>
-          ) : permission === "granted" ? (
-            <p className="tool-note">桌面通知已开启。</p>
-          ) : permission === "denied" ? (
-            <p className="tool-note">桌面通知已被拒绝，可在浏览器设置里改回来。</p>
-          ) : (
-            <button className="button secondary" onClick={requestPermission} type="button">
-              开启桌面通知
-            </button>
-          )}
+          <NotificationSetting
+            soundOn={soundOn}
+            onSoundChange={(checked) =>
+              setMeta((prev) => ({ ...prev, soundOn: checked }))
+            }
+            permission={permission}
+            onRequestPermission={requestPermission}
+          />
         </section>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import { CollectionList } from "@/components/collection-list";
-import { EntryCardBlog } from "@/components/entry-card-blog";
 import { Pagination } from "@/components/pagination";
-import { getBlogPostsPaginated } from "@/lib/content";
+import { EntryCardBlog, getBlogPostsPaginated } from "@/modules/blog";
 
 export const metadata = {
   title: "写作",

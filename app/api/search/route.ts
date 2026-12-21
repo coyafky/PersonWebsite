@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
-import { getBlogPosts, getNoteCollections, getNoteCollectionNotes, getProjectPosts, getGalleryPosts, getSkillPosts } from "@/lib/content";
+import { getGalleryPosts, getSkillPosts } from "@/lib/content";
+import { getProjectPosts } from "@/modules/projects/service";
 import { getRoleList } from "@/lib/content/role-reader";
 import { getPublicDocs } from "@/lib/docs-reader";
+import { getBlogPosts } from "@/modules/blog";
 
-export type SearchResultType = "博客" | "项目" | "视觉作品" | "Skills" | "笔记" | "人物" | "文档";
+export type SearchResultType = "博客" | "项目" | "视觉作品" | "Skills" | "人物" | "文档";
 type SearchHit = { title: string; summary: string; url: string; date: string; type: SearchResultType; score: number };
 type Searchable = { title: string; summary: string; body?: string; tags?: string[] };
 
@@ -33,8 +35,8 @@ function addHit(hits: SearchHit[], item: Searchable, query: string, hit: Omit<Se
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams.get("q")?.trim();
   if (!q) return NextResponse.json({ results: [] });
-  const [blog, projects, gallery, skills, roles, noteCollections, docs] = await Promise.all([
-    getBlogPosts(), getProjectPosts(), getGalleryPosts(), getSkillPosts(), getRoleList(), getNoteCollections(), getPublicDocs(),
+  const [blog, projects, gallery, skills, roles, docs] = await Promise.all([
+    getBlogPosts(), getProjectPosts(), getGalleryPosts(), getSkillPosts(), getRoleList(), getPublicDocs(),
   ]);
   const hits: SearchHit[] = [];
   for (const post of blog) addHit(hits, post, q, { title: post.title, url: `/blog/${post.slug}`, date: post.date, type: "博客" });
@@ -42,10 +44,6 @@ export async function GET(request: Request) {
   for (const post of gallery) addHit(hits, post, q, { title: post.title, url: `/gallery/${post.slug}`, date: post.date, type: "视觉作品" });
   for (const post of skills) addHit(hits, { ...post, body: `${post.body} ${post.scenario} ${post.origin} ${post.contributionSummary}` }, q, { title: post.title, url: `/skills/${post.slug}`, date: post.date, type: "Skills" });
   for (const role of roles) addHit(hits, { title: role.displayName, summary: role.headline, tags: role.domains }, q, { title: role.displayName, url: `/research/roles/${role.slug}`, date: role.latestObservation ?? "", type: "人物" });
-  for (const collection of noteCollections) {
-    const notes = await getNoteCollectionNotes(collection.kind, collection.collection);
-    for (const note of notes) addHit(hits, note, q, { title: note.title, url: `/notes/${collection.collection}/${note.slug}`, date: note.date, type: "笔记" });
-  }
   for (const doc of docs) addHit(hits, doc, q, { title: doc.title, url: doc.url, date: doc.date, type: "文档" });
   hits.sort((a, b) => b.score - a.score || b.date.localeCompare(a.date) || a.url.localeCompare(b.url));
   return NextResponse.json({ results: hits.slice(0, 20).map((hit) => {

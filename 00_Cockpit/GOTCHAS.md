@@ -10,7 +10,7 @@
 
 ## 代码与样式
 
-- 样式是全局 CSS + 语义 className；本项目没有 Tailwind，也没有 CSS-in-JS。改样式先看 `app/globals.css` 与 `design.md`。
+- 样式是全局 CSS + 语义 className；本项目没有 Tailwind，也没有 CSS-in-JS。样式按栏目拆在 `app/styles/`，由 `app/layout.tsx` 按固定顺序引入；拼贴覆盖层与层叠顺序有关，不要随意调整导入顺序。
 - 所有内容文件读取都在 `lib/content/reader.ts`；`lib/content/schemas.ts` 是 frontmatter 契约。组件不要直接读文件系统。
 - 动效必须提供 `prefers-reduced-motion: reduce` 降级；避免用 `transition` 改 width/height/padding/margin 造成布局抖动。
 

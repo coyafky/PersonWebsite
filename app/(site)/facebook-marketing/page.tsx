@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EntryCardBlog } from "@/components/entry-card-blog";
+import { EntryCardBlog } from "@/modules/blog";
 import { CollectionList } from "@/components/collection-list";
-import { getBlogPosts } from "@/lib/content";
+import { getBlogPosts } from "@/modules/blog";
 import { buildUrl } from "@/lib/metadata";
 
 export const metadata: Metadata = {

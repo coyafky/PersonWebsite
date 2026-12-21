@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getShopifyCourseNotes } from "@/lib/content/reader";
+import { getShopifyCourseNotes } from "@/modules/youtube/service";
 import { articleMetadata, buildUrl } from "@/lib/metadata";
 import { ArticleLayout } from "@/components/article-layout";
 import { MdxContent } from "@/components/mdx-content";

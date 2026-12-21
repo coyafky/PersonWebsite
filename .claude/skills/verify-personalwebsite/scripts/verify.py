@@ -501,6 +501,19 @@ def drive_search(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
         timeout=5000,
     )
     require(not page.locator("dialog.search-overlay").is_visible(), "search dialog still visible after Escape")
+
+    sitemap_response = page.request.get(BASE + "/sitemap.xml")
+    require(sitemap_response.ok, "sitemap fetch failed")
+    require("/notes" not in sitemap_response.text(), "archived notes leaked into sitemap")
+    notes_response = page.request.get(BASE + "/api/search?q=GPT%20Image")
+    require(notes_response.ok, "search notes exclusion check failed")
+    notes_results = notes_response.json().get("results", [])
+    require(
+        all(not item["url"].startswith("/notes") and item["type"] != "笔记" for item in notes_results),
+        "archived notes leaked into search",
+    )
+    observed["notes_sitemap_excluded"] = True
+    observed["notes_search_excluded"] = True
     context.close()
     return observed, errors
 

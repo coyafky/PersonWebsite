@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content";
 import { ArticleLayout } from "@/components/article-layout";
 import {
+  getBlogPostBySlug,
   getBlogPosts,
-  getContentBySlug,
   getProjectsForBlog,
-} from "@/lib/content";
+} from "@/modules/blog";
 import { extractHeadings } from "@/lib/content/headings";
 import { articleMetadata, buildUrl } from "@/lib/metadata";
 import { readingTimeLabel } from "@/lib/reading-time";
@@ -16,7 +16,7 @@ import { ShareButtons } from "@/components/share-buttons";
 import { RelatedPosts, getRelatedPosts } from "@/components/related-posts";
 import { SeriesNav } from "@/components/series-nav";
 import { ArticleKeyboardNav } from "@/components/article-keyboard-nav";
-import { PostNav } from "@/components/post-nav";
+import { PostNav } from "@/modules/blog";
 
 type SlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -29,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: SlugPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getContentBySlug("blog", slug);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     return {};
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
 export default async function BlogDetailPage({ params }: SlugPageProps) {
   const { slug } = await params;
   const [post, allPosts, projectBacklinks] = await Promise.all([
-    getContentBySlug("blog", slug),
+    getBlogPostBySlug(slug),
     getBlogPosts(),
     getProjectsForBlog(slug),
   ]);

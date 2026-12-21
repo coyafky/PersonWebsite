@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function ToolsPage() {
   return (
-    <div className="page-shell">
+    <div className="page-shell tools-page">
       <CollectionList
         title="实用工具"
         eyebrow="TOOLS / SMALL & USEFUL"

@@ -1,10 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-  getContentByTag,
-  getContentBySlug,
-  getNoteCollectionNotes,
-} from "./reader.ts";
+import { getContentBySlug } from "./reader.ts";
+import { getContentByTag } from "./taxonomy.ts";
+import { getNoteCollectionNotes } from "../../modules/notes/archive-service.ts";
 
 test("getContentByTag: matches across all 8 collections (incl. book-list + course-list)", async () => {
   const result = await getContentByTag("hermes");
@@ -101,7 +99,7 @@ test("getContentBySlug: matches ASCII slug verbatim", async () => {
   // getContentBySlug only returns published posts, so the test fixture must
   // also be a published post (drafts are excluded from the lookup). Use
   // includeDrafts=true to scan a wider pool, but still filter to published.
-  const blog = await import("./reader.ts").then((m) => m.getBlogPosts(true));
+  const blog = await import("../../modules/blog/service.ts").then((m) => m.getBlogPosts(true));
   const asciiPost = blog.find(
     (p) => /^[\x20-\x7e]+$/.test(p.slug) && p.status === "published",
   );

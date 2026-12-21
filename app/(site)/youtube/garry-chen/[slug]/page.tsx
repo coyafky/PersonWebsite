@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getGarryChenNotes } from "@/lib/content/reader";
+import { getGarryChenNotes } from "@/modules/youtube/service";
 import { articleMetadata, buildUrl } from "@/lib/metadata";
 import { MdxContent } from "@/components/mdx-content";
 import { ArticleLayout } from "@/components/article-layout";

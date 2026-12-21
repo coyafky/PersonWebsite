@@ -362,6 +362,21 @@ Next.js + PostgreSQL 实践原则：数据库连接只在服务端使用；不�
 
 数据库收到 SQL 后，通常经过 Parser（语法分析）→ Parse Tree → Semantic Analysis / Rewrite（语义检查、视图展开等）→ Query Optimizer（比较候选执行计划估算成本）→ Execution Plan → Execution Engine（执行扫描、连接、排序、聚合等算子）→ Result。
 
+```mermaid
+flowchart LR
+  SQL["SQL 查询"] --> Parser["Parser 语法分析"]
+  Parser --> Tree["Parse Tree"]
+  Tree --> Rewrite["Semantic Analysis / Rewrite"]
+  Rewrite --> Optimizer["Query Optimizer 成本估算"]
+  Optimizer --> Plan["Execution Plan"]
+  Plan --> Engine["Execution Engine"]
+  Engine --> Result["查询结果"]
+  Stats[("统计信息")] -.->|成本估算| Optimizer
+  Index[("索引")] -.->|访问路径| Engine
+```
+
+图：SQL 从解析到执行，优化器依据统计信息估算成本并生成执行计划，索引影响实际访问路径。
+
 **全表扫描（Sequential Scan）** 逐页或逐行扫描表判断哪些记录满足条件。它并不总是坏事：如果要返回表中很大比例的数据，顺序扫描可能比大量随机索引访问更便宜。
 
 **索引** 是为加速数据定位而维护的辅助结构。常见类型有 B-Tree、Hash、GIN、GiST、BRIN、部分索引、表达式索引和多列索引。PostgreSQL 的索引类型与适用运算符不同，不能认为所有索引都适合所有查询。
@@ -389,7 +404,11 @@ FROM inquiries
 WHERE customer_id = 1;
 ```
 
-常见执行节点有 Seq Scan、Index Scan、Index Only Scan、Bitmap Index Scan、Nested Loop、Hash Join、Merge Join、Sort 和 Aggregate。注意 `EXPLAIN ANALYZE` 会实际执行查询，对 UPDATE、DELETE 等语句要格外谨慎，可在测试环境或可回滚事务中分析。
+常见执行节点有 Seq Scan、Index Scan、Index Only Scan、Bitmap Index Scan、Nested Loop、Hash Join、Merge Join、Sort 和 Aggregate。
+
+<Callout type="warning" title="EXPLAIN ANALYZE 会实际执行语句">
+`EXPLAIN ANALYZE` 会实际执行查询，对 UPDATE、DELETE 等语句要格外谨慎，可在测试环境或可回滚事务中分析。
+</Callout>
 
 执行计划中的 `rows` 是估算输出行数，`actual rows` 是实际输出行数，`cost` 是优化器估算成本而不是毫秒，`actual time` 是实际耗时，`Buffers` 反映缓存命中和读取情况。如果估算行数与实际行数差异很大，可能需要检查统计信息、数据分布和查询条件。PostgreSQL 使用统计信息帮助优化器估算选择率和执行成本，数据大量变化后需要及时更新，例如执行 `ANALYZE inquiries;`。
 
@@ -543,38 +562,45 @@ COMMIT;
 
 建议的项目目录：
 
-```text
-trade-crm-database/
-├── README.md
-├── docs/
-│   ├── requirements.md
-│   ├── er-diagram.md
-│   ├── data-dictionary.md
-│   ├── database-security.md
-│   ├── backup-recovery.md
-│   └── query-performance.md
-├── migrations/
-│   ├── 001_create_customers.sql
-│   ├── 002_create_contacts.sql
-│   ├── 003_create_products.sql
-│   ├── 004_create_inquiries.sql
-│   ├── 005_create_quotations.sql
-│   └── 006_add_indexes.sql
-├── seeds/
-│   └── demo_data.sql
-├── queries/
-│   ├── customer_search.sql
-│   ├── inquiry_pipeline.sql
-│   ├── quotation_report.sql
-│   └── supplier_capability.sql
-├── tests/
-│   ├── constraints.sql
-│   ├── transactions.sql
-│   └── concurrency.md
-└── operations/
-    ├── backup.sh
-    └── restore.md
-```
+<FileTree title="建议的项目目录" items={[
+  { name: "trade-crm-database", children: [
+    { name: "README.md" },
+    { name: "docs", children: [
+      { name: "requirements.md" },
+      { name: "er-diagram.md" },
+      { name: "data-dictionary.md" },
+      { name: "database-security.md" },
+      { name: "backup-recovery.md" },
+      { name: "query-performance.md" },
+    ] },
+    { name: "migrations", children: [
+      { name: "001_create_customers.sql" },
+      { name: "002_create_contacts.sql" },
+      { name: "003_create_products.sql" },
+      { name: "004_create_inquiries.sql" },
+      { name: "005_create_quotations.sql" },
+      { name: "006_add_indexes.sql" },
+    ] },
+    { name: "seeds", children: [
+      { name: "demo_data.sql" },
+    ] },
+    { name: "queries", children: [
+      { name: "customer_search.sql" },
+      { name: "inquiry_pipeline.sql" },
+      { name: "quotation_report.sql" },
+      { name: "supplier_capability.sql" },
+    ] },
+    { name: "tests", children: [
+      { name: "constraints.sql" },
+      { name: "transactions.sql" },
+      { name: "concurrency.md" },
+    ] },
+    { name: "operations", children: [
+      { name: "backup.sh" },
+      { name: "restore.md" },
+    ] },
+  ] },
+]} />
 
 必须完成的 SQL 练习包括：查询美国客户并按创建时间倒序排列；列出每个客户的询盘数量（包括没有询盘的客户）；统计每个产品在询盘明细中出现的次数和总需求数量；找出超过 7 天没有更新且状态仍为 new 或 qualified 的询盘；插入不存在的 customer_id 观察外键约束；更新询盘状态后执行 ROLLBACK 确认回滚；在创建索引前后分别运行 `EXPLAIN (ANALYZE, BUFFERS)` 比较执行计划（小表上优化器可能仍选顺序扫描，并不代表索引无效）；打开两个数据库会话分别更新同一行，观察锁等待和提交顺序。
 

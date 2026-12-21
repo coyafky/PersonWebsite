@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
-import { getGarryChenNotes, getShopifyCourseNotes } from "./content/reader.ts";
+import { getGarryChenNotes, getShopifyCourseNotes } from "../modules/youtube/service.ts";
 import { checkMdxAuthoring } from "./mdx-authoring.ts";
 import { YOUTUBE_TOPICS } from "./youtube-albums.ts";
 
