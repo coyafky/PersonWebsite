@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContentImage } from "@/components/content-image";
 
 type EntryCardBlogProps = {
   href: string;
@@ -34,15 +35,10 @@ export function EntryCardBlog({
       >
         {cover ? (
           <div className="entry-card-blog-cover">
-            {/* 缩略图 lazy 加载；列表封面固定为 1:1 方形并用 object-fit 裁切 */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ContentImage
               src={cover}
               alt={coverAlt ?? ""}
-              width={640}
-              height={640}
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 700px) 144px, 190px"
             />
           </div>
         ) : null}

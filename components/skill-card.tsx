@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SkillPost } from "@/lib/content/schemas";
+import { ContentImage } from "@/components/content-image";
 
 type SkillCardProps = {
   skill: SkillPost;
@@ -17,8 +18,12 @@ export function SkillCard({ skill }: SkillCardProps) {
     <article className="skill-card">
       <Link className="skill-card-link" href={`/skills/${skill.slug}`}>
         {skill.cover ? (
-          // eslint-disable-next-line @next/next/no-img-element -- card cover uses the same local content asset contract as blog covers.
-          <img className="skill-card-cover" src={skill.cover} alt={skill.coverAlt ?? ""} loading="lazy" />
+          <ContentImage
+            className="skill-card-cover"
+            src={skill.cover}
+            alt={skill.coverAlt ?? ""}
+            sizes="(max-width: 700px) 100vw, 360px"
+          />
         ) : (
           <div className="skill-card-flow" aria-label="工作流预览">
             <span>{skill.input}</span>

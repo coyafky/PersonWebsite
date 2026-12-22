@@ -280,25 +280,9 @@
 .article-toc a[aria-current="location"] {
   color: var(--accent);
   font-weight: 600;
-  /* 底从这里移走了 —— 交给 .article-toc__marker 承载。
-     原因是这块底既是「当前项标记」也是「hover 高亮」（见上面 a:hover），
-     而作为当前项标记时它应该「滑过去」而不是各画各的再硬切。
-     hover 那条保持原样：即时反馈，不参与滑动。 */
-}
-
-/* 当前项的位置标记。颜色 / 圆角 / 尺寸与原来那条 background 逐字相同
-   （inset:0 + 同一个 --radius），静止时是像素级一致的 ——
-   这里只加运动，不加任何新视觉。
-   framer-motion 的 layoutId 会让同一个元素在项与项之间迁移，并插值
-   位置与尺寸（二级项和三级项的字号/缩进不同，所以两者都在变）。 */
-.article-toc__marker {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
   background: var(--surface-soft);
 }
 
-/* 文字要盖在标记之上。两者都是 positioned，DOM 里靠后的画在上面。 */
 .article-toc__label {
   position: relative;
 }

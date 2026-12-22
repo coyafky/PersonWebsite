@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContentImage } from "@/components/content-image";
 import { SectionHeading } from "../section-heading";
 import { StatusBadge } from "../status-badge";
 import type { FeaturedProject } from "@/lib/home-types";
@@ -60,9 +61,11 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
           <article className="home-project-lead">
             {lead.cover ? (
               <div className="home-project-media">
-                {/* 真实截图/流程图；alt 由内容层给出 */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={lead.cover} alt={lead.coverAlt ?? ""} loading="lazy" />
+                <ContentImage
+                  src={lead.cover}
+                  alt={lead.coverAlt ?? ""}
+                  sizes="(max-width: 900px) 100vw, 720px"
+                />
               </div>
             ) : (
               <ProjectFacts stack={lead.stack} impact={lead.impact} />

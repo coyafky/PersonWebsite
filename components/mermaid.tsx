@@ -73,9 +73,28 @@ export function Mermaid({ chart }: MermaidProps) {
   const [rawSvg, setRawSvg] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState(0);
+  const [shouldRender, setShouldRender] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
 
   useEffect(() => {
-    if (!definition) return;
+    const el = containerRef.current;
+    if (!el || !definition || shouldRender) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [definition, shouldRender]);
+
+  useEffect(() => {
+    if (!definition || !shouldRender) return;
     let cancelled = false;
     let requestId = 0;
 
@@ -99,7 +118,7 @@ export function Mermaid({ chart }: MermaidProps) {
     return () => {
       cancelled = true;
     };
-  }, [definition]);
+  }, [definition, shouldRender]);
 
   // 测量可用的内容宽度：容器 padding 之外的真实空间。
   // 用 useLayoutEffect + 父级宽度，避开首帧 clientWidth 为 0 的问题。
@@ -155,7 +174,7 @@ export function Mermaid({ chart }: MermaidProps) {
   }
 
   return (
-    <div className="mermaid mermaid-loading">
+    <div ref={containerRef} className="mermaid mermaid-loading">
       <p className="mdx-diagram-fallback">
         图表加载后显示；未启用 JavaScript 时可阅读下方流程源码。
       </p>

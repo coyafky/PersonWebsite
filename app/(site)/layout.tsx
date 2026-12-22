@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { PageTransitionWrapper } from "@/components/animations";
 import { SiteNav } from "@/components/site-nav";
 import { SectionFooter } from "@/components/section-footer";
 import { BackToTop } from "@/components/back-to-top";
@@ -14,7 +13,7 @@ export default function SiteLayout({
     <>
       <SiteNav />
       <main id="main-content" tabIndex={-1}>
-        <PageTransitionWrapper>{children}</PageTransitionWrapper>
+        {children}
       </main>
       <SectionFooter />
 

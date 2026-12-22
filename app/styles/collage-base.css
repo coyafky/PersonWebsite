@@ -131,7 +131,9 @@
   );
 
   /* 纸张纤维颗粒（SVG 噪声，不是平滑渐变） */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  --grain:
+    repeating-linear-gradient(0deg, rgba(45, 45, 45, 0.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(45, 45, 45, 0.025) 0 1px, transparent 1px 5px);
 }
 
 /* ── 首页命名空间：.home 自带一套局部 token，必须同步换掉，

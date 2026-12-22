@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface TimelineItem {
@@ -24,17 +23,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
   return (
     <div className="timeline">
       {items.map((itemData, i) => (
-        <motion.div
-          key={i}
-          className="timeline-item"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{
-            duration: 0.45,
-            delay: i * 0.1,
-            ease: [0.22, 0.61, 0.36, 1],
-          }}
-        >
+        <div key={i} className="timeline-item">
           <div className="timeline-marker" />
           <div className="timeline-content">
             <span className="timeline-label">{itemData.label}</span>
@@ -52,7 +41,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               <div className="timeline-desc">{itemData.description}</div>
             )}
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   );

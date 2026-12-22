@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -12,25 +11,23 @@ export function BackToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  if (!visible) return null;
 
   return (
-    <AnimatePresence>
-      {visible ? (
-        <motion.button
-          className="back-to-top"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.2 }}
-        >
-          ↑
-        </motion.button>
-      ) : null}
-    </AnimatePresence>
+    <button
+      className="back-to-top"
+      type="button"
+      onClick={() => {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+      }}
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
   );
 }

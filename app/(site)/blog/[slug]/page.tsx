@@ -12,6 +12,7 @@ import { extractHeadings } from "@/lib/content/headings";
 import { articleMetadata, buildUrl } from "@/lib/metadata";
 import { readingTimeLabel } from "@/lib/reading-time";
 import { BlogPostingJsonLd } from "@/components/json-ld";
+import { ContentImage } from "@/components/content-image";
 import { ShareButtons } from "@/components/share-buttons";
 import { RelatedPosts, getRelatedPosts } from "@/components/related-posts";
 import { SeriesNav } from "@/components/series-nav";
@@ -87,17 +88,14 @@ export default async function BlogDetailPage({ params }: SlugPageProps) {
           <p>{post.summary}</p>
           {post.englishSummary ? <p className="english-summary">{post.englishSummary}</p> : null}
           {post.cover ? (
-            // 原生 <img>：封面是首屏 LCP 元素，需要显式 eager；尺寸由 CSS
-            // aspect-ratio 固定，用不上 next/image 的响应式优化。
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <ContentImage
               className="article-cover"
               src={post.cover}
-              alt={post.coverAlt}
+              alt={post.coverAlt ?? ""}
               width={1600}
               height={900}
-              loading="eager"
-              decoding="async"
+              sizes="(max-width: 900px) 100vw, 820px"
+              preload
             />
           ) : null}
         </header>

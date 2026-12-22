@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { ImageLightbox } from "@/components/image-lightbox";
 import type { GalleryOutput } from "@/lib/gallery-view-model";
+import { GalleryThumbs } from "./GalleryThumbs";
 
 /**
  * 成品图展示 + 多图选择器。
@@ -21,7 +23,15 @@ export function GalleryMedia({
   title: string;
 }) {
   const [active, setActive] = useState(0);
+  const [mainLoaded, setMainLoaded] = useState(false);
   const current = outputs[active] ?? outputs[0];
+
+  useEffect(() => {
+    if (mainLoaded) return;
+    const timer = window.setTimeout(() => setMainLoaded(true), 1500);
+    return () => window.clearTimeout(timer);
+  }, [mainLoaded, current?.src]);
+
   if (!current) return null;
 
   const multi = outputs.length > 1;
@@ -29,17 +39,19 @@ export function GalleryMedia({
   return (
     <div className="gallery-media">
       <ImageLightbox src={current.src} alt={`${title} · ${current.label}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- 画廊资产按 manifest 尺寸输出，需保留原始比例 */}
-        <img
+        <Image
           className="gallery-media-image"
           src={current.src}
           alt={`${title} · ${current.label}`}
-          width={current.ratio ? Math.round(1000 * current.ratio) : undefined}
-          height={current.ratio ? 1000 : undefined}
+          width={current.ratio ? Math.round(1000 * current.ratio) : 1000}
+          height={1000}
+          sizes="(max-width: 900px) calc(100vw - 72px), 45vw"
+          quality={60}
           style={current.ratio ? { aspectRatio: String(current.ratio) } : undefined}
-          /* 首图是 LCP 候选，其余走懒加载 */
           loading={active === 0 ? "eager" : "lazy"}
           fetchPriority={active === 0 ? "high" : "auto"}
+          preload={active === 0}
+          onLoad={() => setMainLoaded(true)}
         />
       </ImageLightbox>
 
@@ -48,22 +60,12 @@ export function GalleryMedia({
           <p className="gallery-media-status" aria-live="polite">
             第 {active + 1} / {outputs.length} 张 · {current.label}
           </p>
-          <ul className="gallery-thumbs">
-            {outputs.map((output, index) => (
-              <li key={output.id}>
-                <button
-                  type="button"
-                  className="gallery-thumb"
-                  aria-pressed={index === active}
-                  aria-label={`查看第 ${index + 1} 张：${output.label}`}
-                  onClick={() => setActive(index)}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={output.src} alt="" loading="lazy" />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <GalleryThumbs
+            outputs={outputs}
+            active={active}
+            onSelect={setActive}
+            showImages={mainLoaded}
+          />
         </>
       ) : null}
     </div>

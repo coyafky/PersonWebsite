@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ImageLightbox } from "@/components/image-lightbox";
+import { ContentImage } from "@/components/content-image";
 
 export function ImageTextList({
   title,
@@ -39,13 +40,17 @@ export function ImageTextItem({
       <div className="image-text-item-media">
         {src ? (
           <ImageLightbox src={src} alt={alt}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the MDX component accepts local and external lesson assets. */}
-            <img
-              src={src}
-              alt={alt}
-              className="image-text-item-image"
-              loading="lazy"
-            />
+            {/^https?:\/\//i.test(src) ? (
+              // eslint-disable-next-line @next/next/no-img-element -- external lesson assets bypass the local image optimizer.
+              <img src={src} alt={alt} className="image-text-item-image" loading="lazy" />
+            ) : (
+              <ContentImage
+                className="image-text-item-image"
+                src={src}
+                alt={alt}
+                sizes="(max-width: 700px) 100vw, 360px"
+              />
+            )}
           </ImageLightbox>
         ) : (
           <div className="image-text-item-placeholder" aria-label={`${title}暂无图片`}>

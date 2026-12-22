@@ -15,7 +15,7 @@ export function NotificationSetting({
 }: NotificationSettingProps) {
   return (
     <>
-      <h3 className="tool-block-title">提示</h3>
+      <h2 className="tool-block-title">提示</h2>
       <label className="tool-switch">
         <input
           checked={soundOn}

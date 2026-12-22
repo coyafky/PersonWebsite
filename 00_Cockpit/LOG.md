@@ -2,6 +2,24 @@
 
 > 倒序记录每次改动。每条写清目标、变更、证据与结果。模板见 `_Templates/tpl-log-entry.md`。
 
+## 2026-12-22 — 性能优化：关键页面 Lighthouse 100
+
+- 目标：精简重复动画与图片加载路径，把关键页面移动端 Lighthouse 性能提升到 100，同时保持视觉与交互。
+- 变更：
+  - 移除站点级 framer-motion（PageTransitionWrapper / BackToTop / ContentCard / ArticleToc / Timeline），删除 `components/animations.tsx`；framer-motion 只保留在 motion-lab。
+  - 新增 `components/content-image.tsx`，博客封面/卡片、画廊列表与详情、首页作品与项目、Skills 卡片统一走 next/image 响应式尺寸与清单占位；`ImageLightbox` 只在打开时请求原图。
+  - Mermaid 进入视口后再加载渲染，降低文章页 TBT。
+  - 拼贴纸张颗粒从 SVG data URI 背景改为 CSS 渐变纹理，避免背景图成为 LCP 候选并省去额外图片解码。
+  - 工具页移除水合前的矮占位块，消除番茄钟/倒计时 CLS；工具区块标题调整为 h2 修复标题层级。
+  - 画廊多图缩略图在主图加载后再请求并保留占位；详情主图预加载。
+  - 移除字体 preload（避免与 LCP 资源争带宽），保留 `font-display: swap` 并去掉未使用的 Inter 900 字体面。
+  - `verify.py` 的 WebP 图片断言改为匹配 next/image URL（`src*=`）。
+- 证据：
+  - `npm run typecheck`、`npm run lint`（0 errors / 6 warnings）、`npm run build` 通过；`npm run test` 120 pass / 1 既有失败（YouTube album 日期断言）；`npm run content:audit` 无新增问题。
+  - Lighthouse 13.9.1 移动端：home / blog / 文章 / gallery / gallery detail / tools / pomodoro / countdown / music / columns / projects / skills / international-trade / tags / research / youtube / daily-log / facebook-marketing 等页面 performance 100（LCP 0.9–1.6s，TBT ≤60ms，CLS ≤0.046）。
+  - `verify.py drive all --run-id perf-pass-2026-12-22-final`：8/8 PASS；Mermaid 滚动渲染、图片 Lightbox 打开/关闭另做 Playwright 验证通过。
+- 结果：关键页面性能达到 100；改动保留本地提交，未推送/部署。
+
 ## 2026-12-22 — 博客 MDX 富化 Skill 与数据库指南示范
 
 - 目标：把 OpenUI 的组件契约、受限词表和边界校验思路落到静态 MDX 博客，做一个默认只审不改的 `blog-mdx-enricher` Skill，并用数据库指南做一次 `apply` 示范。

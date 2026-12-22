@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ImageLightbox } from "@/components/image-lightbox";
+import { ContentImage } from "@/components/content-image";
 
 export type ImageCaptionItem = {
   src?: string;
@@ -39,13 +40,17 @@ export function ImageCaptionItem({ src, alt, title, description }: ImageCaptionI
       <div className="image-caption-card-media">
         {src ? (
           <ImageLightbox src={src} alt={alt}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the MDX component accepts local and external lesson assets. */}
-            <img
-              src={src}
-              alt={alt}
-              className="image-caption-card-image"
-              loading="lazy"
-            />
+            {/^https?:\/\//i.test(src) ? (
+              // eslint-disable-next-line @next/next/no-img-element -- external lesson assets bypass the local image optimizer.
+              <img src={src} alt={alt} className="image-caption-card-image" loading="lazy" />
+            ) : (
+              <ContentImage
+                className="image-caption-card-image"
+                src={src}
+                alt={alt}
+                sizes="(max-width: 700px) 100vw, 360px"
+              />
+            )}
           </ImageLightbox>
         ) : (
           <div className="image-caption-card-placeholder" aria-label={`${title}暂无图片`}>

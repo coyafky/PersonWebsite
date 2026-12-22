@@ -1,4 +1,5 @@
 import { ImageLightbox } from "@/components/image-lightbox";
+import { ContentImage } from "@/components/content-image";
 
 /**
  * 参考图 / 引用图。
@@ -31,8 +32,16 @@ export function ReferenceStrip({
               src={src}
               alt={`${title} 参考图 ${index + 1}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- 参考图可能是站外素材 */}
-              <img src={src} alt={`${title} 参考图 ${index + 1}`} loading="lazy" />
+              {/^https?:\/\//i.test(src) ? (
+                // eslint-disable-next-line @next/next/no-img-element -- 站外参考图不走本地图片优化器
+                <img src={src} alt={`${title} 参考图 ${index + 1}`} loading="lazy" />
+              ) : (
+                <ContentImage
+                  src={src}
+                  alt={`${title} 参考图 ${index + 1}`}
+                  sizes="(max-width: 640px) 30vw, 140px"
+                />
+              )}
             </ImageLightbox>
           </li>
         ))}

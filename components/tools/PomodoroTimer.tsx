@@ -187,15 +187,6 @@ export function PomodoroTimer() {
     [setMeta, phase, reset],
   );
 
-  // 元数据与计时器都还没就绪前先占位，避免闪一下默认值
-  if (!hydrated) {
-    return (
-      <div className="tool-panel" aria-busy="true">
-        <p className="tool-loading">正在恢复上次的进度…</p>
-      </div>
-    );
-  }
-
   const cyclePosition = focusDone % FOCUS_PER_LONG_BREAK;
 
   return (
@@ -244,7 +235,7 @@ export function PomodoroTimer() {
 
       <div className="tool-side">
         <section className="tool-block">
-          <h3 className="tool-block-title">本轮进度</h3>
+          <h2 className="tool-block-title">本轮进度</h2>
           <div className="tool-dots" role="img" aria-label={`本轮已完成 ${cyclePosition} / ${FOCUS_PER_LONG_BREAK} 个专注段`}>
             {Array.from({ length: FOCUS_PER_LONG_BREAK }, (_, index) => (
               <span
@@ -259,7 +250,7 @@ export function PomodoroTimer() {
         </section>
 
         <section className="tool-block">
-          <h3 className="tool-block-title">时长（分钟）</h3>
+          <h2 className="tool-block-title">时长（分钟）</h2>
           <div className="tool-field-row">
             {(["focus", "short", "long"] as Phase[]).map((item) => (
               <label className="tool-field" key={item}>

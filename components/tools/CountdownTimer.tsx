@@ -127,14 +127,6 @@ export function CountdownTimer() {
 
   const parts = splitMs(totalMs);
 
-  if (!hydrated) {
-    return (
-      <div className="tool-panel" aria-busy="true">
-        <p className="tool-loading">正在恢复上次的进度…</p>
-      </div>
-    );
-  }
-
   return (
     <div className="tool-panel">
       <div className={`tool-face tool-face--${countdown.isComplete ? "done" : "countdown"}`}>
@@ -182,7 +174,7 @@ export function CountdownTimer() {
 
       <div className="tool-side">
         <section className="tool-block">
-          <h3 className="tool-block-title">快捷时长</h3>
+          <h2 className="tool-block-title">快捷时长</h2>
           <div className="tool-chips">
             {PRESET_MINUTES.map((minutes) => (
               <button
@@ -198,7 +190,7 @@ export function CountdownTimer() {
         </section>
 
         <section className="tool-block">
-          <h3 className="tool-block-title">自定义时长</h3>
+          <h2 className="tool-block-title">自定义时长</h2>
           <div className="tool-field-row">
             <label className="tool-field">
               <span>时</span>

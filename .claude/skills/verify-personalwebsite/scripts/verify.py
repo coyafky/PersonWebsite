@@ -668,15 +668,15 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
     require(back.count() >= 1, "skill detail back link to /skills missing")
     require(page.locator('a[href="/diagrams/ecommerce-product-page-execution.drawio"]').count() >= 1, "ecommerce execution diagram link missing")
     require(page.locator('a[href="/diagrams/ecommerce-product-page-file-roadmap.drawio"]').count() >= 1, "ecommerce file roadmap link missing")
-    require(page.locator('img[src$="ecommerce-product-page-execution.webp"]').count() >= 1, "ecommerce execution WebP missing")
-    require(page.locator('img[src$="ecommerce-product-page-file-roadmap.webp"]').count() >= 1, "ecommerce file roadmap WebP missing")
+    require(page.locator('img[src*="ecommerce-product-page-execution.webp"]').count() >= 1, "ecommerce execution WebP missing")
+    require(page.locator('img[src*="ecommerce-product-page-file-roadmap.webp"]').count() >= 1, "ecommerce file roadmap WebP missing")
     require(page.locator('a[href="https://github.com/T-Chen-CN/ecommerce-product-page-production-skill/blob/main/SKILL.md"]').count() >= 1, "ecommerce Skill source link missing")
     require(page.locator("#main-content h2").count() >= 5, "skill case study has too few sections")
     observed["detail_url"] = page.url
     observed["detail_h1"] = h1
     observed["back_href"] = back.first.get_attribute("href")
     observed["diagram_links"] = page.locator('a[href$=".drawio"]').count()
-    observed["diagram_images"] = page.locator('img[src$=".webp"]').count()
+    observed["diagram_images"] = page.locator('img[src*=".webp"]').count()
     observed["related_blog_links"] = page.locator('a[href^="/blog/"]').count()
     shot(page, artifact_dir, "skills-detail.png", artifacts)
     write_summary(artifact_dir, "skills-detail.txt", page, observed, errors, artifacts)
@@ -699,7 +699,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
         "hyperframes-skill-dependencies.webp",
         "hyperframes-file-roadmap.webp",
     ):
-        require(page.locator(f'img[src$="{image}"]').count() >= 1, f"HyperFrames WebP missing: {image}")
+        require(page.locator(f'img[src*="{image}"]').count() >= 1, f"HyperFrames WebP missing: {image}")
     require(page.locator('a[href="https://github.com/heygen-com/hyperframes"]').count() >= 1, "HyperFrames repo link missing")
     for skill_path in (
         "hyperframes",
@@ -719,7 +719,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
     observed["hyperframes_detail_url"] = page.url
     observed["hyperframes_detail_h1"] = hf_h1
     observed["hyperframes_diagram_links"] = page.locator('a[href$=".drawio"]').count()
-    observed["hyperframes_diagram_images"] = page.locator('img[src$=".webp"]').count()
+    observed["hyperframes_diagram_images"] = page.locator('img[src*=".webp"]').count()
     observed["hyperframes_skill_source_links"] = page.locator('a[href$="/SKILL.md"]').count()
     shot(page, artifact_dir, "skills-hyperframes-detail.png", artifacts)
     write_summary(artifact_dir, "skills-hyperframes-detail.txt", page, observed, errors, artifacts)
@@ -742,7 +742,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
         "seo-audit-reference-routing.webp",
         "seo-audit-file-roadmap.webp",
     ):
-        require(page.locator(f'img[src$="{image}"]').count() >= 1, f"SEO Audit WebP missing: {image}")
+        require(page.locator(f'img[src*="{image}"]').count() >= 1, f"SEO Audit WebP missing: {image}")
     require(page.locator('a[href="https://github.com/coreyhaines31/marketingskills"]').count() >= 1, "marketing skills repo link missing")
     base = "https://github.com/coreyhaines31/marketingskills/blob/main/skills/seo-audit"
     require(page.locator(f'a[href="{base}/SKILL.md"]').count() >= 1, "SEO Audit SKILL.md source link missing")
@@ -762,7 +762,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
     observed["seo_audit_detail_url"] = page.url
     observed["seo_audit_detail_h1"] = sa_h1
     observed["seo_audit_diagram_links"] = page.locator('a[href$=".drawio"]').count()
-    observed["seo_audit_diagram_images"] = page.locator('img[src$=".webp"]').count()
+    observed["seo_audit_diagram_images"] = page.locator('img[src*=".webp"]').count()
     observed["seo_audit_reference_links"] = page.locator('a[href*="/skills/seo-audit/references/"]').count()
     shot(page, artifact_dir, "skills-seo-audit-detail.png", artifacts)
     write_summary(artifact_dir, "skills-seo-audit-detail.txt", page, observed, errors, artifacts)
@@ -787,7 +787,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
         "marketingskills-task-routing.webp",
         "marketingskills-file-tools-roadmap.webp",
     ):
-        require(page.locator(f'img[src$="{image}"]').count() >= 1, f"Marketing Skills WebP missing: {image}")
+        require(page.locator(f'img[src*="{image}"]').count() >= 1, f"Marketing Skills WebP missing: {image}")
     require(page.locator('a[href="https://github.com/coreyhaines31/marketingskills"]').count() >= 1, "Marketing Skills repo link missing")
     require(page.locator('a[href="/skills/2026-12-20-seo-audit-skill-teardown"]').count() >= 1, "Marketing Skills link to SEO Audit case missing")
     marketingskills_names = [
@@ -816,7 +816,7 @@ def drive_skills(browser, artifact_dir: Path, artifacts: list[str]) -> tuple[dic
     observed["marketingskills_detail_url"] = page.url
     observed["marketingskills_detail_h1"] = ms_h1
     observed["marketingskills_diagram_links"] = page.locator('a[href$=".drawio"]').count()
-    observed["marketingskills_diagram_images"] = page.locator('img[src$=".webp"]').count()
+    observed["marketingskills_diagram_images"] = page.locator('img[src*=".webp"]').count()
     observed["marketingskills_skill_source_links"] = 53 - len(missing_skill_links)
     observed["marketingskills_skill_source_link_count"] = page.locator(f'a[href^="{ms_base}/"]').count()
     shot(page, artifact_dir, "skills-marketingskills-detail.png", artifacts)

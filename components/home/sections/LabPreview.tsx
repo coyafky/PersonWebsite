@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContentImage } from "@/components/content-image";
 import { SectionHeading } from "../section-heading";
 import type { LabSkill, LabWork } from "@/lib/home-types";
 
@@ -68,11 +69,10 @@ export function LabPreview({
               {works.map((work) => (
                 <li key={work.slug}>
                   <Link href={`/gallery/${work.slug}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <ContentImage
                       src={work.image}
                       alt={work.title}
-                      loading="lazy"
+                      sizes="(max-width: 640px) 22vw, 180px"
                     />
                     <span className="home-lab-work-title">{work.title}</span>
                     <span className="home-lab-work-model">{work.model}</span>

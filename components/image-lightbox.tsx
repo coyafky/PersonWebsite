@@ -3,8 +3,10 @@
 import {
   Children,
   isValidElement,
+  useEffect,
   useId,
   useRef,
+  useState,
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
@@ -17,6 +19,7 @@ type LightboxProps = { src: string; alt: string; children: ReactNode };
 export function ImageLightbox({ src, alt, children }: LightboxProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const labelId = useId();
+  const [open, setOpen] = useState(false);
   const hydrated = useSyncExternalStore(
     subscribe,
     () => true,
@@ -25,7 +28,14 @@ export function ImageLightbox({ src, alt, children }: LightboxProps) {
   const hasLink = Children.toArray(children).some(
     (child) => isValidElement(child) && child.type === "a",
   );
-  const open = () => dialog.current?.showModal();
+  const openDialog = () => setOpen(true);
+
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    if (open && !el.open) el.showModal();
+    if (!open && el.open) el.close();
+  }, [open]);
 
   return (
     <>
@@ -38,12 +48,12 @@ export function ImageLightbox({ src, alt, children }: LightboxProps) {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
             return;
           event.preventDefault();
-          open();
+          openDialog();
         }}
         onKeyDown={(event) => {
           if (!hasLink && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();
-            open();
+            openDialog();
           }
         }}
       >
@@ -55,6 +65,7 @@ export function ImageLightbox({ src, alt, children }: LightboxProps) {
             className="mdx-lightbox"
             ref={dialog}
             aria-labelledby={labelId}
+            onClose={() => setOpen(false)}
             onClick={(event) => {
               if (event.target === event.currentTarget) dialog.current?.close();
             }}
@@ -66,8 +77,10 @@ export function ImageLightbox({ src, alt, children }: LightboxProps) {
             >
               关闭图片
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element -- original image for full-size inspection. */}
-            <img src={src} alt={alt} className="lightbox-image" />
+            {open ? (
+              // eslint-disable-next-line @next/next/no-img-element -- original image for full-size inspection.
+              <img src={src} alt={alt} className="lightbox-image" />
+            ) : null}
             <p id={labelId}>{alt}</p>
           </dialog>,
           document.body,

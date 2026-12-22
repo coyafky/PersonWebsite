@@ -4,6 +4,7 @@ import { CollectionList } from "@/components/collection-list";
 import { getGalleryPosts } from "@/lib/content";
 import { toGalleryListItem } from "@/lib/gallery-view-model";
 import { buildUrl } from "@/lib/metadata";
+import { ContentImage } from "@/components/content-image";
 
 export const metadata: Metadata = {
   title: "视觉作品",
@@ -30,17 +31,14 @@ export default async function GalleryPage() {
         emptyLabel="No gallery items yet."
       >
         <div className="gallery-list-grid">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <article className="gallery-list-card" key={item.slug}>
               <Link className="gallery-list-link" href={`/gallery/${item.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ContentImage
                   src={item.cover}
                   alt={item.title}
-                  loading="lazy"
-                  width={item.ratio ? Math.round(400 * item.ratio) : undefined}
-                  height={item.ratio ? 400 : undefined}
-                  style={item.ratio ? { aspectRatio: String(item.ratio) } : undefined}
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 280px"
+                  preload={index === 0}
                 />
                 <div className="gallery-list-body">
                   <h2>{item.title}</h2>
