@@ -18,7 +18,7 @@
   - `npm run typecheck`、`npm run lint`（0 errors / 6 warnings）、`npm run build` 通过；`npm run test` 120 pass / 1 既有失败（YouTube album 日期断言）；`npm run content:audit` 无新增问题。
   - Lighthouse 13.9.1 移动端：home / blog / 文章 / gallery / gallery detail / tools / pomodoro / countdown / music / columns / projects / skills / international-trade / tags / research / youtube / daily-log / facebook-marketing 等页面 performance 100（LCP 0.9–1.6s，TBT ≤60ms，CLS ≤0.046）。
   - `verify.py drive all --run-id perf-pass-2026-12-22-final`：8/8 PASS；Mermaid 滚动渲染、图片 Lightbox 打开/关闭另做 Playwright 验证通过。
-- 结果：关键页面性能达到 100；改动保留本地提交，未推送/部署。
+- 结果：关键页面性能达到 100；已推送 main 触发 Vercel 部署，线上复测首页、博客、文章、画廊与详情、工具、专栏、项目、Skills、外贸等页面移动端性能 100（冷启动首轮个别页面 96–99，缓存预热后 100）。
 
 ## 2026-12-22 — 博客 MDX 富化 Skill 与数据库指南示范
 
