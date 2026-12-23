@@ -1674,6 +1674,101 @@ export const IMAGE_MANIFEST: Record<string, ImageMeta> = {
     "height": 153,
     "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYAAYAPt1apkyopSOiMAgBEBuJQBOgBEPnO2RyVnDIAP703G0DSwK70csAZgOkiXGBsZCb0x+bcsZyoxi6rt3A3eBZsyVk87oE6imEexgAAA=="
   },
+  "/images/blog/2026-12-23-backlink-building-value-exchange/01-three-link-paths.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJZAC06CHEeiEF54d+6AD+6t4jw5GyuCru+OEkQhJd7fQr+zutMGh5etah/b2kbbNj+wttMdcJCVsDUhsKkLXmtH75U6AA"
+  },
+  "/images/blog/2026-12-23-backlink-building-value-exchange/02-five-link-quality-dimensions.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYAA4APt1cp0yopSOiMAgBEBuJZAC7ACFsm4X2imoDYPfQAP7q3GNE4OEoD08ug31kKksCJqeWizzuGgpJ4KPHC7nvgLNK2mq4Z2AbtJ0wmGd7BNY9Ztm4DEVAAA=="
+  },
+  "/images/blog/2026-12-23-backlink-building-value-exchange/03-link-magnet-and-outreach.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJQBOiP/wHYOCImGXZUHQ3AAD+6qlrmvlwD6QhruvipEyMfh7Qo261fPk9lsrfj2TqggbsfwRy+hD3AmOJOHsPLUZFBOQuzo5ktVuGR32Ei1AhyaeDi+T8AAA="
+  },
+  "/images/blog/2026-12-23-backlink-building-value-exchange/cover.webp": {
+    "width": 1984,
+    "height": 1982,
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBQCdASoYABgAPt1iqU+opSOiKAqpEBuJbACdMoHgaIz9E+Za6+YUjVUGALJ9Eu8AAP7rFPGw+svXIlEvF13N/h5h/QL3mWexw4GT/c1Lhbt5FcFbakO37usOCx1PYCta/2ZW2WDM7F7F+VMephzILWqH3+kS/6rp7T3iv1bi/qBZ7niPwGlUkie9rAgdK8tDZZMLvPsY92Q+e/g0qRCMNulRQuBS3O1S8AAA"
+  },
+  "/images/blog/2026-12-23-google-search-and-keyword-research/01-google-two-mechanisms.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA4APt1cpkyopSOiMAgBEBuJaACdMoH0AANoK38zPcifZ4AA/ufz+poKKRjb+a2NzYS3P90FSZ7PrNSWDyxWgiyz/tjh8r8qJksHJxLySBFofjbZZgVIFJ/ZTVVJWkRhbeFzQ6+/BatONRhdMgwA"
+  },
+  "/images/blog/2026-12-23-google-search-and-keyword-research/02-five-step-keyword-checklist.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYAA4APt1apkyopSOiMAgBEBuJZAC7Ef/gPibWn/m4WfR/UAD+6t4TpbxKgt4uPeG4gwKx/MQPr+LVJSKZKiJHjhZR4rYtZOMWoxIsclTFA0CHA8s/TcKeDiR3OlT1RRZk4QP0EAA="
+  },
+  "/images/blog/2026-12-23-google-search-and-keyword-research/03-keyword-mining-funnel.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7EfqgPJPBBxzE1G9mTgAA/ureF7Kq0MKOp+MBQuenakF+egDMu22ehGr3zdE04+CcKAERIUJK/6ZkSsMHy+eTw4cbxuSJ/5xGYBb1RmgA"
+  },
+  "/images/blog/2026-12-23-google-search-and-keyword-research/cover.webp": {
+    "width": 1984,
+    "height": 1982,
+    "blurDataURL": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAQBQCdASoYABgAPt1mrFEopSQiqAgBEBuJQBOiZAADs0Yt6npnGhYaxqNiu4gbPdgAAP7tp1HLahRtLqKj805rtx/DwC1UT/Pvk67gzgFxjpo6QL5LRTC7Tg0JXlCIVWTEq+98mkLwrRL+e2M0os8fHosmNEMJHxbIYBrUO0hVTa96PkIUpJB/MJaXBaEmcIqwpKFN8C3cOs/Wn0sFtR2QtXWarv41FSqblvtGRVcU/nwJRQnwzhH2m8MBPKsukytA8xawAAA="
+  },
+  "/images/blog/2026-12-23-page-seo-promise-and-delivery/01-promise-vs-delivery.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYkwAU0d+qBQi39CsdAAA/u8bvcf/KZ5fe5mDN7+lT1SKBTEnzjMGQGrwpdts9CNXvkcPXBsD1VZBp10iApcVv5DPusYtt6778u66HWcwRdI2gAA="
+  },
+  "/images/blog/2026-12-23-page-seo-promise-and-delivery/02-seven-step-tool-page.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA4APt1apkyopSOiMAgBEBuJZAC7Ef/gPQ+/WLOihnzC7AD+6sz4KWca0iIdrpbew5gc6OiHgegcWqSkD/D1V8jeb9o691XwwvQAKfUz3OU6h9je33LD1sXFlGbt8EoqGVi8M9gXgAAA"
+  },
+  "/images/blog/2026-12-23-page-seo-promise-and-delivery/03-tool-page-skeleton.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJZACw/f/gPHLEfRroLpi+AAD+6tz2MQd6mYIaoB0qil9WQ0461Wu75vyaCT30P2EinO7wEGN6DVSHQk2Uhef6MRIP3PgmJFqdi8BBgAA="
+  },
+  "/images/blog/2026-12-23-page-seo-promise-and-delivery/cover.webp": {
+    "width": 1984,
+    "height": 1982,
+    "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoYABgAPtlWpUyoJKOiN/VYAQAbCWQAnTMvwaFUSyG7qpMu2+2qGB2lAAD+64VyBYk4ZQ8qewS+Rb6IP8EQYigUGxmJsQBQSXQZDKR3xs80gyfCq/5uRQzfBryx7pEzuZ/QfwiFTj3fBfGx9wkOVf+zy7xWLBs/Ax2PcfuC96bTs0FLRGaNO6fS2t6ATKLonwv0gSz0j9XIYJ9BQny1eSQA"
+  },
+  "/images/blog/2026-12-23-technical-seo-get-discovered/01-six-technical-tools.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoYAA4APt1cpkyopSOiMAgBEBuJZgCdMoGvjgPFyEl+iNJ2se5EOAD+6y0Z1LYKaXESqHvAu+NiNfh5tw21oR/IhZ0IQ7npmVa+o6ct+k+Ad+1GmUGEjq9NnjADjppnCcKN+U51Bu6mm233GT6VEqt3sWnyBBLGB1AAAA=="
+  },
+  "/images/blog/2026-12-23-technical-seo-get-discovered/02-rendering-ssr-ssg-csr.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYAA4APt1cp00opSOiMAgBEBuJZACdEf/gPK/5nHsgbpWEKsP14AD+6tODuN/Oo0vTPY342yGT5Mi7c1bCYXa7fQ7vhoLGHUpTFW5zq/zir7/qgcxpuTBmRA+8KOAA"
+  },
+  "/images/blog/2026-12-23-technical-seo-get-discovered/03-cwv-and-daily-checks.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZD0nG9UD/ArSeysp2AD+7xu/OXkAZm3MnCEY1O7Zqwv/BijqMUoHxolR1ZfnkMXsT1PjTpHiWIdSqNn8koSsUrpFdI+MbulniegqlgsAAA=="
+  },
+  "/images/blog/2026-12-23-technical-seo-get-discovered/cover.webp": {
+    "width": 1984,
+    "height": 1982,
+    "blurDataURL": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoYABgAPt1eqE2opSOiKA1REBuJagCdMoHgzAOKwDB74t130cuU9BMn6AAA/usUpMvomfmJH4kRfE9Y/ttQZizdZfAysi5jlOszKz86H2zf5t0oaECY6bA58201Dfl9tVtwIoeX5sIcsr4syvoZFalv+fe973MIz/jhll6aiL0JHvglKtJGVZvKFhjiMSvS09gAT/yYVF1LEUW0GVK8dG0SpU2Zv4z9ke1QAA=="
+  },
+  "/images/blog/2026-12-23-why-seo-still-matters-2027/01-ai-search-and-seo.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoYAA4APt1apkyopSOiMAgBEBuJYgCdMoGvwAPJB6KYYoeAq+qWwAD+6tFldXFQoq7KAps+mSuaFAWs9NPGHy/CiWLTaRgwwRf0SXaly/n2RfhcP02i9Y512SiS/fvdXVR38lDHR4TDev58dUWZD32KP6MQ94P8AAA="
+  },
+  "/images/blog/2026-12-23-why-seo-still-matters-2027/02-four-modules-pipeline.webp": {
+    "width": 1856,
+    "height": 1046,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJZAC7Ef/gPiKVgK3kaJJM0AD+6t4XuCi52up2eDB2JgVnaBWubI6fnduZy66/4cavTU9xtqnLjFWfioSBnM2CkHFA0xSMjJ2H4HEANYAAAA=="
+  },
+  "/images/blog/2026-12-23-why-seo-still-matters-2027/cover.webp": {
+    "width": 1984,
+    "height": 1982,
+    "blurDataURL": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASoYABgAPt1iq08opSQiKAqpEBuJZACdMuCYA//98ygMW1gK8Xc+xuPMR8PiLGUfgAAA/u2nUcsQi7GMXXoB/3/keyisO38TbdymRCPpFxhL6BxNGGSyxKeuPJ/prmy/3cVc6xbqFdZQj/zzN8e9BaGZ3udqcS3aRICRo8IsbRBNkoWwstOxZJQnkLcHilz2TB/k5A2t+iitr1Rwl9pLNGxElVeKMosrS5+tdH6Om+bB36EuzAA="
+  },
   "/images/blog/图片提示词/01-比例.png": {
     "width": 1448,
     "height": 1086,
