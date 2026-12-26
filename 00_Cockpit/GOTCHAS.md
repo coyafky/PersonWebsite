@@ -2,7 +2,14 @@
 
 > `/reflect` 沉淀到这里；每条尽量写成「现象 → 原因 → 做法 / 已编码的检查」。
 
-## 项目命令
+## Shirone 当前约定
+
+- Node 26.13+ 与 pnpm 11。先 build 生成 Pagefind，再 test 和浏览器验收。
+- Astro CLI 在代理环境可能自动转后台，验证脚本用 --no-background 保持进程归属。Python 简易服务器在并发资源请求下出现连接重置。
+- 旧链接省略尾斜杠。主题配置使用 ignore，图片端点须同步为 /_image。
+- 以下为迁移前的记录，旧命令与目录仅供查历史。
+
+## 项目命令（旧站）
 
 - 本仓库没有 `npm run check`。提交前分别跑 `npm run typecheck`、`npm run lint`、`npm run test`、`npm run content:audit`、`npm run build`。
 - 包管理统一用 `npm`（有 `package-lock.json`）。不要用 bun 起 dev 或生成 lockfile；`bun.lock` 已忽略。

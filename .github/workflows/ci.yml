@@ -1,10 +1,8 @@
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
-
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -12,11 +10,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run test
-      - run: npm run content:audit
-      - run: npm run build
+          node-version: 26.15.1
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm content:audit
+      - run: pnpm images:check
+      - run: pnpm gallery:check
+      - run: pnpm build
+      - run: pnpm test

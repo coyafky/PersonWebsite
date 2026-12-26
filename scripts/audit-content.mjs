@@ -94,14 +94,9 @@ for (const d of docs) {
   noteSlugsByCollection.get(collection).add(d.slug);
 }
 
-/** app/(site) 下的静态路由，用于验证非内容链接 */
-const routeDir = path.join(ROOT, "app", "(site)");
-const staticRoutes = new Set();
-if (fs.existsSync(routeDir)) {
-  for (const e of fs.readdirSync(routeDir, { withFileTypes: true })) {
-    if (e.isDirectory()) staticRoutes.add("/" + e.name);
-  }
-}
+// Read Astro output after build. Keep these entry points available for prebuild audits.
+const routeDir = path.join(ROOT, "dist");
+const staticRoutes = new Set("blog columns daily-log docs gallery facebook-marketing international-trade labs projects research skills tags timeline tools topics youtube learning notes about archive".split(" ").map(k=>"/"+k));
 
 const publicFiles = new Set();
 function walkPublic(dir, base = "") {
@@ -135,7 +130,7 @@ if (want("links")) {
       seenHere.add(href);
       const segs = href.split("/").filter(Boolean);
       const kind = segs[0];
-      // 栏目首页（单段路径且 app/(site) 下有同名路由目录）→ 合法
+      if (fs.existsSync(path.join(routeDir, ...segs, "index.html"))) continue;
       if (segs.length === 1 && staticRoutes.has("/" + kind)) continue;
       const lineNo = d.lines.findIndex((l) => l.includes(`](${m[2]}`)) + 1;
       if (kind === "notes") {

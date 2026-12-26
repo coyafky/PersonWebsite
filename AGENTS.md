@@ -19,7 +19,7 @@ This repo also follows the pstack single-developer loop. Start from `00_Cockpit/
 - `verify-personalwebsite` is this project's browser proof skill: `.claude/skills/verify-personalwebsite/SKILL.md`. Run `python3 .claude/skills/verify-personalwebsite/scripts/verify.py launch`, then `doctor`, then `drive all --run-id <id>` (or one feature), and always finish with `cleanup`.
 - The maintained map is `.claude/skills/verify-personalwebsite/features/`. Update it when routes, selectors, or content contracts change, or run `/maintain-verification-skill`.
 - Raw proof (`02_Evidence/screenshots/<run-id>/`: PNG, TXT summaries, `report.json`) stays local. Only `02_Evidence/screenshots/.gitkeep` is tracked; never force-add screenshots or reports. Record the run id, command, result, and failures in `00_Cockpit/LOG.md`.
-- Never report a skipped path as verified through another path; a failed precondition is a failure. Local `next start` logs a known 404 for `/_vercel/insights/script.js` (Vercel Analytics is platform-injected).
+- Never report a skipped path as verified through another path; a failed precondition is a failure.
 - Full workflow and commit boundaries: `docs/agent/verification-workflow.md`.
 
 ## Project Overview
@@ -34,46 +34,13 @@ database**. Content is the source of truth; components only render it.
 
 ## Build Commands
 
-```bash
-npm install
-npm run dev            # local dev server
-npm run build          # production build (prebuild runs images:check)
-npm run typecheck      # tsc --noEmit
-npm run lint           # eslint .
-npm run test           # node --test over lib/**/*.test.ts
-npm run content:audit  # content lint (frontmatter, links, assets)
-npm run mdx:check      # MDX fence / static-props checks
-npm run images:check   # image manifest (needs `images:manifest` first)
-npm run gallery:check  # gallery asset checks
-```
-
-⚠️ There is **no `npm run check`** in this repo (a common assumption worth avoiding).
-Run the gates above individually.
+Use Node >=26.13 and pnpm 11.28.2. Run `pnpm install --frozen-lockfile`, then `pnpm dev` on port 3100. Run `pnpm check`, `pnpm content:audit`, `pnpm images:check`, `pnpm gallery:check`, `pnpm build`, then `pnpm test` against dist before publishing.
 
 ## Architecture
 
-```text
-app/                     Next.js App Router routes only
-  (site)/page.tsx          homepage composition root
-  (site)/gallery/          gallery list + detail routes
-components/              React components (server by default)
-  home/                    homepage sections
-  gallery/                 gallery entry / media / prompt panel
-lib/
-  content/reader.ts        content loading: gray-matter + Zod + status filtering
-  content/schemas.ts       frontmatter schemas — the contract for all content
-  *.ts                     pure helpers (view models, metadata, formatting)
-content/                 Markdown/MDX content, one directory per kind
-public/                  static assets (images, gallery, diagrams)
-docs/                    specs and agent handoffs
-```
+Shirone source mode uses Astro 7, Svelte 5, Tailwind 4, Stylus and Pagefind. Keep the upstream homepage in src/pages/[...page].astro. Use src/config for the theme, src/coya/routes.ts for the site directory and src/pages/[...section].astro for collection pages.
 
-Dependency direction: `routes → composition → feature components → UI primitives`,
-and `routes → view model → content reader → schemas`. Components never read the
-filesystem; `lib/content/reader.ts` owns all file IO and owns status filtering
-(`published` / `archived` / `draft`) so no caller has to re-implement it.
-
-Stack: Next.js 16.2.7 (App Router) · React 19 · TypeScript · MDX · Zod · gray-matter.
+Edit originals under content/. scripts/prepare.mjs runs before dev, check and build. Only published entries enter src/content/posts, src/content/library and src/catalog.json. Never edit or commit those generated paths. Never scan content/inbox. Public docs are limited to docs/research and docs/architecture. Preserve old blog slugs via permalinkConfig.
 
 ## Content Standards
 
@@ -92,10 +59,6 @@ The style guide is the single authoritative writing spec, based on
 - Read it before writing blog / weekly / projects / course-list / book-list / learning / diary / career content.
 - It also defines the figure policy: when to insert a diagram, and which tier to use
   (mermaid / HTML-to-PNG / AI image generation).
-- Gates before publishing: `npm run typecheck`, `npm run lint`, `npm run test`,
-  `npm run content:audit`. Adding images also requires `npm run images:check`
-  (already wired into `prebuild`).
-
 ## Security Baseline
 
 - Validate all input server-side
@@ -116,8 +79,7 @@ The style guide is the single authoritative writing spec, based on
 - Platform: Vercel (primary). A self-hosted box also exists — see `docs/` before touching deploy.
 - Production: `main` branch → automatic deploy. Do not push without review.
 - Preview: feature branches → preview deployment.
-- `NEXT_PUBLIC_APP_URL` controls canonical/OG/sitemap URLs. If unset, URLs fall back
-  to a hardcoded Vercel host — verify the built value before deploying across machines.
+- PUBLIC_SITE_URL controls the canonical site URL. Verify the domain before deploying.
 
 ## Commit Conventions
 

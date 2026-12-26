@@ -1,9 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import { learningSchema } from "../lib/content/schemas.ts";
+import { z } from "astro/zod";
+const learningSchema = z.object({
+ title: z.string().min(1), status: z.enum(["draft","archived","published"]),
+ date: z.string(), topic: z.string().optional(), course: z.string().optional(),
+ book: z.string().optional(), tags: z.array(z.string()).default([]),
+}).refine(x=>x.topic||x.course||x.book, "Missing learning collection");
 
-const target = process.argv[2] ?? "content/notes/topic/nextjs";
+const target = process.argv[2] ?? "content/notes";
 const abs = path.resolve(target);
 
 async function walk(dir) {
@@ -30,6 +35,7 @@ for (const file of files) {
   const ext = path.extname(file);
   const result = learningSchema.safeParse({
     ...parsed.data,
+    ...(slug === "_index" ? { [path.basename(path.dirname(path.dirname(file)))]: path.basename(path.dirname(file)) } : {}),
     kind: "learning",
     slug,
     filePath: file,

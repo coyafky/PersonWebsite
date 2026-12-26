@@ -39,5 +39,5 @@
 - 技能：`.claude/skills/verify-personalwebsite/`（`/verify-personalwebsite`）。
 - 命令：`python3 .claude/skills/verify-personalwebsite/scripts/verify.py launch` → `doctor` → `drive all --run-id <id>` → `cleanup`。
 - 证据：`02_Evidence/screenshots/<run-id>/`（PNG + TXT + `report.json`）。本地保留、不入库；`.gitignore` 只放行 `screenshots/.gitkeep`。
-- 在 `LOG.md` 记录 run-id、命令、6 条路径结果与失败原因；不要 `git add -f` 提交原始证据。
+- 在 `LOG.md` 记录 run-id、命令、8 条路径结果与失败原因；不要 `git add -f` 提交原始证据。
 - 完整规范：[docs/agent/verification-workflow.md](../docs/agent/verification-workflow.md)。

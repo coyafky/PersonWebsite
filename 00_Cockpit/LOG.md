@@ -2,6 +2,15 @@
 
 > 倒序记录每次改动。每条写清目标、变更、证据与结果。模板见 `_Templates/tpl-log-entry.md`。
 
+## 2026-12-26 — Shirone 全站迁移
+
+- 原工作区快照 backup/pre-shirone-1226 @ 915293e，迁移分支 feat/shirone-1226。上游 LyraVoid/Shirone @ 2f70fe06ea7bdefd5158a845c38d3c0006d4be2a。稀疏检出源码、桌面与移动横幅，不采用未完整的 tarball。
+- 删除 Next 应用与首页，接入 Shirone 中文导航、文章、内容目录、图库、工具和独立栏目。content 原稿保留，311 条公开记录与 7 篇文档进入目录。旧 React 交互示例部分静态化，Labs 排版样板入口合并，草稿预览不公开。
+- Node 26.15.1，pnpm 11.28.2。pnpm check 0 错误、0 警告、1 条上游弃用提示。pnpm build 999 个静态页面（含跳转），Pagefind 322 页。pnpm test 2/2。node scripts/verify-learning-frontmatter.mjs 100/100。pnpm images:check 与 gallery:check 均无错误，31 条未用图提示。pnpm content:audit 原稿 3 处失效引用，转换时保留文字，扫描 dist 的本地图片和链接无缺失。
+- 浏览器使用 python3 .claude/skills/verify-personalwebsite/scripts/verify.py launch → doctor → drive all --run-id shirone-1226-4 → cleanup（VERIFY_PORT=4318）。8/8 通过，桌面 1440px 和手机 390px 有截图。专栏跳转曾报 favicon.ico 404，补用原图标后 drive columns --run-id shirone-1226-5 通过且控制台无错误，已 cleanup。
+- 早期运行 shirone-1226 的 Python 静态服务重置连接，手机导航与搜索失败。shirone-1226-2 启动时 CLI 转后台，已停止并切换前台。shirone-1226-3 阅读、专栏、项目、技能、画廊的无尾斜杠地址返回 404，改为兼容两种地址并复测通过。
+- 本机 3100 已切换到 Astro Preview。未经推送或部署。发布前复核域名、主题横幅和原稿日期，原有 2026-12-29 文章已标 published。pnpm peers check 提示上游 Sentry 插件与 Rollup 2 的 peer 范围不一致，未导致本地构建失败。
+
 ## 2026-12-26 — UI 设计规范审计与修复
 
 - 目标：按最新 UI 设计规范（克制、去装饰、稳定布局、统一组件）审计全站，修复 AI 式过度设计和交互细节。

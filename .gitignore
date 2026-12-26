@@ -26,7 +26,7 @@ build/
 output/
 public/image-assept/
 
-# Preview 用 bun 起 dev 时会生成；本项目管理依赖用 npm（package-lock.json）
+# Preview 用 bun 起 dev 时会生成；本项目管理依赖用 pnpm（pnpm-lock.yaml）
 bun.lock
 bun.lockb
 
@@ -53,3 +53,9 @@ __pycache__/
 
 # 本地 Claude Code 覆盖配置（项目级 settings.json 仍受跟踪）
 .claude/settings.local.json
+
+.astro/
+src/content/posts/
+src/content/library/
+src/catalog.json
+.shirones/

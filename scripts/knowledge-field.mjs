@@ -575,9 +575,7 @@ async function deployProduction(options) {
     return;
   }
 
-  await runCommand("npm", ["run", "typecheck"]);
-  await runCommand("npm", ["run", "lint"]);
-  await runCommand("npm", ["run", "build"]);
+  for (const task of ["check","images:check","gallery:check","build","content:audit","test"]) await runCommand("pnpm", [task]);
   await runCommand("claude", ["-p", prompt, "--permission-mode", "acceptEdits"]);
 
   pending.status = "deployed";
@@ -601,7 +599,7 @@ Constraints:
 - Only stage and commit ${pending.draftPath} plus directly required knowledge-field metadata/docs if already changed for this task.
 - Never stage .env*, .knowledge-field/pending/*, credentials, or unrelated files.
 - Run git status and inspect the diff before committing.
-- Run npm run typecheck, npm run lint, and npm run build if they have not already passed in this session.
+- Run pnpm check, pnpm build and pnpm test if they have not already passed in this session.
 - Commit with message: "publish: ${pending.title}"
 - Deploy to production using the repository's Vercel setup.
 - If any check or deploy step fails, stop and report the failure.`;

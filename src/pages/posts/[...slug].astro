@@ -1,0 +1,11 @@
+---
+import { getPostCatalog } from '@utils/content-utils'
+import { getPostUrl } from '@utils/url-utils'
+
+// Keep the upstream /posts entry points out of search and the sitemap.
+export async function getStaticPaths(){
+ const { all } = await getPostCatalog()
+ return all.map(entry=>({params:{slug:entry.id}, props:{target:getPostUrl(entry)}}))
+}
+return Astro.redirect(Astro.props.target,301)
+---
