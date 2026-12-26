@@ -25,7 +25,6 @@ export default async function InternationalTradePage() {
       </Link>
       <CollectionList
         title="外贸专栏"
-        eyebrow="INTERNATIONAL TRADE / WORKBENCH"
         description="把外贸工作拆成可以学习、复盘和调用的模块。这里放博客、应用集合，以及我会反复使用的官方工具入口。"
       >
         <TradeSections posts={posts} preview={preview} />

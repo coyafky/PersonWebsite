@@ -32,13 +32,12 @@ main:has(.tools-page) + .site-footer {
   padding: var(--space-5);
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: none;
+  transition: border-color var(--transition-fast);
 }
 
 .tool-index-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 0 1px var(--accent), 0 12px 24px -12px rgba(17, 19, 15, 0.22);
+  border-color: var(--accent);
 }
 
 .tool-index-card:focus-visible {

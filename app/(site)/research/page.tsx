@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { getRoleList } from "@/lib/content/role-reader";
 import { buildUrl } from "@/lib/metadata";
 
@@ -21,11 +23,11 @@ export default async function ResearchPage() {
   return (
     <div className="page-shell">
       <header className="research-head">
-        <h1>研究</h1>
-        <p className="research-lede">
+        <Heading level={1}>研究</Heading>
+        <Text as="p" color="secondary" className="research-lede">
           追踪公开的专业观点、作品与方法，记录它们怎么被用到真实工作里。
           只收公开内容，附原始链接，不对本人作评价。
-        </p>
+        </Text>
       </header>
 
       <section className="research-section" aria-labelledby="roles-title">
@@ -45,7 +47,7 @@ export default async function ResearchPage() {
           <ul className="research-role-grid">
             {roles.map((role) => (
               <li key={role.slug}>
-                <Link className="research-role-card" href={`/research/roles/${role.slug}`}>
+                <Link className="research-role-card" href={`/research/roles/${role.slug}`} color="inherit" type="inherit">
                   <div className="research-role-top">
                     <span className="research-role-avatar" aria-hidden="true">
                       {role.displayName.slice(0, 1)}

@@ -1,5 +1,7 @@
-import Link from "next/link";
-import type { SiteContent } from "@/lib/content/schemas";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 
 type RelatedItem = {
   title: string;
@@ -29,17 +31,22 @@ export function RelatedPosts({ posts }: { posts: RelatedItem[] }) {
 
   return (
     <section className="related-posts">
-      <h3>Related Posts</h3>
+      <Heading level={3}>Related Posts</Heading>
       <div className="stack-list">
         {posts.map((post) => (
-          <Link
-            key={`${post.path}/${post.slug}`}
-            href={`/${post.path}/${post.slug}`}
-            className="related-item"
-          >
-            <span className="related-item-title">{post.title}</span>
-            <span className="related-item-date">{post.date}</span>
-          </Link>
+          <Card key={`${post.path}/${post.slug}`} padding={3} elevation="none">
+            <Link
+              href={`/${post.path}/${post.slug}`}
+              className="related-item"
+              color="inherit"
+              type="inherit"
+            >
+              <span className="related-item-title">{post.title}</span>
+              <Text type="supporting" color="secondary" className="related-item-date">
+                {post.date}
+              </Text>
+            </Link>
+          </Card>
         ))}
       </div>
     </section>

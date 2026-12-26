@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE_NAME, buildUrl } from "@/lib/metadata";
+import { Providers } from "./providers";
+import "./styles/astryx-foundation.css";
 import "./fonts.css";
 import "./styles/base.css";
 import "./styles/site-ui.css";
@@ -30,14 +32,8 @@ import "./gallery.css";
 import "./daily-log.css";
 import "./facebook-album.css";
 import "./international-trade.css";
-// 拼贴艺术风覆盖层：必须最后引入，才能压住上面各表的圆角/渐变/柔光阴影
-import "./styles/collage-base.css";
-import "./styles/collage-home.css";
-import "./styles/collage-article.css";
-import "./styles/collage-ui.css";
-import "./styles/collage-gallery.css";
-import "./styles/collage-forms.css";
-import "./styles/collage-responsive.css";
+// Astryx × theme-matcha token bridge and local layout adaptation
+import "./styles/astryx-matcha.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(buildUrl("/")),
@@ -77,9 +73,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-astryx-theme="matcha" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=localStorage.getItem("coya-theme")||"system";var m=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
-        {children}
+        <Providers>{children}</Providers>
         <Analytics />
       </body>
     </html>

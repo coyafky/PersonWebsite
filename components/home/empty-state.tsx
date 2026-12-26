@@ -1,28 +1,30 @@
-import Link from "next/link";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import type { ReactNode } from "react";
 
-/** 数据为空时的优雅退化，避免出现空白区块。 */
 export function EmptyState({
   title,
   children,
-  links,
+  links = [],
 }: {
   title: string;
   children?: ReactNode;
-  links?: { href: string; label: string }[];
+  links?: readonly { href: string; label: string }[];
 }) {
   return (
     <div className="home-empty">
-      <p className="home-empty-title">{title}</p>
-      {children ? <p className="home-empty-body">{children}</p> : null}
-      {links?.length ? (
-        <div className="home-empty-links">
+      <Text as="p" className="home-empty-title">{title}</Text>
+      {children ? (
+        <Text as="p" color="secondary">{children}</Text>
+      ) : null}
+      {links.length ? (
+        <p className="home-empty-links">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label} <span aria-hidden="true">→</span>
+            <Link key={link.href} href={link.href} color="accent">
+              {link.label}
             </Link>
           ))}
-        </div>
+        </p>
       ) : null}
     </div>
   );

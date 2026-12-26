@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 
 export function Accordion({
   title,
@@ -10,9 +11,12 @@ export function Accordion({
   open?: boolean;
 }) {
   return (
-    <details className="mdx-accordion" open={open}>
-      <summary>{title}</summary>
+    <Collapsible
+      className="mdx-accordion"
+      trigger={<span className="mdx-accordion-trigger">{title}</span>}
+      defaultIsOpen={open}
+    >
       <div className="mdx-accordion-body">{children}</div>
-    </details>
+    </Collapsible>
   );
 }

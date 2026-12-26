@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Icon } from "@astryxdesign/core/Icon";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -14,9 +16,13 @@ export function BackToTop() {
   if (!visible) return null;
 
   return (
-    <button
+    <IconButton
       className="back-to-top"
-      type="button"
+      label="Back to top"
+      aria-label="Back to top"
+      variant="primary"
+      size="md"
+      icon={<Icon icon="chevronDown" size="sm" className="back-to-top-icon" />}
       onClick={() => {
         window.scrollTo({
           top: 0,
@@ -25,9 +31,6 @@ export function BackToTop() {
             : "smooth",
         });
       }}
-      aria-label="Back to top"
-    >
-      ↑
-    </button>
+    />
   );
 }

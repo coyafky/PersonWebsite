@@ -1,14 +1,12 @@
-import Link from "next/link";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { ContentImage } from "@/components/content-image";
 import { SectionHeading } from "../section-heading";
 import { StatusBadge } from "../status-badge";
 import type { FeaturedProject } from "@/lib/home-types";
 
-
-/**
- * 无封面时的事实型视觉：只用项目 frontmatter 里真实存在的 stack / impact，
- * 不画任何虚构界面、不编造数字（规格 H05「不制造假界面」）。
- */
 function ProjectFacts({ stack, impact }: { stack?: string[]; impact?: string[] }) {
   if (!stack?.length && !impact?.length) return null;
   return (
@@ -37,12 +35,6 @@ function ProjectFacts({ stack, impact }: { stack?: string[]; impact?: string[] }
   );
 }
 
-/**
- * H05 — Selected Projects
- *
- * 规格要求：一主两辅，不做三等宽卡；状态用事实型措辞；
- * 没有可公开素材时用清晰文字布局，绝不制造假界面截图。
- */
 export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) {
   const [lead, ...rest] = projects;
 
@@ -55,10 +47,10 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
       />
 
       {!lead ? (
-        <p className="home-empty-title">暂时没有公开项目。</p>
+        <Text as="p" color="secondary" className="home-empty-title">暂时没有公开项目。</Text>
       ) : (
         <div className="home-projects">
-          <article className="home-project-lead">
+          <Card className="home-project-lead" padding={0}>
             {lead.cover ? (
               <div className="home-project-media">
                 <ContentImage
@@ -75,10 +67,12 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
                 <span className="section-kicker">{lead.category}</span>
                 <StatusBadge tone="accent">{lead.stage}</StatusBadge>
               </div>
-              <h3>
-                <Link href={`/projects/${lead.slug}`}>{lead.title}</Link>
-              </h3>
-              <p>{lead.summary}</p>
+              <Heading level={3}>
+                <Link href={`/projects/${lead.slug}`} color="inherit" type="inherit">
+                  {lead.title}
+                </Link>
+              </Heading>
+              <Text as="p" color="secondary">{lead.summary}</Text>
               <dl className="home-project-facts">
                 <div>
                   <dt>我的工作</dt>
@@ -89,29 +83,31 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
                   <dd>{lead.boundary}</dd>
                 </div>
               </dl>
-              <Link className="home-project-enter" href={`/projects/${lead.slug}`}>
+              <Link className="home-project-enter" href={`/projects/${lead.slug}`} color="accent">
                 阅读完整案例 <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </article>
+          </Card>
 
           {rest.length ? (
             <div className="home-project-rest">
               {rest.map((project) => (
-                <article className="home-project-card" key={project.slug}>
+                <Card className="home-project-card" key={project.slug} padding={4}>
                   <div className="home-project-top">
                     <span className="section-kicker">{project.category}</span>
                     <StatusBadge>{project.stage}</StatusBadge>
                   </div>
-                  <h3>
-                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                  </h3>
-                  <p>{project.summary}</p>
-                  <p className="home-project-role">
+                  <Heading level={3}>
+                    <Link href={`/projects/${project.slug}`} color="inherit" type="inherit">
+                      {project.title}
+                    </Link>
+                  </Heading>
+                  <Text as="p" color="secondary">{project.summary}</Text>
+                  <Text as="p" type="supporting" color="secondary" className="home-project-role">
                     <span>我的工作</span>
                     {project.responsibility}
-                  </p>
-                </article>
+                  </Text>
+                </Card>
               ))}
             </div>
           ) : null}

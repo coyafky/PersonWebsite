@@ -25,7 +25,6 @@ export default async function SkillsPage() {
     <div className="page-shell">
       <CollectionList
         title="Skills"
-        eyebrow="SKILLS / WORKFLOW PRACTICE"
         description="把 AI 能力做成可复用工作流的记录。区分原创开发、基于第三方的业务改造，以及对开源 Skill 的解析与实测 —— 保留原作者与授权信息。"
         emptyLabel="暂无 Skill 实践记录。发布内容后，这里会自动出现。"
       >

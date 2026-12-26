@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { SectionHeading } from "../section-heading";
 import type { HomePathway, HomePathwayKey } from "@/lib/home-types";
 
@@ -38,7 +40,6 @@ export function HomePathways({ pathways }: { pathways: HomePathway[] }) {
       <SectionHeading
         id="home-pathways-title"
         title="从一个入口开始"
-        note="先选你现在最想解决的问题，再进入对应内容。"
       />
       <div className="home-pathway-grid">
         {pathways.map((pathway) => {
@@ -49,10 +50,12 @@ export function HomePathways({ pathways }: { pathways: HomePathway[] }) {
               className={`home-pathway-card home-pathway-${pathway.key}`}
               href={`/${pathway.key === "writing" ? "blog" : pathway.key}`}
               data-home-pathway={pathway.key}
+              color="inherit"
+              type="inherit"
             >
               <span className="home-pathway-label">{meta.label}</span>
-              <h3>{meta.description}</h3>
-              <span className="home-pathway-sample">
+              <Heading level={3}>{meta.description}</Heading>
+              <Text as="span" color="secondary" className="home-pathway-sample">
                 {pathway.sample ? (
                   <>
                     <span>代表内容</span>
@@ -61,10 +64,10 @@ export function HomePathways({ pathways }: { pathways: HomePathway[] }) {
                 ) : (
                   <span>内容整理中</span>
                 )}
-              </span>
-              <span className="home-pathway-action">
+              </Text>
+              <Text type="supporting" color="accent" className="home-pathway-action">
                 {meta.action} <span aria-hidden="true">↗</span>
-              </span>
+              </Text>
             </Link>
           );
         })}

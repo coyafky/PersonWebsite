@@ -31,6 +31,8 @@
     "content:slop:all": "node scripts/audit-ai-slop.mjs --all"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-matcha": "^0.7.36",
     "@next/mdx": "16.2.7",
     "@vercel/analytics": "^2.0.1",
     "@vercel/og": "^0.11.1",

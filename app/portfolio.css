@@ -390,13 +390,10 @@ button {
   background: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-border);
-  transition:
-    box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 .business-case:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card);
+  border-color: var(--accent);
 }
 .business-case-top {
   display: flex;

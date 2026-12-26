@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
 import { notFound } from "next/navigation";
 import { CollectionList } from "@/components/collection-list";
 import { Pagination } from "@/components/pagination";
@@ -64,12 +64,9 @@ export default async function ColumnPage({ params, searchParams }: ColumnPagePro
     <div className="page-shell">
       <CollectionList
         title={`#${column.tag}`}
-        eyebrow="COLUMN"
         description={`${column.count} 篇 · 最近更新 ${column.latestDate}`}
         actions={
-          <Link className="button secondary" href="/columns">
-            ← 全部专栏
-          </Link>
+          <Button className="button secondary" href="/columns" variant="secondary" size="sm" label="← 全部专栏" />
         }
       >
         <div className="stack-list">

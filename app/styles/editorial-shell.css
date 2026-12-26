@@ -225,16 +225,14 @@
   border: 1px solid rgba(17, 19, 15, 0.12);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 18px 38px rgba(17, 19, 15, 0.07);
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  box-shadow: none;
+  transition: border-color 220ms ease;
 }
 
 .home-proof-card:hover,
 .home-proof-card:focus-visible {
-  border-color: rgba(49, 87, 255, 0.45);
-  box-shadow: 0 24px 48px rgba(17, 19, 15, 0.12);
+  border-color: var(--color-border-emphasized);
   outline: none;
-  transform: translateY(-3px);
 }
 
 .home-proof-card-topline,

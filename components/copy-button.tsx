@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
 
 export function CopyButton({ text }: { text: string }) {
   const [status, setStatus] = useState("复制");
@@ -8,9 +9,12 @@ export function CopyButton({ text }: { text: string }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
-    <button
+    <Button
       type="button"
       className="code-copy-btn"
+      variant="secondary"
+      size="sm"
+      label={status}
       data-copied={status === "已复制" ? "" : undefined}
       aria-live="polite"
       onClick={async () => {
@@ -23,8 +27,6 @@ export function CopyButton({ text }: { text: string }) {
         }
         timer.current = setTimeout(() => setStatus("复制"), 3000);
       }}
-    >
-      {status}
-    </button>
+    />
   );
 }

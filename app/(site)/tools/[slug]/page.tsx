@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { notFound } from "next/navigation";
 import { CountdownNotes, MusicNotes, PomodoroNotes } from "@/modules/tools/content";
 import { TOOL_COMPONENTS } from "@/modules/tools/registry";
@@ -60,11 +62,9 @@ export default async function ToolDetailPage({ params }: ToolPageProps) {
   return (
     <div className="page-shell">
       <header className="page-header">
-        <Link className="button secondary" href="/tools">
-          ← 所有工具
-        </Link>
-        <h1>{tool.title}</h1>
-        <p>{tool.summary}</p>
+        <Button className="button secondary" href="/tools" variant="secondary" size="sm" label="← 所有工具" />
+        <Heading level={1}>{tool.title}</Heading>
+        <Text as="p" color="secondary">{tool.summary}</Text>
       </header>
 
       {Tool ? (

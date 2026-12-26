@@ -15,7 +15,6 @@ export function TradeSections({ posts, preview }: TradeSectionsProps) {
     <div className="international-trade-content">
       <section className="international-trade-hero" aria-labelledby="international-trade-heading">
         <div>
-          <span className="international-trade-kicker">FROM MARKET SIGNALS TO DELIVERY</span>
           <h2 id="international-trade-heading">把每一次外贸判断，留下可以复用的证据。</h2>
           <p>
             先理解市场和客户，再处理询盘、报价、谈判、订单与交付。AI 用来整理信息、检查字段和提示异常，关键承诺仍由负责人确认。
@@ -37,7 +36,6 @@ export function TradeSections({ posts, preview }: TradeSectionsProps) {
       <section className="international-trade-section" aria-labelledby="trade-blog-heading">
         <div className="international-trade-section-heading">
           <div>
-            <span className="international-trade-kicker">BLOG / NOTES</span>
             <h2 id="trade-blog-heading">从业务问题开始读</h2>
           </div>
           <Link href="/blog">查看全部写作</Link>
@@ -65,7 +63,6 @@ export function TradeSections({ posts, preview }: TradeSectionsProps) {
       <section className="international-trade-section" aria-labelledby="trade-applications-heading">
         <div className="international-trade-section-heading">
           <div>
-            <span className="international-trade-kicker">APPLICATIONS / COLLECTIONS</span>
             <h2 id="trade-applications-heading">应用集合</h2>
           </div>
           <span>按工作场景进入</span>
@@ -85,7 +82,6 @@ export function TradeSections({ posts, preview }: TradeSectionsProps) {
       <section className="international-trade-section" aria-labelledby="trade-tools-heading">
         <div className="international-trade-section-heading">
           <div>
-            <span className="international-trade-kicker">TOOLS / OFFICIAL LINKS</span>
             <h2 id="trade-tools-heading">常用外部工具</h2>
           </div>
           <span>打开官方入口</span>

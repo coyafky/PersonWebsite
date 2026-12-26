@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
 
 type ShareButtonsProps = {
   title: string;
@@ -24,18 +25,24 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 
   return (
     <div className="share-buttons">
-      <button className="share-btn" onClick={handleCopy} aria-label="Copy link">
-        {copied ? "Copied" : "Copy Link"}
-      </button>
-      <a
+      <Button
         className="share-btn"
+        variant="secondary"
+        size="sm"
+        label={copied ? "Copied" : "Copy Link"}
+        aria-label="Copy link"
+        onClick={handleCopy}
+      />
+      <Button
+        className="share-btn"
+        variant="secondary"
+        size="sm"
+        label="Share on X"
         href={twitterUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Share on X"
-      >
-        Share on X
-      </a>
+      />
     </div>
   );
 }

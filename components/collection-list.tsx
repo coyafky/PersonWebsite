@@ -1,8 +1,9 @@
 import { Children, type ReactNode } from "react";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 
 type CollectionListProps = {
   title: string;
-  eyebrow?: string;
   description?: string;
   children: ReactNode;
   emptyLabel?: string;
@@ -10,13 +11,11 @@ type CollectionListProps = {
 };
 
 /**
- * Generic collection-page skeleton: title + optional description + optional
- * actions slot, then a body that either renders the supplied children or an
- * empty-state hint. Server Component.
+ * Generic collection-page skeleton: title + description + actions,
+ * built on Astryx typography and tokens. Server Component.
  */
 export function CollectionList({
   title,
-  eyebrow,
   description,
   children,
   emptyLabel,
@@ -28,10 +27,11 @@ export function CollectionList({
     <section className="collection-list">
       <header className="collection-list-header">
         <div className="collection-list-heading">
-          {eyebrow ? <span className="section-kicker">{eyebrow}</span> : null}
-          <h1 className="collection-list-title">{title}</h1>
+          <Heading level={1} className="collection-list-title">{title}</Heading>
           {description ? (
-            <p className="collection-list-description">{description}</p>
+            <Text as="p" type="large" color="secondary" className="collection-list-description">
+              {description}
+            </Text>
           ) : null}
         </div>
         {actions ? (
@@ -40,7 +40,9 @@ export function CollectionList({
       </header>
       <div className="collection-list-body">
         {isEmpty ? (
-          <p className="empty-state">{emptyLabel ?? "No items yet."}</p>
+          <Text as="p" color="secondary" className="empty-state">
+            {emptyLabel ?? "No items yet."}
+          </Text>
         ) : (
           children
         )}

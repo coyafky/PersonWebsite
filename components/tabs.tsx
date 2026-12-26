@@ -1,17 +1,10 @@
 "use client";
 
-import {
-  Children,
-  isValidElement,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { Children, isValidElement, useId, useState } from "react";
 import type { ReactNode } from "react";
+import { Tab as AstryxTab, TabList } from "@astryxdesign/core/TabList";
 
 type TabItem = { label: string; children: ReactNode };
-const subscribe = () => () => {};
 
 export function Tab({ children }: TabItem) {
   return <>{children}</>;
@@ -29,12 +22,6 @@ export function Tabs({
   const id = useId();
   const [active, setActive] = useState(0);
   const [hasSwitched, setHasSwitched] = useState(false);
-  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
-  const hydrated = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
   const items =
     tabs ??
     Children.toArray(children).flatMap((child) =>
@@ -47,64 +34,39 @@ export function Tabs({
 
   return (
     <div className="tabs">
-      <div
+      <TabList
         className="tabs-nav"
-        role="tablist"
+        value={String(selected)}
+        onChange={(value) => {
+          const index = Number(value);
+          if (index !== selected) {
+            setActive(index);
+            setHasSwitched(true);
+          }
+        }}
+        size="sm"
+        hasDivider={false}
         aria-label={label}
-        hidden={!hydrated}
       >
         {items.map((item, index) => (
-          <button
+          <AstryxTab
             key={index}
-            ref={(node) => {
-              triggers.current[index] = node;
-            }}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${index}`}
-            aria-selected={index === selected}
-            aria-controls={`${id}-panel-${index}`}
-            tabIndex={index === selected ? 0 : -1}
-            className={`tabs-trigger ${index === selected ? "active" : ""}`}
-            onClick={() => {
-              if (index !== selected) {
-                setActive(index);
-                setHasSwitched(true);
-              }
-            }}
-            onKeyDown={(event) => {
-              let next = index;
-              if (event.key === "ArrowRight") next = (index + 1) % items.length;
-              else if (event.key === "ArrowLeft")
-                next = (index - 1 + items.length) % items.length;
-              else if (event.key === "Home") next = 0;
-              else if (event.key === "End") next = items.length - 1;
-              else return;
-              event.preventDefault();
-              if (next !== selected) {
-                setActive(next);
-                setHasSwitched(true);
-              }
-              triggers.current[next]?.focus();
-            }}
-          >
-            {item.label}
-          </button>
+            value={String(index)}
+            label={item.label}
+            panelId={`${id}-panel-${index}`}
+          />
         ))}
-      </div>
+      </TabList>
       {items.map((item, index) => (
         <div
           key={index}
           className={`tabs-panel${hasSwitched ? " is-switching" : ""}`}
           id={`${id}-panel-${index}`}
-          role={hydrated ? "tabpanel" : undefined}
-          aria-labelledby={hydrated ? `${id}-tab-${index}` : undefined}
-          tabIndex={hydrated ? 0 : undefined}
-          hidden={hydrated && index !== selected}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${index}`}
+          tabIndex={0}
+          hidden={index !== selected}
         >
-          {!hydrated && (
-            <strong className="tabs-fallback-label">{item.label}</strong>
-          )}
           {item.children}
         </div>
       ))}

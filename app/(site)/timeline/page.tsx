@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { CollectionList } from "@/components/collection-list";
 import { getBlogPosts } from "@/modules/blog";
 
@@ -17,23 +19,23 @@ export default async function TimelinePage() {
         description={`${posts.length} ${posts.length === 1 ? "post" : "posts"} in reverse chronological order.`}
       >
         {posts.length === 0 ? (
-          <p className="empty-state">尚无文章。</p>
+          <Text as="p" color="secondary" className="empty-state">尚无文章。</Text>
         ) : (
           <ol className="timeline">
             {posts.map((post) => (
               <li key={post.slug} className="timeline-item">
                 <div className="timeline-marker" aria-hidden />
                 <article className="timeline-card">
-                  <time className="timeline-date">{post.date}</time>
-                  <h2 className="timeline-title">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h2>
-                  <p className="timeline-summary">{post.summary}</p>
+                  <Text type="supporting" color="secondary" className="timeline-date"><time dateTime={post.date}>{post.date}</time></Text>
+                  <Heading level={2} className="timeline-title">
+                    <Link href={`/blog/${post.slug}`} color="inherit" type="inherit">{post.title}</Link>
+                  </Heading>
+                  <Text as="p" color="secondary" className="timeline-summary">{post.summary}</Text>
                   {post.tags && post.tags.length > 0 ? (
                     <ul className="timeline-tags" aria-label="Tags">
                       {post.tags.map((tag) => (
                         <li key={tag}>
-                          <Link href={`/tags/${encodeURIComponent(tag)}`}>{tag}</Link>
+                          <Link href={`/tags/${encodeURIComponent(tag)}`} color="inherit" type="inherit">{tag}</Link>
                         </li>
                       ))}
                     </ul>

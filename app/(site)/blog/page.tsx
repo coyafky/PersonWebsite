@@ -25,7 +25,6 @@ export default async function BlogPage({
     <div className="page-shell">
       <CollectionList
         title="写作"
-        eyebrow="WRITING / IDEAS IN PRACTICE"
         description="关于 AI 应用、营销工作流与工具实践的记录。保留过程、判断和踩过的坑。"
       >
         {posts.map((post) => (

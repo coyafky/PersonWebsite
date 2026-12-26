@@ -16,7 +16,6 @@ function DayEntries({ entries, date }: { entries: DailyLogEntry[]; date: string 
     <section className="daily-log-selection" aria-live="polite">
       <div className="daily-log-selection-heading">
         <div>
-          <span className="daily-log-kicker">SELECTED DAY</span>
           <h2>{formatDate(date)}</h2>
         </div>
         <span className="daily-log-count">{entries.length} 篇发布</span>
@@ -56,7 +55,7 @@ export function DailyLog({ months, days }: { months: DailyLogMonth[]; days: Dail
 
       <section className="daily-log-calendar-section" aria-labelledby="daily-calendar-title">
         <div className="daily-log-section-heading">
-          <div><span className="daily-log-kicker">PUBLISHING CALENDAR</span><h2 id="daily-calendar-title">每个有内容的日子，都留下一个点</h2></div>
+          <div><h2 id="daily-calendar-title">每个有内容的日子，都留下一个点</h2></div>
           <p>默认显示最新月份。每个日期里的文章标题都可以直接打开。</p>
         </div>
         {activeMonth ? <article className="daily-log-month" aria-label={activeMonth.label}>
@@ -88,7 +87,7 @@ export function DailyLog({ months, days }: { months: DailyLogMonth[]; days: Dail
       {selected ? <DayEntries entries={selected.entries} date={selected.date} /> : <p className="daily-log-empty">还没有已发布的文章。</p>}
 
       <section className="daily-log-timeline-section" aria-labelledby="daily-timeline-title">
-        <div className="daily-log-section-heading"><div><span className="daily-log-kicker">WRITING RHYTHM</span><h2 id="daily-timeline-title">写作日时间线</h2></div><p>按天聚合，重复发布不会被拆散。</p></div>
+        <div className="daily-log-section-heading"><div><h2 id="daily-timeline-title">写作日时间线</h2></div><p>按天聚合，重复发布不会被拆散。</p></div>
         <ol className="daily-log-timeline">
           {[...days].reverse().map((day) => <li key={day.date} className={day.entries.length > 1 ? "is-busy" : undefined}><time dateTime={day.date}>{formatDate(day.date)}</time><div><span>{day.entries.length} 篇文章</span>{day.entries.map((entry) => <Link key={entry.slug} href={`/blog/${entry.slug}`}>{entry.title} <b aria-hidden="true">↗</b></Link>)}</div></li>)}
         </ol>

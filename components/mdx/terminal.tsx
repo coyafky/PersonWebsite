@@ -1,3 +1,5 @@
+import { Card } from "@astryxdesign/core/Card";
+import { CodeBlock } from "@astryxdesign/core/CodeBlock";
 import { CopyButton } from "@/components/copy-button";
 
 type TerminalLine = { command: string; output?: string };
@@ -10,7 +12,7 @@ export function Terminal({
   title?: string;
 }) {
   return (
-    <figure className="mdx-terminal">
+    <Card className="mdx-terminal" padding={0}>
       <figcaption>
         <span>{title}</span>
         <CopyButton text={lines.map((line) => line.command).join("\n")} />
@@ -23,18 +25,23 @@ export function Terminal({
       >
         {lines.map((line, index) => (
           <div key={index}>
-            <pre className="mdx-terminal-command">
-              <span aria-hidden="true">$ </span>
-              <code>{line.command}</code>
-            </pre>
-            {line.output && (
+            <CodeBlock
+              code={line.command}
+              language="bash"
+              hasLanguageLabel={false}
+              hasCopyButton={false}
+              size="sm"
+              container="section"
+              width="100%"
+            />
+            {line.output ? (
               <pre className="mdx-terminal-output">
                 <code>{line.output}</code>
               </pre>
-            )}
+            ) : null}
           </div>
         ))}
       </div>
-    </figure>
+    </Card>
   );
 }

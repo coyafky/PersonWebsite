@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Button } from "@astryxdesign/core/Button";
 import type { GalleryOutput } from "@/lib/gallery-view-model";
 
 export function GalleryThumbs({
@@ -18,11 +19,13 @@ export function GalleryThumbs({
     <ul className="gallery-thumbs">
       {outputs.map((output, index) => (
         <li key={output.id}>
-          <button
+          <Button
             type="button"
             className="gallery-thumb"
+            variant={index === active ? "primary" : "secondary"}
+            size="sm"
+            label={`查看第 ${index + 1} 张：${output.label}`}
             aria-pressed={index === active}
-            aria-label={`查看第 ${index + 1} 张：${output.label}`}
             onClick={() => onSelect(index)}
           >
             {showImages ? (
@@ -35,7 +38,7 @@ export function GalleryThumbs({
                 fetchPriority="low"
               />
             ) : null}
-          </button>
+          </Button>
         </li>
       ))}
     </ul>

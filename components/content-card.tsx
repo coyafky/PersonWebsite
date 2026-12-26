@@ -1,5 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Link as AstryxLink } from "@astryxdesign/core/Link";
 import { Icons0ArrowUpRight } from "@/components/icons0";
 
 type ContentCardProps = {
@@ -20,11 +24,13 @@ export function ContentCard({
   tags = [],
 }: ContentCardProps) {
   return (
-    <a className="content-card" href={href}>
-      {icon ? <span className="icon-shell">{icon}</span> : null}
-      {meta ? <span className="card-meta">{meta}</span> : null}
-      <h3>{title}</h3>
-      <p>{summary}</p>
+    <Card className="content-card" padding={4} elevation="none">
+      <AstryxLink href={href} color="inherit" type="inherit" className="content-card-link">
+        {icon ? <span className="icon-shell">{icon}</span> : null}
+        {meta ? <span className="card-meta">{meta}</span> : null}
+        <Heading level={3}>{title}</Heading>
+        <Text as="p" color="secondary">{summary}</Text>
+      </AstryxLink>
       {tags.length > 0 ? (
         <ul className="tag-list" aria-label="Tags">
           {tags.map((tag) => (
@@ -40,9 +46,9 @@ export function ContentCard({
         </ul>
       ) : null}
       <span className="card-link">
-        Read
+        查看
         <Icons0ArrowUpRight />
       </span>
-    </a>
+    </Card>
   );
 }

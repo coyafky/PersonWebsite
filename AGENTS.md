@@ -84,6 +84,8 @@ Visual asset selection follows `docs/research/visual-writing-tools.md`; mermaid
 sizing behavior is documented in `docs/agent/mermaid-mobile-readability.md`.
 Private raw material lives in `~/Documents/Coya/VoiceToBlog/`, never in this repository.
 
+Frontend and UI work follows `docs/agent/ui-design-rules.md` (restraint, no decorative gradients/glows/badges, stable hover/loading states, multi-viewport browser verification).
+
 The style guide is the single authoritative writing spec, based on
 [ruanyf/document-style-guide](https://github.com/ruanyf/document-style-guide) (public domain).
 

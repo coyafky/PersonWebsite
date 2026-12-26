@@ -240,14 +240,13 @@
   background: var(--home-surface);
   border: 1px solid var(--home-border);
   color: var(--home-text);
-  transition: translate var(--transition-fast), box-shadow var(--transition-fast), rotate var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .home-pathway-card:hover,
 .home-pathway-card:focus-visible {
   color: var(--home-text);
-  translate: 0 -3px;
-  box-shadow: var(--paper-lift, var(--shadow-card));
+  border-color: var(--home-accent);
   outline: none;
 }
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { notFound } from "next/navigation";
 import { MdxContent } from "@/components/mdx-content";
 import { ArticleLayout } from "@/components/article-layout";
@@ -84,9 +86,11 @@ export default async function BlogDetailPage({ params }: SlugPageProps) {
       <article className="article-shell">
         <header className="article-header">
           <span>{post.date} · <span className="reading-time">{readingTimeLabel(post.body)}</span></span>
-          <h1>{post.title}</h1>
-          <p>{post.summary}</p>
-          {post.englishSummary ? <p className="english-summary">{post.englishSummary}</p> : null}
+          <Heading level={1}>{post.title}</Heading>
+          <Text as="p" type="large" color="secondary">{post.summary}</Text>
+          {post.englishSummary && post.englishSummary.trim() !== post.summary.trim() ? (
+            <Text as="p" color="secondary" className="english-summary">{post.englishSummary}</Text>
+          ) : null}
           {post.cover ? (
             <ContentImage
               className="article-cover"
@@ -100,15 +104,15 @@ export default async function BlogDetailPage({ params }: SlugPageProps) {
           ) : null}
         </header>
         {projectBacklinks.length > 0 ? (
-          <p className="blog-project-backlink">
+          <Text as="p" className="blog-project-backlink">
             本项目所属：
             {projectBacklinks.map((project, index) => (
               <span key={project.slug}>
                 {index > 0 ? "、" : null}
-                <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                <Link href={`/projects/${project.slug}`} color="accent">{project.title}</Link>
               </span>
             ))}
-          </p>
+          </Text>
         ) : null}
         <MdxContent source={post.body} />
         <SeriesNav series={post.series ?? ""} prev={seriesPrev} next={seriesNext} />

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
+import { Text } from "@astryxdesign/core/Text";
 
 type PaginationProps = {
   page: number;
@@ -12,27 +13,41 @@ export function Pagination({ page, totalPages, baseHref }: PaginationProps) {
   return (
     <nav className="pagination" aria-label="Pagination">
       {page > 1 ? (
-        <Link
+        <Button
           href={page === 2 ? baseHref : `${baseHref}?page=${page - 1}`}
+          label="Previous"
+          variant="secondary"
+          size="sm"
           className="pagination-link pagination-prev"
-        >
-          Previous
-        </Link>
+        />
       ) : (
-        <span className="pagination-link pagination-prev disabled">Previous</span>
+        <Button
+          label="Previous"
+          variant="ghost"
+          size="sm"
+          isDisabled
+          className="pagination-link pagination-prev disabled"
+        />
       )}
-      <span className="pagination-info">
+      <Text type="supporting" color="secondary" className="pagination-info">
         Page {page} of {totalPages}
-      </span>
+      </Text>
       {page < totalPages ? (
-        <Link
+        <Button
           href={`${baseHref}?page=${page + 1}`}
+          label="Next"
+          variant="secondary"
+          size="sm"
           className="pagination-link pagination-next"
-        >
-          Next
-        </Link>
+        />
       ) : (
-        <span className="pagination-link pagination-next disabled">Next</span>
+        <Button
+          label="Next"
+          variant="ghost"
+          size="sm"
+          isDisabled
+          className="pagination-link pagination-next disabled"
+        />
       )}
     </nav>
   );

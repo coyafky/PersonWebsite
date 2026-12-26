@@ -1,4 +1,7 @@
-import Link from "next/link";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import type { SkillPost } from "@/lib/content/schemas";
 import { ContentImage } from "@/components/content-image";
 
@@ -15,8 +18,8 @@ const contributionLabels: Record<SkillPost["contribution"], string> = {
 
 export function SkillCard({ skill }: SkillCardProps) {
   return (
-    <article className="skill-card">
-      <Link className="skill-card-link" href={`/skills/${skill.slug}`}>
+    <Card className="skill-card" padding={0}>
+      <Link className="skill-card-link" href={`/skills/${skill.slug}`} color="inherit" type="inherit">
         {skill.cover ? (
           <ContentImage
             className="skill-card-cover"
@@ -34,17 +37,19 @@ export function SkillCard({ skill }: SkillCardProps) {
         <div className="skill-card-content">
           <div className="skill-card-meta">
             <span className="skill-card-label">{contributionLabels[skill.contribution]}</span>
-            <span>{skill.scenario}</span>
+            <Text type="supporting" color="secondary">{skill.scenario}</Text>
           </div>
-          <h2>{skill.title}</h2>
-          <p className="skill-card-summary">{skill.summary}</p>
-          <p className="skill-card-attribution">
+          <Heading level={2}>{skill.title}</Heading>
+          <Text as="p" color="secondary" className="skill-card-summary">
+            {skill.summary}
+          </Text>
+          <Text as="p" type="supporting" color="secondary" className="skill-card-attribution">
             <span>来源：{skill.origin}</span>
             <span>贡献：{skill.contributionSummary}</span>
-          </p>
+          </Text>
           <span className="skill-card-cta">查看实践 <span aria-hidden="true">↗</span></span>
         </div>
       </Link>
-    </article>
+    </Card>
   );
 }

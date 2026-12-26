@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { CollectionList } from "@/components/collection-list";
 import { getBlogColumns } from "@/modules/blog";
 import { buildUrl } from "@/lib/metadata";
@@ -23,10 +24,9 @@ export default async function ColumnsPage() {
 
   return (
     <div className="page-shell">
-      <p><Link href="/youtube">YouTube 学习笔记 · 按博主和主题阅读视频笔记 →</Link></p>
+      <Text as="p"><Link href="/youtube" color="accent">YouTube 学习笔记 · 按博主和主题阅读视频笔记 →</Link></Text>
       <CollectionList
         title="专栏"
-        eyebrow="COLUMNS / BY TOPIC"
         description={`按主题阅读。${columns.length} 个专栏，收录 ${totalPosts} 篇已发布文章（一篇可属于多个专栏）。`}
         emptyLabel="暂无专栏。发布带标签的文章后，这里会自动出现。"
       >
@@ -36,6 +36,8 @@ export default async function ColumnsPage() {
               key={column.tag}
               href={`/columns/${encodeURIComponent(column.tag)}`}
               className="columns-index-item"
+              color="inherit"
+              type="inherit"
             >
               <span className="columns-index-name">{column.tag}</span>
               <span className="columns-index-count">{column.count}</span>

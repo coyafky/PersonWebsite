@@ -1,24 +1,18 @@
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
 import type { GalleryEntryView } from "@/lib/gallery-view-model";
 import { GalleryMedia } from "./GalleryMedia";
 import { PromptPanel } from "./PromptPanel";
 import { ReferenceStrip } from "./ReferenceStrip";
 
-/**
- * 详情页外壳：语义 article + 稳定锚点 + 双栏网格。
- *
- * 桌面：图左 45% / 提示词右 55%
- * 窄屏：图在上、提示词在下（由 CSS 媒体查询接管）
- * 提示词在初始渲染即可见，不需要任何点击。
- */
 export function GalleryEntry({ entry }: { entry: GalleryEntryView }) {
   return (
     <article className="gallery-entry" id={entry.slug}>
       <header className="gallery-entry-head">
-        <Link className="gallery-entry-back" href="/gallery">
+        <Link className="gallery-entry-back" href="/gallery" color="accent" type="supporting">
           ← 全部视觉作品
         </Link>
-        <h1>{entry.title}</h1>
+        <Heading level={1}>{entry.title}</Heading>
         <ul className="gallery-entry-meta">
           <li>
             <time dateTime={entry.date}>{entry.date}</time>

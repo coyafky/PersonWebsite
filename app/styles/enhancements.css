@@ -178,7 +178,7 @@
   transition: color var(--transition-fast), background var(--transition-fast);
 }
 .ml-toc button:hover { background: var(--surface-soft); }
-.ml-toc button[aria-current="location"] { color: var(--text); font-weight: 600; }
+.ml-toc button[aria-current="location"] { color: var(--accent); }
 
 /* ── 降级预览开关：近似模拟 prefers-reduced-motion: reduce ─────────── */
 

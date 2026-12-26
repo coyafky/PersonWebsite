@@ -1,15 +1,10 @@
-import Link from "next/link";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { SectionHeading } from "../section-heading";
 import type { FeaturedPost } from "@/lib/home-types";
 
-
-/**
- * H06 — Writing
- *
- * 规格要求：与 Latest Activity 角色不同 —— 这里放「值得深入读」的精选，
- * 不是按日期再排一遍最新。精选由数据/配置驱动，不硬编码长文案在 JSX。
- * 布局用「一主两辅」的编辑式排布，避免与活动区同构。
- */
 export function FeaturedWriting({ posts }: { posts: FeaturedPost[] }) {
   const [lead, ...rest] = posts;
 
@@ -22,11 +17,11 @@ export function FeaturedWriting({ posts }: { posts: FeaturedPost[] }) {
       />
 
       {!lead ? (
-        <p className="home-empty-title">暂时没有公开文章。</p>
+        <Text as="p" color="secondary" className="home-empty-title">暂时没有公开文章。</Text>
       ) : (
         <div className="home-writing">
-          <article className="home-writing-lead">
-            <p className="home-writing-meta">
+          <Card className="home-writing-lead" padding={4}>
+            <Text as="p" type="supporting" color="secondary" className="home-writing-meta">
               <time dateTime={lead.date}>{lead.date}</time>
               {lead.readingTime ? (
                 <>
@@ -34,28 +29,36 @@ export function FeaturedWriting({ posts }: { posts: FeaturedPost[] }) {
                   {lead.readingTime}
                 </>
               ) : null}
-            </p>
-            <h3>
-              <Link href={`/blog/${lead.slug}`}>{lead.title}</Link>
-            </h3>
-            <p className="home-writing-summary">{lead.summary}</p>
+            </Text>
+            <Heading level={3}>
+              <Link href={`/blog/${lead.slug}`} color="inherit" type="inherit">
+                {lead.title}
+              </Link>
+            </Heading>
+            <Text as="p" color="secondary" className="home-writing-summary">
+              {lead.summary}
+            </Text>
             {lead.tags.length ? (
               <ul className="home-writing-tags" aria-label="标签">
                 {lead.tags.slice(0, 4).map((tag) => (
                   <li key={tag}>
-                    <Link href={`/tags/${encodeURIComponent(tag)}`}>{tag}</Link>
+                    <Link href={`/tags/${encodeURIComponent(tag)}`} color="inherit" type="inherit">
+                      {tag}
+                    </Link>
                   </li>
                 ))}
               </ul>
             ) : null}
-          </article>
+          </Card>
 
           {rest.length ? (
             <ul className="home-writing-list">
               {rest.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`}>
-                    <time dateTime={post.date}>{post.date}</time>
+                  <Link href={`/blog/${post.slug}`} color="inherit" type="inherit">
+                    <Text type="supporting" color="secondary">
+                      <time dateTime={post.date}>{post.date}</time>
+                    </Text>
                     <span className="home-writing-item-title">{post.title}</span>
                   </Link>
                 </li>

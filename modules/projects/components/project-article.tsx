@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { MdxContent } from "@/components/mdx-content";
 import { ArticleLayout } from "@/components/article-layout";
 import { ProjectDetails } from "@/components/project-details";
@@ -31,7 +33,7 @@ export function ProjectArticle({ view }: { view: ProjectDetailView }) {
       />
       <article className="article-shell">
         <header className="article-header">
-          <Link className="article-back" href="/projects">
+          <Link className="article-back" href="/projects" color="accent">
             ← 全部项目案例
           </Link>
           <span>
@@ -41,16 +43,16 @@ export function ProjectArticle({ view }: { view: ProjectDetailView }) {
             </span>
             {project.stage ? ` · ${project.stage}` : null}
           </span>
-          <h1>{project.title}</h1>
-          <p>{project.summary}</p>
+          <Heading level={1}>{project.title}</Heading>
+          <Text as="p" type="large" color="secondary">{project.summary}</Text>
         </header>
         <section className="evidence-grid">
           <div>
-            <h2>我的职责</h2>
-            <p>{project.role}</p>
+            <Heading level={2}>我的职责</Heading>
+            <Text as="p" color="secondary">{project.role}</Text>
           </div>
           <div>
-            <h2>交付与结果</h2>
+            <Heading level={2}>交付与结果</Heading>
             <ul>
               {project.impact.map((item) => (
                 <li key={item}>{item}</li>
@@ -66,8 +68,10 @@ export function ProjectArticle({ view }: { view: ProjectDetailView }) {
           next={seriesNext}
         />
         <section className="resume-block">
-          <h2>项目摘要 · English</h2>
-          {project.englishSummary ? <p>{project.englishSummary}</p> : null}
+          <Heading level={2}>项目摘要 · English</Heading>
+          {project.englishSummary && project.englishSummary.trim() !== project.summary.trim() ? (
+            <Text as="p" color="secondary">{project.englishSummary}</Text>
+          ) : null}
           <ul>
             {project.resumeBullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>

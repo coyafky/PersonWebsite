@@ -68,7 +68,6 @@ export function LightingDirectionCarousel() {
     <section className="lighting-direction-carousel" aria-labelledby="lighting-direction-title">
       <div className="lighting-direction-carousel-header">
         <div>
-          <p className="lighting-direction-carousel-eyebrow">LIGHT DIRECTION · 06.10</p>
           <h3 id="lighting-direction-title">选择光线方向，观察光影关系</h3>
           <p>点击底部选项，或使用键盘左右方向键切换同一人物在四种光线方向下的示意图。</p>
         </div>

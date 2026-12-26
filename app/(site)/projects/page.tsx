@@ -29,7 +29,6 @@ export default async function ProjectsPage() {
     <div className="page-shell project-index">
       <CollectionList
         title="项目案例"
-        eyebrow="WORK / BUSINESS & AI"
         description="从销售跟进、营销内容到知识应用。这里记录每个项目解决的问题、我的工作，以及真实的交付和边界。"
       >
         <div className="entry-card-project-grid">

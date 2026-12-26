@@ -1,3 +1,7 @@
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { ContentImage } from "@/components/content-image";
 
 export type LinkPreviewProps = {
@@ -16,8 +20,18 @@ export function LinkPreview({
   siteName,
 }: LinkPreviewProps) {
   return (
-    <article className={`mdx-link-preview${image ? " mdx-link-preview--with-image" : ""}`}>
-      <a className="mdx-link-preview-link" href={url} target="_blank" rel="noreferrer">
+    <Card
+      className={`mdx-link-preview${image ? " mdx-link-preview--with-image" : ""}`}
+      padding={0}
+    >
+      <Link
+        className="mdx-link-preview-link"
+        href={url}
+        isExternalLink
+        color="inherit"
+        type="inherit"
+        newTabLabel="（在新标签页打开）"
+      >
         {image ? (
           <ContentImage
             className="mdx-link-preview-image"
@@ -27,12 +41,20 @@ export function LinkPreview({
           />
         ) : null}
         <div className="mdx-link-preview-copy">
-          {siteName ? <p className="mdx-link-preview-site">{siteName}</p> : null}
-          <h3>{title}</h3>
-          <p className="mdx-link-preview-description">{description}</p>
-          <p className="mdx-link-preview-url">{url}</p>
+          {siteName ? (
+            <Text as="p" type="supporting" color="secondary" className="mdx-link-preview-site">
+              {siteName}
+            </Text>
+          ) : null}
+          <Heading level={3}>{title}</Heading>
+          <Text as="p" color="secondary" className="mdx-link-preview-description">
+            {description}
+          </Text>
+          <Text as="p" type="supporting" color="secondary" className="mdx-link-preview-url">
+            {url}
+          </Text>
         </div>
-      </a>
-    </article>
+      </Link>
+    </Card>
   );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { notFound } from "next/navigation";
 import { TagSections } from "@/modules/tags/components/tag-sections";
 import { getAllTags, getContentByTag } from "@/lib/content";
@@ -34,11 +36,11 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <div className="page-shell narrow">
       <header className="page-header">
-        <h1>#{tag}</h1>
-        <p>
+        <Heading level={1}>#{tag}</Heading>
+        <Text as="p" color="secondary">
           {totalHits} {totalHits === 1 ? "item" : "items"} across {collectionCount}{" "}
           {collectionCount === 1 ? "collection" : "collections"}
-        </p>
+        </Text>
       </header>
       <TagSections items={items} totalByKind={totalByKind} />
     </div>

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { CollectionList } from "@/components/collection-list";
 import { getGalleryPosts } from "@/lib/content";
 import { toGalleryListItem } from "@/lib/gallery-view-model";
@@ -26,14 +29,13 @@ export default async function GalleryPage() {
     <div className="page-shell">
       <CollectionList
         title="视觉作品"
-        eyebrow="GALLERY / VISUAL EXPLORATIONS"
         description="AI 视觉创作与实验。点开任意一件，查看成品图与它的完整提示词。"
         emptyLabel="No gallery items yet."
       >
         <div className="gallery-list-grid">
           {items.map((item, index) => (
-            <article className="gallery-list-card" key={item.slug}>
-              <Link className="gallery-list-link" href={`/gallery/${item.slug}`}>
+            <Card className="gallery-list-card" key={item.slug} padding={0}>
+              <Link className="gallery-list-link" href={`/gallery/${item.slug}`} color="inherit" type="inherit">
                 <ContentImage
                   src={item.cover}
                   alt={item.title}
@@ -41,19 +43,19 @@ export default async function GalleryPage() {
                   preload={index === 0}
                 />
                 <div className="gallery-list-body">
-                  <h2>{item.title}</h2>
-                  <p className="gallery-list-meta">
+                  <Heading level={2}>{item.title}</Heading>
+                  <Text as="p" type="supporting" color="secondary" className="gallery-list-meta">
                     <span>{item.model}</span>
                     {item.outputCount > 1 ? (
                       <span>{item.outputCount} 张</span>
                     ) : null}
-                  </p>
+                  </Text>
                   <span className="gallery-list-cta">
                     查看提示词 <span aria-hidden="true">→</span>
                   </span>
                 </div>
               </Link>
-            </article>
+            </Card>
           ))}
         </div>
       </CollectionList>

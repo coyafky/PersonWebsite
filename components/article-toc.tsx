@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { Link } from "@astryxdesign/core/Link";
 import type { Heading } from "@/lib/content/headings";
 
 type ArticleTocProps = {
@@ -17,7 +19,6 @@ export function ArticleToc({ headings }: ArticleTocProps) {
 
   const rafRef = useRef<number | null>(null);
 
-  // Track viewport breakpoint (desktop = true when >= 1100px)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mql = window.matchMedia(MOBILE_QUERY);
@@ -27,7 +28,6 @@ export function ArticleToc({ headings }: ArticleTocProps) {
     return () => mql.removeEventListener("change", update);
   }, []);
 
-  // Observe heading sections for active state
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (headings.length === 0) return;
@@ -40,7 +40,6 @@ export function ArticleToc({ headings }: ArticleTocProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // pick the entry closest to the activation zone (top of viewport)
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -55,7 +54,6 @@ export function ArticleToc({ headings }: ArticleTocProps) {
     return () => observer.disconnect();
   }, [headings]);
 
-  // Reading progress bar via rAF-throttled scroll
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -101,7 +99,6 @@ export function ArticleToc({ headings }: ArticleTocProps) {
         : "smooth",
       block: "start",
     });
-    // Update URL hash after smooth scroll starts so it doesn't snap to the anchor
     window.setTimeout(() => {
       window.history.replaceState(null, "", `#${id}`);
     }, 50);
@@ -116,8 +113,10 @@ export function ArticleToc({ headings }: ArticleTocProps) {
         const isActive = h.id === activeId;
         return (
           <li key={h.id} data-level={h.level}>
-            <a
+            <Link
               href={`#${h.id}`}
+              color="inherit"
+              type="inherit"
               aria-current={isActive ? "location" : undefined}
               onClick={(e) => {
                 e.preventDefault();
@@ -125,7 +124,7 @@ export function ArticleToc({ headings }: ArticleTocProps) {
               }}
             >
               <span className="article-toc__label">{h.text}</span>
-            </a>
+            </Link>
           </li>
         );
       })}
@@ -158,15 +157,16 @@ export function ArticleToc({ headings }: ArticleTocProps) {
           </nav>
         ) : (
           <>
-            <button
+            <Button
               type="button"
               className="article-toc__toggle"
+              variant="secondary"
+              size="sm"
+              label="目录"
               aria-expanded={open}
               aria-controls="article-toc-panel"
               onClick={() => setOpen((v) => !v)}
-            >
-              目录
-            </button>
+            />
             <div
               id="article-toc-panel"
               className="article-toc-panel"

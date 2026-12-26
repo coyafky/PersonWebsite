@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "@astryxdesign/core/Button";
 import type { ReactNode } from "react";
 
 const subscribe = () => () => {};
@@ -70,13 +71,14 @@ export function ImageLightbox({ src, alt, children }: LightboxProps) {
               if (event.target === event.currentTarget) dialog.current?.close();
             }}
           >
-            <button
+            <Button
               className="mdx-lightbox-close"
               type="button"
+              variant="secondary"
+              size="sm"
+              label="关闭图片"
               onClick={() => dialog.current?.close()}
-            >
-              关闭图片
-            </button>
+            />
             {open ? (
               // eslint-disable-next-line @next/next/no-img-element -- original image for full-size inspection.
               <img src={src} alt={alt} className="lightbox-image" />

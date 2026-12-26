@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@astryxdesign/core/Link";
 import { CollectionList } from "@/components/collection-list";
 import { getAllTags, type TagCount } from "@/lib/content";
 
@@ -25,7 +25,7 @@ export default async function TagsPage() {
         description={`${tags.length} ${tags.length === 1 ? "tag" : "tags"} across the site.`}
       >
         <p className="tags-index-cloud-link-wrap">
-          <Link href="/tags/cloud" className="tags-index-cloud-link">
+          <Link href="/tags/cloud" className="tags-index-cloud-link" color="accent">
             View as cloud →
           </Link>
         </p>
@@ -35,6 +35,8 @@ export default async function TagsPage() {
               key={tag}
               href={`/tags/${encodeURIComponent(tag)}`}
               className="tags-index-item"
+              color="inherit"
+              type="inherit"
             >
               <span className="tags-index-name">{tag}</span>
               <span className="tags-index-count">{count}</span>

@@ -2,6 +2,37 @@
 
 > 倒序记录每次改动。每条写清目标、变更、证据与结果。模板见 `_Templates/tpl-log-entry.md`。
 
+## 2026-12-26 — UI 设计规范审计与修复
+
+- 目标：按最新 UI 设计规范（克制、去装饰、稳定布局、统一组件）审计全站，修复 AI 式过度设计和交互细节。
+- 变更：
+  - 删除 CollectionList 与 10 个页面标题上方的全大写英文眉标；移除 Home Hero、Visual DNA、Lighting Direction、Daily Log、外贸专栏、Facebook 专辑中的装饰性 kicker/编号/印章。
+  - 首页、卡片、标签、技术栈、工具、时间线等移除普通元数据的 Astryx 彩色/胶囊 `Badge`，改为正文或纯文本链接；`StatusBadge` 改为纯文本。
+  - 统一卡片为单层细边框、去阴影/嵌套；移除 hover 位移/缩放/阴影变化，移除图库渐变遮罩、导航/播放条/实验组件毛玻璃与 Visual DNA 渐变头部；保留焦点可见与语义。
+  - 收紧页面顶部留白与文章标题字号/行高；技能卡流程预览改为紧凑文本条；Daily Log/外贸/Facebook 卡片去旋转与多层阴影；项目卡片增加明确“查看案例 →”等点击提示。
+  - 元数据/日期/标签统一正文字体，等宽字体仅保留给代码、命令、日志与 ID；摘要与 `englishSummary` 重复时不再渲染两份。
+  - 更新 `docs/agent/ui-design-rules.md` 并写入 `AGENTS.md` 引用；审计报告在 `02_Evidence/audits/ui-audit-2026-12-26.md`。
+- 证据：
+  - `npm run typecheck`、`npx eslint . --ignore-pattern ".cindy-worktrees/**"`（0 errors / 5 既有 warnings）、`npm run build` 通过；`npm run test` 120 pass / 1 既有失败（YouTube album 日期断言）。
+  - `verify.py drive all --run-id ui-guideline-final`：8/8 PASS。
+  - EgoLite 多视口截图与检查在 `02_Evidence/screenshots/ui-audit-2026-12-26/`（1920×1080、1440×900 亮/暗、1280×720、390×844 亮/暗、hover/focus）；修复前截图在 `before/`；10 个主要页面自动化检查无渐变、无毛玻璃、无元数据等宽字体、无横向溢出。
+- 结果：UI 规范问题已修复并通过功能/多视口回归；未 commit / push / deploy。
+
+## 2026-12-26 — 全站 Astryx × theme-matcha 迁移
+
+- 目标：把全站主题层与主要渲染组件从自写 CSS/拼贴覆盖层迁移到 Astryx + `@astryxdesign/theme-matcha`，并补齐亮/暗模式切换与验证。
+- 变更：
+  - 安装 `@astryxdesign/core@0.7.36`、`@astryxdesign/theme-matcha@0.7.36`，运行 `npx @astryxdesign/cli theme add matcha` 生成 `astryx-themes.ts`。
+  - 新增 `app/providers.tsx`（Astryx `Theme`、`LinkProvider`、`zh-CN` i18n、`.theme-surface` 与 `localStorage` 模式管理）、`components/theme-toggle.tsx`；`app/layout.tsx` 加入首屏前内联主题脚本与 `data-astryx-theme="matcha"`。
+  - 新增 `app/styles/astryx-foundation.css`（Astryx reset/astryx.css）与 `app/styles/astryx-matcha.css`（legacy 变量 → Astryx token 桥接、明暗兜底、排版修正）；移除 `collage-*.css` 引入。
+  - 重写导航、页脚、首页 8 个 section、卡片/分页/Callout/搜索/目录/返回顶部/图库/提示词面板/分享/文章头与 MDX 渲染组件（Heading、Link、Code、CodeBlock、Blockquote、Banner、Collapsible、TabList、Card、Badge、Button 等）；文章、博客/专栏/项目/Skills/图库/工具/研究/时间线/标签/YouTube 等重点页面接入 Astryx 语义组件。
+  - 新增规格 `01_Specs/features/astryx-matcha.md`，记录原生 Astryx / 局部 token 化样式的边界与遗留。
+- 证据：
+  - `npm run typecheck` 通过；`npx eslint . --ignore-pattern ".cindy-worktrees/**"` 0 errors（5 个既有 warnings）；`npm run test` 120 pass / 1 既有失败（YouTube album 日期断言）；`npm run build` 通过（含 prebuild 图片 manifest / 校验）。
+  - `verify.py drive all --run-id astryx-matcha-final2`：8/8 PASS；早期 run `astryx-matcha-2026-12-26` / `-b` / `-c` 记录并修复了搜索 live region 与路由 networkidle 问题。
+  - EgoLite 亮/暗与桌面/390px 手机截图保存在 `02_Evidence/screenshots/astryx-matcha-visual2/`（`home-light-desktop.png`、`home-dark-desktop.png`、`home-light-mobile.png`、`home-dark-mobile.png`、`blog-detail-dark.png`、`projects-dark.png`、`skills-dark.png`、`gallery-detail-dark.png` 等），确认切换按钮、持久化、颜色与无横向溢出。
+- 结果：迁移代码与验证完成，未 commit / push / deploy；建议审阅合并回主分支。
+
 ## 2026-12-22 — 性能优化：关键页面 Lighthouse 100
 
 - 目标：精简重复动画与图片加载路径，把关键页面移动端 Lighthouse 性能提升到 100，同时保持视觉与交互。

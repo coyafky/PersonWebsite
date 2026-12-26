@@ -1,4 +1,7 @@
-import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import type { ActivityItem, LearningTopic } from "@/lib/home-activity";
 
 type PersonalHeroProps = {
@@ -7,13 +10,6 @@ type PersonalHeroProps = {
   topTopic: LearningTopic | null;
 };
 
-/**
- * H02 — Personal Hero
- *
- * 规格要求：5 秒内说清「我是谁 / 在学什么 / 做过什么 / 最近发生了什么」。
- * 右栏不放 AI 生成的陌生人头像（规格明确禁止），改用排版式 Current Status，
- * 数据全部由内容层实时算出，不写死、不假装实时在线。
- */
 export function PersonalHero({
   lastUpdated,
   latestActivity,
@@ -22,32 +18,35 @@ export function PersonalHero({
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-main">
-        <span className="section-kicker">COYA FENG · 冯科雅</span>
-        <h1 id="home-hero-title">
+        <Heading level={1} id="home-hero-title">
           把学习变成能力，
           <br />
           把想法做成<span className="home-hero-accent">项目。</span>
-        </h1>
-        <p className="home-hero-lede">
+        </Heading>
+        <Text as="p" color="secondary" className="home-hero-lede">
           关注 AI 应用、外贸业务与数字化工作流。
           <br />
           这里记录学习、实践和视觉实验。
-        </p>
+        </Text>
         <div className="home-hero-actions">
-          <Link
+          <Button
             className="button primary"
+            variant="primary"
+            size="md"
             href="#home-pathways"
+            label="选择内容入口"
+            endContent={<span aria-hidden="true">↓</span>}
             data-home-cta="explore"
-          >
-            选择内容入口 <span aria-hidden="true">↓</span>
-          </Link>
-          <Link
+          />
+          <Button
             className="button secondary"
+            variant="secondary"
+            size="md"
             href="/projects"
+            label="看项目案例"
+            endContent={<span aria-hidden="true">↗</span>}
             data-home-cta="projects"
-          >
-            看项目案例 <span aria-hidden="true">↗</span>
-          </Link>
+          />
         </div>
       </div>
 
@@ -57,10 +56,12 @@ export function PersonalHero({
             <div>
               <dt>最近在读</dt>
               <dd>
-                <Link href={topTopic.href}>{topTopic.title}</Link>
-                <span className="home-status-sub">
+                <Link href={topTopic.href} color="inherit" type="inherit">
+                  {topTopic.title}
+                </Link>
+                <Text type="supporting" color="secondary" className="home-status-sub">
                   已收录 {topTopic.noteCount} 篇
-                </span>
+                </Text>
               </dd>
             </div>
           ) : null}
@@ -68,12 +69,14 @@ export function PersonalHero({
             <div>
               <dt>最近更新</dt>
               <dd>
-                <Link href={latestActivity.href}>{latestActivity.title}</Link>
-                <span className="home-status-sub">
+                <Link href={latestActivity.href} color="inherit" type="inherit">
+                  {latestActivity.title}
+                </Link>
+                <Text type="supporting" color="secondary" className="home-status-sub">
                   <time dateTime={latestActivity.date}>{latestActivity.date}</time>
                   <span aria-hidden="true"> · </span>
                   {latestActivity.kindLabel}
-                </span>
+                </Text>
               </dd>
             </div>
           ) : null}
@@ -86,9 +89,9 @@ export function PersonalHero({
           </div>
         </dl>
         {lastUpdated ? (
-          <p className="home-status-foot">
+          <Text as="p" type="supporting" color="secondary" className="home-status-foot">
             站点最后更新 <time dateTime={lastUpdated}>{lastUpdated}</time>
-          </p>
+          </Text>
         ) : null}
       </aside>
     </section>

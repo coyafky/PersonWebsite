@@ -1,13 +1,13 @@
-import Link from "next/link";
+import { Divider } from "@astryxdesign/core/Divider";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 
 /**
  * H09 — Footer v2
  *
- * 规格要求：左侧品牌 + 短介绍；右侧 2–3 组导航（Knowledge / Work / Connect）；
+ * 左侧品牌 + 短介绍；右侧 2–3 组导航（Knowledge / Work / Connect）；
  * 年份自动计算；保留 RSS；不重复 Hero 文案；外链带安全属性。
- *
- * 2026-12-13 调整：/about 退场、/notes 收敛进 /columns；
- * 2026-12-19 调整：/skills 与 /gallery 均为顶级入口。
  */
 const GROUPS = [
   {
@@ -46,39 +46,52 @@ export function SectionFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-identity">
-        <Link href="/" className="brand">
+        <Link href="/" className="brand" type="inherit" color="inherit">
           COYA / 冯科雅
         </Link>
-        <p>
+        <Text as="p" type="supporting" color="secondary">
           个人知识花园与实践档案。
           <br />
           学习、实验，并记录过程。
-        </p>
-        <a href="mailto:coya20020824@gmail.com">coya20020824@gmail.com ↗</a>
+        </Text>
+        <Link href="mailto:coya20020824@gmail.com" type="supporting" color="secondary">
+          coya20020824@gmail.com ↗
+        </Link>
       </div>
       <nav className="footer-navigation" aria-label="页脚导航">
         {GROUPS.map((group) => (
           <div key={group.heading}>
-            <h2>{group.heading}</h2>
+            <Heading level={2} className="site-footer-heading">
+              {group.heading}
+            </Heading>
             {group.links.map((link) =>
               "external" in link && link.external ? (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  {...(link.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  {...(link.href === "/rss.xml"
-                    ? { rel: "alternate", type: "application/rss+xml" }
-                    : {})}
+                  type="supporting"
+                  color="secondary"
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    link.href === "/rss.xml"
+                      ? "alternate"
+                      : link.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                  }
                 >
                   {link.label}
                   {link.href.startsWith("http") || link.href === "/rss.xml"
                     ? " ↗"
                     : ""}
-                </a>
+                </Link>
               ) : (
-                <Link key={link.href} href={link.href}>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  type="supporting"
+                  color="secondary"
+                >
                   {link.label}
                 </Link>
               ),
@@ -86,9 +99,14 @@ export function SectionFooter() {
           </div>
         ))}
       </nav>
+      <Divider />
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Coya Feng</span>
-        <span>以实践积累，让工作有迹可循。</span>
+        <Text type="supporting" color="secondary">
+          © {new Date().getFullYear()} Coya Feng
+        </Text>
+        <Text type="supporting" color="secondary">
+          以实践积累，让工作有迹可循。
+        </Text>
       </div>
     </footer>
   );

@@ -22,20 +22,17 @@ export default async function FacebookMarketingPage() {
       <Link className="facebook-album-back" href="/blog">← 返回写作</Link>
       <CollectionList
         title="Facebook 海外营销"
-        eyebrow="FACEBOOK / OVERSEAS MARKETING"
         description="从可信的品牌门面开始，把内容、社群、消息和广告连成一条可以复盘的海外获客流程。"
       >
         <section className="facebook-album-hero" aria-labelledby="facebook-album-heading">
           <div>
-            <span className="facebook-album-kicker">7 LESSONS · B2C + B2B</span>
             <h2 id="facebook-album-heading">先把系统搭好，再购买流量</h2>
             <p>这组课程覆盖账号与 Page、内容支柱、社群自然增长、Messenger 线索、Meta Ads Manager 和广告优化。每一课都保留饰品 B2C 与轮毂 B2B 的不同判断。</p>
           </div>
-          <div className="facebook-album-stamp" aria-hidden="true"><span>FB</span><b>OVERSEAS<br />MARKETING</b></div>
         </section>
         {preview ? <p className="facebook-album-preview">本地草稿预览 · {lessons.length} 节课程 + 1 篇专辑导读。生产环境会在文章改为 published 后显示正文。</p> : null}
         <section className="facebook-album-directory" aria-labelledby="facebook-lessons-heading">
-          <div className="facebook-album-section-heading"><div><span className="facebook-album-kicker">COURSE DIRECTORY</span><h2 id="facebook-lessons-heading">按课程顺序阅读</h2></div><span>{preview ? `${lessons.length} / 7 lessons` : "7 节课程待发布"}</span></div>
+          <div className="facebook-album-section-heading"><div><h2 id="facebook-lessons-heading">按课程顺序阅读</h2></div><span>{preview ? `${lessons.length} / 7 lessons` : "7 节课程待发布"}</span></div>
           <div className="facebook-album-grid">
             {lessons.map((post) => <EntryCardBlog key={post.slug} href={`/blog/${post.slug}`} title={post.title} summary={post.summary} date={`第 ${post.seriesOrder} 课`} tags={post.tags} />)}
           </div>

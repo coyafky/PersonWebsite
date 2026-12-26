@@ -1,4 +1,4 @@
-import { createElement, type ComponentType } from "react";
+import { createElement, type ComponentType, type ReactNode } from "react";
 import { decodeStaticProps } from "@/lib/mdx-static-props";
 import { Callout } from "@/components/callout";
 import { Timeline } from "@/components/timeline";
@@ -22,7 +22,15 @@ import { FileTree } from "@/components/mdx/file-tree";
 import { Terminal } from "@/components/mdx/terminal";
 import { GitHubCard } from "@/components/mdx/github-card";
 import { LinkPreview } from "@/components/mdx/link-preview";
-import { CodeBlock, MdxImage, MdxTable } from "./mdx-elements";
+import {
+  CodeBlock,
+  MdxBlockquote,
+  MdxHeading,
+  MdxImage,
+  MdxInlineCode,
+  MdxLink,
+  MdxTable,
+} from "./mdx-elements";
 
 function withStaticProps<P extends object>(Component: ComponentType<P>) {
   return function StaticProps(props: P) {
@@ -55,5 +63,16 @@ export const mdxComponents = {
   LightingDirectionCarousel,
   img: MdxImage,
   pre: CodeBlock,
+  code: MdxInlineCode,
+  a: MdxLink,
+  blockquote: MdxBlockquote,
+  h1: (props: { children?: ReactNode; id?: string; className?: string }) =>
+    createElement(MdxHeading, { level: 1, id: props.id, className: props.className }, props.children),
+  h2: (props: { children?: ReactNode; id?: string; className?: string }) =>
+    createElement(MdxHeading, { level: 2, id: props.id, className: props.className }, props.children),
+  h3: (props: { children?: ReactNode; id?: string; className?: string }) =>
+    createElement(MdxHeading, { level: 3, id: props.id, className: props.className }, props.children),
+  h4: (props: { children?: ReactNode; id?: string; className?: string }) =>
+    createElement(MdxHeading, { level: 4, id: props.id, className: props.className }, props.children),
   table: MdxTable,
 };

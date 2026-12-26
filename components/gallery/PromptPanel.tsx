@@ -1,15 +1,8 @@
-import { CopyButton } from "@/components/copy-button";
+import { CodeBlock } from "@astryxdesign/core/CodeBlock";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import type { GalleryEntryView } from "@/lib/gallery-view-model";
 
-/**
- * 提示词面板 —— **初始即可见**，不需要任何点击展开。
- *
- * 规格要求：
- * - 区分「完整生成提示词」与「原始关键词」，不让用户误以为关键词能复现
- * - 任何可展示 prompt 都能一键复制（复用 copy-button 的错误处理与定时器清理）
- * - 多图但无逐图 prompt 时明确标注「系列共用提示词」
- * - Negative Prompt / 参数属于次要信息，放后面
- */
 export function PromptPanel({ entry }: { entry: GalleryEntryView }) {
   const primary = entry.fullPrompt ?? entry.prompt;
   const hasFullPrompt = Boolean(entry.fullPrompt);
@@ -18,52 +11,67 @@ export function PromptPanel({ entry }: { entry: GalleryEntryView }) {
     <div className="gallery-prompt">
       <section className="gallery-prompt-block">
         <header className="gallery-prompt-head">
-          <h2>{hasFullPrompt ? "完整生成提示词" : "提示词"}</h2>
-          <CopyButton text={primary} />
+          <Heading level={2}>{hasFullPrompt ? "完整生成提示词" : "提示词"}</Heading>
         </header>
         {entry.sharedPrompt ? (
-          <p className="gallery-prompt-note">
+          <Text as="p" type="supporting" color="secondary" className="gallery-prompt-note">
             系列共用提示词 · 切换图片不会改变这段提示词
-          </p>
+          </Text>
         ) : null}
-        <pre className="gallery-prompt-text">{primary}</pre>
+        <CodeBlock
+          code={primary}
+          language="plaintext"
+          hasLanguageLabel={false}
+          hasCopyButton
+          isWrapped
+          width="100%"
+          className="gallery-prompt-code"
+        />
         {!hasFullPrompt ? (
-          <p className="gallery-prompt-note">
+          <Text as="p" type="supporting" color="secondary" className="gallery-prompt-note">
             此条目未记录完整生成提示词，只有作者当初留下的关键词。
-          </p>
+          </Text>
         ) : null}
       </section>
 
       {hasFullPrompt ? (
         <section className="gallery-prompt-block">
           <header className="gallery-prompt-head">
-            <h2>原始关键词</h2>
-            <CopyButton text={entry.prompt} />
+            <Heading level={2}>原始关键词</Heading>
           </header>
-          <p className="gallery-prompt-note">
+          <Text as="p" type="supporting" color="secondary" className="gallery-prompt-note">
             最初记下的概念，只有几个词 —— 单靠它复现不出上面的图。
-          </p>
-          <pre className="gallery-prompt-text gallery-prompt-text--short">
-            {entry.prompt}
-          </pre>
+          </Text>
+          <CodeBlock
+            code={entry.prompt}
+            language="plaintext"
+            hasLanguageLabel={false}
+            hasCopyButton
+            width="100%"
+            className="gallery-prompt-code"
+          />
         </section>
       ) : null}
 
       {entry.negativePrompt ? (
         <section className="gallery-prompt-block">
           <header className="gallery-prompt-head">
-            <h2>Negative Prompt</h2>
-            <CopyButton text={entry.negativePrompt} />
+            <Heading level={2}>Negative Prompt</Heading>
           </header>
-          <pre className="gallery-prompt-text gallery-prompt-text--short">
-            {entry.negativePrompt}
-          </pre>
+          <CodeBlock
+            code={entry.negativePrompt}
+            language="plaintext"
+            hasLanguageLabel={false}
+            hasCopyButton
+            width="100%"
+            className="gallery-prompt-code"
+          />
         </section>
       ) : null}
 
       {entry.params.length > 0 ? (
         <section className="gallery-prompt-block">
-          <h2>生成参数</h2>
+          <Heading level={2}>生成参数</Heading>
           <dl className="gallery-params">
             {entry.params.map(([key, value]) => (
               <div key={key}>

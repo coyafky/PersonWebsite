@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { CollectionList } from "@/components/collection-list";
 import { TOOLS } from "@/lib/tools/registry";
 
@@ -13,7 +15,6 @@ export default function ToolsPage() {
     <div className="page-shell tools-page">
       <CollectionList
         title="实用工具"
-        eyebrow="TOOLS / SMALL & USEFUL"
         description="为日常工作做的小工具。打开即可使用，无需登录。"
       >
         <div className="tool-index-grid">
@@ -22,9 +23,11 @@ export default function ToolsPage() {
               className="tool-index-card"
               href={`/tools/${tool.id}`}
               key={tool.id}
+              color="inherit"
+              type="inherit"
             >
-              <h2 className="tool-index-title">{tool.title}</h2>
-              <p className="tool-index-summary">{tool.summary}</p>
+              <Heading level={2} className="tool-index-title">{tool.title}</Heading>
+              <Text as="p" color="secondary" className="tool-index-summary">{tool.summary}</Text>
               <ul className="tool-index-keywords">
                 {tool.keywords.map((keyword) => (
                   <li key={keyword}>{keyword}</li>

@@ -110,7 +110,6 @@ export function VisualDnaBuilder({
     <section className="visual-dna-builder" aria-labelledby="visual-dna-title">
       <div className="visual-dna-builder-header">
         <div>
-          <p className="visual-dna-builder-eyebrow">INTERACTIVE PRACTICE · 23.14</p>
           <h3 id="visual-dna-title">Visual DNA 逆向 Prompt 构建器</h3>
           <p>
             先选一个参考风格模板，再调整一个视觉维度。组件会把你的选择整理成一段可以继续修改的提示词。
@@ -192,7 +191,6 @@ export function VisualDnaBuilder({
         <div className="visual-dna-output">
           <div className="visual-dna-output-heading">
             <div>
-              <span className="visual-dna-output-kicker">PROMPT PREVIEW</span>
               <h4>可复制的提示词</h4>
             </div>
             <span className="visual-dna-output-count">{prompt.length} chars</span>
