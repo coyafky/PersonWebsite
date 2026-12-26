@@ -1,0 +1,212 @@
+---
+title: "Astro Sessions：按需渲染页面之间的用户状态"
+date: "2026-12-24"
+summary: >-
+  上一篇整理了 Actions，这一篇沿着官方 Sessions 指南展开：Sessions 如何为按需渲染页面在请求之间保存数据，与 Cookie 的区别，存储驱动与配置方式，在页面、API 端点、Actions 和中间件里如何读写，会话的自动生成、regenerate()/destroy()，数据类型与 App.SessionData 类型声明，以及边缘中间件和运行时类型检查的边界。
+tags:
+  - "Astro"
+  - "Sessions"
+  - "按需渲染"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 22
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part twenty-two of the Astro study notes: Sessions. This note covers server-side sessions for on-demand rendered pages, configuring session storage drivers, using Astro.session and context.session in pages, endpoints, actions and middleware, session data types with App.SessionData, and boundaries such as edge middleware support."
+---
+
+上一篇整理了 [Astro Actions](/blog/2026-12-24-astro-actions)，再往前也看过[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)、[端点](/blog/2026-12-24-astro-endpoints)和[中间件](/blog/2026-12-24-astro-middleware)。
+
+这一篇沿着官方 [Sessions](https://docs.astro.build/zh-cn/guides/sessions/) 指南，整理 Astro 的会话机制与使用方式。
+
+> **一句话结论：Session（astro@5.7.0 起）用于在按需渲染页面的请求之间存储数据，数据保存在服务端而不是 Cookie 里。会话需要一个存储驱动；在 Astro 组件和页面里通过 `Astro.session` 访问，在 API 端点、Actions 和中间件里通过 `context.session` 访问，首次使用时自动生成，常用 `get()` 和 `set()`，也可 `regenerate()` 或 `destroy()`。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「Sessions」页，并用「Actions」「按需渲染」「端点」「中间件」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## Sessions 是什么
+
+官方说明，Sessions 用于存储按需渲染页面在请求之间的数据。
+
+官方把它和 Cookie 做了对比：会话存储在服务端，因此不必担心存储更大体积的数据或安全问题。会话存储适合用户信息、购物车内容和表单状态，而且不需要客户端 JavaScript。
+
+官方示例用 `Astro.session?.get('cart')` 在页面里读取购物车，显示商品数量：
+
+```astro title="src/components/CartButton.astro"
+---
+export const prerender = false; // 使用 'server' 输出时不需要
+const cart = await Astro.session?.get("cart");
+---
+<a href="/checkout">🛒 {cart?.length ?? 0} items</a>
+```
+
+**我的理解**：会话解决的是「同一个用户在多次请求之间保持状态」的问题。它默认需要按需渲染，静态预渲染页面无法在请求时读写会话。
+
+## 配置会话
+
+会话需要一个存储驱动来保存数据。官方说明：
+
+- Node、Cloudflare 和 Netlify 适配器会自动配置默认驱动；
+- 其他适配器目前需要手动指定驱动，例如在 `astro.config.mjs` 里配置 `session.driver`。
+
+```js title="astro.config.mjs"
+{
+  adapter: vercel(),
+  session: {
+    driver: "redis",
+  },
+}
+```
+
+更多存储驱动和可配置项见 session 配置选项文档。
+
+**我的理解**：会话依赖适配器与存储，和[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)那篇的适配器前提是同一套体系。部署到新平台时，要先确认平台适配器是否已配好驱动。
+
+## 使用会话数据
+
+官方说明，`session` 对象用于与存储的用户状态（例如向购物车添加商品）和会话 ID（例如退出登录时删除会话 ID Cookie）交互。
+
+- 在 Astro 组件中通过 `Astro.session` 访问；
+- 在页面的 API 端点、中间件和 action 中通过 `context.session` 访问。
+
+会话首次使用时自动生成，也可以随时用 `Astro.session.regenerate()` 重新生成，或用 `Astro.session.destroy()` 销毁。大多数情况下只需要 `get()` 和 `set()`。
+
+### 在 Astro 组件和页面中
+
+在 `.astro` 组件和页面里通过全局 `Astro` 对象访问。页面需要按需渲染，`'server'` 输出模式下无需再写 `prerender = false`，示例见上文的 `CartButton`。
+
+### 在 API 端点中
+
+在 API 端点里，会话对象在 `context` 上。下面示例向购物车添加商品：
+
+```ts title="src/pages/api/addToCart.ts"
+import type { APIContext } from "astro";
+
+export async function POST(context: APIContext) {
+  const cart = (await context.session?.get("cart")) || [];
+  const data = await context.request.json<{ item: string }>();
+
+  if (!data?.item) {
+    return new Response("Item is required", { status: 400 });
+  }
+
+  cart.push(data.item);
+  await context.session?.set("cart", cart);
+  return Response.json(cart);
+}
+```
+
+### 在 Actions 中
+
+在 action 里，会话同样在 `context` 上：
+
+```ts title="src/actions/addToCart.ts"
+import { defineAction } from "astro:actions";
+import { z } from "astro/zod";
+
+export const server = {
+  addToCart: defineAction({
+    input: z.object({ productId: z.string() }),
+    handler: async (input, context) => {
+      const cart = await context.session?.get("cart");
+      cart.push(input.productId);
+      await context.session?.set("cart", cart);
+      return cart;
+    },
+  }),
+};
+```
+
+这里可以和上一篇 [Astro Actions](/blog/2026-12-24-astro-actions) 对照看：Actions 负责校验输入和暴露后端函数，Session 负责在请求间保留状态。
+
+### 在中间件中
+
+在中间件里也可以通过 `context.session` 读写。例如记录最后访问时间：
+
+```ts title="src/middleware.ts"
+import { defineMiddleware } from "astro:middleware";
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  context.session?.set("lastVisit", new Date());
+  return next();
+});
+```
+
+官方特别提示：边缘中间件（edge middleware）不支持会话功能。
+
+## 会话数据类型
+
+默认情况下，会话数据的类型未定义，可以把任意数据存进任意 key。值的序列化和反序列化用 devalue 库，和 content layer、Actions 使用的是同一个库。
+
+因此支持的类型包括：字符串、数字、`Date`、`Map`、`Set`、`URL`、数组和简单对象。
+
+可以选择为会话数据定义 TypeScript 类型：创建 `src/env.d.ts` 文件，在 `App.SessionData` 上声明字段。
+
+```ts title="src/env.d.ts"
+declare namespace App {
+  interface SessionData {
+    user: {
+      id: string;
+      name: string;
+    };
+    cart: string[];
+  }
+}
+```
+
+声明后，编辑器里读写会话数据会有类型检查和自动补全：已声明的 key 返回对应类型，未声明的 key 是 `any`，传入不匹配的值会报类型错误。
+
+官方提醒，这仅用于类型检查，不影响会话的运行时行为。如果用户已经用会话存了数据，再修改类型要格外小心，可能导致运行时错误。
+
+## 存储与安全边界
+
+- **服务端存储**：官方把会话定位为服务端数据，适合存更大体积的数据；但这不等于可以免掉授权检查。
+- **需要适配器与驱动**：Node、Cloudflare、Netlify 自动配置默认驱动，其他适配器要手动指定。
+- **按需渲染前提**：会话用于按需渲染页面，静态预渲染页面无法在请求时读写。
+- **边缘中间件不支持会话**：官方明确标注的限制。
+- **序列化类型限制**：会话值走 devalue 序列化，不是任意类实例都能原样存取。
+- **ID 与生命周期**：会话 ID 通过 Cookie 关联，退出登录时可以删除会话 ID Cookie，也可以用 `regenerate()` 重新生成，降低会话固定相关风险。
+
+**我的理解**：把用户信息放在服务端会话里能减小 Cookie 体积、避免把敏感数据发给浏览器，但会话本身的安全问题并没有消失：会话 Cookie 的传输属性、登录后的 ID 轮换、每个 action 和端点的权限检查仍要自己做。另外，会话数据的类型声明只是给编辑器看的，运行时验证仍要靠输入校验。
+
+## 和本站相关
+
+本站是 Next.js 应用，内容以本地 Markdown/MDX 为主，搜索接口也是无状态查询，目前没有使用服务端会话。
+
+如果以后用 Astro 重写本站，访客状态相关的功能，例如阅读清单、搜索历史或需要登录的反馈，可以用 Sessions 存服务端状态，页面通过 `Astro.session` 读取，表单提交交给 Actions 并用 `context.session` 更新；涉及接口时再对会话和权限做检查。
+
+## 下一步
+
+这一篇覆盖了 Sessions 指南的主干。后续笔记可以继续看：
+
+1. 路由缓存；
+2. MDX：组件、JSX 表达式与配置；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)
+- [18 Astro 数据获取](/blog/2026-12-24-astro-data-fetching)
+- [19 Astro 按需渲染](/blog/2026-12-24-astro-on-demand-rendering)
+- [20 Astro 服务器群岛](/blog/2026-12-24-astro-server-islands)
+- [21 Astro Actions](/blog/2026-12-24-astro-actions)

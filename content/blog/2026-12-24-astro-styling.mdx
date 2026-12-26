@@ -1,0 +1,376 @@
+---
+title: "Astro 样式和 CSS：作用域样式、全局样式与级联顺序"
+date: "2026-12-24"
+summary: >-
+  前面几篇整理了组件、布局与页面。这一篇沿着官方「样式和 CSS」指南展开：组件内 <style> 默认作用域化，怎样写全局样式、class:list 与 CSS 变量，如何向子组件传 class，外部样式表与 npm 包导入，级联顺序，以及 Tailwind、预处理器、PostCSS、打包控制和 ?raw/?url 高级用法。
+tags:
+  - "Astro"
+  - "CSS"
+  - "样式"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 13
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part thirteen of the Astro study notes: styling and CSS. This note covers scoped and global styles, class:list, CSS variables, passing classes to child components, external stylesheets and npm imports, cascade order, Tailwind, preprocessors, PostCSS, production bundling, and ?raw/?url imports."
+---
+
+上一篇整理了 [Astro 布局](/blog/2026-12-24-astro-layouts)，再往前也看过[Astro 组件](/blog/2026-12-24-astro-components)和[Astro 页面](/blog/2026-12-24-astro-pages)。
+
+这一篇沿着官方 [样式和 CSS](https://docs.astro.build/zh-cn/guides/styling/) 指南，整理 Astro 里写样式的几种方式与边界。
+
+> **一句话结论：Astro 组件里的 `<style>` 标签默认自动作用域化，只作用于同一组件的 HTML；需要全局样式时用 `<style is:global>` 或 `:global()`；外部样式表可以用 ESM 导入或 `<link>` 加载。冲突规则的优先级由特异性决定，同特异性时按出现顺序，`<link>` 最低、作用域样式最高。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「样式和 CSS」页，并用「Astro 组件」「布局」「Astro 中的 Markdown」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 在 Astro 里写样式
+
+官方说明，在 Astro 组件里设计样式，就像在组件或页面模板上写 `<style>` 标签一样。Astro 会自动检测 CSS 并开始处理。
+
+```astro title="src/components/MyComponent.astro"
+<style>
+  h1 {
+    color: red;
+  }
+</style>
+```
+
+## 作用域样式
+
+`<style>` 标签里的 CSS 规则默认自动限定范围。官方解释，作用域样式在幕后编译，只适用于写在同一组件内的 HTML。
+
+```astro title="src/pages/index.astro"
+<style>
+  h1 {
+    color: red;
+  }
+  .text {
+    color: blue;
+  }
+</style>
+```
+
+会编译成类似带 `data-astro-cid-*` 属性选择器的形式：
+
+```css
+h1[data-astro-cid-hhnqfkh6] {
+  color: red;
+}
+.text[data-astro-cid-hhnqfkh6] {
+  color: blue;
+}
+```
+
+官方列出几个要点：
+
+- 作用域样式不会泄漏，也不会影响网站其他部分；
+- 因此可以放心用 `h1 {}`、`p {}` 这类低特异性选择器；
+- 作用域样式不会作用于模板内的其他 Astro 组件；要改子组件样式，可以把它包在 `<div>` 或其他元素里再写样式；
+- 作用域样式的特异性会被保留，因此能和其他 CSS 或 CSS 库一起工作。
+
+**我的理解**：作用域样式解决的是「组件里的 `.title` 撞上全站 `.title`」这类问题。它靠编译期加属性来划边界，而不是靠开发者自己起唯一类名。
+
+## 全局样式
+
+官方推荐大多数组件使用作用域样式，但有时确实需要全局 CSS。可以用 `<style is:global>` 关闭自动限定。
+
+```astro title="src/components/GlobalStyles.astro"
+<style is:global>
+  /* 无作用域，直接传递给浏览器。
+  适用于网站上的所有 <h1> 标签。 */
+  h1 {
+    color: red;
+  }
+</style>
+```
+
+也可以在同一个 `<style>` 标签里用 `:global()` 混合全局与作用域规则，比如只改子组件里的 `h1`：
+
+```astro title="src/components/MixedStyles.astro"
+<style>
+  /* 仅限于此组件。 */
+  h1 {
+    color: red;
+  }
+  /* 混合：仅限于子组件的 <h1> 标签。 */
+  article :global(h1) {
+    color: blue;
+  }
+</style>
+
+<h1>Title</h1>
+<article><slot /></article>
+```
+
+官方提醒，全局样式适合博客文章或 CMS 驱动的内容文档这类在 Astro 之外生成的 HTML；但样式会随父级组件是否存在而变化，出错时比较难排查。结论是尽量多用作用域样式，只在必要时用全局样式。
+
+## class:list 与 CSS 变量
+
+需要动态组合类名时，可以在 `.astro` 文件里用 `class:list` 指令。
+
+```astro title="src/components/ClassList.astro"
+---
+const { isRed } = Astro.props;
+---
+<!-- 如果 `isRed` 是真值，class 将是 "box red"。 -->
+<!-- 如果 `isRed` 是假值，class 将是 "box"。 -->
+<div class:list={["box", { red: isRed }]}><slot /></div>
+
+<style>
+  .box {
+    border: 1px solid blue;
+  }
+  .red {
+    border-color: red;
+  }
+</style>
+```
+
+`<style>` 可以引用页面上任何可用的 CSS 变量，也可以在 frontmatter 里用 `define:vars` 指令把变量传进样式（astro@0.21.0 起支持）。
+
+```astro title="src/components/DefineVars.astro"
+---
+const foregroundColor = "rgb(221 243 228)";
+const backgroundColor = "rgb(24 121 78)";
+---
+<style define:vars={{ foregroundColor, backgroundColor }}>
+  h1 {
+    background-color: var(--backgroundColor);
+    color: var(--foregroundColor);
+  }
+</style>
+
+<h1>Hello</h1>
+```
+
+## 传递 class 给子组件
+
+官方特别说明，像 `class` 这样的 HTML 属性不会自动传递给子组件。要在子组件里接收一个 `class` 属性并应用到根元素上，而且解构时必须重命名，因为 `class` 是 JavaScript 的保留字。
+
+```astro title="src/components/MyComponent.astro"
+---
+const { class: className, ...rest } = Astro.props;
+---
+<div class={className} {...rest}>
+  <slot />
+</div>
+```
+
+```astro title="src/pages/index.astro"
+---
+import MyComponent from "../components/MyComponent.astro";
+---
+<style>
+  .red {
+    color: red;
+  }
+</style>
+
+<MyComponent class="red">这将是红色！</MyComponent>
+```
+
+使用默认作用域样式策略时，还必须通过 `...rest` 把 `data-astro-cid-*` 属性一起传给子组件。官方注明，如果把 `scopedStyleStrategy` 改为 `'class'` 或 `'where'`，就不需要 `...rest`。
+
+官方也提醒，由于 `data-astro-cid-*` 属性包含了子组件在父组件作用域里的标记，父组件的样式可以传递到子组件中；要避免这种情况，子组件里应使用唯一的类名。
+
+## 内联样式
+
+`style` 属性可以写 CSS 字符串，也可以写 CSS 属性对象。
+
+```astro title="src/pages/index.astro"
+<!-- 这两种写法是等价的： -->
+<p style={{ color: "brown", textDecoration: "underline" }}>My text</p>
+<p style="color: brown; text-decoration: underline;">My text</p>
+```
+
+## 外部样式表
+
+官方列出两种外部全局样式表用法：在项目源文件中用 ESM 导入，或者用绝对链接引用 `public/` 里的文件及外部地址。
+
+### 导入本地样式表与 npm 包
+
+在组件脚本顶层用 ESM `import` 导入 CSS，Astro 会自动打包和优化，也支持 `.scss`、`.styl` 等预处理器文件。
+
+```astro title="src/pages/index.astro"
+---
+import "../styles/utils.css";
+---
+<html><!-- 你的页面在这 --></html>
+```
+
+任何 JavaScript 文件都支持通过 ESM 导入 CSS，包括 React、Preact 这类 JSX 组件。
+
+如果 npm 包建议带文件扩展名导入，行为与本地样式表一致：
+
+```astro
+---
+import "package-name/styles.css";
+---
+```
+
+如果包建议省略扩展名，需要先把包名加进 `astro.config.mjs` 的 `vite.ssr.noExternal` 数组。官方注明这是 Vite 设置，与 Astro SSR 无关。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  vite: {
+    ssr: {
+      noExternal: ["package-name"],
+    },
+  },
+});
+```
+
+### 通过 link 标签加载静态样式表
+
+也可以用 `<link>` 元素加载样式表，`href` 必须是 `public/` 下文件的绝对路径，或者外部网站链接。官方注明，不支持相对路径的 `<link>` href 值。
+
+```astro title="src/pages/index.astro"
+<head>
+  <!-- 本地：/public/styles/global.css -->
+  <link rel="stylesheet" href="/styles/global.css" />
+
+  <!-- 外部 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/prismjs@1.24.1/themes/prism-tomorrow.css"
+  />
+</head>
+```
+
+因为这种方式走 `public/`，它会跳过 Astro 的 CSS 处理、打包和压缩；需要这些转换时应该用上面的导入方法。
+
+## 级联顺序
+
+组件可能同时涉及多个 CSS 来源：导入的样式表、自己的 `<style>`、以及外层布局导入的 CSS。官方说明，浏览器先看特异性，再看出现顺序。
+
+特异性更高的规则优先，与出现位置无关；特异性相同时，后出现的规则优先。Astro 中 CSS 规则的评估顺序是：
+
+1. `<head>` 中的 `<link>` 标签（最低优先级）；
+2. 导入的样式表；
+3. 作用域样式（最高优先级）。
+
+不过，如果导入的样式特异性更高，它仍然可以覆盖作用域样式，例如用 `#intro` 覆盖 `h1`。
+
+导入多个样式表时按导入顺序评估；特异性相同时，最后导入的样式获胜。官方还提醒，作用域样式不会泄漏，但导入的 CSS 可以「泄漏」：只要组件被导入，它导入的 CSS 就会生效，哪怕该组件从未使用。
+
+官方给了一个常见建议：在布局组件里导入全局 CSS，并确保在其他导入之前导入布局组件，让它的优先级最低。
+
+## Tailwind
+
+Astro 同时支持 Tailwind 3 和 4。Tailwind 4 通过 Vite 插件接入；在 Astro >=5.2.0 中可以用 `astro add tailwind` 安装官方 Vite 插件，更早版本需要按 Tailwind 文档手动添加 `@tailwindcss/vite`。
+
+装好后，把 `tailwindcss` 导入 `src/styles/global.css` 这类 CSS 文件，再把这个文件导入到需要应用的页面或布局中。
+
+```css title="src/styles/global.css"
+@import "tailwindcss";
+```
+
+```astro title="src/layouts/Layout.astro"
+---
+import "../styles/global.css";
+---
+```
+
+从 Tailwind 3 升级到 4 的步骤是：加上 Tailwind 4 支持，卸载 `@astrojs/tailwind` 并把它从 `astro.config.mjs` 的 `integrations` 中移除，再按 Tailwind 官方升级指南迁移项目。需要保留 Tailwind 3 时，安装 `tailwindcss@3` 和 `@astrojs/tailwind`，并在 `astro.config.mjs` 中注册集成、创建 `tailwind.config.mjs`。
+
+## CSS 预处理器与 PostCSS
+
+Astro 通过 Vite 支持 CSS 预处理器：
+
+| 预处理器 | 安装依赖 | 用法 |
+| --- | --- | --- |
+| Sass / SCSS | `npm install sass` | `<style lang="scss">` 或 `<style lang="sass">` |
+| Stylus | `npm install stylus` | `<style lang="styl">` 或 `<style lang="stylus">` |
+| Less | `npm install less` | `<style lang="less">` |
+| LightningCSS | `npm install lightningcss` | 在 `astro.config.mjs` 的 `vite.css.transformer` 中设为 `"lightningcss"` |
+
+这些预处理器也能在 JS 框架组件里使用：React、Preact 用 `import Styles from './styles.module.scss'`，Vue 和 Svelte 用 `<style lang="scss">`。
+
+Astro 内置了随 Vite 提供的 PostCSS。在项目根部创建 `postcss.config.cjs`，安装插件后用 `require()` 引入即可。
+
+```js title="postcss.config.cjs"
+module.exports = {
+  plugins: [require("autoprefixer"), require("cssnano")],
+};
+```
+
+## 框架组件与 Markdown 样式
+
+React、Preact 的 `.jsx` 文件同时支持全局 CSS 和 CSS 模块，CSS 模块用 `.module.css`（或 `.module.scss`、`.module.sass`）扩展名。Vue 沿用 `vue-loader` 的 Scoped CSS 和 CSS Modules 方式；Svelte 的样式按 Svelte 自身文档工作。
+
+Markdown 页面可以使用任何 Astro 样式方法，但不同方式效果不同。常见做法是给 Markdown 布局导入全局样式表，或在布局里写 `<style is:global>`。官方提醒，这些样式同样受 Astro 级联顺序影响，应该检查渲染结果。使用 Tailwind 时，可以用 typography 插件为 Markdown 排版。
+
+## 生产构建与打包控制
+
+生产构建时，Astro 会压缩 CSS 并合并成 chunks：每个页面有自己的 chunk，多个页面共享的 CSS 会进一步拆成可复用的 chunk。
+
+官方说明，共享 chunk 可能非常小，逐个请求会影响性能。因此默认情况下，只有超过 4kB 的样式表会作为 `<link rel="stylesheet">` 链接，较小的样式表会内联进 `<style type="text/css">`。
+
+可以用 Vite 的 `assetsInlineLimit` 调整这个阈值，注意它也会影响内联的脚本和图片。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  vite: {
+    build: {
+      assetsInlineLimit: 1024,
+    },
+  },
+});
+```
+
+如果想控制所有样式表是否外链，用 `build.inlineStylesheets`：设为 `'never'` 保持外部样式表，设为 `'always'` 则全部内联。
+
+## 高级：?raw 与 ?url
+
+官方把这两种方式标为高级用法，并警告绕过 Astro 内置 CSS 捆绑时要小心：样式不会自动包含在构建输出里，需要自己保证最终页面引用了它们。
+
+`?raw` 直接从磁盘读取 CSS，跳过 Astro 的捆绑和压缩，适合需要完全控制某段 CSS 片段的场景：
+
+```astro title="src/components/RawInlineStyles.astro"
+---
+import rawStylesCSS from "../styles/main.css?raw";
+---
+<style is:inline set:html={rawStylesCSS}></style>
+```
+
+`?url` 返回 CSS 文件的链接，适合需要控制加载方式的场景，但会让这个文件无法与其他 CSS 一起优化。官方建议普通情况把文件放进 `public/`。另外，用 `?url` 导入较小的 CSS 文件，构建时可能返回 base64 编码的 data URL；可以把 `vite.build.assetsInlineLimit` 设为 `0` 关闭这一行为。
+
+## 和本站相关
+
+本站不是 Astro 项目。样式主要在 `app/styles/` 和各页面 CSS 文件里，由 `app/layout.tsx` 用全局导入按顺序引入，并用类名约定避免冲突。
+
+对照来看，Astro 的作用域样式相当于把「不撞名」交给编译器处理，而本站目前靠命名和文件拆分约束。如果以后迁移到 Astro，组件样式可以直接写进 `.astro` 的 `<style>`；全局的排版、文章样式、导航样式则继续像现在这样在布局里按级联顺序导入。
+
+官方关于导入 CSS 会「泄漏」的提醒也适用于现在：只要布局或组件导入了某份 CSS，它就会影响整页，排查样式冲突时不能只看组件是否被渲染。
+
+## 下一步
+
+这一篇覆盖了样式和 CSS 指南的主干。后续笔记可以继续看：
+
+1. Actions 与 Sessions；
+2. 标记内容与自定义组件渲染；
+3. Markdown 与 MDX 的完整支持；
+4. 群岛架构里框架组件的样式处理。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)

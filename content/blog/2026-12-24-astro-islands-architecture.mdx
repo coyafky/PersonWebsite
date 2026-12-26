@@ -1,0 +1,184 @@
+---
+title: "Astro 群岛架构：静态海洋里，哪些部分该变成岛屿"
+date: "2026-12-24"
+summary: >-
+  第一篇分清 Astro 是面向内容网站的 Web 框架。这一篇沿着官方「群岛架构」页继续看：页面主体默认是静态 HTML，只有需要交互或个性化的区域才变成岛屿。客户端岛屿用 client:* 按需水合，服务器岛屿用 server:defer 延迟补齐。文中整理两类岛屿、五组客户端指令、服务器群岛的工作方式与适用边界。
+tags:
+  - "Astro"
+  - "群岛架构"
+  - "Web 框架"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 2
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part two of the Astro study notes: island architecture in detail. Most of the page is static HTML; only interactive or personalized regions become islands. Client islands hydrate on demand via client:* directives, while server islands defer rendering via server:defer. This note covers both island types, the five client directives, server-island mechanics, and where the architecture fits."
+---
+
+第一篇[《什么是 Astro》](/blog/2026-12-24-what-is-astro)整理了整体定位。
+
+这一篇把镜头拉近，只看官方文档的「群岛架构」页：群岛到底怎么工作，两类岛屿有什么区别，什么时候才需要把组件变成岛屿。
+
+> **一句话结论：群岛架构把页面主体渲染成静态 HTML，只在需要交互或个性化的区域放上「岛屿」。客户端岛屿用 `client:*` 指令按需水合，服务器岛屿用 `server:defer` 指令延迟补齐；没有标记 `client:*` 的框架组件默认不向浏览器发送 JavaScript。**
+
+<Callout type="info" title="本文的资料依据">
+本文主要整理自 Astro 官方中文文档的「群岛架构」页，并用「前端框架」「模板指令参考」「服务器群岛」「为什么是 Astro?」四页核对细节。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。文档会随版本更新，实际写法以当前文档为准。
+</Callout>
+
+## 群岛架构要解决什么问题
+
+官方文档把群岛架构描述为：把大部分页面渲染成快速、静态的 HTML，只在需要交互或个性化的区域添加更小的 JavaScript「群岛」。
+
+官方中文页面把这种模式依赖的技术称为「局部化」或「选择性激活」。
+
+群岛架构对比的对象是单页应用（SPA）。大多数 JavaScript Web 框架会把整站当作一个大型应用来激活和渲染。SPA 简单而强大，但大量客户端 JavaScript 会带来页面加载性能问题。官方文档也承认，SPA 在嵌入 Astro 页面时仍有一席之地。
+
+术语不是 Astro 首创。Etsy 的前端架构师 Katie Sylor-Miller 在 2019 年提出「组件群岛」。Preact 的创造者 Jason Miller 在 2020 年 8 月 11 日扩展了这个概念。官方文档称，Astro 帮助开创并推广了这种架构模式，并且是第一个内置选择性水合的主流 JavaScript Web 框架。
+
+**我的理解**：群岛架构的关键不是「页面完全静态」，而是「默认静态，交互按需」。页面仍然可以有交互，只是交互不再默认铺满整个页面。
+
+## 两类岛屿
+
+官方文档把岛屿定义为 HTML 静态页面上的增强动态 UI 组件。
+
+| 类型 | 官方定义 | 运行位置 |
+| --- | --- | --- |
+| 客户端群岛 | 交互式 JavaScript UI 组件，在页面其余部分中单独水合 | 浏览器 |
+| 服务器群岛 | UI 组件，通过服务器端单独渲染其动态内容 | 服务器 |
+
+两类岛屿的加载路径可以画成下面这样。
+
+```mermaid
+flowchart TB
+  REQ["构建或请求页面"] --> SHELL["主体：静态 HTML 与 CSS"]
+  REQ --> CLI["客户端岛屿"]
+  REQ --> SVR["服务器岛屿"]
+  SHELL --> SHOW["首屏立即显示"]
+  CLI --> WAIT["等待 client:* 时机"]
+  WAIT --> HYDRATE["加载框架与组件 JS<br/>在浏览器水合"]
+  SVR --> FALLBACK["先显示 fallback 占位"]
+  FALLBACK --> FETCH["请求岛屿自己的端点"]
+  FETCH --> SWAP["返回 HTML 后替换占位"]
+```
+
+图中是三条路径：主体直接输出静态 HTML；客户端岛屿等到指定时机再水合；服务器岛屿先给占位，再由服务器补齐内容。
+
+## 客户端群岛：用 client:* 选择激活时机
+
+官方文档说明，默认情况下，Astro 会把每个 UI 组件渲染成只包含 HTML 和 CSS 的形式，并自动剥离客户端 JavaScript。
+
+如果某个 UI 框架组件需要交互，就加一个 `client:*` 指令。只有用 `client:*` 明确标记的交互组件，Astro 才会构建并打包对应的客户端 JavaScript，并在浏览器加载它。
+
+这里有一个容易忽略的限制：客户端指令只能用于直接导入到 `.astro` 组件中的 UI 框架组件。Astro 组件本身不能用 `client:*` 激活。
+
+常用指令如下。
+
+| 指令 | 触发时机或行为 | 官方说明 |
+| --- | --- | --- |
+| `client:load` | 页面加载时 | 立即加载并激活，适合首屏可见且需要尽快互动的 UI |
+| `client:idle` | 页面初始加载完成、浏览器空闲时 | 使用 `requestIdleCallback`；浏览器不支持时回退到 `load` 事件 |
+| `client:visible` | 组件进入视口时 | 使用 `IntersectionObserver`；用户没看到就不加载 |
+| `client:media={QUERY}` | 满足 CSS 媒体查询时 | 适合只在某些屏幕尺寸下可见的元素 |
+| `client:only={FRAMEWORK}` | 页面加载时直接在客户端渲染 | 跳过服务器渲染；必须明确传入框架名 |
+
+除 `client:only` 外，其余指令都会先在服务器生成静态 HTML，等到各自的触发时机再加载组件 JavaScript 并水合。
+
+使用客户端指令激活多个框架组件时，组件所用的框架运行时会和组件自己的 JavaScript 一起发送。如果同一页有多个组件使用相同框架，该框架只会发送一次。
+
+```astro title="src/pages/index.astro"
+---
+import Header from "../components/Header.jsx";
+import Carousel from "../components/Carousel.svelte";
+import Avatar from "../components/Avatar.astro";
+---
+
+<Header client:load />
+<Carousel client:visible />
+<Avatar server:defer />
+```
+
+为什么要把激活时机分开？官方文档给出两个收益。
+
+第一，大部分页面是静态 HTML，JavaScript 只在需要时加载。第二，多个岛屿可以并行加载、独立激活。页头不必等待更重的轮播图；如果用户从未看到轮播图，`client:visible` 就永远不会加载它。
+
+## 服务器群岛：把慢的服务器工作拆出去
+
+服务器群岛处理另一种情况：页面里有昂贵或缓慢的服务器端代码。给任意 Astro 组件加上 `server:defer`，Astro 会把它变成独立的服务器岛屿，并把页面拆成更小的服务器渲染区域并行加载。
+
+在真实内容可用之前，页面可以先显示占位内容。
+
+回退内容通过 `slot="fallback"` 提供。
+
+```astro
+---
+import Avatar from "../components/Avatar.astro";
+import GenericAvatar from "../components/GenericAvatar.astro";
+---
+
+<Avatar server:defer>
+  <GenericAvatar slot="fallback" />
+</Avatar>
+```
+
+官方「服务器群岛」页还解释了大致的实现方式。构建时，Astro 会为每个 `server:defer` 岛屿生成一条特殊路由。页面在浏览器中加载后，脚本请求该端点，服务器返回渲染好的 HTML，再替换占位内容。
+
+使用服务器群岛时，有几条边界需要知道。
+
+- 使用 `server:defer` 前需要安装适配器。
+- 服务器岛屿是一个普通的服务器渲染 Astro 组件。它可以读取 Cookie，也可以执行按需渲染页面通常能做的事。
+- 传给服务器岛屿的 props 必须可序列化，函数和带有循环引用的对象不能传递。
+- 服务器岛屿的数据通过 GET 请求获取，props 加密后放在 URL 查询串中。浏览器对 URL 长度有约 2048 字节的限制；超出时 Astro 会改用 POST，而浏览器不会缓存 POST 请求。
+- 服务器群岛不依赖特定服务器基础设施，可以配合 Node.js 服务器，也可以配合无服务器供应商。
+
+**我的理解**：服务器群岛适合「动态但不需要浏览器交互」的区域。它把个性化内容的渲染从主页面中拆出去，主页面可以更快完成渲染，也更容易做积极缓存。
+
+## 岛屿之间如何协作
+
+官方文档说，单个岛屿始终独立于页面上的其他岛屿运行，一个页面可以有多个岛屿。尽管客户端岛屿运行在不同的组件上下文中，它们仍然可以共享状态并相互通信。
+
+由于岛屿彼此独立，Astro 支持在同一个页面里混用多个 UI 框架。开发者可以为每个组件选择最合适的框架，也可以在迁移旧站时逐步替换。
+
+官方「前端框架」页提醒了一个边界：只有 Astro 组件（`.astro`）可以在一个文件里包含多个框架的组件。
+
+**我的理解**：混用框架降低了迁移成本，但每个需要水合的框架都会带来对应的运行时成本。框架选择仍应按页面需要收敛。
+
+## 什么时候该用群岛
+
+表中的建议是按官方说明整理的应用判断，最后一行是我的额外判断。
+
+| 场景 | 建议 | 依据 |
+| --- | --- | --- |
+| 纯展示内容，不需要交互 | 普通组件，不加指令 | 默认输出 HTML 和 CSS，不发送客户端 JavaScript |
+| 首屏就要响应的交互 | 客户端岛屿加 `client:load` | 页面加载时立即激活 |
+| 折叠区或耗资源的交互 | 客户端岛屿加 `client:visible` | 进入视口才加载 |
+| 动态但不需要浏览器交互 | 服务器岛屿加 `server:defer` | 服务器渲染，先显示 fallback |
+| 页面几乎全是交互 | 重新评估是否适合群岛架构 | 我的判断：收益变小，SPA 或其他模式可能更直接 |
+
+还有三个容易混淆的点。
+
+1. **默认无 JS 不等于完全没有 JS。** 一旦使用 `client:*`，框架运行时和组件 JavaScript 仍会发送到浏览器。
+2. **客户端群岛之间不是完全隔离。** 它们独立运行和激活，但可以共享状态、相互通信。
+3. **服务器群岛也需要适配器。** 只写一个 `server:defer` 还不够。
+
+## 和本站笔记相关的补充
+
+这一节是**我的理解**，不是官方文档内容。
+
+本站大量页面是文章和笔记，交互集中在少数位置。这种结构和群岛架构的思路很接近：正文先以 HTML 送达，交互组件按需加载。
+
+本站已经做过类似的按需处理。例如博客里的 Mermaid 图进入视口后才加载渲染，图片灯箱在打开时才请求原图。它们不是 Astro 的 `client:*` 指令，但目标相同：不为用户暂时用不到的能力提前付出成本。
+
+另外，本站的博客组件在 Next.js 中大多是服务端组件。对照群岛架构看，可以把它们理解为静态海洋的一部分；真正需要客户端状态的部分，才值得标记成类似岛屿的边界。这个判断只用于理解本站结构，不代表迁移计划。
+
+## 下一步
+
+这一篇停在群岛架构本身。后续笔记可以继续看：
+
+1. 在项目中实际使用前端框架组件，包括 props 序列化与多框架配置；
+2. 服务器群岛的缓存、加密密钥与页面 URL 获取方式；
+3. 岛屿之间共享状态的方案；
+4. 内容集合的组织与查询方式。
+
+最后留一句我的总结：**群岛架构不是让页面拒绝 JavaScript，而是让 JavaScript 只在真正需要它的地方上岸。**

@@ -1,0 +1,315 @@
+---
+title: "Astro 布局：页面外壳、Markdown 布局与嵌套组合"
+date: "2026-12-24"
+summary: >-
+  第 4 篇整理页面时简要提过布局。这一篇沿着官方 Layouts 指南展开：布局就是普通 Astro 组件，用 <slot /> 注入页面内容；如何放位置、用 TypeScript 定义 props，Markdown 与 MDX 页面怎样挂布局，布局能拿到哪些数据，以及嵌套布局如何拆分和传递插槽。
+tags:
+  - "Astro"
+  - "布局"
+  - "Markdown"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 12
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part twelve of the Astro study notes: layouts. This note covers layouts as ordinary Astro components with a page shell and slot, TypeScript props, Markdown layout frontmatter and its props, manually importing layouts in MDX, and nesting layouts."
+---
+
+上一篇整理了 [Astro 组件](/blog/2026-12-24-astro-components) 的脚本、模板、props 与插槽。第 4 篇[页面](/blog/2026-12-24-astro-pages)里提过布局的作用与 `_` 文件命名，这一篇沿着官方 [布局](https://docs.astro.build/zh-cn/basics/layouts/) 指南把它展开。
+
+> **一句话结论：布局是特殊的 Astro 组件，用来给页面提供可复用的模板。它通常包含页面外壳（`<html>`、`<head>`、`<body>`）和一个 `<slot />` 指定页面内容注入的位置；但它本质仍是普通组件，可以接收 props、导入组件、包含客户端脚本，也可以只做局部 UI 模板。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「布局」页，并用「Astro 组件」「页面」两页核对插槽、路由与内容集合的边界。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 布局是什么
+
+官方先给出定位：布局是特殊的 Astro 组件，用于创建可重用的页面模板。一个典型的 Astro 布局组件为 Astro、Markdown 或 MDX 页面提供：
+
+- 一个页面外壳（`<html>`、`<head>` 和 `<body>` 标签）；
+- 一个 `<slot />`，用来指定单个页面内容应该注入的位置。
+
+但官方紧接着强调，布局组件没有什么特别的。它可以像其他 Astro 组件一样接收 props、导入并使用其他组件；可以包含 UI 框架组件和客户端脚本；也不必提供完整页面外壳，只当局部 UI 模板也可以。
+
+唯一的约束是：如果布局包含页面外壳，它的 `<html>` 元素必须是该组件中所有其他元素的父元素。
+
+布局通常放在 `src/layouts/` 目录，但这不是必须的。可以放在项目中任何位置；如果想把布局和页面放在同一目录，可以在布局组件名称前加 `_`，这样它不会被当成路由。
+
+**我的理解**：布局不引入新语法，它只是把「页面通用部分」用组件和插槽组织起来。真正约束布局的，是页面需要完整 HTML 文档时要有一条清晰的外壳。
+
+## 示例布局
+
+一个布局接收 `title`，把页面外壳、导航、页脚和 `<slot />` 放在一起：
+
+```astro title="src/layouts/MySiteLayout.astro"
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <BaseHead title={title} />
+  </head>
+  <body>
+    <nav>
+      <a href="#">主页</a>
+      <a href="#">文章</a>
+      <a href="#">联系</a>
+    </nav>
+    <h1>{title}</h1>
+    <article>
+      <slot /> <!-- 你的内容会被插入到这里 -->
+    </article>
+    <Footer />
+  </body>
+  <style>
+    h1 {
+      font-size: 2rem;
+    }
+  </style>
+</html>
+```
+
+页面里用标签包住自己的内容即可：
+
+```astro title="src/pages/index.astro"
+---
+import MySiteLayout from "../layouts/MySiteLayout.astro";
+---
+<MySiteLayout title="Home Page">
+  <p>我的页面内容，被包裹在一个布局中！</p>
+</MySiteLayout>
+```
+
+## 在布局中使用 TypeScript
+
+任何 Astro 布局都可以通过声明 props 类型，获得类型安全和自动补全。
+
+```astro title="src/components/MyLayout.astro"
+---
+interface Props {
+  title: string;
+  description: string;
+  publishDate: string;
+  viewCount: number;
+}
+
+const { title, description, publishDate, viewCount } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <p>Published on {publishDate}</p>
+      <p>Viewed by {viewCount} folks</p>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+```
+
+## Markdown 布局
+
+官方指出，页面布局对没有任何页面格式的 Markdown 页面特别有用。
+
+Astro 提供了一个特殊的 `layout` frontmatter 属性，用于在 `src/pages/` 目录中基于文件路由的单个 `.md` 文件里，指定用哪个 `.astro` 组件作为页面布局。这个组件可以给 Markdown 页面补上 `<meta>` 标签和样式等 `<head>` 内容。
+
+```md title="src/pages/page.md"
+---
+layout: ../layouts/BlogPostLayout.astro
+title: "Hello, World!"
+author: "Matthew Phillips"
+date: "09 Aug 2022"
+---
+
+所有的 frontmatter 属性都可以作为 Astro 布局组件的 props。
+```
+
+官方特别注明：`layout` 是 Astro 提供的唯一一个特殊属性，当使用内容集合查询和渲染内容时，这个属性不会被识别。
+
+一个典型的 Markdown 页面布局包含两部分：
+
+- 一个 frontmatter prop，用于访问 Markdown 页面的 frontmatter 和其他数据；
+- 一个默认的 `<slot />`，指定 Markdown 内容渲染的位置。
+
+```astro title="src/layouts/BlogPostLayout.astro"
+---
+// 1. `frontmatter` prop 提供了访问 frontmatter 和其他数据的能力
+const { frontmatter } = Astro.props;
+---
+<html>
+  <head>
+    <!-- 添加其他 Head 元素，例如样式和 meta 标签。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>{frontmatter.title}</title>
+  </head>
+  <body>
+    <!-- 添加其他 UI 组件，例如通用的头部和页脚。 -->
+    <h1>{frontmatter.title} by {frontmatter.author}</h1>
+    <!-- 2. 渲染的 HTML 将被传入默认插槽。 -->
+    <slot />
+    <p>写于: {frontmatter.date}</p>
+  </body>
+</html>
+```
+
+可以使用 `MarkdownLayoutProps` 辅助类型来声明布局 props：
+
+```astro title="src/layouts/BlogPostLayout.astro"
+---
+import type { MarkdownLayoutProps } from "astro";
+
+type Props = MarkdownLayoutProps<{
+  // 在这里定义 frontmatter 属性
+  title: string;
+  author: string;
+  date: string;
+}>;
+
+// 现在，`frontmatter`、`url` 和其他 Markdown 布局属性
+// 可以通过 TypeScript 类型安全地访问
+const { frontmatter, url } = Astro.props;
+---
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href={new URL(url, Astro.site).pathname} />
+    <title>{frontmatter.title}</title>
+  </head>
+  <body>
+    <h1>{frontmatter.title} by {frontmatter.author}</h1>
+    <slot />
+    <p>写于: {frontmatter.date}</p>
+  </body>
+</html>
+```
+
+### Markdown 布局的 Props
+
+官方列出 Markdown 布局可以通过 `Astro.props` 访问的信息：
+
+| 字段 | 含义 |
+| --- | --- |
+| `file` | 此文件的绝对路径 |
+| `url` | 此页面的 URL |
+| `frontmatter` | Markdown 或 MDX 文档中所有的 frontmatter |
+| `frontmatter.file` | 与顶级 `file` 属性相同 |
+| `frontmatter.url` | 与顶级 `url` 属性相同 |
+| `headings` | 文档中的标题（h1 到 h6）列表及元数据，类型为 `{ depth: number; slug: string; text: string }[]` |
+| `rawContent()` | 返回原始 Markdown 文档字符串的函数 |
+| `compiledContent()` | 返回 Markdown 文档编译为 HTML 字符串的异步函数 |
+
+官方提醒，Markdown 布局可以通过 `Astro.props` 访问文件的所有可用属性，但有两点关键区别：
+
+- 标题信息通过 `headings` 数组访问，而不是 `getHeadings()` 函数；
+- `file` 和 `url` 也作为嵌套属性出现在 `frontmatter` 里。
+
+### 手动导入布局（MDX）
+
+MDX 文件也可以用 frontmatter 里的 `layout` 属性，把 `frontmatter` 和 `headings` 等 props 直接传给指定布局组件。
+
+要把 frontmatter 里不存在、或无法表达的信息传进 MDX 布局，可以导入并使用 `<Layout />` 组件。它和其他 Astro 组件一样，不会自动接收 props，需要什么就显式传什么。
+
+```mdx title="src/pages/posts/first-post.mdx"
+---
+layout: ../../layouts/BaseLayout.astro
+title: 'My first MDX post'
+publishDate: '21 September 2022'
+---
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function fancyJsHelper() {
+  return "尝试使用 YAML 做到这一点！";
+}
+
+<BaseLayout title={frontmatter.title} fancyJsHelper={fancyJsHelper}>
+  欢迎来到我的新 Astro 博客，正用着 MDX 呢！
+</BaseLayout>
+```
+
+布局从 `Astro.props` 读取这些值，MDX 正文被注入到 `<slot />`：
+
+```astro title="src/layouts/BaseLayout.astro"
+---
+const { title, fancyJsHelper } = Astro.props;
+---
+<html>
+  <head>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <slot /> <!-- 你的内容会被插入到这里 -->
+    <p>{fancyJsHelper()}</p>
+  </body>
+</html>
+```
+
+官方特别提醒：使用任何布局时，无论通过 frontmatter 的 `layout` 属性还是导入布局组件，布局里都必须包含 `<meta charset="utf-8">`，因为 Astro 不再自动为 MDX 页面添加它。
+
+## 嵌套布局
+
+布局组件不必包含整个页面 HTML。可以把布局拆成更小的组件，再组合它们，得到更灵活的布局。
+
+例如，`BlogPostLayout.astro` 只负责文章标题、日期和作者这些部分样式，`BaseLayout.astro` 负责导航、页脚等页面模板其余部分。也可以像普通嵌套组件那样，把从文章拿到的 props 传给外层布局。
+
+```astro title="src/layouts/BlogPostLayout.astro"
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props;
+---
+<BaseLayout url={frontmatter.url}>
+  <h1>{frontmatter.title}</h1>
+  <h2>文章作者: {frontmatter.author}</h2>
+  <slot />
+</BaseLayout>
+```
+
+如果内层布局还要把外层布局需要的插槽继续传下去，可以在 `<slot />` 上同时使用 `name` 和 `slot` 属性。这一点上一篇整理[Astro 组件](/blog/2026-12-24-astro-components)时已经说过，细节可以回看那里。
+
+## 和本站相关
+
+第 4 篇已经提过，本站不是 Astro 项目：`content/blog/` 下的 MDX 由 Next.js 渲染，页面外壳来自 `app/(site)/` 和组件层，而不是 `.astro` 布局文件。
+
+把这两套做法放一起看，会发现职责很接近。本站用固定路由文件和组件承接 `<head>`、导航、页脚等公共部分，内容文章只写正文和 frontmatter；Astro 的布局则把同一件事收进一个组件，再用 `<slot />` 插入页面内容。
+
+官方关于内容集合的那句提醒也值得记住：`layout` frontmatter 只对 `src/pages/` 下的 Markdown 页面生效，内容集合条目不识别它。如果以后用 Astro 重构本站这类内容站，博客条目要么在渲染时手动包布局，要么用内容集合提供的渲染组件来处理外壳。
+
+## 下一步
+
+这一篇覆盖了布局指南的主干。后续笔记可以继续看：
+
+1. 内容集合：schema、查询与渲染；
+2. 样式与脚本在组件中的组织方式；
+3. Markdown 与 MDX 的完整支持；
+4. UI 框架组件与水合指令。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)

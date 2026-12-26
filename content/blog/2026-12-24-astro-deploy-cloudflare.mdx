@@ -1,0 +1,203 @@
+---
+title: "部署到 Cloudflare：用 Workers 发布 Astro 站点"
+date: "2026-12-24"
+summary: >-
+  上一篇整理了 Sessions，这一篇沿着官方「部署你的 Astro 站点至 Cloudflare」指南展开：Cloudflare Workers 如何承载静态资源、API 与按需渲染，用 Wrangler CLI 部署的步骤和 wrangler.jsonc 配置，用 Workers Builds 等 CI/CD 自动部署，以及自定义 404、Auto Minify 导致 hydration 失败、Node.js 运行时 API 不兼容的排查与边界。
+tags:
+  - "Astro"
+  - "Cloudflare"
+  - "部署"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 23
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part twenty-three of the Astro study notes: deploying Astro to Cloudflare. This note covers deploying full-stack Astro sites with Cloudflare Workers using Wrangler or Workers Builds CI/CD, wrangler.jsonc configuration for static and SSR builds, the Cloudflare adapter, and troubleshooting custom 404 handling, hydration mismatches from Auto Minify, and Node.js runtime API compatibility."
+---
+
+上一篇整理了 [Astro Sessions](/blog/2026-12-24-astro-sessions)，再往前也看过[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)、[端点](/blog/2026-12-24-astro-endpoints)和[图像](/blog/2026-12-24-astro-images)。
+
+这一篇沿着官方 [部署你的 Astro 站点至 Cloudflare](https://docs.astro.build/zh-cn/guides/deploy/cloudflare/) 指南，整理 Cloudflare Workers 的部署方式与注意事项。
+
+> **一句话结论：Cloudflare 推荐用 Workers 部署 Astro 全栈应用，包括静态资源、后端 API 和按需渲染站点。可以用 Wrangler CLI 本地预览并部署，也可以用 Workers Builds 等 CI/CD 自动部署；按需渲染项目需要安装 `@astrojs/cloudflare` 适配器，静态项目则需要配置 `wrangler.jsonc` 指向 `./dist` 资源目录。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「部署你的 Astro 站点至 Cloudflare」页，并用「按需渲染」「Sessions」「图像」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 前提与平台选择
+
+开始前需要一个 Cloudflare 账号；没有的话可以在 Cloudflare 官网免费注册。
+
+官方注明，Cloudflare 更建议为新项目使用 Cloudflare Workers。对于已经使用 Pages 的现有项目，可以参考 Cloudflare 的迁移指南和 compatibility matrix。
+
+**我的理解**：这一页的主线是 Workers，不再是 Pages。如果手头是旧项目，先看迁移指南再决定要不要继续沿用 Pages。
+
+## 用 Wrangler 部署
+
+官方给出的 Wrangler 部署流程分五步。
+
+### 1. 安装 Wrangler CLI
+
+```bash
+npm install wrangler@latest --save-dev
+```
+
+### 2. 按需渲染时安装 Cloudflare 适配器
+
+如果站点使用了按需渲染，安装 `@astrojs/cloudflare` 适配器。这条命令会安装适配器并修改 `astro.config.mjs`：
+
+```bash
+npx astro add cloudflare
+```
+
+适配器是[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)的前提；纯静态站点可以不装适配器。
+
+### 3. 创建 Wrangler 配置文件
+
+运行 `astro add cloudflare` 会为你创建 `wrangler.jsonc`；如果没有使用适配器，需要自行创建。官方分别给出了静态和 SSR 两种配置。
+
+静态项目：
+
+```jsonc title="wrangler.jsonc"
+{
+  "name": "my-astro-app",
+  "compatibility_date": "YYYY-MM-DD", // 更新为你部署当天的日期
+  "assets": {
+    "directory": "./dist",
+  },
+}
+```
+
+使用按需渲染的 SSR 项目：
+
+```jsonc title="wrangler.jsonc"
+{
+  "main": "dist/_worker.js/index.js",
+  "name": "my-astro-app",
+  "compatibility_date": "YYYY-MM-DD", // 更新为你部署当天的日期
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}
+```
+
+两种配置都通过 `assets.directory` 指向 `./dist`，SSR 还指定了 Worker 入口 `dist/_worker.js/index.js`、兼容性标志和资源绑定 `ASSETS`。
+
+### 4. 本地预览
+
+```bash
+npx astro build && npx wrangler dev
+```
+
+### 5. 部署
+
+```bash
+npx astro build && npx wrangler deploy
+```
+
+资源上传后，Wrangler 会提供一个预览 URL 供检查站点。官方还提到，Cloudflare 运行时 API（例如绑定）的更多用法可以在 Cloudflare 运行时文档中查看。
+
+## 用 CI/CD 自动部署
+
+官方说明，可以用 CI/CD 系统，例如 Workers Builds，在推送时自动构建并部署网站。
+
+以 Workers Builds 为例：
+
+1. 完成上面 Wrangler 部署步骤的前 3 步；
+2. 登录 Cloudflare dashboard，进入 Compute > Workers & Pages，选择 Create application；
+3. 在 Import a repository 下选择 Git 账号和包含 Astro 项目的仓库；
+4. 配置项目：Build command 填 `npx astro build`，Deploy command 填 `npx wrangler deploy`；
+5. 点击 Save and Deploy，之后可以在提供的 `workers.dev` 子域名下预览 Worker 部署结果。
+
+**我的理解**：CI/CD 的构建和部署命令与手动 Wrangler 步骤一致，差别只在由平台监听推送并执行。适配器和 `wrangler.jsonc` 仍然要提前配好。
+
+## 故障排除与边界
+
+### 自定义 404 页面
+
+官方说明，Workers 项目要使用自定义 404 页面，需要设置 `not_found_handling`。在 `wrangler.jsonc` 的 `assets` 中添加：
+
+```jsonc title="wrangler.jsonc"
+{
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}
+```
+
+更多路由行为见 Cloudflare 文档的 Routing behavior 部分。
+
+### 客户端 hydration 失败
+
+官方提醒，Cloudflare 的 Auto Minify（自动压缩）功能可能导致客户端 hydration 失败。如果在控制台看到 `Hydration completed but contains mismatches`，要在 Cloudflare 设置中禁用 Auto Minify。
+
+### Node.js 运行时 API 兼容性
+
+如果用 Cloudflare 适配器构建按需渲染项目，服务器端构建失败并出现类似下面的错误：
+
+```text
+[Error] Could not resolve "XXXX. The package "XXXX" wasn't found on the file system but is built into node."
+```
+
+官方解释，这说明服务器端环境里使用的某个包或导入项与 Cloudflare 运行时 API 不兼容：
+
+- 如果直接导入了 Node.js 运行时 API，参考 Astro 关于 Cloudflare 的 Node.js 兼容性文档；
+- 如果导入的包内部用了 Node.js 运行时 API，检查该包作者是否支持 `node:*` 导入语法；不支持的话可能需要找替代包。
+
+**我的理解**：Cloudflare Workers 不是完整 Node.js 环境，这是部署前最需要预判的一类问题。依赖服务端 Node API 的库越早验证越好，而不是等 CI 构建时才发现。
+
+## 和前面几篇的关联
+
+- **按需渲染**：Cloudflare 是官方适配器目标之一，`astro add cloudflare` 会安装适配器并改配置（第 19 篇）。
+- **Sessions**：官方说明 Node、Cloudflare、Netlify 适配器会自动配置会话的默认存储驱动（第 22 篇）。
+- **图像**：如果部署环境不支持 Astro 内置的 Sharp 图像优化，例如 Deno、Cloudflare，可以配置 `passthroughImageService()` 作为透传服务（第 17 篇）。
+- **端点与服务器群岛**：两者都能部署在 Workers 上，但服务端代码的运行时兼容性要按上面的方式检查（第 6、20 篇）。
+
+## 和本站相关
+
+本站目前主部署在 Vercel，并有一个自托管环境，不在这篇 Cloudflare 指南的范围内。
+
+从部署流程看，本站的构建、清单校验和审计都在本地或 CI 完成，再交给平台发布；Astro 部署到 Cloudflare Workers 时同样要先 `astro build`，再 `wrangler deploy`。如果以后把类似本站的静态内容站迁到 Cloudflare，纯静态页面用第一种 `wrangler.jsonc` 配置即可；一旦加入按需渲染的接口或会话，就需要装适配器、改用 SSR 配置并检查 Node.js 运行时兼容性。
+
+## 下一步
+
+这一篇覆盖了 Cloudflare 部署指南的主干。后续笔记可以继续看：
+
+1. 其他部署平台的指南；
+2. 路由缓存；
+3. MDX：组件、JSX 表达式与配置；
+4. 标记内容与集成。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)
+- [18 Astro 数据获取](/blog/2026-12-24-astro-data-fetching)
+- [19 Astro 按需渲染](/blog/2026-12-24-astro-on-demand-rendering)
+- [20 Astro 服务器群岛](/blog/2026-12-24-astro-server-islands)
+- [21 Astro Actions](/blog/2026-12-24-astro-actions)
+- [22 Astro Sessions](/blog/2026-12-24-astro-sessions)

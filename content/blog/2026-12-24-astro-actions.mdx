@@ -1,0 +1,342 @@
+---
+title: "Astro Actions：类型安全的服务端动作"
+date: "2026-12-24"
+summary: >-
+  上一篇整理了服务器群岛，这一篇沿着官方 Actions 指南展开：Actions 如何用 defineAction() 定义带 Zod 输入校验的后端函数，客户端如何调用并处理 data 与 error、ActionError，表单如何提交与显示输入错误，HTML 表单 action 与 Astro.getActionResult()，session 持久化结果，以及 Actions 作为公开端点时必须做的授权检查与中间件拦截。
+tags:
+  - "Astro"
+  - "Actions"
+  - "Zod"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 21
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part twenty-one of the Astro study notes: Actions. This note covers defining type-safe server actions with defineAction(), calling them from client scripts and framework components, handling data and ActionError, form data with accept: 'form', HTML form actions and Astro.getActionResult(), session persistence, security authorization, and Astro.callAction()."
+---
+
+上一篇整理了 [Astro 服务器群岛](/blog/2026-12-24-astro-server-islands)，再往前也看过[Astro 端点](/blog/2026-12-24-astro-endpoints)、[中间件](/blog/2026-12-24-astro-middleware)和[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)。
+
+这一篇沿着官方 [Actions](https://docs.astro.build/zh-cn/guides/actions/) 指南，整理 Astro 里这种带类型安全的后端函数。
+
+> **一句话结论：Actions 在 `src/actions/index.ts` 导出的 `server` 对象中定义，用 `defineAction()` 声明输入校验和服务器处理函数，调用后返回 `{ data, error }`。它支持客户端脚本、框架组件、HTML 表单和 `Astro.callAction()` 调用，并自动处理数据请求、JSON 解析与 Zod 输入验证；但每个 action 都能按名称作为公开端点访问，必须自己做授权检查。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「Actions」页，并用「端点」「中间件」「按需渲染」「内容集合」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## Actions 是什么
+
+官方说明，Astro Actions（astro@4.15 起）允许定义和调用具有类型安全性的后端函数。Actions 会替你执行数据请求、JSON 解析和输入验证，相比使用 API 端点可以大幅减少样板代码。
+
+官方列出使用 Actions 相比 API 端点的几点能力：
+
+- 用 Zod 自动校验 JSON 和表单数据输入；
+- 生成类型安全的函数，可以从客户端调用后端，甚至从 HTML 表单操作调用，无需手写 `fetch()`；
+- 用 `ActionError` 对象标准化后端错误。
+
+**我的理解**：Actions 把「前后端之间的函数调用」变成框架级能力，省掉接口路径、请求体解析和错误协议这些重复工作。但它的入口仍是 HTTP 端点，安全边界需要自己守住。
+
+## 基本用法
+
+Actions 定义在 `src/actions/index.ts` 导出的 `server` 对象中：
+
+```ts title="src/actions/index.ts"
+import { defineAction } from "astro:actions";
+import { z } from "astro/zod";
+
+export const server = {
+  myAction: defineAction({/* ... */}),
+};
+```
+
+Actions 从 `astro:actions` 模块导入。可以在 UI 框架组件、表单 POST 请求等客户端使用，或在 Astro 组件的 `<script>` 标签里调用。调用后返回一个对象：`data` 包含 JSON 序列化的结果，或 `error` 包含抛出的错误。
+
+```astro title="src/pages/index.astro"
+<script>
+import { actions } from "astro:actions";
+
+async () => {
+  const { data, error } = await actions.myAction({/* ... */});
+};
+</script>
+```
+
+完整示例如下：用 `defineAction()` 定义 `getGreeting`，`input` 用 Zod schema 校验输入，`handler()` 包含服务器上运行的后端逻辑。
+
+```ts title="src/actions/index.ts"
+import { defineAction } from "astro:actions";
+import { z } from "astro/zod";
+
+export const server = {
+  getGreeting: defineAction({
+    input: z.object({
+      name: z.string(),
+    }),
+    handler: async (input) => {
+      return `你好，${input.name}!`;
+    },
+  }),
+};
+```
+
+在页面脚本里导入 `actions`，点击按钮后调用 `actions.getGreeting({ name: "Houston" })`，没有错误时从 `data` 取结果：
+
+```astro title="src/pages/index.astro"
+<button>获取问候语</button>
+
+<script>
+import { actions } from "astro:actions";
+
+const button = document.querySelector("button");
+button?.addEventListener("click", async () => {
+  const { data, error } = await actions.getGreeting({ name: "Houston" });
+  if (!error) alert(data);
+});
+</script>
+```
+
+## 组织 actions
+
+所有 actions 都必须从 `src/actions/index.ts` 的 `server` 对象导出。可以内联定义，也可以拆到单独文件再导入，甚至可以把相关函数分组到嵌套对象里。
+
+例如把所有用户相关动作放进 `src/actions/user.ts`，再把 `user` 对象作为顶层键加到 `server`：
+
+```ts title="src/actions/user.ts"
+import { defineAction } from "astro:actions";
+
+export const user = {
+  getUser: defineAction(/* ... */),
+  createUser: defineAction(/* ... */),
+};
+```
+
+```ts title="src/actions/index.ts"
+import { user } from "./user";
+
+export const server = {
+  myAction: defineAction({/* ... */}),
+  user,
+};
+```
+
+之后用 `actions.user.getUser()`、`actions.user.createUser()` 调用。
+
+## 返回数据与错误处理
+
+官方说明，调用 action 得到的结果要么是带 `handler()` 返回类型安全性的 `data`，要么是包含后端错误的 `error`。错误可能来自 `input` 的验证失败，也可能来自 `handler()` 里抛出的错误。
+
+Actions 返回的自定义数据会经过 Devalue 库处理，例如日期、Map、Set、URL，所以不能像普通 JSON 那样直接检查网络响应。调试时可以检查返回的 `data` 对象。
+
+官方建议使用 `data` 前先检查 `error`，这样可以提前处理错误，也确保 `data` 不需要再做 undefined 检查。
+
+如果不想每次检查错误，比如原型设计或使用会自动捕获错误的库，可以用 `.orThrow()`：出错时直接抛出错误，成功时直接返回 `data`。
+
+```ts
+const updatedLikes = await actions.likePost.orThrow({ postId: "example" });
+// ^ type：number
+```
+
+### 使用 ActionError
+
+可以在 `handler()` 中抛出 `ActionError`，例如数据库条目不存在时抛出「未找到」、用户未登录时抛出「未经授权」。官方列出两个好处：可以设置状态码（如 404、401）便于调试；应用代码中的错误都会进入结果里的 `error` 对象，便于给出更有针对性的反馈。
+
+从 `astro:actions` 导入 `ActionError`，传入人类可读的状态 `code`（如 `"NOT_FOUND"`、`"BAD_REQUEST"`）和可选的 `message`：
+
+```ts title="src/actions/index.ts"
+import { defineAction, ActionError } from "astro:actions";
+import { z } from "astro/zod";
+
+export const server = {
+  likePost: defineAction({
+    input: z.object({ postId: z.string() }),
+    handler: async (input, ctx) => {
+      if (!ctx.cookies.has("user-session")) {
+        throw new ActionError({
+          code: "UNAUTHORIZED",
+          message: "User must be logged in.",
+        });
+      }
+      // 否则，点赞成功
+    },
+  }),
+};
+```
+
+在客户端检查 `error`，`error.code` 可用于决定界面反馈，例如在 LikeButton 里发现 `UNAUTHORIZED` 就显示登录链接。
+
+### 客户端重定向
+
+在客户端调用 action 时，可以集成 react-router 这类客户端路由库，也可以使用 Astro 的 `navigate()` 函数（来自 `astro:transitions/client`）在成功时跳转：
+
+```tsx title="src/pages/LogoutButton.tsx"
+import { actions } from "astro:actions";
+import { navigate } from "astro:transitions/client";
+
+export function LogoutButton() {
+  return (
+    <button
+      onClick={async () => {
+        const { error } = await actions.logout();
+        if (!error) navigate("/");
+      }}
+    >
+      退出登录
+    </button>
+  );
+}
+```
+
+## 接收表单数据
+
+Actions 默认接受 JSON 数据。要接收 HTML 表单的表单数据，在 `defineAction()` 中设置 `accept: 'form'`。
+
+```ts title="src/actions/index.ts"
+import { defineAction } from "astro:actions";
+import { z } from "astro/zod";
+
+export const server = {
+  comment: defineAction({
+    accept: "form",
+    input: z.object(/* ... */),
+    handler: async (input) => {/* ... */},
+  }),
+};
+```
+
+当 action 配置为接受表单数据时，可以用任意 Zod 验证器校验字段，`z.object()` 上也支持 `.refine()`、`.transform()`、`.pipe()` 等扩展函数。Astro 还内置了对这些表单字段的处理：
+
+| 表单字段类型 | 推荐验证器 |
+| --- | --- |
+| `number` 输入 | `z.number()` |
+| `checkbox` | `z.coerce.boolean()` |
+| `file` 输入 | `z.instanceof(File)` |
+| 多个同名输入 | `z.array(/* validator */)` |
+| 其他输入 | `z.string()` |
+
+官方提醒，表单包含空输入时，输出类型可能与校验器不匹配：空值会转换为 `null`，数组和布尔值除外。例如类型为 `text` 的输入提交空值时，结果是 `null` 而不是 `""`。
+
+需要根据字段选择不同校验结构时，可以用 `z.discriminatedUnion()`。官方示例用 `type` 字段区分 `create` 和 `update` 两种表单提交。
+
+Actions 会把提交的表单数据解析为对象，用每个输入的 `name` 属性作为键。`input` 模式用来验证这个对象；如果要接收原始 `FormData`，在 action 定义中省略 `input` 属性即可。
+
+### 展示表单输入错误
+
+提交前可以用原生 HTML 校验属性，例如 `required`、`type="email"`、`pattern`。后端复杂校验失败时，用 `isInputError()` 工具函数判断错误是否由无效输入引起。输入错误包含 `fields` 对象，里面是每个失败字段的消息列表。
+
+```ts
+import { actions, isInputError } from "astro:actions";
+
+const form = document.querySelector("form");
+const formData = new FormData(form);
+const { error } = await actions.newsletter(formData);
+
+if (isInputError(error)) {
+  if (error.fields.email) {
+    const message = error.fields.email.join(", ");
+  }
+}
+```
+
+## 从 HTML 表单操作调用 action
+
+官方特别提醒，该方式要求页面按需渲染，使用前必须禁用预渲染。
+
+可以在任意 `<form>` 上启用零 JS 表单提交：`method="POST"`，并把 `action` 属性设为 action，例如 `action={actions.logout}`。Astro 会自动把 `action` 属性处理成查询字符串，服务器上通过 `Astro.getActionResult()` 获取提交结果 `data` 或 `error`，用于重定向、错误处理或更新 UI。
+
+```astro title="src/components/LogoutButton.astro"
+---
+import { actions } from "astro:actions";
+---
+<form method="POST" action={actions.logout}>
+  <button>退出登录</button>
+</form>
+```
+
+需要文件上传时，要给 `<form>` 加上 `enctype="multipart/form-data"`，这样文件数据才能被 `z.instanceof(File)` 正确识别。
+
+### 成功重定向、错误处理与保留输入
+
+在页面组件里调用 `Astro.getActionResult(actions.createProduct)`，如果结果存在且没有 `error`，可以用 `Astro.redirect()` 跳到新页面；请求期间没调用 action 时返回 `undefined`。
+
+错误处理也通过 `Astro.getActionResult()` 取 `result.error`，再用 `isInputError()` 判断是否是输入错误，从 `result.error.fields` 渲染字段级错误信息。
+
+输入框在提交后会清空。要保留输入值，可以启用视图过渡，并给输入元素加上 `transition:persist` 指令。
+
+### 通过 session 持久化 action 结果
+
+从 astro@5.0.0 起，可以用中间件手动处理 action 结果。官方说明，action 结果显示在 POST 提交上：用户关闭后重新访问页面，结果会回到 `undefined`；刷新页面还可能看到「确认重新提交表单？」对话框。
+
+在 `src/middleware.ts` 中用 `getActionContext()` 获取传入 action 请求的信息（包括处理函数及是否来自 HTML 表单），它还返回 `setActionResult()` 和 `serializeActionResult()`，用来以编程方式设置 `Astro.getActionResult()` 的返回值。
+
+常见做法是 POST / Redirect / GET 模式：表单 POST 时执行 action，把序列化结果存进 session 或 Cookie，然后重定向回页面；重定向后的请求再取出结果，避免刷新重复提交并让结果在会话期间保留。官方给出了基于 Netlify Blobs 的完整中间件示例，并注明持久化策略可以自行实现。
+
+## 使用 actions 时的安全性
+
+官方明确指出，action 可以按名称作为公共端点访问。例如 `blog.like()` 可以直接从 `/_actions/blog.like` 访问。这对单元测试 action 结果、调试生产错误很有用，但这也意味着必须使用与 API 端点和按需渲染页面相同的授权检查。
+
+在 action handler 中做授权检查时，可以从第二个参数 `context` 取 `context.locals` 里由中间件传入的属性，例如用户信息。未授权时抛出 `ActionError({ code: "UNAUTHORIZED" })`。
+
+也可以在中间件里用 `getActionContext()` 拦截所有或一组 action 请求。官方示例检查 `action?.calledFrom === 'rpc'`，没有 `user-session` Cookie 时返回 403。但官方特别提醒：这种方法确保只有存在会话时才能访问 action，不能替代真实的安全授权。
+
+**我的理解**：`/_actions/...` 这个入口和普通 API 路由没有本质差别，别把「有类型定义」误当成「自动鉴权」。权限、速率限制和输入校验都应在 handler 或中间件里明确处理。
+
+## 从 Astro 组件和服务器端点调用 action
+
+除了客户端，也可以在 Astro 组件脚本中用 `Astro.callAction()` 直接调用 action，在服务器端点中用 `context.callAction()`。把 action 作为第一个参数、输入参数作为第二个参数传入，返回与客户端调用相同的 `data` 和 `error` 对象。
+
+```astro title="src/pages/products.astro"
+---
+import { actions } from "astro:actions";
+
+const searchQuery = Astro.url.searchParams.get("search");
+if (searchQuery) {
+  const { data, error } = await Astro.callAction(actions.findProduct, {
+    query: searchQuery,
+  });
+  // 处理结果
+}
+---
+```
+
+这适合在服务端代码里复用 action 的业务逻辑，而不是另写一套查询。
+
+## 和本站相关
+
+本站是 Next.js 应用，接口目前主要放在 `app/api/` 下的路由端点，例如 `app/api/search` 和 `app/api/og`，尚未使用 Server Actions。对照来看，Astro Actions 相当于把「带 Zod 校验和类型推断的后端函数」统一收进 `src/actions/index.ts`，客户端和表单都走同一套入口。
+
+如果以后用 Astro 重写本站，搜索建议、订阅表单这类需要服务端处理并回传结构化结果的小功能适合用 Actions；对外公开的图片、RSS 之类的资源路由仍适合用第 6 篇的端点。无论哪种方式，输入校验和权限检查都要显式写出来，不能依赖框架的类型安全。
+
+## 下一步
+
+这一篇覆盖了 Actions 指南的主干。后续笔记可以继续看：
+
+1. Sessions：会话与用户状态；
+2. MDX：组件、JSX 表达式与配置；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)
+- [18 Astro 数据获取](/blog/2026-12-24-astro-data-fetching)
+- [19 Astro 按需渲染](/blog/2026-12-24-astro-on-demand-rendering)
+- [20 Astro 服务器群岛](/blog/2026-12-24-astro-server-islands)

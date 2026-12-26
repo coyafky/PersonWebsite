@@ -1,12 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ImageLightbox } from "@/components/image-lightbox";
-import { ContentImage } from "@/components/content-image";
+import { ContentImage, type ContentImageMeta } from "@/components/content-image";
 
 export type ImageCaptionItem = {
   src?: string;
   alt: string;
   title: string;
   description?: string;
+  /** 外部媒体（如 Payload）没有本地 manifest 时传入宽高 / blur 占位。 */
+  imageMeta?: ContentImageMeta;
 };
 
 export function ImageCaptionGrid({
@@ -34,7 +36,7 @@ export function ImageCaptionGrid({
   );
 }
 
-export function ImageCaptionItem({ src, alt, title, description }: ImageCaptionItem) {
+export function ImageCaptionItem({ src, alt, title, description, imageMeta }: ImageCaptionItem) {
   return (
     <article className="image-caption-card">
       <div className="image-caption-card-media">
@@ -49,6 +51,7 @@ export function ImageCaptionItem({ src, alt, title, description }: ImageCaptionI
                 src={src}
                 alt={alt}
                 sizes="(max-width: 700px) 100vw, 360px"
+                meta={imageMeta}
               />
             )}
           </ImageLightbox>

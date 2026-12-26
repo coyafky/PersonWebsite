@@ -77,9 +77,6 @@ export function LabPreview({
               ))}
             </ul>
           )}
-          <Text as="p" type="supporting" color="secondary" className="home-lab-foot">
-            另有 <Link href="/tools" color="accent">三个实用小工具</Link>，打开即用。
-          </Text>
         </Card>
       </div>
     </section>

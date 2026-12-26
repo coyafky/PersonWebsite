@@ -1,0 +1,249 @@
+---
+title: "Astro 路由：动态参数、匹配优先级与重定向/重写"
+date: "2026-12-24"
+summary: >-
+  第四篇从页面文件的角度介绍了 src/pages、页面类型和布局。这一篇沿官方「路由」页集中看路由本身：路径如何匹配、动态路由在静态和按需渲染下怎么写、多个路由冲突时的优先级，以及重定向和重写各自解决什么问题。
+tags:
+  - "Astro"
+  - "路由"
+  - "动态路由"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 5
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part five of the Astro study notes: routing. This note covers static and dynamic routes, getStaticPaths in static mode, on-demand dynamic routes, rest parameters and pagination, route priority order, redirects, rewrites, and reserved routes."
+---
+
+第四篇[《Astro 页面》](/blog/2026-12-24-astro-pages)从页面文件的角度梳理了 `src/pages/`、页面类型、布局与特殊页面。
+
+这一篇沿着官方 [路由](https://docs.astro.build/zh-cn/guides/routing/) 页，把重点放在路由本身：路径如何匹配、动态路由怎么生成页面、冲突时谁优先，以及重定向和重写怎么选。
+
+> **一句话结论：Astro 路由用文件路径映射 URL；动态参数让一个文件生成多个页面；多个路由冲突时按固定的优先级顺序匹配；重定向会改变浏览器地址，重写则保持地址不变、渲染另一份内容。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「路由」页，并用「页面」「按需渲染」等页面核对边界。第四篇已经展开的页面文件类型、布局和链接写法，本文只做必要回指，不再重复。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 路由匹配的基本规则
+
+第四篇已经说明 `src/pages/` 如何按文件路径生成静态路由，并给出了映射示例。这里只补充两条与路由匹配直接相关的规则：
+
+- 在静态生成中，可以用 `build.format` 配置项自定义文件输出格式。
+- `.js` 和 `.ts` 文件作为端点参与路由，而不是渲染 HTML 页面。
+
+接下来进入这一篇的重点：动态路由。
+
+## 动态路由：一个文件生成多个页面
+
+在文件名里写 `[param]`，可以把该路径段变成参数。例如 `src/pages/authors/[author].astro`。在静态模式下，配合 `getStaticPaths()` 可以为每位作者生成一个简介页，页面通过 `Astro.params` 读取 `author`。
+
+静态模式要求构建时确定所有路径，因此动态路由必须导出 `getStaticPaths()`，列出所有路径。
+
+```astro title="src/pages/dogs/[dog].astro"
+---
+export function getStaticPaths() {
+  return [
+    { params: { dog: "clifford" } },
+    { params: { dog: "rover" } },
+    { params: { dog: "spot" } },
+  ];
+}
+
+const { dog } = Astro.params;
+---
+
+<div>Good dog, {dog}!</div>
+```
+
+这个文件会生成 `/dogs/clifford`、`/dogs/rover` 和 `/dogs/spot`。
+
+文件名可以包含多个参数，例如 `[lang]-[version]/info.astro` 或 `[lang]/[version]/info.astro`。所有参数都必须出现在 `getStaticPaths()` 返回的 `params` 对象中。
+
+`getStaticPaths()` 返回的 `params` 不会自动解码。需要显示解码后的值时，使用 `decodeURI()`。
+
+### 剩余参数
+
+如果路径深度不固定，可以使用剩余参数 `[...path]`。例如 `src/pages/sequences/[...path].astro` 可以匹配 `/sequences/one/two/three` 和 `/sequences/four`。把 `path` 设为 `undefined`，还能匹配 `/sequences`。
+
+剩余参数可以和其他命名参数一起使用，例如 `/[org]/[repo]/tree/[branch]/[...file]`。
+
+`getStaticPaths()` 除了 `params`，还可以返回 `props`。官方 `[...slug].astro` 示例用不同深度的 slug 生成 `/`、`/products` 和 `/products/astro-handbook`，同时把标题和正文作为 props 传给页面。
+
+`getStaticPaths()` 返回 `props` 的能力只适用于预渲染路由。按需渲染页面不能使用 `getStaticPaths()`，也就不能接收它返回的 props。
+
+## 按需渲染下的动态路由
+
+启用适配器并使用按需渲染时，动态路由的文件名语法相同：`[param]` 匹配单个路径段，`[...path]` 匹配任意路径。区别在于，页面不再在构建时枚举，而是为任何匹配的请求渲染。
+
+官方明确要求，按需渲染的动态路由不应使用 `getStaticPaths()`。参数同样通过 `Astro.params` 读取。
+
+按需渲染下，文件名里只能使用一个剩余参数。`[locale]/[...slug].astro` 可以，`[...locale]/[...slug].astro` 不行。
+
+```astro title="src/pages/resources/[resource]/[id].astro"
+---
+export const prerender = false;
+
+const { resource, id } = Astro.params;
+---
+
+<h1>{resource}: {id}</h1>
+```
+
+在 `static` 模式下，需要写 `export const prerender = false`。在 `server` 模式下不需要。
+
+## 分页：动态路由的内置用法
+
+Astro 内置分页，适合把大量数据拆成多个页面。它依赖 `getStaticPaths()`，因此只适用于预渲染路由；按需渲染页面不使用这套分页。
+
+路由名使用 `[page]` 这类动态参数，例如 `src/pages/astronauts/[page].astro` 会生成 `/astronauts/1`、`/astronauts/2` 等。
+
+在 `getStaticPaths({ paginate })` 中调用 `paginate(array, { pageSize })`，页面通过 `Astro.props.page` 读取分页数据。`page` 包含 `data`、`currentPage`、`lastPage`、`url` 等属性，其中 `url` 提供上一页、下一页和首末页链接。
+
+```astro title="src/pages/astronauts/[page].astro"
+---
+export function getStaticPaths({ paginate }) {
+  const astronauts = [
+    { astronaut: "Neil Armstrong" },
+    { astronaut: "Buzz Aldrin" },
+  ];
+  return paginate(astronauts, { pageSize: 1 });
+}
+
+const { page } = Astro.props;
+---
+
+<h1>Page {page.currentPage}</h1>
+```
+
+多个动态参数组合时，可以在 `[tag]/[page].astro` 里按标签分别调用 `paginate()`，实现嵌套分页。
+
+**我的理解**：分页本质上还是动态路由，只是路径列表由 `paginate()` 生成，省去了手写页码的重复代码。
+
+## 路由优先级顺序
+
+同一个 URL 可能被多个文件匹配。例如 `/posts/create` 可能同时匹配 `posts/create.astro`、`posts/[page].astro`、`posts/[pid].ts`、`posts/[...slug].astro` 和根目录的 `[...slug].astro`。
+
+Astro 按下面的规则依次排序。
+
+1. Astro 预留路由。
+2. 路径段更多的路由优先于不太具体的路由。
+3. 静态路由优先于动态路由。
+4. 使用命名参数的动态路由优先于剩余参数。
+5. 预渲染的动态路由优先于服务器动态路由。
+6. 端点优先于页面。
+7. 基于文件的路由优先于重定向。
+8. 如果以上规则都无法决定，按 Node 安装的默认语言环境字母顺序排序。
+
+官方文档用上面那组文件给出了最终匹配结果。这张表只用于说明优先级示例，不是通用的参数匹配规则。
+
+| 路由文件 | 最终匹配 | 不匹配示例 |
+| --- | --- | --- |
+| `posts/create.astro` | `/posts/create` | 无 |
+| `posts/[pid].ts` | `/posts/abc`、`/posts/xyz` | `/posts/create` |
+| `posts/[page].astro` | `/posts/1`、`/posts/2` | `/posts/create`、`/posts/abc`、`/posts/xyz` |
+| `posts/[...slug].astro` | `/posts/1/2`、`/posts/a/b/c` | `/posts/create`、`/posts/1`、`/posts/abc` |
+| `[...slug].astro` | `/abc`、`/xyz`、`/abc/xyz` | `/posts/create`、`/posts/1`、`/posts/abc` |
+
+**我的理解**：优先级规则让静态页面天然压过兜底路由。即使项目里有一个根级 `[...slug].astro`，`/posts/create` 仍然由静态的 `posts/create.astro` 接管。
+
+## 预留路由与排除页面
+
+Astro 的内部路由优先于任何用户定义或集成定义的路由。官方列出三个预留路由。
+
+| 预留路由 | 用途 |
+| --- | --- |
+| `_astro/` | 提供 CSS、打包的客户端脚本、优化后的图片和 Vite 资源等静态资源 |
+| `_server_islands/` | 为延迟渲染的服务器群岛组件提供服务 |
+| `_actions/` | 为已定义的 action 提供服务 |
+
+如果要排除页面或目录，可以在文件名或目录名前加 `_`。带 `_` 前缀的文件不会被路由识别，也不会进入 `dist/`。官方建议用它暂时禁用页面，或把测试、工具函数和组件放在相关页面同一目录。
+
+## 重定向
+
+重定向用于把读者送到新页面。常见触发场景有两种：网站结构发生永久变化，或者作为响应动作，例如登录后进入身份验证流程。
+
+### 配置重定向
+
+`astro@2.9.0` 起支持在 Astro 配置中设置 `redirects`，写旧路径到新路径的映射。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  redirects: {
+    "/old-page": "/new-page",
+    "/blog": "https://example.com/blog",
+  },
+});
+```
+
+从 `astro@5.2.0` 开始，除了内部重定向，还可以重定向到以 `http` 或 `https` 开头并且能够被解析的外部 URL。
+
+重定向遵循与文件路由相同的优先级规则，但优先级始终低于同名页面文件。例如项目里有 `src/pages/old-page.astro` 时，`/old-page` 不会重定向到 `/new-page`。
+
+只要新旧路由包含相同参数，动态路由也能重定向，例如 `/blog/[...slug]` 到 `/articles/[...slug]`。
+
+在 SSR（服务器端渲染）或静态适配器下，可以把值写成对象，同时指定 `status` 和 `destination`。配置重定向的状态码默认为 301。构建为 HTML 文件时，Astro 默认输出带 `meta refresh` 的 HTML，服务器不会使用状态码；支持的适配器会把重定向信息写入托管服务器的配置。
+
+### 动态重定向
+
+在页面中可以调用 `Astro.redirect()`。例如检查 Cookie 后，未登录就跳转到登录页。
+
+```astro title="src/pages/account.astro"
+---
+const cookie = Astro.request.headers.get("cookie");
+
+if (!isLoggedIn(cookie)) {
+  return Astro.redirect("/login");
+}
+---
+```
+
+官方文档提醒，由于按需渲染使用 HTML 流式传输，重定向必须在页面级别完成，不能在子组件里做。
+
+## 重写
+
+`astro@4.13.0` 起支持重写。它让你在不改变浏览器地址的情况下，提供另一个路由的内容。浏览器地址栏显示原 URL，页面实际渲染的是 `Astro.rewrite()` 指向的内容。
+
+```astro title="src/pages/es-cu/articles/introduction.astro"
+---
+return Astro.rewrite("/es/articles/introduction");
+---
+```
+
+官方提示：永久移动内容，或者需要把用户送到具有新 URL 的页面（例如登录后的用户仪表盘），应使用重定向。重写适合同一内容出现在不同路径，例如 `/products/shoes/men/` 和 `/products/men/shoes/`，也适合用其他状态展示内容。
+
+官方 `Astro.rewrite()` 的说明还指出：如果目标 URL 引发运行时错误，开发环境会显示错误覆盖层，生产环境返回 500；如果项目中不存在该 URL，返回 404。也可以有意重写到 `/404`。`Astro.rewrite()` 会触发一次新的完整渲染阶段，并针对新路由重新执行中间件。
+
+在端点里，可以用 `context.rewrite()`。中间件也可以在响应状态为 404 时调用 `context.rewrite()`，显示站点上的另一个页面。
+
+## 重定向与重写怎么选
+
+| 维度 | 重定向 | 重写 |
+| --- | --- | --- |
+| 浏览器地址栏 | 变成目标 URL | 保持原 URL |
+| 典型用途 | 页面永久搬家、登录后跳转 | 同一内容多个路径、条件展示其他内容 |
+| Astro 写法 | 配置 `redirects` 或 `Astro.redirect()` | `Astro.rewrite()` 或 `context.rewrite()` |
+| 版本标记 | `redirects` 配置从 `astro@2.9.0` 开始；外部 URL 从 `astro@5.2.0` 开始 | `astro@4.13.0` 起支持 |
+
+**我的理解**：如果用户应该记住新地址，选重定向。如果地址只是同一内容的不同入口，或者需要保留当前 URL，选重写。
+
+## 和本站笔记相关的补充
+
+这一节是**我的理解**，不是官方文档内容。
+
+本站把路由放在 `app/`，把内容放在 `content/`。如果改用 Astro 承载同类内容，文章详情页可以用动态路由生成：静态输出时用 `[...slug].astro` 加 `getStaticPaths()`，按需输出时去掉 `getStaticPaths()`，根据请求参数选择要渲染的文章。
+
+如果迁移旧链接，Astro 的 `redirects` 配置可以保留旧 URL；如果只是让同一篇文章有多个可访问路径，同时保持地址栏不变，才应该使用重写。两者的区别会直接影响 SEO 和用户看到的地址。
+
+## 下一步
+
+这一篇覆盖了路由模块的主干。后续笔记可以继续看：
+
+1. 内容集合：schema、查询与渲染；
+2. 端点：`.js` 和 `.ts` 如何输出 JSON、RSS 或图片；
+3. 中间件与重写的配合；
+4. 布局 props、嵌套布局与组件写法。

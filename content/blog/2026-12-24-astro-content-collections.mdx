@@ -1,0 +1,471 @@
+---
+title: "Astro 内容集合：用 loader 与 schema 管理结构化内容"
+date: "2026-12-24"
+summary: >-
+  前面几篇整理了组件、布局、页面与路由。这一篇沿着官方「内容集合」指南展开：什么是集合与条目，构建时集合和实时集合怎么选，content.config.ts 如何定义 loader 与 Zod schema，怎样查询、过滤、引用和渲染条目，如何为条目生成路由，以及 live.config.ts 与编辑器 JSON Schema。
+tags:
+  - "Astro"
+  - "内容集合"
+  - "Zod"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 15
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part fifteen of the Astro study notes: content collections. This note covers build-time and live collections, defining loaders (glob, file, custom) and Zod schemas, querying, filtering, references and rendering, generating routes from content, live collections, and editor JSON Schemas."
+---
+
+前一篇整理了 [Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)，更早也看过[样式和 CSS](/blog/2026-12-24-astro-styling)、[布局](/blog/2026-12-24-astro-layouts)、[页面](/blog/2026-12-24-astro-pages)和[路由](/blog/2026-12-24-astro-routing)。
+
+这一篇沿着官方 [内容集合](https://docs.astro.build/zh-cn/guides/content-collections/) 指南，看 Astro 如何管理博客文章、产品描述这类结构化内容。
+
+> **一句话结论：内容集合是一组结构相同的数据。它在 `src/content.config.ts` 里用 `defineCollection()` 声明，每个集合必须指定 loader 读取数据源，可选地用 Zod schema 约束条目结构；查询时用 `getCollection()`、`getEntry()` 和 `render()`，条目要生成页面还需要自己写动态路由。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「内容集合」页，并用「页面」「路由」「Astro 组件」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 什么是内容集合
+
+官方把内容集合定义为一组相关的、结构相同的数据。数据可以存储在本地的一个或多个文件里，也可以从远程源获取，例如数据库、CMS 或 API。集合里的每个成员叫作一个条目。
+
+文章开头列出了一些典型用法：博客文章、产品描述、角色简介、食谱，或任何结构化内容。
+
+官方说明，集合由其条目的位置和结构定义，能帮你查询和呈现内容及相关元数据。只要有一组相关数据存在同一位置、共享通用结构，就可以创建集合。
+
+两种集合都使用两个部件：
+
+- 一个必需的 loader，用于从存储位置检索内容和元数据；
+- 一个可选的 schema，用于定义每个条目的预期结构，获得类型安全、自动补全和编辑器验证。
+
+**我的理解**：集合解决的是「一批内容怎样被统一描述、统一查询」的问题。它不负责单个页面的排版，那是布局和组件的事。
+
+## 两类集合：构建时与实时
+
+| 类型 | 何时获取数据 | 配置文件 | 集合函数 | 查询函数 |
+| --- | --- | --- | --- | --- |
+| 构建时内容集合 | 构建时，数据保存到存储层 | `src/content.config.ts` | `defineCollection()` | `getCollection()`、`getEntry()` |
+| 实时内容集合 | 运行时，每次请求获取 | `src/live.config.ts` | `defineLiveCollection()` | `getLiveCollection()`、`getLiveEntry()` |
+
+官方建议优先使用构建时集合。当以下一个或多个条件成立时，考虑构建时集合：
+
+- 性能很重要，希望在构建时预渲染数据；
+- 数据相对静态，例如博客文章、文档、产品描述；
+- 希望享受构建时优化与缓存；
+- 需要处理 MDX 或做图像优化；
+- 数据可以获取一次，然后在多次构建中复用。
+
+实时集合适合频繁变化、在请求时需要最新的数据，例如用户特定数据、当前库存、最新价格，或 CMS 预览。但官方也列了它的限制：
+
+- 不支持 MDX，MDX 不能在运行时渲染；
+- 不支持图像优化，图片无法在运行时处理；
+- 每次请求都会获取数据，除非已缓存；
+- 数据不会保存到内容层的数据存储。
+
+两种类型可以在同一个项目里共存。官方也注明，全局上需要配置支持按需渲染的适配器，才能使用实时集合。
+
+## 什么时候该建集合
+
+官方列了三种适合建集合的情况：
+
+- 有多个需要组织、结构相同的文件或数据；
+- 有存储在远程的现有内容，想用集合辅助函数而不是 `fetch()` 或 SDK；
+- 需要在构建时获取大量相关数据，并要求可扩展的查询与缓存。
+
+反过来，以下情况可能不需要集合：
+
+- 只有一个或少数几个不同的内容页面，可以直接写在 `src/pages/about.astro` 这类页面组件里；
+- 展示的是未被 Astro 处理的文件，例如 PDF，应放进 `public/`；
+- 数据源自带导入 SDK 或客户端库，且与内容加载器不兼容。
+
+## 定义构建时集合
+
+所有构建时集合都在专门的 `src/content.config.ts` 中定义，也支持 `.js` 和 `.mjs` 扩展名，然后导出 `collections` 对象。
+
+```ts title="src/content.config.ts"
+// 1. 从 `astro:content` 导入工具函数
+import { defineCollection } from "astro:content";
+// 2. 导入加载器
+import { glob, file } from "astro/loaders";
+// 3. 导入 Zod
+import { z } from "astro/zod";
+
+// 4. 为每个集合定义一个 `loader` 和 `schema`
+const blog = defineCollection({
+  loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+  }),
+});
+
+// 5. 导出一个 `collections` 对象来注册你的集合
+export const collections = { blog };
+```
+
+官方说明，每个集合配置一个必需 loader 和一个可选的 schema，后者强烈推荐。内容集合依赖 TypeScript 提供 Zod 验证、智能提示和编辑器类型检查。用 `create astro` 创建的 strict 或 strictest 模板已经包含所需设置；如果把配置改成 `base`，需要在 `tsconfig.json` 里加上 `strictNullChecks: true` 和 `allowJs: true`。
+
+### 构建时加载器
+
+Astro 内置两个构建时加载器：`glob()` 和 `file()`。它们从本地文件系统读取内容并更新内容层的数据存储。要获取远程数据，可以写自定义加载器，或使用第三方、社区发布的加载器。
+
+`glob()` 从文件系统任意位置读取 Markdown、MDX、Markdoc、JSON、YAML 或 TOML 文件组成的目录。它接受 glob 模式 `pattern` 和基础路径 `base`，每个条目的唯一 ID 根据文件名自动生成。
+
+```ts title="src/content.config.ts"
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/data/blog" }),
+});
+
+export const collections = { blog };
+```
+
+条目 ID 会生成为 URL 友好的格式。官方说明，可以在 frontmatter 或 JSON 数据对象里用 `slug` 属性覆盖单个条目的 ID，也支持带斜杠的多段值：
+
+```md title="src/blog/1.md"
+---
+title: My Blog Post
+slug: my-custom-id/supports/slashes
+---
+
+Your blog post content here.
+```
+
+如果只想调整 ID 生成规则，可以给 `glob()` 传 `generateId` 选项。
+
+```ts title="src/content.config.ts"
+const authors = defineCollection({
+  /* 检索作者目录中的所有 JSON 文件，同时保留
+   * ID 中的大写字母。 */
+  loader: glob({
+    pattern: "**/*.json",
+    base: "./src/data/authors",
+    generateId: ({ entry }) => entry.replace(/\.json$/, ""),
+  }),
+});
+```
+
+`file()` 则从单个本地文件里读取多个条目，自动解析 JSON 和 YAML 的数组，或把 TOML 的顶层表视为条目。和 `glob()` 不同，它不会自动生成 ID，每个条目必须有唯一的 `id` 键，可以写成带 `id` 的对象数组，也可以写成以 id 为键的对象。
+
+```ts title="src/content.config.ts"
+import { defineCollection } from "astro:content";
+import { file } from "astro/loaders";
+
+const dogs = defineCollection({
+  loader: file("src/data/dogs.json"),
+});
+
+export const collections = { dogs };
+```
+
+对于 `.csv` 这类不直接支持的文件格式，可以给 `file()` 传 `parser` 函数，解析器也可以异步。嵌套的 JSON 文件也能用自定义 `parser()` 拆成多个集合。
+
+**我的理解**：一篇文章一个文件用 `glob()`，一张表多行数据用 `file()`。这是选择两个内置加载器最直观的判据。
+
+## 定义集合模式
+
+schema 用 Zod 验证集合里一致的 frontmatter 或条目数据。官方说，模式保证了查询和引用时数据以可预测的形式存在；任何文件违反 schema，Astro 都会给出错误提示，并自动生成对应的 TypeScript 接口。
+
+官方提示，为了让 Astro 识别新增或更新的 schema，可能需要重启开发服务器，或同步内容层。schema 是可选的，但一旦使用，条目的每个 frontmatter 或数据属性都必须用 Zod 类型定义。
+
+在 Astro 中从 `astro/zod` 导入 `z`，它是对 Zod 库的再导出，支持 Zod 4 的功能。官方注明，Zod 的模式方法（例如 `.parse()`、`.transform()`）都可用，但有一些限制：对图片用 `image().refine()` 做自定义验证检查不受支持。
+
+### 定义集合引用
+
+条目可以引用其他集合的条目。用 `reference()` 把某个属性声明为来自另一个集合的条目，它会被转换为包含 `collection` 和 `id` 的对象。
+
+```ts title="src/content.config.ts"
+import { defineCollection, reference } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const blog = defineCollection({
+  loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+  schema: z.object({
+    title: z.string(),
+    // 通过 `id` 从 `authors` 集合引用单个作者
+    author: reference("authors"),
+    // 通过 `id` 从 `blog` 集合引用相关文章数组
+    relatedPosts: z.array(reference("blog")),
+  }),
+});
+
+const authors = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/data/authors" }),
+  schema: z.object({
+    name: z.string(),
+    portfolio: z.url(),
+  }),
+});
+
+export const collections = { blog, authors };
+```
+
+写进内容时，只要填被引用条目的 id。
+
+```md title="src/content/blog/welcome.md"
+---
+title: "Welcome to my blog"
+author: ben-holmes # 引用 `src/data/authors/ben-holmes.json`
+relatedPosts:
+  - about-me
+  - my-year-in-review
+---
+```
+
+## 查询与渲染
+
+Astro 提供几个辅助函数查询构建时集合：
+
+- `getCollection()` 获取整个集合并返回条目数组；
+- `getEntry()` 从集合中获取单个条目。
+
+它们返回带唯一 `id` 的条目，`data` 里是 schema 定义的数据，还包含 Markdown、MDX 或 Markdoc 的原始未编译正文 `body`。
+
+```astro title="src/pages/index.astro"
+---
+import { getCollection, getEntry } from "astro:content";
+
+// 获取集合中的所有条目，需要集合的名称作为参数。
+const allBlogPosts = await getCollection("blog");
+
+// 从集合中获取单个条目，需要集合的名称和 `id`。
+const poodleData = await getEntry("dogs", "poodle");
+---
+```
+
+官方提醒，`getCollection()` 返回的条目顺序是非确定性的，并且依赖运行平台。需要特定顺序时，必须自己排序。
+
+```astro
+---
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+```
+
+### 渲染正文
+
+用 `astro:content` 的 `render()` 函数把 Markdown 和 MDX 条目渲染成 HTML。调用后可以拿到 `<Content />` 组件和已渲染标题的列表。
+
+```astro title="src/pages/blog/post-1.astro"
+---
+import { getEntry, render } from "astro:content";
+
+const entry = await getEntry("blog", "post-1");
+const { Content } = await render(entry);
+---
+<h1>{entry.data.title}</h1>
+<p>Published on: {entry.data.published.toDateString()}</p>
+<Content />
+```
+
+处理 MDX 条目时，也可以把自定义组件传给 `<Content />`，替换 HTML 元素。
+
+组件还可以把整个条目作为 prop 接收，并用 `CollectionEntry` 工具类型声明 props，它会继承对应集合 schema 的类型。
+
+```astro title="src/components/BlogCard.astro"
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+---
+```
+
+### 过滤与访问引用
+
+`getCollection()` 接受可选的 `filter` 回调，可按条目的 `id` 或 `data` 属性过滤。常见用法是过滤掉 `draft: true` 的条目。
+
+```astro
+---
+import { getCollection } from "astro:content";
+
+const publishedBlogEntries = await getCollection("blog", ({ data }) => {
+  return data.draft !== true;
+});
+---
+```
+
+也可以在开发服务器里显示草稿、生产构建时过滤掉。
+
+```astro
+const blogEntries = await getCollection("blog", ({ data }) => {
+  return import.meta.env.PROD ? data.draft !== true : true;
+});
+```
+
+因为 `id` 包含嵌套目录路径，还可以按 `id` 前缀筛选某个子目录里的条目。
+
+访问引用时，先查询条目，再把 `entry.data.author` 这类值传给 `getEntry()` 或 `getEntries()`。
+
+```astro title="src/pages/blog/adventures-in-space.astro"
+---
+import { getEntry, getEntries } from "astro:content";
+
+const blogPost = await getEntry("blog", "Adventures in Space");
+const author = await getEntry(blogPost.data.author);
+const relatedPosts = await getEntries(blogPost.data.relatedPosts);
+---
+<h1>{blogPost.data.title}</h1>
+<p>作者：{author.data.name}</p>
+<h2>你可能感兴趣：</h2>
+{relatedPosts.map((post) => <a href={post.id}>{post.data.title}</a>)}
+```
+
+## 从内容生成路由
+
+官方说明，内容集合存储在 `src/pages/` 之外，因此默认不会为集合条目生成页面。要为每个条目生成路由，需要手动创建动态路由。
+
+在默认的静态输出模式下，用 `getStaticPaths()` 在构建时创建多个页面，并用每个条目的 `id` 生成 URL 路径。
+
+```astro title="src/pages/posts/[id].astro"
+---
+import { getCollection, render } from "astro:content";
+
+// 1. 为每个集合条目生成一个新路径
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+// 2. 对于你的模板，你可以直接从 prop 获取条目
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<h1>{post.data.title}</h1>
+<Content />
+```
+
+官方提醒，如果自定义 slug 包含 `/` 生成多段 URL，动态路由文件名要用 rest 参数，例如 `[...id].astro`。
+
+装了按需渲染适配器后，也可以按请求生成路由。先设 `export const prerender = false;`，再从 `Astro.params` 取出 id，用 `getEntry()` 查询，找不到就重定向到 404，最后用 `render()` 渲染。
+
+## 实时内容集合
+
+实时集合的 API 与构建时集合设计得相似，但关键处不同：
+
+- 执行时机：在请求时运行，而不是构建时；
+- 配置文件：用 `src/live.config.ts`，而不是 `src/content.config.ts`；
+- 集合定义：用 `defineLiveCollection()`，而不是 `defineCollection()`；
+- 加载器 API：实现 `loadCollection` 和 `loadEntry`，而不是 `load`；
+- 数据返回：直接返回数据，不存储到数据存储；
+- 面向用户的函数：用 `getLiveCollection()`、`getLiveEntry()`。
+
+```ts title="src/live.config.ts"
+import { defineLiveCollection } from "astro:content";
+import { storeLoader } from "@mystore/astro-loader";
+
+const products = defineLiveCollection({
+  loader: storeLoader({
+    apiKey: process.env.STORE_API_KEY,
+    endpoint: "https://api.mystore.com/v1",
+  }),
+});
+
+export const collections = { products };
+```
+
+官方注明，实时集合没有内置加载器，需要自己写自定义实时加载器，或使用第三方加载器。Zod schema 对实时集合是可选的；如果提供了，它会优先于加载器自己的类型。
+
+```ts title="src/live.config.ts"
+import { defineLiveCollection } from "astro:content";
+import { z } from "astro/zod";
+import { apiLoader } from "./loaders/api-loader";
+
+const products = defineLiveCollection({
+  loader: apiLoader({ endpoint: process.env.API_URL }),
+  schema: z
+    .object({
+      id: z.string(),
+      name: z.string(),
+      price: z.number(),
+      category: z
+        .string()
+        .transform((str) => str.toLowerCase().replace(/\s+/g, "-")),
+      createdAt: z.coerce.date(),
+    })
+    .transform((data) => ({
+      ...data,
+      displayPrice: `$${data.price.toFixed(2)}`,
+    })),
+});
+
+export const collections = { products };
+```
+
+查询用 `getLiveCollection()` 和 `getLiveEntry()`，返回结果包含 `entry` 或 `entries`，以及可能的 `error`。如果加载器返回了 `rendered` 属性，同样可以用 `render()` 和 `<Content />` 渲染。
+
+官方说明实时集合的错误类型比较明确，可以用 `instanceof` 检查：
+
+- 加载器自己定义的错误类型；
+- `LiveEntryNotFoundError`：条目不存在；
+- `LiveCollectionValidationError`：数据不符合 schema；
+- `LiveCollectionCacheHintError`：缓存提示无效；
+- `LiveCollectionError`：加载器中抛出的其他错误。
+
+**我的理解**：实时集合不是「给构建时集合加个刷新」，而是换了一整套配置、定义和查询函数。不处理错误分支，页面很容易在请求时直接失败。
+
+## 在编辑器中使用 JSON Schema 文件
+
+从 astro@4.13.0 开始，Astro 会为每个内容集合自动生成 JSON 模式文件，输出到 `.astro/collections/` 目录。比如集合 `authors` 对应 `.astro/collections/authors.schema.json`。
+
+JSON 文件可以用 `$schema` 字段手动指向模式文件，值是从数据文件到模式文件的相对路径。
+
+```json title="src/data/authors/armand.json"
+{
+  "$schema": "../../../.astro/collections/authors.schema.json",
+  "name": "Armand",
+  "skills": ["Astro", "Starlight"]
+}
+```
+
+官方也给了编辑器配置方式：VS Code 可以用 `json.schemas` 给一组目录统一指定模式；YAML 文件需要安装 Red Hat YAML 扩展，用注释 `# yaml-language-server: $schema=...` 或 `yaml.schemas` 设置绑定。
+
+## 和本站相关
+
+第 4 篇[页面](/blog/2026-12-24-astro-pages)提过，官方建议把博客这类成组内容交给内容集合。本站的 `content/blog/` 加上 `lib/content/schemas.ts` 里的 Zod schema，再通过 `lib/content/reader.ts` 读取和过滤状态，做的其实是同一类事。
+
+对照来看，Astro 把这些拆成三个明确位置：`src/content.config.ts` 声明集合与 schema，`getCollection()` 查询条目，动态路由负责把条目映射成 URL。本站则把内容读取集中在 reader 里，状态过滤由读取层统一负责，页面组件只看结果。
+
+如果以后用 Astro 重构本站，最需要注意的是官方那句提醒：内容集合不在 `src/pages/` 下，不会自动生成页面。博客详情页要自己写动态路由，草稿过滤也要写进 `filter` 回调，不能指望 schema 替你隐藏草稿。
+
+## 下一步
+
+这一篇覆盖了内容集合指南的主干。后续笔记可以继续看：
+
+1. Actions 与 Sessions；
+2. 样式与脚本在组件里的组织方式；
+3. 标记内容与自定义组件渲染；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)

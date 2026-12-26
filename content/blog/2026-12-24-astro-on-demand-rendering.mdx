@@ -1,0 +1,298 @@
+---
+title: "Astro 按需渲染：适配器、prerender 与请求上下文"
+date: "2026-12-24"
+summary: >-
+  第 1 篇简要提过「默认静态，按需渲染需要适配器」。这一篇沿着官方 On-demand Rendering 指南完整展开：按需渲染与 SSR 的含义、服务器适配器及接入方式、prerender = false 与 output: 'server'、HTML 流式传输，以及 Astro.cookies、Astro.response、Astro.request 和服务器端点的用法。
+tags:
+  - "Astro"
+  - "SSR"
+  - "按需渲染"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 19
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part nineteen of the Astro study notes: on-demand rendering. This note covers server adapters, enabling on-demand rendering with prerender = false or output: 'server', HTML streaming, Astro.cookies, Astro.response, Astro.request, and server endpoints."
+---
+
+上一篇整理了 [Astro 数据获取](/blog/2026-12-24-astro-data-fetching)，再往前第 1 篇[什么是 Astro](/blog/2026-12-24-what-is-astro)也简要提过按需渲染、适配器和 `prerender`。
+
+这一篇沿着官方 [按需渲染](https://docs.astro.build/zh-cn/guides/on-demand-rendering/) 指南完整展开，并按需回看[端点](/blog/2026-12-24-astro-endpoints)、[中间件](/blog/2026-12-24-astro-middleware)和[内容集合](/blog/2026-12-24-astro-content-collections)。
+
+> **一句话结论：Astro 默认把页面、路由和 API 端点预渲染为静态 HTML；要让部分或全部路由在请求时由服务器渲染，需要先安装服务器适配器，再用 `export const prerender = false` 按页面启用，或用 `output: 'server'` 让全站默认按需渲染、再用 `prerender = true` 单独预渲染。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「按需渲染」页，并用「数据获取」「端点」「中间件」「内容集合」「图像」核对关联。第 1 篇已核对过本页并简述要点，这里按指南顺序完整展开。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 什么是按需渲染
+
+官方说明，Astro 项目代码必须经过渲染生成 HTML 才能在网页上显示。默认情况下，Astro 的页面、路由和 API 端点会在构建时预先渲染为静态页面。
+
+可以选择让部分或全部路由在请求时由服务器按需渲染。按需渲染的页面和路由会在每次访问时生成，并可以为每个访客定制内容，例如向已登录用户显示账户信息、展示实时更新的数据，而无需重新构建整个网站。
+
+官方注明，在请求时由服务端进行的按需渲染也叫服务端渲染（SSR）。
+
+**我的理解**：默认静态仍是最省事的起点；按需渲染是为「必须看请求才能决定输出」的页面准备的，比如登录态、Cookie、实时库存或随机结果。
+
+## 服务器适配器
+
+要实现页面按需渲染，需要添加适配器。每个适配器让 Astro 输出可在特定运行时环境执行的脚本，例如 Netlify、Cloudflare，这些环境在收到请求时执行代码生成页面。
+
+官方还提醒，即使站点完全静态、不需要按需渲染页面，也建议添加适配器。比如 Netlify 适配器可以启用 Netlify 的图片 CDN；服务端群岛也需要安装适配器，才能在组件上使用 `server:defer`。
+
+Astro 为 Node.js、Netlify、Vercel 和 Cloudflare 维护官方适配器：
+
+- `@astrojs/cloudflare`
+- `@astrojs/netlify`
+- `@astrojs/node`
+- `@astrojs/vercel`
+
+官方和社区适配器都可以在集成目录里找到，按部署环境选择。
+
+### 添加适配器
+
+可以用 `astro add` 命令添加官方维护的适配器集成。命令会自动安装适配器并修改 `astro.config.mjs`。
+
+```bash
+npx astro add netlify
+```
+
+也可以手动安装 npm 包（如 `@astrojs/netlify`）再改 `astro.config.mjs`。官方提醒，不同适配器可能有不同的配置项，应查看对应适配器文档并在配置里完成必要设置。
+
+## 启用按需渲染
+
+默认整个站点会预先生成静态 HTML。需要服务端渲染的路由，例如要检查 Cookie 显示个性化内容的页面，可以在该路由上禁用预渲染。
+
+第一步是添加适配器集成；第二步是在需要按需渲染的页面或端点顶部添加 `export const prerender = false`，其余页面仍保持静态。
+
+```astro title="src/pages/page-rendered-on-demand.astro"
+---
+export const prerender = false;
+---
+<html>
+  <!-- 此内容将按需服务端渲染！其他所有页面仍会在构建时静态生成！ -->
+</html>
+```
+
+下面的端点示例在每次访问时生成一个随机数：
+
+```js title="src/pages/randomnumber.js"
+export const prerender = false;
+
+export async function GET() {
+  let number = Math.random();
+  return new Response(
+    JSON.stringify({
+      number,
+      message: `这是一个随机数：${number}`,
+    }),
+  );
+}
+```
+
+### 'server' 模式
+
+对于高度动态的应用，添加适配器后可以把构建输出配置为 `output: 'server'`，默认按需服务端渲染所有页面，相当于在全部页面上禁用预渲染。
+
+然后可以按需给不需要服务端执行的页面，例如隐私政策、关于页面，开启预渲染：在该页面或端点顶部写 `export const prerender = true`。
+
+```astro title="src/pages/about-my-app.astro"
+---
+export const prerender = true;
+---
+<html>
+  <!-- 配置了 `output: 'server'`，但此页面是静态的！站点其余部分将按需渲染！ -->
+</html>
+```
+
+```js title="src/pages/myendpoint.js"
+export const prerender = true;
+
+export async function GET() {
+  return new Response(
+    JSON.stringify({
+      message: `这是静态端点`,
+    }),
+  );
+}
+```
+
+官方建议从默认的 `'static'` 模式开始，直到确定大部分或全部页面需要按需渲染。这样静态内容不依赖服务端渲染，站点能保持最佳性能。官方还说明，`'server'` 输出模式不带来额外功能，只是切换默认渲染行为。
+
+## 按需渲染的特性
+
+### HTML 流式传输
+
+官方说明，HTML 流式传输会把文档拆成多个片段按顺序发送，并在浏览器中按序渲染。Astro 在按需渲染中使用这项技术，逐个组件发送到浏览器，让用户尽快看到内容。
+
+但网络状况可能导致大文档加载缓慢，数据获取也可能阻塞页面渲染。
+
+官方还给出一个警告：修改响应标头的功能只能在页面级别使用，不能在组件里使用，包括布局组件。因为 Astro 执行到组件代码时，响应头已经发送，无法再修改。
+
+### Cookies
+
+按需渲染的页面和 API 端点可以检查、设置、获取和删除 Cookie。示例用一个 Cookie 记录页面访问计数器：
+
+```astro title="src/pages/index.astro"
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+let counter = 0;
+if (Astro.cookies.has("counter")) {
+  const cookie = Astro.cookies.get("counter");
+  const value = cookie?.number();
+  if (value !== undefined && !isNaN(value)) counter = value + 1;
+}
+Astro.cookies.set("counter", String(counter));
+---
+<html>
+  <h1>计数器 = {counter}</h1>
+</html>
+```
+
+更多细节在 `Astro.cookies` 和 `AstroCookie` 的 API 参考里。
+
+### Response
+
+`Astro.response` 是标准的 `ResponseInit` 对象，可以用来设置响应状态和标头。例如产品不存在时设置 404：
+
+```astro title="src/pages/product/[id].astro"
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+import { getProduct } from "../api";
+
+const product = await getProduct(Astro.params.id);
+
+// 未找到产品
+if (!product) {
+  Astro.response.status = 404;
+  Astro.response.statusText = "Not found";
+}
+---
+<html>
+  <!-- 页面内容... -->
+</html>
+```
+
+用 `Astro.response.headers.set()` 设置响应头，例如缓存策略：
+
+```astro title="src/pages/index.astro"
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+---
+<html>
+  <!-- 页面内容... -->
+</html>
+```
+
+在按需渲染的页面里，也可以直接返回 `Response` 对象，或用 `Astro.redirect` 重定向：
+
+```astro title="src/pages/product/[id].astro"
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+import { getProduct } from "../api";
+
+const product = await getProduct(Astro.params.id);
+
+// 未找到产品
+if (!product) {
+  return new Response(null, {
+    status: 404,
+    statusText: "未找到",
+  });
+}
+
+// 产品不再可用
+if (!product.isAvailable) {
+  return Astro.redirect("/products", 301);
+}
+---
+<html>
+  <!-- 页面内容... -->
+</html>
+```
+
+### Request
+
+`Astro.request` 是标准的 `Request` 对象，可以获取 `url`、`headers`、`method` 甚至请求的 body。在非静态生成的页面里，可以通过它取得额外信息。
+
+`Astro.request.headers` 与浏览器的 `Request.headers` 行为一致，是 `Headers` 对象，可用来读取 Cookie 等标头：
+
+```astro title="src/pages/index.astro"
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+const cookie = Astro.request.headers.get("cookie");
+---
+<html>
+  <!-- 页面内容... -->
+</html>
+```
+
+`Astro.request.method` 返回 HTTP 方法的字符串表示：
+
+```astro
+---
+export const prerender = false; // 'server' 模式下无需此设置
+
+console.log(Astro.request.method); // GET（浏览器访问时）
+---
+```
+
+更多细节见 `Astro.request` 的 API 参考。
+
+### 服务器端点
+
+官方说明，服务器端点（也称 API 路由）是 `src/pages/` 目录下 `.js` 或 `.ts` 文件中导出的特殊函数。它接收端点上下文并返回 `Response` 对象，能安全地在服务端执行代码。第 6 篇[Astro 端点](/blog/2026-12-24-astro-endpoints)已经整理过具体写法。
+
+## 边界与关联
+
+- **默认静态优先**：官方建议从 `'static'` 开始，只对需要按需渲染的路由写 `prerender = false`；`output: 'server'` 只是把默认值反过来，不增加新能力。
+- **适配器是前提**：页面或端点写了 `prerender = false`，仍需要对应运行时的适配器。
+- **响应头修改时机**：只能在页面级设置，布局和普通组件执行时响应头已经发出。
+- **数据获取时机**：静态页面的 `fetch()` 在构建时执行，SSR 页面在运行时执行，这一点第 18 篇已经整理。
+- **不同特性也依赖适配器**：实时内容集合需要按需渲染适配器，第 15 篇有说明；`server:defer` 服务端群岛同样需要适配器；适配器不支持 Sharp 图像优化时可配置 `passthroughImageService()`，第 17 篇有说明。
+- **流式传输的代价**：官方提醒网络慢时大文档加载可能变慢，数据获取可能阻塞渲染。
+
+## 和本站相关
+
+本站是 Next.js 应用，页面由 Next.js 在服务端渲染，并读取 `content/` 下的本地内容。对照来看，Next.js 的默认思路更偏向服务端渲染，Astro 则默认预渲染静态 HTML，按需渲染需要显式开启。
+
+如果把本站迁到 Astro，博客列表和文章详情这类以本地内容为主的页面适合继续静态生成；需要登录态、请求头或实时数据的功能，例如自定义接口或后台页面，再对相应路由设置 `prerender = false`，并按部署平台选用适配器。
+
+## 下一步
+
+这一篇覆盖了按需渲染指南的主干。后续笔记可以继续看：
+
+1. Actions 与 Sessions；
+2. MDX：组件、JSX 表达式与配置；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)
+- [18 Astro 数据获取](/blog/2026-12-24-astro-data-fetching)

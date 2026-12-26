@@ -1,0 +1,221 @@
+---
+title: "Astro 页面：文件即路由，但页面不止一种写法"
+date: "2026-12-24"
+summary: >-
+  前三篇整理了 Astro 的定位、群岛架构与 AI 协作。这一篇进入官方「页面」模块：src/pages 下的文件怎样变成路由，.astro、Markdown、MDX 和 HTML 页面分别适合什么，以及布局、自定义 404/500 和局部页面这些特殊写法该怎么用。
+tags:
+  - "Astro"
+  - "页面"
+  - "路由"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 4
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part four of the Astro study notes: pages. Files under src/pages become routes based on their file paths. This note covers the supported page types, file-based and dynamic routing basics, linking between pages, layouts, custom 404 and 500 pages, and partial pages."
+---
+
+前三篇分别整理了 [Astro 的定位](/blog/2026-12-24-what-is-astro)、[群岛架构](/blog/2026-12-24-astro-islands-architecture)，以及[和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)。
+
+这一篇进入官方「页面」模块，对应页面是 [Astro 页面](https://docs.astro.build/zh-cn/basics/astro-pages/)。
+
+> **一句话结论：Astro 的页面就是 `src/pages/` 下的文件。文件路径决定 URL，文件类型决定写法：`.astro` 写组件页面，`.md` 和 `.mdx` 写内容页面，`.html` 直接当页面，`.js` 和 `.ts` 用作端点；布局组件负责把页面包进完整的 HTML 文档。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「页面」页，并用「路由」「布局」「API 端点」「Astro 中的 Markdown」四页核对细节。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 页面在 Astro 里负责什么
+
+官方文档把页面定义为位于 `src/pages/` 子目录中的文件。
+
+页面负责三件事：路由、数据加载，以及网站中每个页面的整体页面布局。
+
+`src/pages/` 支持以下文件类型。
+
+| 类型 | 扩展名 | 适合 | 官方说明 |
+| --- | --- | --- | --- |
+| Astro 页面 | `.astro` | 需要组件、数据加载和布局的页面 | 支持与 Astro 组件相同的功能 |
+| Markdown 页面 | `.md` | 独立的 Markdown 内容页 | 直接作为网站上的页面 |
+| MDX 页面 | `.mdx` | Markdown 中需要组件或 JSX 表达式 | 需要安装 MDX 集成 |
+| HTML 页面 | `.html` | 直接复用静态 HTML | 可以直接用作页面，但部分关键 Astro 功能不受支持 |
+| 端点 | `.js` / `.ts` | API、RSS、图片等数据输出 | 用作 endpoints，不是渲染 HTML 的页面 |
+
+**我的理解**：页面的核心特征不是扩展名，而是「路径决定 URL，文件内容决定输出」。
+
+## 文件即路由
+
+Astro 使用基于文件的路由。`src/pages/` 目录中的每个文件，都会根据文件路径成为网站上的一个端点。
+
+项目没有单独的路由配置。
+
+一个例外是下划线前缀：带 `_` 前缀的文件和目录不会被识别为路由，也不会进入 `dist/`。
+
+```text
+src/pages/index.astro        -> /
+src/pages/about.astro        -> /about
+src/pages/about/index.astro  -> /about
+src/pages/about/me.astro     -> /about/me
+src/pages/posts/1.md         -> /posts/1
+```
+
+这段映射来自官方「路由」页。`index` 对应目录本身的路径，其他文件名对应同名路径。
+
+如果同一个文件需要生成多个页面，可以在文件名中使用动态路由参数。例如 `src/pages/authors/[author].astro` 可以生成每位作者的介绍页。
+
+在默认的静态输出模式中，动态路由必须在构建时确定所有路径。官方要求导出 `getStaticPaths()`，返回带 `params` 的对象数组。文件名里的参数都要出现在 `params` 中，页面通过 `Astro.params` 读取参数。
+
+在按需渲染（SSR）模式下，Astro 会根据请求渲染匹配的路由。动态路由无法使用 `getStaticPaths()`，参数同样通过 `Astro.params` 读取。
+
+文件名还支持 `[...path]` 形式的剩余参数，在静态和按需渲染模式下都可以用来匹配任意深度的路径。
+
+**我的理解**：页面目录同时承担路由表。新增页面不需要改路由配置，但文件路径也会成为信息架构的一部分，命名要提前想清楚。
+
+## 页面之间的链接
+
+官方文档要求使用标准 HTML 的 `<a>` 元素在页面之间导航。Astro 没有提供特定框架的 `<Link>` 组件。
+
+链接应使用相对于根域名的 URL 路径，而不是相对文件路径。
+
+```astro
+<a href="/authors/sonali/">关于 Sonali 的信息</a>
+```
+
+官方「路由」页的示例在配置 `base: "/docs"` 后，把前缀直接写进链接：`/docs/reference/`。
+
+**我的理解**：相对文件路径会随当前 URL 的层级变化，根相对路径更稳定，也更接近最终部署的 URL。
+
+## 四种页面写法怎么选
+
+### `.astro` 页面与布局
+
+Astro 页面使用 `.astro` 扩展名，并支持与 Astro 组件相同的功能。
+
+一个页面必须生成完整的 HTML 文档。如果页面没有显式写入 `<!DOCTYPE html>` 和 `<head>`，Astro 会自动为 `src/pages/` 下的 `.astro` 组件补齐必要内容。
+
+```astro title="src/pages/index.astro"
+---
+---
+<html lang="zh">
+  <head>
+    <title>我的主页</title>
+  </head>
+  <body>
+    <h1>欢迎来到我的网站</h1>
+  </body>
+</html>
+```
+
+为了避免在每个页面重复 `<head>` 和 `<body>`，可以把公共部分放进布局组件。布局是特殊的 Astro 组件，用 `<slot />` 指定页面内容插入的位置。
+
+```astro title="src/pages/index.astro"
+---
+import MySiteLayout from "../layouts/MySiteLayout.astro";
+---
+<MySiteLayout>
+  <p>包裹在布局里的页面内容。</p>
+</MySiteLayout>
+```
+
+官方「布局」页说明，布局通常是包含页面外壳的 Astro 组件，一般放在 `src/layouts/`，也可以放在项目中的任何位置。如果把布局放进 `src/pages/`，可以在文件名前加 `_`，这样它不会被识别为路由。
+
+**我的理解**：布局的职责是提供一致的页面外壳，不负责业务逻辑。它仍然可以接收 props，也可以使用其他组件。
+
+### Markdown 与 MDX 页面
+
+Astro 会把 `src/pages/` 下的 `.md` 文件当作页面。安装 MDX 集成后，`.mdx` 文件也同样作为页面。
+
+Markdown 页面可以用 `layout` frontmatter 字段指定一个布局组件，把内容包进完整的 `<html>...</html>` 文档。
+
+```md title="src/pages/page.md"
+---
+layout: ../layouts/MySiteLayout.astro
+title: 我的 Markdown 页面
+---
+
+# 标题
+
+这是我的页面，使用 **Markdown** 编写。
+```
+
+注意，`layout` frontmatter 字段只适用于 `src/pages/` 中基于文件路由的 Markdown 页面，不适用于内容集合条目。使用布局后，布局需要自行包含 `<meta charset="utf-8">`，因为 Astro 不再自动添加它。
+
+官方在「页面」页给了提示：当内容是一组共享相似结构的 Markdown 文件，例如博客文章或产品项目，应考虑创建内容集合，而不是把它们都放进 `src/pages/`。
+
+**我的理解**：单篇独立页面适合直接放在 `src/pages/`。成批、结构相同的内容更适合交给内容集合统一校验、查询和渲染。
+
+### HTML 页面
+
+`src/pages/` 下的 `.html` 文件可以直接用作网站上的页面。
+
+官方同时提醒，某些关键的 Astro 功能在 HTML 组件中不受支持。官方页面没有展开具体清单。
+
+**我的理解**：HTML 页面适合直接复用已有静态页面，不适合需要 Astro 组件能力的新页面。
+
+## 自定义 404 与 500 错误页面
+
+自定义 404 页面可以直接在 `src/pages/` 中创建 `404.astro` 或 `404.md`。Astro 会把它生成为 `404.html`，大多数部署服务会自动找到并使用它。
+
+自定义 500 页面只适用于按需渲染的页面。Astro 从 `astro@4.10.3` 开始支持 `src/pages/500.astro`，但它不适用于预渲染的页面。如果渲染 `500.astro` 时发生错误，访问者会看到主机默认的 500 错误页面。
+
+开发过程中，如果项目里有 `500.astro`，运行时抛出的错误会记录到终端，而不是显示错误覆盖层。
+
+自 `astro@4.11.0` 起，`500.astro` 会自动收到一个 `error` 属性，包含渲染过程中抛出的任何错误，例如来自页面或中间件。
+
+官方提醒，不要在错误页面直接展示堆栈等敏感信息。应先判断错误类型，再返回合适的内容。
+
+```astro title="src/pages/500.astro"
+---
+interface Props {
+  error: unknown;
+}
+const { error } = Astro.props;
+---
+<div>{error instanceof Error ? error.message : "Unknown error"}</div>
+```
+
+**我的理解**：404 是给访问者看的「路径不存在」，500 是给按需渲染兜底的「服务器出错」。预渲染页面在构建阶段出错，不会走到运行时 500 页面。
+
+## 局部页面
+
+局部页面（partial pages）是位于 `src/pages/` 的页面组件，但它不作为完整页面渲染。Astro 从 `astro@3.4.0` 开始提供这项能力，并把它列为高级功能。
+
+它不会自动包含 `<!DOCTYPE html>`，也不会包含作用域样式和脚本的 `<head>` 内容。因为它位于 `src/pages/`，生成的 HTML 仍然可以通过对应 URL 访问，供 htmx、Stimulus、jQuery 等库在客户端加载页面片段。
+
+在 `.astro` 或 `.mdx` 页面中导出 `partial = true` 即可标记为局部页面。`.md` 不支持这种标记。
+
+```astro title="src/pages/partial.astro"
+---
+export const partial = true;
+---
+<li>我是一个局部页面！</li>
+```
+
+官方把它定位为与 Astro 岛屿、`<script>` 标签并列的另一种动态内容方式。它既可以配合 htmx、Unpoly 等前端库加载，也可以配合原生 JavaScript 使用。
+
+<Callout type="warning" title="局部页面会剥离样式和脚本">
+局部页面会从 HTML 输出中剥离作用域样式和脚本。组件包含这些内容时，不要使用局部页面。需要作用域样式时，应使用普通页面，并配合能合并 `<head>` 内容的前端库。
+</Callout>
+
+**我的理解**：局部页面不是 Astro 做交互的默认答案。默认答案仍然是岛屿或普通客户端脚本。只有项目已经在用 HTML-over-the-wire 库时，局部页面才更有价值。
+
+## 和本站笔记相关的补充
+
+这一节是**我的理解**，不是官方文档内容。
+
+本站把路由放在 `app/`，内容放在 `content/`，再由 content reader 读取和校验。Astro 页面则把路由和页面文件合在 `src/pages/` 里，更简单直接。
+
+官方在页面模块里特意提醒：博客文章这类成组内容应考虑内容集合。本站的 `content/blog` 加 frontmatter schema 校验，本质上是在做同一件事：把内容组织、校验和查询从页面文件里拆出来，详情页路由再由动态路由统一生成。
+
+如果以后用 Astro 搭一个类似本站的内容站，我会把独立页面（关于、联系、404）放进 `src/pages/`，把博客和笔记交给内容集合，再用动态路由生成详情页。
+
+## 下一步
+
+这一篇覆盖了页面模块的主干。后续笔记可以继续看：
+
+1. 重定向、重写与路由优先级；
+2. 布局 props、嵌套布局与 `<slot />` 的更多用法；
+3. 内容集合：schema、查询与渲染；
+4. 端点：`.js` 和 `.ts` 如何输出 JSON、RSS 或图片。

@@ -1,0 +1,299 @@
+---
+title: "Astro 图像：Image、Picture 与资源优化"
+date: "2026-12-24"
+summary: >-
+  前面几篇整理了 Markdown、内容集合与样式。这一篇沿着官方「图像」指南展开：图片放在 src/ 还是 public/，.astro、Markdown、MDX 与框架组件里怎么写图片，<Image /> 与 <Picture /> 的作用，响应式图像与样式，SVG 组件，原生 <img>，授权远程图像，内容集合中的图片，getImage()，Sharp 默认服务与缓存配置。
+tags:
+  - "Astro"
+  - "图像"
+  - "性能优化"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 17
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part seventeen of the Astro study notes: images. This note covers storing images in src/ vs public/, image usage in .astro, Markdown, MDX and framework components, the Image and Picture components, responsive image behavior, SVG components, plain img tags, authorizing remote images, images in content collections, getImage(), alt text, the Sharp image service and asset caching."
+---
+
+上一篇整理了 [Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)，再往前看过了[内容集合](/blog/2026-12-24-astro-content-collections)和[样式和 CSS](/blog/2026-12-24-astro-styling)。
+
+这一篇沿着官方 [图像](https://docs.astro.build/zh-cn/guides/images/) 指南，整理 Astro 里图片的存放、使用与优化方式。
+
+> **一句话结论：Astro 提供内置的 `<Image />`、`<Picture />` 组件和 `getImage()`，对 `src/` 里的本地图片与授权来源的远程图片做优化；`public/` 里的图片原样输出、不处理。原生 `<img>` 和 Markdown 的 `![]()` 各有适用范围，`<Image />` 和 `<Picture />` 必须提供 `alt`。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「图像」页，并用「Markdown」「内容集合」「样式和 CSS」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## Astro 提供哪些图片能力
+
+官方列出内置的图像能力：
+
+- `<Image />` 与 `<Picture />` 组件，用于优化和转换图片；
+- Markdown 图像语法 `![]()` 的处理；
+- 导入 SVG 文件并作为组件使用；
+- 图像生成函数 `getImage()`；
+- 响应式图像：可以全局默认开启，也可以在单个组件上设置属性。
+
+在 `.astro` 或 Markdown 文件里，也可以直接使用原生 HTML 元素或 SVG 文件引用图片，或者在 MDX、JSX 里用 `<img />`。官方说明，这些写法不会经过 Astro 的处理或优化。
+
+另外官方注明，Astro 没有原生视频支持，建议使用托管视频服务处理优化和流式传输。
+
+## 图片存在哪里：src/ 与 public/
+
+官方建议尽可能把本地图片放在 `src/` 中，这样 Astro 可以转换、优化和打包。`public/` 目录里的文件始终按原样服务或复制到构建文件夹，不做任何处理。
+
+`src/` 中的本地图片可以被项目里的 `.astro`、`.md`、`.mdx`、`.mdoc` 和其他 UI 框架文件使用，也可以放在任意文件夹里。想完全跳过处理时，把图片放进 `public/`；比如站点图标通常放在这个目录根下，以便浏览器识别。
+
+远程图片可以放在 CMS 或 DAM 平台中。Astro 可以通过 API 获取数据，也可以从完整 URL 显示图片。官方提醒，只有配置里指定的授权图像源才会被图像组件和辅助函数处理（例如优化、转换）；其他来源的远程图片会不经处理地显示。
+
+## 各文件类型里的图片写法
+
+### .astro 文件
+
+可选方式有 `<Image />`、`<Picture />`、`<img>`、`<svg>` 和 SVG 组件。
+
+`src` 的写法由文件位置决定：
+
+- `src/` 里的本地图片用相对路径导入；`<Image />`、`<Picture />` 直接写 `src={rocket}`，`<img>` 写 `src={rocket.src}`；
+- `public/` 和远程图片用 URL 路径：远程写完整 URL，`public/` 写相对站点根目录的路径。
+
+```astro title="src/pages/blog/my-images.astro"
+---
+import { Image } from "astro:assets";
+import localBirdImage from "../../images/subfolder/localBirdImage.png";
+---
+<Image src={localBirdImage} alt="一只鸟坐在蛋窝上。" />
+<Image src="/images/bird-in-public-folder.jpg" alt="一只鸟。" width="50" height="50" />
+<Image src="https://example.com/remote-bird.jpg" alt="一只鸟。" width="50" height="50" />
+<img src={localBirdImage.src} alt="一只鸟坐在蛋窝上。" />
+<img src="/images/bird-in-public-folder.jpg" alt="一只鸟。" />
+<img src="https://example.com/remote-bird.jpg" alt="一只鸟。" />
+```
+
+### Markdown 文件
+
+`.md` 文件里用标准 Markdown 图像语法，即 `![]()` 的括号里写图片路径。`src/` 中的本地图片和远程图片会被处理和优化，全局配置响应式图像后也会是响应式的；`public/` 中的图片永远不会优化。
+
+```md title="src/pages/post-1.md"
+# 我的 Markdown 页面
+
+![繁星点点的夜空。](../assets/stars.png)
+![Astro](https://example.com/images/remote-image.png)
+```
+
+`public/` 里的图片用相对站点根目录的路径，例如 `/images/stars.png`，但永远不会被优化。HTML `<img>` 标签可以显示 `public/` 或远程图片，但不支持 `src/` 中的本地图片。`<Image />` 和 `<Picture />` 在 `.md` 文件中不可用，需要更多控制时应使用 `@astrojs/mdx` 集成改用 `.mdx`。
+
+### MDX 文件和 UI 框架组件
+
+`.mdx` 里可以导入组件和图片，像在 `.astro` 中一样使用 `<Image />`、`<Picture />`；JSX `<img />` 和 Markdown `![]()` 也都支持，详情可以回看第 16 篇[Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)。
+
+在 React、Svelte 等 UI 框架组件里，要先导入本地图片取得 `src` 等属性，再用框架自己的 `<img />` 或 `<img>` 语法渲染。官方注明，`<Image />`、`<Picture />`、SVG 组件在 UI 框架组件里不可用，因为客户端岛只能包含自身框架的有效代码；可以在 `.astro` 里把这些组件生成的静态内容作为子项传给框架组件。
+
+## `<Image />` 与 `<Picture />`
+
+### `<Image />`
+
+`<Image />` 用于显示以下图片的优化版本：`src/` 中的本地图片，以及来自授权来源的远程图片。它可以转换尺寸、文件类型和质量。
+
+官方说明，预渲染页面的转换在构建时发生；按需渲染页面则在查看页面时动态发生。生成的 `<img>` 包含 `alt`、`loading`、`decoding` 属性，并会推断宽高以避免累积布局偏移（CLS）。
+
+```astro title="src/components/MyComponent.astro"
+---
+import { Image } from "astro:assets";
+import myImage from "../assets/my_image.png"; // 图像是 1600x900
+---
+<!-- `alt` 在 Image 组件上是必需的 -->
+<Image src={myImage} alt="我的图像描述。" />
+```
+
+组件接受 `<img>` 的所有属性，另外的 props 会传到最终的 `<img>` 元素上，例如 `class`。官方提示，`public/` 中的图片或未配置的远程图片也可以用 `<Image />`，只是不会被优化或处理；统一用 `<Image />` 能获得一致的写法，并且未优化的图片同样能避免 CLS。
+
+### `<Picture />`
+
+`<Picture />`（astro@3.3.0 起）生成带多种格式和尺寸的 `<picture>` 标签，可以指定优先文件格式并提供回退格式。
+
+```astro title="src/pages/index.astro"
+---
+import { Picture } from "astro:assets";
+import myImage from "../assets/my_image.png"; // 图像是 1600x900
+---
+<!-- `alt` 在 Picture 组件上是必需的 -->
+<Picture src={myImage} formats={["avif", "webp"]} alt="我的图像描述。" />
+```
+
+官方示例的预渲染输出里，`<picture>` 会包含 `.avif` 与 `.webp` 的 `<source>`，以及原始 `.png` 作为 `<img>` 回退。
+
+## 响应式图像与样式
+
+响应式图像从 astro@5.10.0 起支持。官方说明，它让图片随容器大小调整，并按访问者屏幕尺寸和分辨率提供不同大小。
+
+在 `<Image />` 或 `<Picture />` 上设置响应式属性，Astro 会自动生成所需的 `srcset`、`sizes` 并应用必要样式。如果用 `image.layout` 全局配置，该行为会应用于所有图像组件，以及 Markdown `![]()` 中的本地和远程图片。`public/` 中的图片不会被优化，也不支持响应式图像。
+
+官方也提醒了代价：一张响应式图片会生成多个尺寸；预渲染页面在构建期生成，图片多时会增加构建时间；按需渲染页面在访问时生成，不影响构建时间，但会增加转换次数，可能产生额外费用。
+
+`constrained` 和 `full-width` 布局会应用样式，让图片随容器调整。可以通过 `image.responsiveStyles: true` 全局应用少量样式，默认值是 `false`；不启用这些样式时，图片不会自动成为响应式。默认样式使用 `:where()` 伪类，特异性为 0，很容易用自己的 CSS 覆盖；`<Image />` 和 `<Picture />` 还支持 `fit` 和 `position` 属性逐个覆盖 `object-fit` 与 `object-position`。
+
+官方还提醒，Tailwind 4 使用级联层，其规则特异性总是低于不使用层的规则，因此 Astro 的响应式样式会优先于 Tailwind 规则；想用 Tailwind 控制，就不要启用 Astro 的默认响应式样式。
+
+## SVG 组件与自定义图像组件
+
+从 astro@5.7.0 起，Astro 允许导入 `.svg` 文件并将其作为 Astro 组件使用，SVG 内容会内联进 HTML。
+
+```astro title="src/components/MyAstroComponent.astro"
+---
+import Logo from "./path/to/svg/file.svg";
+---
+<Logo />
+```
+
+默认导入当作 Astro 组件使用，所以标签名要用大写约定。可以传 `width`、`height`、`fill`、`stroke` 等原生 `<svg>` 属性；如果原 `.svg` 里已有同名属性，传进去的值会覆盖它。从 astro@5.14.0 起，还可以用 `astro/types` 里的 `SvgComponent` 类型约束 `.svg` 资源。SVG 组件同样不能用在 UI 框架组件里。
+
+需要统一图片样式时，可以把 `<Image />` 或 `<Picture />` 包进一个自定义 Astro 组件，只设置一次默认属性和样式。
+
+```astro title="src/components/BlogPostImage.astro"
+---
+import { Image } from "astro:assets";
+
+const { src, ...attrs } = Astro.props;
+---
+<Image src={src} {...attrs} />
+<style>
+  img {
+    margin-block: 2.5rem;
+    border-radius: 0.75rem;
+  }
+</style>
+```
+
+## 原生 `<img>` 与何时选它
+
+原生 `<img>` 标签接受所有 HTML 属性，唯一必需的是 `src`，但官方强烈建议写上 `alt`。这些图片不会被处理或优化。
+
+`src/` 中的本地图片必须先导入，导入资源符合 `ImageMetadata` 类型，包含 `src`、`width`、`height`、`format`，可以用自带的宽高避免 CLS。`public/` 图片写相对 `public` 的路径；远程图片写完整 URL。
+
+官方给出的选择建议是：能用 `<Image />` 就优先用，因为它会优化图片并推断宽高；只有以下情况才用原生 `<img>`：
+
+- 不支持的图片格式；
+- 不想让 Astro 优化图片；
+- 需要在客户端动态访问和修改 `src`。
+
+## CMS、CDN 与授权远程图像
+
+图像 CDN 与所有 Astro 图像选项兼容：在 `<Image />`、`<img>` 或 Markdown 语法里写完整 URL，要优化远程图片还需要配置授权域或 URL 模式。CDN 也可以提供自己的 SDK 或组件。
+
+授权远程图像用 `image.domains` 和 `image.remotePatterns` 配置，作为额外的安全层。
+
+```js title="astro.config.mjs"
+export default defineConfig({
+  image: {
+    domains: ["astro.build"],
+  },
+});
+```
+
+```js title="astro.config.mjs"
+export default defineConfig({
+  image: {
+    remotePatterns: [{ protocol: "https" }],
+  },
+});
+```
+
+官方说明，来自其他来源的远程图片不会被优化，但用 `<Image />` 组件仍能防止 CLS。
+
+## 内容集合中的图像与 getImage()
+
+内容集合条目可以在 frontmatter 中声明关联图片，写相对于当前文件夹的路径。schema 中的 `image` 助手会验证并导入图片。
+
+```md title="src/content/blog/my-post.md"
+---
+title: "我的第一篇博客文章"
+cover: "./firstpostcover.jpeg"
+coverAlt: "一张山脉后面的日落照片。"
+---
+
+这是一篇博客文章
+```
+
+```ts title="src/content.config.ts"
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+
+const blogCollection = defineCollection({
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      cover: image(),
+      coverAlt: z.string(),
+    }),
+});
+
+export const collections = { blog: blogCollection };
+```
+
+图片会被导入并转换为元数据，可以直接把 `post.data.cover` 传给 `<Image />`、`<img>` 或 `getImage()`。这条 schema 写法可以和[内容集合](/blog/2026-12-24-astro-content-collections)那篇对照看。
+
+`getImage()` 用于生成要在其他地方使用的图片，例如在 API 路由中，或者当你需要 `<Image />`、`<Picture />` 当前不支持的选项时，用它来写自定义图像组件。
+
+## Alt 文本
+
+官方强调图片无障碍的重要性：不是所有用户都以相同方式看图。`alt` 属性在 `<Image />` 和 `<Picture />` 上是必需的，不提供会得到错误提示。纯装饰性图片应设置 `alt=""`，让屏幕阅读器忽略。
+
+## 默认图像服务与资源缓存
+
+`astro:assets` 默认使用 Sharp 作为图像服务，可以通过 `image.service` 配置。官方提醒，使用 pnpm 这类严格包管理器时，即使 Sharp 已是 Astro 依赖，也可能需要手动安装。
+
+如果适配器不支持 Sharp（例如 Deno、Cloudflare），可以配置 `passthroughImageService()` 作为 no-op 透传服务。此时 Astro 不做任何图像转换，但仍能使用 `astro:assets` 的其他好处：避免 CLS、强制 `alt`、一致的创作体验。
+
+```js title="astro.config.mjs"
+import { defineConfig, passthroughImageService } from "astro/config";
+
+export default defineConfig({
+  image: {
+    service: passthroughImageService(),
+  },
+});
+```
+
+构建期间，Astro 会把本地和授权远程图片处理后的资源存进缓存目录，默认是 `./node_modules/.astro`，可以用 `cacheDir` 修改。保留缓存目录就能在多次构建之间复用资源，缩短构建时间、减少带宽。
+
+远程图片的缓存按 HTTP 缓存规则和远程服务器的 `Cache-Control` 标头管理。重新验证（astro@5.1.0 起）会检查过期图片是否仍然有效：服务器需发送 `Last-Modified` 和/或 `Etag`，并支持 `If-Modified-Since` 和 `If-None-Match`；服务端确认仍然有效时复用缓存，否则重新下载。
+
+## 和本站相关
+
+本站是 Next.js 项目，图片主要放在 `public/` 下，通过 `content-images.mjs`、`image-manifest.mjs` 等脚本和清单管理，页面里用 `next/image` 渲染，并在 `prebuild` 里跑 `images:check`。
+
+对照来看，本站的 `public/` 图片加清单校验，类似 Astro 的 `public/` 原样输出；Astro 更强调把本地图片放进 `src/` 交给 `<Image />` 做尺寸与格式转换。如果以后迁移到 Astro，现有 `public/` 图片可以继续原样服务，新的封面和插图则适合放 `src/assets/`，走 `image()` schema 和 `<Image />`、`<Picture />` 处理。
+
+官方关于 `alt` 必填和防 CLS 的规则，也和本站通过图片清单、显式宽高来避免布局偏移的思路一致。
+
+## 下一步
+
+这一篇覆盖了图像指南的主干。后续笔记可以继续看：
+
+1. MDX：组件、JSX 表达式与配置；
+2. Actions 与 Sessions；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)

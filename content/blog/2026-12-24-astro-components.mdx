@@ -1,0 +1,378 @@
+---
+title: "Astro 组件：脚本、模板、Props 与插槽"
+date: "2026-12-24"
+summary: >-
+  前面几篇看过了页面、路由、中间件、国际化、预获取与视图过渡。这一篇回到最基础的构建单元：Astro 组件怎样由组件脚本和组件模板组成，模板能写什么，props 如何声明与取默认值，默认插槽、命名插槽、回退内容和插槽传递如何工作，以及 HTML 组件与 .astro 组件的差别。
+tags:
+  - "Astro"
+  - "组件"
+  - "模板语法"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 11
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part eleven of the Astro study notes: components. This note covers the two parts of an .astro component (script and template), template syntax, props and Props typing, default, named and passed slots, slot fallbacks, and the limits of HTML components."
+---
+
+前面几篇分别整理了[页面](/blog/2026-12-24-astro-pages)、[路由](/blog/2026-12-24-astro-routing)、[中间件](/blog/2026-12-24-astro-middleware)、[国际化](/blog/2026-12-24-astro-i18n)、[预获取](/blog/2026-12-24-astro-prefetch)和[视图过渡动画](/blog/2026-12-24-astro-view-transitions)。
+
+这一篇沿着官方 [Astro 组件](https://docs.astro.build/zh-cn/basics/astro-components/) 指南，回到 Astro 项目里最基础的构建单元。
+
+> **一句话结论：Astro 组件是后缀为 `.astro` 的纯 HTML 模板组件，默认不在客户端渲染。它由 `---` 围起来的组件脚本和下面的组件模板组成，通过 `Astro.props` 接收参数，用 `<slot />` 接收子内容，最终在构建时或按需输出 HTML。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「Astro 组件」页，并用「页面」「Astro 语法参考」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 组件是什么
+
+官方文档把 Astro 组件定义为 Astro 项目的基础构建模块。它们是纯 HTML、无需客户端运行时的模板组件，文件名后缀是 `.astro`。
+
+官方还提醒：如果你了解 HTML，就已经足够编写第一个 Astro 组件。
+
+组件可以很小，比如一组 `<meta>` 标签；也可以是可复用的 UI 元素，比如标题卡片；还可以是整个页面布局，或者当它位于 `src/pages/` 下时，本身就是一整个页面。
+
+最重要的一点是，Astro 组件**不会在客户端渲染**。它们在构建时或按需渲染为 HTML。写在组件 frontmatter 里的 JavaScript 代码，最终都会从发送到浏览器的页面中删除。
+
+当组件确实需要客户端交互时，可以添加标准 HTML `<script>` 标签，或者使用 UI 框架组件作为「客户端群岛」。
+
+**我的理解**：组件默认是「只输出 HTML」，这解释了为什么 Astro 组件能写得像普通 HTML 模板，而不用担心在浏览器里多背一份运行时。
+
+## 组件由哪两部分组成
+
+Astro 组件分为两个主要部分：组件脚本和组件模板。
+
+```astro title="src/components/EmptyComponent.astro"
+---
+// 组件脚本（JavaScript）
+---
+<!-- 组件模板（HTML + JS 表达式）-->
+```
+
+### 组件脚本
+
+Astro 使用代码围栏（`---`）来识别组件脚本。如果你写过 Markdown，可以把它理解为类似 frontmatter 的概念，Astro 的组件脚本灵感正来自这里。
+
+组件脚本里可以写渲染模板所需的 JavaScript 代码，例如：
+
+- 导入其他 Astro 组件；
+- 导入 React 等其他框架组件；
+- 导入 JSON 等数据；
+- 从 API 或数据库获取内容；
+- 创建模板里要引用的变量。
+
+```astro title="src/components/MyComponent.astro"
+---
+import SomeAstroComponent from "../components/SomeAstroComponent.astro";
+import SomeReactComponent from "../components/SomeReactComponent.jsx";
+import someData from "../data/pokemon.json";
+
+// 访问传入的组件参数，如 <X title="Hello, World"/>
+const { title } = Astro.props;
+
+// 获取外部数据，甚至可以从私有 API 和数据库中获取
+const data = await fetch("SOME_SECRET_API_URL/users").then((r) => r.json());
+---
+<!-- 你的模板在这！ -->
+```
+
+官方说明，代码围栏把 JavaScript 围了起来，它不会逃到前端应用里，也不会落入用户手中。因此可以在这里安全地写昂贵或敏感的代码，比如调用私人数据库。
+
+官方也注明，Astro 组件脚本是 TypeScript。
+
+### 组件模板
+
+组件模板在组件脚本下面，决定组件的 HTML 输出。
+
+直接写普通 HTML，它就会在导入并使用的 Astro 页面中呈现出来。除此之外，模板语法还支持 JavaScript 表达式、Astro `<style>` 和 `<script>` 标签、导入的组件以及特殊的 Astro 指令。
+
+```astro title="src/components/MyFavoritePokemon.astro"
+---
+import Banner from "../components/Banner.astro";
+import Avatar from "../components/Avatar.astro";
+import ReactPokemonComponent from "../components/ReactPokemonComponent.jsx";
+
+const myFavoritePokemon = [];
+const { title } = Astro.props;
+---
+<!-- 支持 HTML 注释！ -->
+{/* JS 注释语法也是有效的！ */}
+<Banner />
+<h1>你好，世界！</h1>
+<p>{title}</p>
+<!-- 延迟组件渲染并提供回退加载内容： -->
+<Avatar server:defer>
+  <svg slot="fallback" class="generic-avatar" transition:name="avatar">
+    ...
+  </svg>
+</Avatar>
+<!-- 包含了使用 `client:` 指令以进行水合的其他 UI 框架组件： -->
+<ReactPokemonComponent client:visible />
+<!-- 混合 HTML 和 JavaScript 表达式，类似于 JSX： -->
+<ul>
+  {
+    myFavoritePokemon.map((data) => (
+      <li>{data.name}</li>
+    ))
+  }
+</ul>
+<!-- 使用模板指令从多个字符串甚至对象来构建类名： -->
+<p class:list={["add", "dynamic", { classNames: true }]} />
+```
+
+**我的理解**：模板里的 JSX 风格表达式来自组件脚本，而不是浏览器里的运行时。水合与延迟渲染只在显式加上 `client:` 或 `server:` 指令时才发生。
+
+## 基于组件的设计
+
+官方说明，组件的设计目标就是可复用和可组合。你可以在一个组件里使用其他组件，逐步搭出更复杂的 UI。
+
+例如，`Button` 组件可以用来组成 `ButtonGroup` 组件：
+
+```astro title="src/components/ButtonGroup.astro"
+---
+import Button from "./Button.astro";
+---
+<div>
+  <Button title="按钮 1" />
+  <Button title="按钮 2" />
+  <Button title="按钮 3" />
+</div>
+```
+
+## 组件参数
+
+Astro 组件可以定义并接收参数，然后在组件模板中使用这些参数，例如渲染 HTML。参数从全局 `Astro.props` 对象中读取。
+
+```astro title="src/components/GreetingHeadline.astro"
+---
+// 使用：<GreetingHeadline greeting="你好" name="朋友" />
+const { greeting, name } = Astro.props;
+---
+<h2>{greeting}，{name}!</h2>
+```
+
+在其他 Astro 组件、布局或页面中导入并渲染时，把 props 作为属性传入。
+
+```astro title="src/components/GreetingCard.astro"
+---
+import GreetingHeadline from "./GreetingHeadline.astro";
+
+const name = "Astro";
+---
+<h1>Greeting Card</h1>
+<GreetingHeadline greeting="嗨" name={name} />
+<p>希望你有美好的一天！</p>
+```
+
+也可以用 TypeScript 的 `interface Props` 定义参数类型。Astro 会自动在 frontmatter 中找到 `Props` 接口，并给出类型提示和错误检查。解构时还可以给参数默认值。
+
+```astro title="src/components/GreetingHeadline.astro"
+---
+interface Props {
+  name: string;
+  greeting?: string;
+}
+
+const { greeting = "你好", name } = Astro.props;
+---
+<h2>{greeting}，{name}!</h2>
+```
+
+当没有传入组件参数时，就会使用默认值。
+
+```astro title="src/components/GreetingHeadline.astro"
+---
+const { greeting = "你好", name = "宇航员" } = Astro.props;
+---
+<h2>{greeting}，{name}!</h2>
+```
+
+## 插槽
+
+`<slot />` 元素是外部 HTML 内容的占位符，用来把其他文件里的子元素注入到组件模板中。
+
+默认情况下，传递给组件的所有子元素都会呈现在 `<slot />` 中。
+
+```astro title="src/components/Wrapper.astro"
+---
+import Header from "./Header.astro";
+import Logo from "./Logo.astro";
+import Footer from "./Footer.astro";
+
+const { title } = Astro.props;
+---
+<div id="content-wrapper">
+  <Header />
+  <Logo />
+  <h1>{title}</h1>
+  <slot /> <!-- 子项会在这 -->
+  <Footer />
+</div>
+```
+
+```astro title="src/pages/fred.astro"
+---
+import Wrapper from "../components/Wrapper.astro";
+---
+<Wrapper title="Fred 的页面">
+  <h2>关于 Fred 的一切</h2>
+  <p>这里有一些关于 Fred 的东西。</p>
+</Wrapper>
+```
+
+官方指出，props 是传给组件、可在整个组件中通过 `Astro.props` 使用的属性；而 slots 是在写入位置上呈现子 HTML 元素。
+
+官方也强调，这种模式正是 Astro 布局组件的基础：用布局标签把整个页面内容围起来，交给组件在公共页面元素中渲染。更多访问和渲染插槽内容的方法，可以看 `Astro.slots` 工具函数。
+
+### 命名插槽
+
+Astro 组件也可以有命名插槽，允许你只把带有对应插槽名的 HTML 元素放到指定位置。
+
+```astro title="src/components/Wrapper.astro"
+---
+import Header from "./Header.astro";
+import Logo from "./Logo.astro";
+import Footer from "./Footer.astro";
+
+const { title } = Astro.props;
+---
+<div id="content-wrapper">
+  <Header />
+  <!-- 带有 `slot="after-header"` 属性的子项在这 -->
+  <slot name="after-header" />
+  <Logo />
+  <h1>{title}</h1>
+  <!-- 没有 `slot` 或有 `slot="default"` 属性的子项在这 -->
+  <slot />
+  <Footer />
+  <!-- 带有 `slot="after-footer"` 属性的子项在这 -->
+  <slot name="after-footer" />
+</div>
+```
+
+要把 HTML 内容注入指定插槽，只需在子元素上使用 `slot` 属性写上插槽名。其余子元素会进入默认的 `<slot />`。
+
+```astro title="src/pages/fred.astro"
+---
+import Wrapper from "../components/Wrapper.astro";
+---
+<Wrapper title="Fred 的页面">
+  <img src="https://my.photo/fred.jpg" slot="after-header" />
+  <h2>关于 Fred 的一切</h2>
+  <p>这里有一些关于 Fred 的东西。</p>
+  <p slot="after-footer">版权所有 2022</p>
+</Wrapper>
+```
+
+如果要把多个 HTML 元素传入同一个插槽，又不想额外包一层 `<div>`，可以在 Astro 的 `<Fragment />` 组件上使用 `slot=""` 属性。
+
+```astro title="src/components/StockTable.astro"
+---
+import CustomTable from "./CustomTable.astro";
+---
+<CustomTable>
+  <Fragment slot="header">
+    <tr><th>产品名称</th><th>库存单位</th></tr>
+  </Fragment>
+  <Fragment slot="body">
+    <tr><td>人字拖</td><td>64</td></tr>
+    <tr><td>靴子</td><td>32</td></tr>
+    <tr><td>运动鞋</td><td class="text-red-500">0</td></tr>
+  </Fragment>
+</CustomTable>
+```
+
+官方有两点限制：
+
+- 命名插槽必须是组件的直接子级，不能通过嵌套元素传递。
+- Astro 不支持动态生成插槽名称，例如在 `map` 函数里生成。如果 UI 框架组件需要这个功能，应在框架内部生成动态插槽。
+
+另外，命名插槽也可以传递给 UI 框架组件。
+
+### 插槽回退内容
+
+插槽可以渲染回退内容。没有匹配的子元素传入时，`<slot />` 会呈现它自己的占位子元素。
+
+```astro
+<slot>
+  <p>当没有子项传入插槽时使用此回退</p>
+</slot>
+```
+
+官方特别区分了两种情况：只有当没有匹配的元素传入时，回退内容才会显示；如果插槽元素存在但没有内容传入，Astro 会传入一个空的插槽，此时不能把回退内容当作默认内容使用。
+
+### 传递插槽
+
+插槽还可以继续传给其他组件，这在嵌套布局时很有用。
+
+```astro title="src/layouts/BaseLayout.astro"
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+```astro title="src/layouts/HomeLayout.astro"
+---
+import BaseLayout from "./BaseLayout.astro";
+---
+<BaseLayout>
+  <slot name="head" slot="head" />
+  <slot />
+</BaseLayout>
+```
+
+在 `<slot />` 上同时使用 `name` 和 `slot` 属性，就能把具名插槽继续传给另一个组件。这样，传给 `HomeLayout` 的默认插槽和 `head` 插槽也会继续传给 `BaseLayout`。
+
+## HTML 组件
+
+Astro 也支持把 `.html` 文件当作组件导入使用，或者放进 `src/pages/` 当作页面。复用一个没有使用框架的现有站点，或者希望组件不带动态功能时，可以使用 HTML 组件。
+
+但 HTML 组件必须只包含有效 HTML，因此少了 `.astro` 组件的关键功能：
+
+- 不支持 frontmatter、服务端导入或动态表达式；
+- 任何 `<script>` 标签都不会被打包，默认按带有 `is:inline` 指令处理；
+- 只能引用 `public/` 文件夹里的资源。
+
+官方注明，HTML 组件内的 `<slot />` 元素会像在 Astro 组件中那样工作；如果要使用 HTML Web Component 的 `<slot>`，请给元素加上 `is:inline`。
+
+**我的理解**：`.html` 组件适合迁移旧站点里现成的片段。需要 props、导入或表达式时，就应该改用 `.astro`，而不是在 HTML 里绕路。
+
+## 和本站相关
+
+本站不是 Astro 项目，博客正文来自 `content/blog/` 下的 MDX，再由 Next.js 组件渲染。这个概念可以和本站对照看：本站把正文交给 MDX 和注册好的组件，Astro 则把组件脚本、模板和插槽放在同一个 `.astro` 文件里。
+
+如果以后用 Astro 组织内容，页面外壳适合放进布局；可复用的提示、卡片这类片段适合做成组件，通过 props 和插槽传内容。这样和本站现在用 frontmatter schema 约束内容、用组件承载展示的分工是一致的。
+
+## 下一步
+
+这一篇覆盖了 Astro 组件指南的主干。后续笔记可以继续看：
+
+1. 布局：页面外壳、Markdown 布局与嵌套布局；
+2. 内容集合：schema、查询与渲染；
+3. 样式与脚本在组件里的处理方式；
+4. UI 框架组件与水合指令。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)

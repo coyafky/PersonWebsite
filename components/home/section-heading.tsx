@@ -21,7 +21,14 @@ export function SectionHeading({
   return (
     <header className="home-section-heading">
       <div className="home-section-heading-main">
-        <Heading level={2} id={id}>{title}</Heading>
+        <div className="home-section-title-row">
+          <Heading level={2} id={id}>{title}</Heading>
+          {action ? (
+            <Link className="home-section-action" href={action.href} color="accent" type="body">
+              {action.label} <span aria-hidden="true">→</span>
+            </Link>
+          ) : null}
+        </div>
         {note ? (
           <Text as="p" color="secondary" className="home-section-note">
             {note}
@@ -29,11 +36,6 @@ export function SectionHeading({
         ) : null}
         {children}
       </div>
-      {action ? (
-        <Link className="home-section-action" href={action.href} color="accent" type="body">
-          {action.label} <span aria-hidden="true">→</span>
-        </Link>
-      ) : null}
     </header>
   );
 }

@@ -1,0 +1,310 @@
+---
+title: "Astro 中的 Markdown：导入、插件与独立页面"
+date: "2026-12-24"
+summary: >-
+  第 4 篇整理页面时提过 Markdown 页面，第 15 篇整理内容集合时也涉及 Markdown 条目。这一篇沿着官方「Astro 中的 Markdown」指南展开：本地 Markdown 的组织方式，文件导入与内容集合查询的区别，<Content /> 与可用属性，标题 ID，remark 与 rehype 插件，单独的 Markdown 页面与 layout 属性，以及远程 Markdown 的限制。
+tags:
+  - "Astro"
+  - "Markdown"
+  - "remark"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 16
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part sixteen of the Astro study notes: Markdown in Astro. This note covers organizing Markdown files, file imports versus content collection queries, the Content component and available properties, heading IDs, remark and rehype plugins, standalone Markdown pages with the layout property, and requesting remote Markdown."
+---
+
+上一篇整理了 [Astro 内容集合](/blog/2026-12-24-astro-content-collections)，再往前第 4 篇[Astro 页面](/blog/2026-12-24-astro-pages)和第 12 篇[Astro 布局](/blog/2026-12-24-astro-layouts)也提到过 Markdown 与 MDX。
+
+这一篇沿着官方 [Astro 中的 Markdown](https://docs.astro.build/zh-cn/guides/markdown-content/) 指南，整理 Astro 内置的 Markdown 支持与边界。
+
+> **一句话结论：Astro 内置 Markdown 支持，文件可以带 YAML 或 TOML frontmatter；本地 Markdown 能放在 `src/` 任意位置，放进 `src/pages/` 会自动生成页面。内容可以通过 `import` 文件导入或内容集合查询来使用，用 `<Content />` 渲染正文；Markdown 插件基于 remark，额外能力还可以通过 `@astrojs/mdx` 集成用 MDX 扩展。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「Astro 中的 Markdown」页，并用「内容集合」「页面」「布局」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 组织 Markdown 文件
+
+官方说明，Astro 支持 Markdown 文件，文件可以包含 YAML 或 TOML frontmatter，用来定义标题、描述、标签等自定义属性。内容按 GitHub 风格的 Markdown 编写，再在 `.astro` 组件中渲染。
+
+本地 Markdown 文件可以保存在 `src/` 目录中的任何位置；放在 `src/pages/` 目录下的 Markdown 文件会自动生成页面。
+
+Markdown 内容和 frontmatter 属性可以通过两种方式在组件中使用：本地文件导入，或者用内容集合助手函数查询和渲染。
+
+官方提示，如果需要在 Markdown 里包含组件和 JSX 表达式，要添加 `@astrojs/mdx` 集成，改用 MDX 编写内容。
+
+## 文件导入与内容集合查询
+
+单个本地 Markdown 文件可以用 `import` 导入 `.astro` 组件；一次查询多个文件可以用 Vite 的 `import.meta.glob()`。导入后，Markdown 导出的数据都能在组件里使用。
+
+如果有一组相关的 Markdown 文件，官方建议把它们定义为集合。集合可以用内容聚焦的 API 查询和渲染内容，替代文件导入，还能把文件放在文件系统任意位置或使用远程存储；定义 schema 后还能获得编辑器验证、类型安全和智能提示。
+
+```md title="src/pages/posts/great-post.md"
+---
+title: '有史以来最好的文章'
+author: 'Ben'
+---
+
+这是我的 _很棒_ 的文章！
+```
+
+```astro title="src/pages/my-posts.astro"
+---
+import * as greatPost from "./posts/great-post.md";
+
+const posts = Object.values(
+  import.meta.glob("./posts/*.md", { eager: true }),
+);
+---
+<p>{greatPost.frontmatter.title}</p>
+<p>作者：{greatPost.frontmatter.author}</p>
+{greatPost.compiledContent()}
+
+<p>文章归档：</p>
+<ul>
+  {posts.map((post) => (
+    <li><a href={post.url}>{post.frontmatter.title}</a></li>
+  ))}
+</ul>
+```
+
+**我的理解**：单个零散文件用导入最直接；成组、结构相同的内容交给集合，这一点和第 15 篇的「什么时候创建集合」是一回事。
+
+## 可用属性
+
+### 内容集合查询返回的数据
+
+用 `getCollection()` 或 `getEntry()` 查询集合时，frontmatter 属性在 `data` 对象里，例如 `post.data.title`；`body` 是原始、未编译的 Markdown 正文字符串。
+
+官方注明，`render()` 返回 Markdown 正文内容、生成的标题列表，以及应用 remark 或 rehype 插件修改后的 frontmatter 对象。
+
+### 导入 Markdown 导出的属性
+
+用 `import` 或 `import.meta.glob()` 导入时，可用的导出属性有：
+
+| 属性 | 含义 |
+| --- | --- |
+| `file` | 绝对文件路径 |
+| `url` | 如果是页面，则是页面的 URL |
+| `frontmatter` | YAML frontmatter 中定义的任何数据 |
+| `<Content />` | 返回文件完整渲染内容的组件 |
+| `rawContent()` | 返回原始 Markdown 字符串的函数 |
+| `compiledContent()` | 异步函数，返回编译后的 HTML 字符串 |
+| `getHeadings()` | 异步函数，返回 `{ depth: number; slug: string; text: string }[]` 形式的标题数组 |
+
+官方示例里，`Astro.props` 会包含 `file`、`url`、`frontmatter`、`getHeadings`、`rawContent`、`compiledContent`。每个标题的 `slug` 对应生成的标题 ID，可用于锚点链接。
+
+### `<Content />` 组件
+
+从 Markdown 文件导入 `Content` 即可使用 `<Content />` 组件，它返回文件的完整正文并渲染为 HTML，也可以重命名为喜欢的组件名。
+
+```astro title="src/pages/content.astro"
+---
+// 导入语句
+import { Content as PromoBanner } from "../components/promoBanner.md";
+
+// 集合查询
+import { getEntry, render } from "astro:content";
+
+const product = await getEntry("products", "shirt");
+const { Content } = await render(product);
+---
+<h2>今日促销</h2>
+<PromoBanner />
+<p>促销截止至：{product.data.saleEndDate.toDateString()}</p>
+<Content />
+```
+
+## 标题 ID
+
+Markdown 标题会自动获得锚点链接，方便直接跳到页面某个部分。官方说明，Astro 基于 `github-slugger` 生成标题 ID，示例里的 `## 简介` 生成 `#简介` 这样的锚点。
+
+Astro 会把 `id` 属性注入 Markdown 和 MDX 文件的所有标题元素（`<h1>` 到 `<h6>`）。无论用文件导入还是内容集合查询，都可以从 `getHeadings()` 拿到这些数据。
+
+可以用注入 `id` 属性的 rehype 插件（例如 `rehype-slug`）自定义标题 ID，自定义 ID 会替换 Astro 默认 ID，并反映在 HTML 输出和 `getHeadings()` 数组中。
+
+默认情况下，Astro 会在 rehype 插件运行后注入 `id` 属性。如果某个自定义 rehype 插件需要访问 Astro 注入的 ID，可以从 `@astrojs/markdown-remark` 导入 `rehypeHeadingIds` 并放在依赖它的插件之前。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import { otherPluginThatReliesOnHeadingIDs } from "some/plugin/source";
+
+export default defineConfig({
+  markdown: {
+    rehypePlugins: [rehypeHeadingIds, otherPluginThatReliesOnHeadingIDs],
+  },
+});
+```
+
+## Markdown 插件
+
+官方说明，Astro 的 Markdown 支持由 remark 提供，目前不支持 Pandoc、markdown-it 等其他 Markdown 解析器。Astro 默认应用 GitHub 风格的 Markdown 和 SmartyPants 插件，可以生成可点击链接、格式化引用和破折号等。
+
+可以在 `astro.config.mjs` 中自定义 remark 的解析方式，也可以添加第三方 remark 和 rehype 插件，用来生成目录、表情符号标签或添加样式等。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import remarkToc from "remark-toc";
+import { rehypeAccessibleEmojis } from "rehype-accessible-emojis";
+
+export default defineConfig({
+  markdown: {
+    remarkPlugins: [[remarkToc, { heading: "toc", maxDepth: 3 }]],
+    rehypePlugins: [rehypeAccessibleEmojis],
+  },
+});
+```
+
+给插件传选项对象时，把插件和选项写成嵌套数组。
+
+### 用插件修改 frontmatter
+
+可以用 remark 或 rehype 插件为所有 Markdown 和 MDX 文件添加 frontmatter 属性：在插件里把自定义属性写到 `file.data.astro.frontmatter` 上。
+
+```js title="example-remark-plugin.mjs"
+export function exampleRemarkPlugin() {
+  // 所有 remark 和 rehype 插件都返回一个单独的函数
+  return function (tree, file) {
+    file.data.astro.frontmatter.customProperty = "Generated property";
+  };
+}
+```
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import { exampleRemarkPlugin } from "./example-remark-plugin.mjs";
+
+export default defineConfig({
+  markdown: {
+    remarkPlugins: [exampleRemarkPlugin],
+  },
+});
+```
+
+官方提示，`data.astro.frontmatter` 包含给定 Markdown 或 MDX 文档的所有属性（astro@2.0.0 起），可以修改已有属性，也可以基于现有 frontmatter 计算新属性。插件也可以配到 MDX 集成里。之后导入 Markdown 或在布局的 `Astro.props.frontmatter` 中都能读到这个属性。
+
+### 从 MDX 扩展 Markdown 配置
+
+MDX 集成默认会扩展现有的 Markdown 配置。要覆盖某个选项，就在 MDX 配置里写等效项。官方示例里，`syntaxHighlight` 从 Markdown 继承，但 MDX 配置了自己的 `remarkPlugins` 后，Markdown 的 `remarkPlugins` 会被忽略，只应用 MDX 的那一组；`gfm: false` 则覆盖 Markdown 的设置。
+
+如果不想让 MDX 继承 Markdown 配置，把 `extendMarkdownConfig` 设为 `false`。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+
+export default defineConfig({
+  markdown: {
+    remarkPlugins: [remarkPlugin],
+  },
+  integrations: [
+    mdx({
+      // Markdown 配置现在被忽略
+      extendMarkdownConfig: false,
+      // 没有 `remarkPlugins` 应用
+    }),
+  ],
+});
+```
+
+## 单独的 Markdown 页面
+
+`src/pages/` 目录中的任何受支持文件都会被当作页面。把 Markdown 文件放进该目录或其子目录，Astro 会按路径自动生成路由，并渲染为 HTML 页面，同时自动加上 `<meta charset="utf-8">`。
+
+```md title="src/pages/page-1.md"
+---
+title: 你好，世界
+---
+
+# 嗨！
+
+这个 Markdown 文件在 `your-domain.com/page-1/` 创建了一个页面。
+```
+
+官方提示，内容集合和导入 Markdown 到组件提供了更多渲染功能，是处理大部分内容的推荐方法；单独的 Markdown 页面适合往 `src/pages/` 里放单个文件、自动建页面的简单场景。
+
+### Frontmatter layout 属性
+
+单个 Markdown 页面的功能有限，Astro 提供了特殊的 `layout` frontmatter 属性，写布局组件的相对路径。官方注明，`layout` 在使用内容集合查询和渲染 Markdown 时不是特殊属性，也不保证在预期用例之外得到支持。
+
+布局组件是常规 Astro 组件，通过 `Astro.props` 能拿到自动提供的详细属性，例如 `Astro.props.frontmatter` 访问 Markdown 的 frontmatter。
+
+```md title="src/pages/posts/post-1.md"
+---
+layout: ../../layouts/BlogPostLayout.astro
+title: Astro 简介
+author: Himanshu
+description: 发现 Astro 的魅力之所在！
+---
+
+这是一篇使用 Markdown 编写的文章。
+```
+
+```astro title="src/layouts/BlogPostLayout.astro"
+---
+const { frontmatter } = Astro.props;
+---
+<html>
+  <head>
+    <meta charset="utf-8" /> <!-- 不再默认添加 -->
+  </head>
+  <body>
+    <h1>{frontmatter.title}</h1>
+    <h2>文章作者：{frontmatter.author}</h2>
+    <p>{frontmatter.description}</p>
+    <slot /> <!-- Markdown 内容被注入到这里 -->
+  </body>
+</html>
+```
+
+官方特别提醒，使用 `layout` frontmatter 属性时，布局里必须包含 `<meta charset="utf-8">`，因为 Astro 不再自动添加它。布局里也可以为 Markdown 设置样式。更多细节可以回看第 12 篇[布局](/blog/2026-12-24-astro-layouts)。
+
+## 请求远程 Markdown
+
+官方明确说明，Astro 内置的 Markdown 处理器无法处理远程 Markdown 内容。
+
+要在内容集合里使用远程 Markdown，可以构建自定义加载器，调用 `renderMarkdown()` 函数渲染内容。要直接获取远程 Markdown 并渲染为 HTML，需要自己从 npm 安装并配置 Markdown 解析器，例如 `marked`，再配合 `set:html` 输出。
+
+官方提醒，这样做不会继承任何 Astro 内置 Markdown 配置，实现前应了解限制，并优先考虑用内容集合加载器。
+
+**我的理解**：远程 Markdown 要么走集合加载器复用 `renderMarkdown()`，要么彻底自己接管解析。两条路的配置和插件行为不一样，不能默认它们等价。
+
+## 和本站相关
+
+本站博客同样以 Markdown/MDX 为源头：`content/blog/` 下的文件由 `gray-matter` 解析 frontmatter，再由 Zod schema 校验，MDX 正文由 Next.js 渲染，并能使用注册好的局部组件（Callout、CodeBlock 等）。
+
+对照来看，本站的 frontmatter 校验对应的是 Astro 集合的 schema；本站 MDX 里直接使用组件的方式，对应 Astro 需要 `@astrojs/mdx` 才能做到的组件与 JSX 表达式。插件方面也能对上：本站的渲染管线用了 `remark-gfm`、`rehype-slug`、`rehype-autolink-headings` 和 `rehype-pretty-code`，标题 slug 与 Astro 一样基于 `github-slugger`。
+
+如果以后迁移到 Astro，成组博客内容应走内容集合；单篇实验或静态说明页可以放进 `src/pages/` 作为 Markdown 页面，但记得在布局里补上 `<meta charset="utf-8">`。
+
+## 下一步
+
+这一篇覆盖了 Markdown 内容指南的主干。后续笔记可以继续看：
+
+1. MDX：组件、JSX 表达式与配置；
+2. Actions 与 Sessions；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)

@@ -61,20 +61,27 @@
 
 .home-section-heading {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   padding-bottom: var(--space-5);
   border-bottom: 1px solid var(--home-border);
   margin-bottom: var(--space-6);
 }
 
 .home-section-heading-main {
-  max-width: 640px;
+  width: 100%;
+}
+
+.home-section-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
 }
 
 .home-section-heading h2 {
-  margin: var(--space-2) 0 0;
+  margin: 0;
   font-size: clamp(22px, 2.4vw, var(--text-xl));
   line-height: 1.25;
   font-weight: 600;
@@ -89,8 +96,8 @@
 
 .home-section-action {
   flex: none;
-  font-size: 14px;
-  color: var(--home-accent);
+  font-size: 13px;
+  color: var(--home-muted);
   white-space: nowrap;
 }
 
@@ -746,9 +753,10 @@
 
 .home-lab-column-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
+  justify-content: flex-start;
+  gap: var(--space-2) var(--space-3);
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--home-border);
   margin-bottom: var(--space-3);
@@ -847,18 +855,6 @@
 
 .home-lab-work-grid a:hover .home-lab-work-title {
   color: var(--home-accent);
-}
-
-.home-lab-foot {
-  margin: var(--space-4) 0 0;
-  font-size: 12px;
-  color: var(--home-muted);
-}
-
-.home-lab-foot a {
-  color: var(--home-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .home-lab-empty {

@@ -1,0 +1,365 @@
+{
+  "id": 2,
+  "title": "Home",
+  "slug": "home",
+  "hero": {
+    "nodes": [
+      {
+        "type": "heading",
+        "format": "",
+        "tag": "h1",
+        "children": [
+          {
+            "type": "text",
+            "text": "Payload Website Template",
+            "format": 0
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "format": "",
+        "children": [
+          {
+            "type": "link",
+            "format": "",
+            "fields": {
+              "url": "/admin",
+              "newTab": false,
+              "linkType": "custom"
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Visit the admin dashboard",
+                "format": 0
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " to begin managing this site's content. The code for this template is completely open-source and can be found ",
+            "format": 0
+          },
+          {
+            "type": "link",
+            "format": "",
+            "fields": {
+              "url": "https://github.com/payloadcms/payload/tree/3.x/templates/website",
+              "newTab": true,
+              "linkType": "custom"
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "on our Github",
+                "format": 0
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ". ",
+            "format": 0
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "All posts",
+        "href": "/posts",
+        "newTab": false
+      },
+      {
+        "label": "Contact",
+        "href": "/contact",
+        "newTab": false
+      }
+    ],
+    "image": {
+      "src": "/api/media/file/image-hero1-8-1400x788.webp",
+      "alt": "Straight metallic shapes with a blue gradient",
+      "width": 1400,
+      "height": 788
+    }
+  },
+  "blocks": [
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h2",
+          "children": [
+            {
+              "type": "text",
+              "text": "Core features",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "Admin Dashboard",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "Manage this site's pages and posts from the ",
+              "format": 0
+            },
+            {
+              "type": "link",
+              "format": "",
+              "fields": {
+                "url": "/admin",
+                "newTab": false,
+                "linkType": "custom"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "admin dashboard",
+                  "format": 0
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "Preview",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "Using versions, drafts, and preview, editors can review and share their changes before publishing them.",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "Page Builder",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "Custom page builder allows you to create unique page, post, and project layouts for any type of content.",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "SEO",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "Editors have complete control over SEO data and site content directly from the ",
+              "format": 0
+            },
+            {
+              "type": "link",
+              "format": "",
+              "fields": {
+                "url": "/admin",
+                "newTab": false,
+                "linkType": "custom"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "admin dashboard",
+                  "format": 0
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "nodes": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "Dark Mode",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "Users will experience this site in their preferred color scheme and each block can be inverted.",
+              "format": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": {
+        "src": "/api/media/file/image-post2-8-1400x788.webp",
+        "alt": "Curving abstract shapes with an orange and blue gradient",
+        "width": 1400,
+        "height": 788
+      },
+      "caption": "Photo by Andrew Kliatskyi on Unsplash."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "body": [
+        {
+          "type": "heading",
+          "format": "",
+          "tag": "h3",
+          "children": [
+            {
+              "type": "text",
+              "text": "This is a call to action",
+              "format": 0
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "format": "",
+          "children": [
+            {
+              "type": "text",
+              "text": "This is a custom layout building block ",
+              "format": 0
+            },
+            {
+              "type": "link",
+              "format": "",
+              "fields": {
+                "url": "/admin",
+                "newTab": false,
+                "linkType": "custom"
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "configured in the admin dashboard",
+                  "format": 0
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "format": 0
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "All posts",
+          "href": "/posts",
+          "newTab": false
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "title": "Factory-direct wheels and industrial components",
+    "description": "Meridian supplies forged and flow-formed alloy wheels and industrial components to distributors and private-label brands worldwide.",
+    "image": {
+      "src": "/api/media/file/image-hero1-8-1200x630.webp",
+      "alt": "Straight metallic shapes with a blue gradient",
+      "width": 1200,
+      "height": 630
+    }
+  }
+}

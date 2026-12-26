@@ -1,0 +1,271 @@
+---
+title: "Astro 端点：从静态 JSON 到按需 API 路由"
+date: "2026-12-24"
+summary: >-
+  第四篇在页面类型表里提到过 .js / .ts 端点，这一篇沿着官方「API 端点」指南展开。静态端点可以在构建时生成 JSON、RSS 或图片；按需端点则会成为请求时执行的 API 路由。文中还会整理 HTTP 方法、请求对象、重定向和两类模式的边界。
+tags:
+  - "Astro"
+  - "API 端点"
+  - "API 路由"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 6
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part six of the Astro study notes: endpoints. Files under src/pages that export GET and return a Response can generate JSON, RSS, or images at build time, or act as on-demand API routes under SSR. This note covers static endpoints, dynamic endpoints, request handling, HTTP methods, redirects, and boundaries."
+---
+
+第四篇[《Astro 页面》](/blog/2026-12-24-astro-pages)在页面类型表里提到过 `.js` 和 `.ts` 端点，但没有展开。
+
+这一篇沿着官方 [API 端点](https://docs.astro.build/zh-cn/guides/endpoints/) 指南，单独看端点是什么、静态和按需两种模式有什么区别，以及常见写法。动态路由的通用规则已在[第五篇](/blog/2026-12-24-astro-routing)展开，这里只补充端点特有的部分。
+
+> **一句话结论：端点就是 `src/pages/` 下导出 HTTP 方法函数的 `.js` 或 `.ts` 文件。静态模式下，Astro 在构建时调用它并生成文件；按需渲染模式下，它变成请求时执行的 API 路由。两种方式都通过返回 `Response` 来输出内容和状态码。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「API 端点」页，并用「页面」「路由」核对边界。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 端点是什么
+
+官方文档把端点描述为自定义的数据出口。你可以用它生成图像、公开 RSS 文档，或者把它当作 API 路由，为站点构建完整的 API。
+
+和页面不同，端点不渲染 HTML。它接收上下文对象，返回 `Response`。
+
+两种运行模式的区别如下。
+
+| 模式 | 调用时机 | 输出 |
+| --- | --- | --- |
+| 静态生成 | 构建时调用 | 生成静态文件 |
+| SSR / 按需渲染 | 每次请求调用 | 实时服务器响应 |
+
+官方说明，静态和 SSR 端点的定义类似，但 SSR 端点支持额外功能。
+
+**我的理解**：可以把端点理解成「没有 HTML 的路由」。页面负责渲染界面，端点负责输出数据。
+
+## 静态文件端点
+
+要创建自定义端点，把 `.js` 或 `.ts` 文件放进 `src/pages/`。
+
+构建过程中，Astro 会删除 `.js` 或 `.ts` 扩展名。因此文件名里要包含最终想要的数据扩展名。例如 `src/pages/data.json.ts` 会被构建为 `/data.json`。
+
+端点导出一个 `GET` 函数。这个函数可以同步，也可以用 `async` 导出。它接收一个类似 Astro 全局属性的上下文对象，并返回 `Response`。
+
+```ts title="src/pages/builtwith.json.ts"
+// 输出：/builtwith.json
+export function GET({ params, request }) {
+  return new Response(
+    JSON.stringify({
+      name: "Astro",
+      url: "https://astro.build/",
+    }),
+  );
+}
+```
+
+Astro 在构建时调用这个函数，并用 `Response` 的 body 生成文件。
+
+官方文档标注，从 `astro@3.0` 开始，返回的 `Response` 对象不再需要包含 `encoding` 属性。
+
+端点也可以输出二进制内容，例如 `.png` 图片。官方示例用 `fetch` 获取图片，再把 `arrayBuffer()` 交给 `Response`。
+
+```ts title="src/pages/astro-logo.png.ts"
+export async function GET({ params, request }) {
+  const response = await fetch(
+    "https://docs.astro.build/assets/full-logo-light.png",
+  );
+  return new Response(await response.arrayBuffer());
+}
+```
+
+可以用 `APIRoute` 类型约束端点函数。
+
+```ts
+import type { APIRoute } from "astro";
+
+export const GET: APIRoute = async ({ params, request }) => {
+  // ...
+};
+```
+
+## 动态端点
+
+端点支持与页面相同的动态路由，通用规则见[第五篇](/blog/2026-12-24-astro-routing)。在静态模式下，把参数用中括号包进文件名，并导出 `getStaticPaths()`。按需渲染的端点直接读取 `params`，不需要 `getStaticPaths()`。
+
+```ts title="src/pages/api/[id].json.ts"
+import type { APIRoute } from "astro";
+
+const usernames = ["张三", "李四", "王五", "赵六"];
+
+export const GET: APIRoute = ({ params, request }) => {
+  const id = params.id;
+  return new Response(
+    JSON.stringify({
+      name: usernames[id],
+    }),
+  );
+};
+
+export function getStaticPaths() {
+  return [
+    { params: { id: "0" } },
+    { params: { id: "1" } },
+    { params: { id: "2" } },
+    { params: { id: "3" } },
+  ];
+}
+```
+
+这会在构建时生成 `/api/0.json`、`/api/1.json`、`/api/2.json` 和 `/api/3.json`。
+
+端点与页面的关键差异是：端点是一个函数，不是组件，因此不支持 `props`。
+
+## 静态端点的 request
+
+所有端点都会接收 `request` 属性。但在静态模式下，你只能访问 `request.url`。
+
+它返回当前端点的完整 URL，工作方式与页面里的 `Astro.request.url` 相同。
+
+```ts title="src/pages/request-path.json.ts"
+import type { APIRoute } from "astro";
+
+export const GET: APIRoute = ({ params, request }) => {
+  return new Response(
+    JSON.stringify({
+      path: new URL(request.url).pathname,
+    }),
+  );
+};
+```
+
+## 服务器端点（API 路由）
+
+静态端点部分描述的内容都可以在 SSR 模式下使用：文件导出一个 `GET` 函数，接收类似 Astro 全局属性的上下文对象。
+
+区别在于，使用按需渲染时，端点会在请求时执行。这样就能使用构建时不可用的能力，并允许你构建 API 路由，监听请求并在服务器上安全执行代码。
+
+默认情况下，`server` 模式的路由按需渲染。在 `static` 模式下，需要按需执行的端点要写 `export const prerender = false`，否则 Astro 会在构建时预渲染它。
+
+```ts title="src/pages/[id].json.js"
+import { getProduct } from "../db";
+
+export async function GET({ params }) {
+  const id = params.id;
+  const product = await getProduct(id);
+
+  if (!product) {
+    return new Response(null, {
+      status: 404,
+      statusText: "Not found",
+    });
+  }
+
+  return new Response(JSON.stringify(product), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+}
+```
+
+服务器端点可以在不导出 `getStaticPaths()` 的情况下访问 `params`。例如请求 `/helmet.json` 时，`params.id` 会被设置为 `helmet`。
+
+返回 `Response` 对象时，可以设置状态码和标头。SSR 模式返回图像时，需要提供 `Content-Type` 头。官方示例用 `Buffer.from(await response.arrayBuffer())` 返回二进制 `.png`，并在 `headers` 中设置 `Content-Type: image/png`。
+
+<Callout type="warning" title="服务器端点需要先启用按需渲染">
+在尝试服务器端点示例前，请确认已经启用按需渲染模式，并且在 `static` 模式下避免了预渲染。官方文档专门给出了这条提醒。
+</Callout>
+
+### HTTP 方法
+
+官方静态端点小节只介绍了 `GET`。下面这些方法属于服务器端点。除了 `GET`，你还可以导出任何 HTTP 方法名作为函数。Astro 收到请求后，会检查请求方法并调用对应的函数。
+
+还可以导出 `ALL` 函数，用来匹配任何没有对应导出函数的方法。
+
+| 导出或情况 | 行为 |
+| --- | --- |
+| `GET` | 处理 GET 请求 |
+| `POST`、`DELETE` 等 | 以 HTTP 方法名导出即可处理对应请求 |
+| `ALL` | 匹配没有对应导出函数的方法 |
+| 方法不匹配 | Astro 重定向到网站的 404 页面 |
+| 导出 `GET` 且未导出 `HEAD` | Astro 调用 `GET` 处理 `HEAD` 请求，并从响应中剥离 body |
+
+**我的理解**：`ALL` 适合做兜底日志或占位响应，但不应该替代明确的方法处理。
+
+### 服务器端点的 `request` 与请求体
+
+在 SSR 模式下，`request` 属性返回当前请求的 `Request` 对象。你可以用它接收数据，并检查请求头。
+
+```ts title="src/pages/test-post.json.ts"
+import type { APIRoute } from "astro";
+
+export const POST: APIRoute = async ({ request }) => {
+  if (request.headers.get("Content-Type") === "application/json") {
+    const body = await request.json();
+    const name = body.name;
+
+    return new Response(
+      JSON.stringify({
+        message: "Your name was: " + name,
+      }),
+      { status: 200 },
+    );
+  }
+
+  return new Response(null, { status: 400 });
+};
+```
+
+### 重定向
+
+官方文档的文字说明提到，服务器端点的上下文提供一个类似 `Astro.redirect` 的 `redirect()` 函数。但紧随其后的示例实际使用的是 `Response.redirect(link, 307)`，没有展示上下文 `redirect()` 的调用方式。下面按官方示例保留这种写法。
+
+```ts title="src/pages/links/[id].js"
+import { getLinkUrl } from "../db";
+
+export async function GET({ params }) {
+  const link = await getLinkUrl(params.id);
+
+  if (!link) {
+    return new Response(null, {
+      status: 404,
+      statusText: "Not found",
+    });
+  }
+
+  return Response.redirect(link, 307);
+}
+```
+
+## 静态端点与服务器端点怎么选
+
+下面的表按官方文档整理，最后一列是我的判断。
+
+| 需求 | 适合的端点 | 我的判断 |
+| --- | --- | --- |
+| 构建时生成 JSON、RSS 或图片文件 | 静态文件端点 | 数据相对稳定时，构建一次即可 |
+| 根据请求头、请求体或查询参数返回不同内容 | 服务器端点 | 需要按请求执行 |
+| 需要按请求设置状态码和标头 | 服务器端点 | 官方示例在 SSR 端点中设置 `status` 和 `headers` |
+| 内容更新频繁，不能等重新构建 | 服务器端点 | 请求时读取最新数据 |
+| 只提供固定数据，且希望部署为静态文件 | 静态文件端点 | 不依赖运行时服务器 |
+
+**我的理解**：端点的选择本质上还是「构建时算好」和「请求时再算」的取舍。和页面一样，静态优先，确有必要时再开启按需渲染。
+
+## 和本站笔记相关的补充
+
+这一节对照本站现状，并加入我的判断，不是官方文档内容。
+
+本站的 RSS 和搜索 API 由 Next.js 路由处理器提供。相关文件包括 `app/feed.xml/route.ts`、`app/rss.xml/route.ts` 和 `app/api/search/route.ts`。在 Astro 里，这类需求会由端点承担。
+
+对照来看，稳定的数据可以在构建时生成静态文件；需要按请求处理的搜索，则适合服务器端点。这个比较只用于理解两种框架的对应关系，不代表迁移计划。
+
+## 下一步
+
+这一篇覆盖了端点指南的主干。后续笔记可以继续看：
+
+1. 中间件：请求进入页面前如何做鉴权、重写和响应；
+2. 内容集合：schema、查询与渲染；
+3. Actions 与 Sessions；
+4. 按需渲染与适配器。

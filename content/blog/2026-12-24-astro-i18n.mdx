@@ -1,0 +1,325 @@
+---
+title: "Astro 国际化：本地化路由、回退策略与浏览器语言检测"
+date: "2026-12-24"
+summary: >-
+  前面几篇分别看了页面、路由、端点和中间件。这一篇沿官方「国际化（i18n）路由」指南，整理配置、本地化文件夹与路由选项。还覆盖回退策略、自定义语言路径、按语言域名和浏览器语言检测。
+tags:
+  - "Astro"
+  - "国际化"
+  - "i18n"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 8
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part eight of the Astro study notes: internationalization. This note covers i18n configuration, localized content folders, prefixDefaultLocale, redirects and middleware integration, fallback strategies, custom locale paths, per-locale domains, and browser language detection."
+---
+
+前面几篇分别整理了[页面](/blog/2026-12-24-astro-pages)、[路由](/blog/2026-12-24-astro-routing)、[端点](/blog/2026-12-24-astro-endpoints)和[中间件](/blog/2026-12-24-astro-middleware)。
+
+这一篇沿着官方 [国际化（i18n）路由](https://docs.astro.build/zh-cn/guides/internationalization/) 指南，看 Astro 如何为多语言站点生成、使用和验证 URL。
+
+官方把它定位为路由 API，而不是翻译工具。
+
+> **一句话结论：Astro 的国际化路由围绕 `i18n.locales` 和 `i18n.defaultLocale` 工作。它把 `src/pages/<locale>/` 的目录结构映射成带语言前缀的 URL，通过 `astro:i18n` 辅助函数生成链接，并提供 `prefixDefaultLocale`、回退、按语言域名和浏览器语言检测等配置。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「国际化（i18n）路由」页，并用「中间件」「路由」核对链路。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 路由逻辑
+
+官方文档说明，Astro 通过一个中间件来实现 i18n 路由逻辑。
+
+这个中间件放在第一个位置。它在执行自己的逻辑之前，会等待任何额外的中间件和每个页面路由返回 `Response`。
+
+这意味着，你自己的中间件和页面逻辑会先执行，例如重定向。路由渲染完成后，i18n 中间件再执行自己的动作，例如验证一个本地化 URL 是否对应有效路由。
+
+你也可以在 Astro 的 i18n 中间件之外添加自己的 i18n 逻辑。这样既能保留更多路由控制权，也能继续使用 `astro:i18n` 辅助函数。
+
+**我的理解**：i18n 路由是[第七篇](/blog/2026-12-24-astro-middleware)中间件机制的一个内置例子。它不是在页面之前单独执行的一层，而是在中间件链里等待响应后再做校验。
+
+## 配置 i18n 路由
+
+支持的语言列表 `locales` 和默认语言 `defaultLocale` 都必须写在 `i18n` 配置对象中。`defaultLocale` 必须是 `locales` 中的一项。
+
+还可以配置更具体的路由和回退行为，用来匹配你想要的 URL。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  i18n: {
+    locales: ["es", "en", "pt-br"],
+    defaultLocale: "en",
+  },
+});
+```
+
+## 本地化文件夹与内容组织
+
+在 `src/pages/` 内的任意位置创建单独的 `/[locale]/` 文件夹。Astro 的基于文件的路由会在相应 URL 路径下创建页面。
+
+文件夹名称必须与 `locales` 中的项完全匹配。只有配置了 `prefixDefaultLocale: true`，为默认语言显示本地化 URL 路径时，才需要为默认语言也创建文件夹。
+
+```text
+src/
+  pages/
+    about.astro
+    index.astro
+    es/
+      about.astro
+      index.astro
+    pt-br/
+      about.astro
+      index.astro
+```
+
+本地化文件夹不需要位于 `/pages/` 的根目录。
+
+**我的理解**：Astro 的 i18n 路由负责「URL 与目录怎么对应」，不负责翻译文本本身。官方这一页也只讲了基于文件路由的页面目录，没有展开内容集合的多语言方案。翻译内容由项目自己组织。
+
+## 创建链接
+
+配置好 i18n 路由后，可以使用 `astro:i18n` 模块提供的 `getRelativeLocaleUrl()` 辅助函数计算站内链接。
+
+生成的链接会提供正确的本地化路由，帮助你使用或检查站点 URL。也可以手动编写链接。
+
+```astro title="src/pages/es/index.astro"
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const aboutURL = getRelativeLocaleUrl("es", "about");
+---
+
+<a href="/get-started/">¡Vamos!</a>
+<a href={getRelativeLocaleUrl("es", "blog")}>Blog</a>
+<a href={aboutURL}>Acerca</a>
+```
+
+## 路由选项（routing）
+
+内置的基于文件路由会根据 `src/pages/` 的文件结构自动创建 URL。配置 i18n 后，这些文件结构和生成的 URL 路径会提供给 i18n 辅助函数使用。
+
+### prefixDefaultLocale
+
+`prefixDefaultLocale` 添加于 `astro@3.5.0`。它决定默认语言的 URL 是否也带语言前缀，例如 `/en/about/`。
+
+所有非默认语言都会使用本地化前缀，例如 `/fr/` 或 `/french/`。这个配置同时决定默认语言的页面文件放在哪里，因为文件结构和 URL 结构要对所有语言保持一致。
+
+| 设置 | 默认语言 URL | 其他语言 URL | 默认语言文件位置 |
+| --- | --- | --- | --- |
+| `prefixDefaultLocale: false`（默认） | `/about/` | `/fr/about/` | `src/pages/about.astro` |
+| `prefixDefaultLocale: true` | `/en/about/` | `/fr/about/` | `src/pages/en/about.astro` |
+
+当 `prefixDefaultLocale: true` 时，没有区域前缀的 URL（例如 `/about/`）会返回 404，除非配置了回退策略。
+
+### redirectToDefaultLocale
+
+`redirectToDefaultLocale` 添加于 `astro@4.2.0`。它控制由 `src/pages/index.astro` 生成的首页 URL（`/`）是否重定向到 `/<defaultLocale>`。
+
+设置 `prefixDefaultLocale: true` 会自动设置 `redirectToDefaultLocale: true`。默认情况下，必需的 `src/pages/index.astro` 会自动重定向到默认语言的首页。
+
+设置 `redirectToDefaultLocale: false` 可以退出这个行为。这样站点首页可以存在于配置的语言环境文件夹结构之外。
+
+### manual 与中间件函数
+
+`manual` 添加于 `astro@4.6.0`。启用后，Astro 会禁用内置的 i18n 中间件，由你实现自己的逻辑。
+
+其他 routing 选项（例如 `prefixDefaultLocale`）不能与 `routing: "manual"` 一起配置。你需要自己编写路由逻辑，或者手动执行 Astro 的 i18n 中间件，并与自己的逻辑组合。
+
+在 `manual` 路由下，Astro 提供 `redirectToDefaultLocale()`、`notFound()` 和 `redirectToFallback()` 等辅助函数。
+
+```js title="src/middleware.js"
+import { defineMiddleware } from "astro:middleware";
+import { redirectToDefaultLocale } from "astro:i18n";
+
+export const onRequest = defineMiddleware(async (ctx, next) => {
+  if (ctx.url.startsWith("/about")) {
+    return next();
+  }
+  return redirectToDefaultLocale(302);
+});
+```
+
+也可以从 `astro:i18n` 导入 `middleware` 函数，手动创建 Astro 的 i18n 中间件。这样能扩展它，而不是完全替换它。
+
+```js title="src/middleware.js"
+import { defineMiddleware, sequence } from "astro:middleware";
+import { middleware } from "astro:i18n";
+
+export const userMiddleware = defineMiddleware(async (ctx, next) => {
+  const response = await next();
+  if (ctx.url.startsWith("/about")) {
+    return new Response("关于页面", { status: 200 });
+  }
+  return response;
+});
+
+export const onRequest = sequence(
+  userMiddleware,
+  middleware({
+    redirectToDefaultLocale: false,
+    prefixDefaultLocale: true,
+  }),
+);
+```
+
+## domains：按语言自定义域名
+
+`domains` 添加于 `astro@4.9.0`。它允许使用 `@astrojs/node` 或 `@astrojs/vercel` 适配器、配置了 `site` 的服务端渲染项目，按语言自定义域名。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import node from "@astrojs/node";
+
+export default defineConfig({
+  site: "https://example.com",
+  output: "server",
+  adapter: node({ mode: "standalone" }),
+  i18n: {
+    locales: ["es", "en", "fr", "ja"],
+    defaultLocale: "en",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+    domains: {
+      fr: "https://fr.example.com",
+      es: "https://example.es",
+    },
+  },
+});
+```
+
+所有未映射的 locales 会遵循 `prefixDefaultLocale` 配置。按上面的配置：
+
+- `/fr/about.astro` 生成 `https://fr.example.com/about`；
+- `/es/about.astro` 生成 `https://example.es/about`；
+- `/ja/about.astro` 生成 `https://example.com/ja/about`；
+- `/about.astro` 生成 `https://example.com/about`。
+
+这些 URL 也会通过 `getAbsoluteLocaleUrl()` 和 `getAbsoluteLocaleUrlList()` 返回。
+
+**我的理解**：按语言拆分域名适合需要独立品牌或地区域名的站点。普通多语言站点用路径前缀通常更容易维护。
+
+## 回退
+
+当一种语言的页面不存在时，例如尚未翻译，你可以显示另一个 locale 的内容，而不是 404。
+
+回退策略包含两部分：
+
+- `i18n.fallback`：选择哪些语言回退到哪些其他语言。
+- `i18n.routing.fallbackType`：选择用重定向还是重写来显示回退内容。这个选项添加于 `astro@4.15.0`。
+
+例如配置 `i18n.fallback: { fr: "es" }` 时，Astro 会为 `src/pages/es/` 中存在的每个页面，在 `src/pages/fr/` 中构建一个页面。如果某个页面不存在，就按 `fallbackType` 处理：
+
+- 重定向到对应的 `es` 路由（默认行为）。
+- 使用 `/es/` 页面的内容，即 `fallbackType: "rewrite"`。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  i18n: {
+    locales: ["es", "en", "fr"],
+    defaultLocale: "en",
+    fallback: {
+      fr: "es",
+    },
+    routing: {
+      fallbackType: "rewrite",
+    },
+  },
+});
+```
+
+在上面的配置下，当 `src/pages/fr/my-page.astro` 不存在时，访问 `example.com/fr/my-page/` 的用户会看到 `example.com/es/my-page/` 的内容，而且不会被重定向到新地址。
+
+**我的理解**：`fallbackType` 的两种选择，正好对应[第五篇](/blog/2026-12-24-astro-routing)讲过的 redirect 与 rewrite。默认重定向会改变地址，`rewrite` 保留原地址并渲染另一份内容。
+
+## 自定义语言环境路径
+
+除了把 locales 写成字符串（例如 `"en"`、`"pt-br"`），Astro 还允许把浏览器识别的语言 codes 映射到自定义 URL 路径。
+
+locale 可以是任意格式的字符串，只要与项目文件夹结构对应。codes 必须遵循浏览器接受的语法。
+
+在 `locales` 数组中传入对象，用 `path` 定义自定义 URL 前缀，用 `codes` 指定映射到这个路径的语言。此时 `/[locale]/` 文件夹名称必须与 `path` 完全匹配，URL 也使用 `path` 生成。官方示例注释也说明，`path` 不包含斜杠。
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  i18n: {
+    locales: [
+      "es",
+      "en",
+      {
+        path: "french",
+        codes: ["fr", "fr-BR", "fr-CA"],
+      },
+    ],
+    defaultLocale: "en",
+    routing: {
+      prefixDefaultLocale: true,
+    },
+  },
+});
+```
+
+当使用 `astro:i18n` 的函数（例如 `getRelativeLocaleUrl()`）计算 URL 时，locale 的值要使用 `path`。
+
+这个功能有几条限制：
+
+- 必须设置 `site` 选项。
+- `output` 必须设置为 `"server"`。
+- 不能有任何单独的预渲染页面。
+- Astro 依赖 `X-Forwarded-Host` 和 `Host` 请求头；前者不存在时尝试后者。
+- 服务端请求还需要 `X-Forwarded-Proto` 和 `URL#protocol`。
+- 如果服务器代理或托管平台无法提供这些头信息，结果会是一个 404 页面。
+
+**我的理解**：自定义语言路径是面向服务端渲染的能力。静态站点优先使用简单的字符串 locales，避免额外的 header 与服务端依赖。
+
+## 浏览器语言检测
+
+Astro 的 i18n 路由允许在按需渲染的页面中访问两个浏览器语言检测属性：`Astro.preferredLocale` 和 `Astro.preferredLocaleList`。
+
+所有页面，包括静态预渲染页面，都可以访问 `Astro.currentLocale`。
+
+这些属性结合浏览器的 `Accept-Language` 请求头和你的 `locales`（字符串或 codes），自动遵循访问者的首选语言。
+
+| 属性 | 含义 |
+| --- | --- |
+| `Astro.preferredLocale` | 浏览器首选语言在 `locales` 中时的匹配结果；没有匹配时为 `undefined` |
+| `Astro.preferredLocaleList` | 浏览器请求且站点支持的所有语言；没有匹配时为 `[]`，浏览器未指定首选语言时为 `i18n.locales` |
+| `Astro.currentLocale` | 从当前 URL 计算的语言；URL 没有 `/[locale]/` 前缀时默认为 `i18n.defaultLocale` |
+
+为了让匹配成功，请使用与浏览器相同模式的 codes。
+
+## 和本站笔记相关的补充
+
+这一节对照本站现状，并加入我的判断，不是官方文档内容。
+
+本站目前以中文内容为主，没有多语言路由配置。对照 Astro 的 i18n 方案，如果未来要增加英文版，可以先把内容按语言组织到 `/en/` 与默认语言路径下，再用 `getRelativeLocaleUrl()` 统一生成跨语言链接。
+
+不过，本站内容主要放在 `content/` 而不是 `src/pages/`，而官方这一页没有展开内容集合的多语言做法。真正要做国际化时，需要先决定翻译内容如何存放在内容系统中，再决定路由层怎么映射。这是本文的判断，不代表官方结论。
+
+## 下一步
+
+这一篇覆盖了 i18n 路由指南的主干。后续笔记可以继续看：
+
+1. 内容集合：schema、查询与渲染；
+2. Actions 与 Sessions；
+3. 布局 props 与嵌套布局；
+4. 预获取（Prefetch）。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)

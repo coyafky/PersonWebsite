@@ -1,0 +1,200 @@
+---
+title: "Astro 服务器群岛：用 server:defer 延迟补齐动态区域"
+date: "2026-12-24"
+summary: >-
+  第 2 篇整理群岛架构时简要提过服务器群岛。这一篇沿着官方 Server Islands 指南完整展开：server:defer 如何把组件拆成按需渲染的岛屿、fallback 插槽、可序列化 props 的限制、构建与请求时的工作原理、GET/POST 与 2048 字节缓存边界、Astro.url 与 Referer 的差异，以及 ASTRO_KEY 加密密钥的复用场景。
+tags:
+  - "Astro"
+  - "服务器群岛"
+  - "server:defer"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 20
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part twenty of the Astro study notes: server islands. This note covers deferring component rendering with server:defer, serializable props, fallback slots, how server islands work at build and request time, GET/POST caching limits, accessing the page URL via Referer, and reusing an encryption key with ASTRO_KEY."
+---
+
+上一篇整理了 [Astro 按需渲染](/blog/2026-12-24-astro-on-demand-rendering)，再往前第 2 篇[群岛架构](/blog/2026-12-24-astro-islands-architecture)也简要提过服务器群岛与 `server:defer`。
+
+这一篇沿着官方 [服务器群岛](https://docs.astro.build/zh-cn/guides/server-islands/) 指南完整展开，并按需回看[客户端脚本](/blog/2026-12-24-astro-client-scripts)和[Astro 组件](/blog/2026-12-24-astro-components)。
+
+> **一句话结论：服务器群岛允许你把页面里动态或个性化的 Astro 组件标记为 `server:defer`，先渲染页面其余部分和 `slot="fallback"` 占位内容，再由浏览器单独请求一个特殊端点获取该组件渲染好的 HTML。它需要适配器，props 必须可序列化，且要留意 GET 查询长度与加密密钥复用。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「服务器群岛」页，并用「群岛架构」「按需渲染」「Astro 组件」核对关联。第 2 篇已核对过本页并简述要点，这里按指南顺序完整展开。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 服务器群岛解决什么问题
+
+官方说明，服务器群岛允许单独按需渲染动态或个性化的「群岛」，同时不牺牲页面其他部分的性能。
+
+这样一来，访客会更快看到页面最重要的部分，页面的主要内容也能被更积极地缓存，从而获得更快的性能。
+
+**我的理解**：它针对的是「页面主体可以缓存，但其中一小块必须看用户或实时数据」的场景。把慢的部分拆出去，主页面就能先返回。
+
+## 服务器群岛组件
+
+官方把服务器群岛描述为一个普通的服务器渲染 Astro 组件，只是被指定为延迟渲染，直到内容可用。
+
+页面会先立即渲染你指定的回退内容作为占位；随后客户端获取组件自己的内容，在可用时显示。
+
+安装适配器以执行延迟渲染后，在页面上任意组件添加 `server:defer` 指令，就能把它变成独立的岛屿：
+
+```astro title="src/pages/index.astro"
+---
+import Avatar from "../components/Avatar.astro";
+---
+<Avatar server:defer />
+```
+
+这些组件可以执行你在按需渲染页面中通常执行的任何操作，例如获取内容和访问 Cookie：
+
+```astro title="src/components/Avatar.astro"
+---
+import { getUserAvatar } from "../sessions";
+
+const userSession = Astro.cookies.get("session");
+const avatarURL = await getUserAvatar(userSession);
+---
+<img alt="User avatar" src={avatarURL} />
+```
+
+官方注明，使用前需要安装适配器，这与[按需渲染](/blog/2026-12-24-astro-on-demand-rendering)的前提一致。
+
+### 向服务器群岛组件传递 Props
+
+官方强调，传递给服务器群岛组件的属性必须能序列化，也就是转换成适合网络传输或存储的格式。Astro 不能序列化所有数据结构，因此有以下限制。
+
+支持的属性类型包括：
+
+- 普通对象、`number`、`string`；
+- `Array`、`Map`、`Set`；
+- `RegExp`、`Date`、`BigInt`、`URL`；
+- `Uint8Array`、`Uint16Array`、`Uint32Array`；
+- `Infinity`。
+
+函数不能传给带 `server:defer` 的组件，因为它们无法序列化；包含循环引用的对象同样不能序列化。
+
+**我的理解**：这条限制意味着不要在 props 里塞闭包、回调或复杂实例。需要动态数据时，更合适的做法是在组件内部读取 Cookie、请求接口或按 id 查数据。
+
+## 回退内容
+
+使用 `server:defer` 延迟渲染时，可以在传递给组件的子元素上加 `slot="fallback"` 来提供加载中的内容。官方说明，回退内容最初会和页面其余部分一起渲染，等组件内容可用后替换。
+
+```astro
+---
+import Avatar from "../components/Avatar.astro";
+import GenericAvatar from "../components/GenericAvatar.astro";
+---
+<Avatar server:defer>
+  <GenericAvatar slot="fallback" />
+</Avatar>
+```
+
+官方给出几类回退内容：通用头像代替用户自己的头像、自定义消息等占位 UI、旋转加载样式等进度提示。
+
+## 工作原理
+
+官方解释，服务器群岛的实现主要发生在构建时：组件内容会被转换成一个小脚本。
+
+- 每个被标记 `server:defer` 的岛屿都会被拆分成自己的特殊路由，脚本在运行时请求该路由；
+- Astro 构建站点时，会略过该组件，在原位置注入脚本以及你用 `slot="fallback"` 标记的内容；
+- 页面在浏览器中加载后，会用请求访问特殊端点，端点渲染组件并返回 HTML。
+
+这意味着用户会立即看到页面最关键的部分，在动态岛屿加载完成之前，回退内容会短暂显示。每个岛屿独立于其他岛屿加载，较慢的岛屿不会拖累其他个性化内容。
+
+官方还强调这种渲染模式的可移植性：它不依赖特定服务器基础设施，可以配合 Docker 容器里的 Node.js 服务器，也可以配合任意无服务器提供商。
+
+## 缓存：GET 请求与 2048 字节限制
+
+官方说明，服务器群岛的数据通过 GET 请求检索，props 作为加密字符串放在 URL 查询参数里。因此可以用标准的 `Cache-Control` HTTP 标头来缓存数据。
+
+但浏览器把 URL 限制在最大 2048 字节。如果查询字符串导致 URL 超过限制，Astro 会改发 POST 请求，把所有 props 放在请求体里。
+
+浏览器不会缓存 POST 请求，因为 POST 用于提交数据，缓存可能带来数据完整性或安全问题。这样一来，项目里现有的缓存逻辑就会失效。因此官方建议尽可能只把必要的 props 传给服务器群岛，避免发送整个数据对象和数组，让查询字符串保持足够小。
+
+**我的理解**：把用户 id、文章 slug 这类小值传进群岛，再在组件内部查数据，比把整个对象序列化进 props 更稳妥，也更容易命中 CDN 或浏览器缓存。
+
+## 访问服务器群岛中的页面 URL
+
+大多数情况下，服务器群岛组件可以像普通组件那样，通过 props 获取渲染它的页面信息。但官方提醒，服务器群岛在页面请求之外的隔离上下文中运行：
+
+- 组件里的 `Astro.url` 和 `Astro.request.url` 返回的是形如 `/_server-islands/Avatar` 的 URL，不是浏览器中当前页面的 URL；
+- 如果页面是预渲染的，无法访问 query 参数等信息来作为 props 传递。
+
+要获取页面 URL 上的信息，可以检查 `Referer` 标头，它包含在浏览器中加载该岛屿的页面地址：
+
+```astro
+---
+const referer = Astro.request.headers.get("Referer");
+const url = new URL(referer);
+const productId = url.searchParams.get("product");
+---
+```
+
+## 复用加密密钥
+
+官方说明，Astro 使用加密技术对传入服务器群岛的 props 加密，防止敏感数据意外泄露。该机制依赖每次构建时生成的随机密钥，密钥会嵌入服务端包中。
+
+大多数托管平台会自动保持前端与后端同步。但在以下场景中，可能需要固定加密密钥：
+
+- 滚动部署，例如 Kubernetes 环境里前端资源和后端函数可能临时使用不同密钥；
+- 多区域托管；
+- 缓存了含服务器群岛页面的 CDN，可能仍在分发旧密钥构建的页面。
+
+这些情况下，加密的 props 可能无法被解密。可用 Astro CLI 生成可复用的加密密钥：
+
+```bash
+astro create-key
+```
+
+然后把值配置到 `ASTRO_KEY` 环境变量，例如写进 `.env` 文件，并包含在 CI/CD 或主机的构建设置中。这样每次构建都使用同一密钥，保持加密与解密同步。
+
+## 边界与关联
+
+- **需要适配器**：`server:defer` 依赖适配器的延迟渲染能力，和第 19 篇按需渲染的前提一样。
+- **props 必须可序列化**：函数、循环引用对象都会失败。
+- **缓存取决于请求方式**：查询字符串超过 2048 字节会退化成 POST，浏览器不缓存 POST。
+- **上下文隔离**：岛屿里拿不到浏览器当前页面 URL，需要用 props 或 `Referer` 标头。
+- **多实例与构建行为**：构建时 Islands 被拆成独立路由，官方没在本页展开脚本去重等细节，可以结合第 14 篇客户端脚本理解运行时请求。
+- **它不是客户端群岛**：服务器群岛没有 `client:*` 水合，只负责服务端渲染后替换 HTML；需要浏览器交互时仍要用客户端脚本或客户端岛屿。
+
+## 和本站相关
+
+本站是 Next.js 应用，页面由服务端渲染并读取本地内容，目前没有类似服务器群岛的独立延迟渲染机制。对照来看，服务器群岛解决的是「静态或可缓存页面里夹着一块动态内容」：主页面先出，缓慢或个性化区域用 fallback 占位、再异步补齐。
+
+如果以后用 Astro 重写本站，博客文章、列表这类主体内容适合静态生成；文章页里的登录态信息、个性化推荐或实时数据可以用 `server:defer` 拆成服务器群岛，同时只传少量必要 props，避免把整篇文章对象塞进查询字符串。
+
+## 下一步
+
+这一篇覆盖了服务器群岛指南的主干。后续笔记可以继续看：
+
+1. Actions 与 Sessions；
+2. MDX：组件、JSX 表达式与配置；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)
+- [18 Astro 数据获取](/blog/2026-12-24-astro-data-fetching)
+- [19 Astro 按需渲染](/blog/2026-12-24-astro-on-demand-rendering)

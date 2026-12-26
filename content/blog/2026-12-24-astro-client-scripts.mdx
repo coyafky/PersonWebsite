@@ -1,0 +1,242 @@
+---
+title: "Astro 客户端脚本：打包、内联与事件处理"
+date: "2026-12-24"
+summary: >-
+  前面几篇看过了组件、布局和样式。这一篇沿着官方「处理脚本和事件」指南展开：Astro 如何处理模板里的 <script>，什么时候脚本会被跳过或用 is:inline 退出处理，怎样引用本地与外部脚本，如何用 addEventListener 处理事件、写自定义元素，以及把 frontmatter 变量通过 data-* 传给客户端。
+tags:
+  - "Astro"
+  - "客户端脚本"
+  - "事件处理"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 14
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part fourteen of the Astro study notes: client-side scripts. This note covers how Astro processes script tags (TypeScript, bundling, module type, deduplication, inlining), unprocessed and is:inline scripts, local and external script loading, event handling with addEventListener, custom elements, passing frontmatter variables via data attributes, and combining scripts with UI framework components."
+---
+
+上一篇整理了 [Astro 样式和 CSS](/blog/2026-12-24-astro-styling)，再往前看过了[Astro 布局](/blog/2026-12-24-astro-layouts)、[Astro 组件](/blog/2026-12-24-astro-components)和[群岛架构](/blog/2026-12-24-astro-islands-architecture)。
+
+这一篇沿着官方 [处理脚本和事件](https://docs.astro.build/zh-cn/guides/client-side-scripts/) 指南，整理 Astro 组件里脚本的处理规则与常见写法。
+
+> **一句话结论：组件模板里的 `<script>` 默认会被 Astro 处理——支持 TypeScript、打包导入、变成 `type="module"`、按页面去重并按需内联。带 `src` 之外属性的脚本不会被处理，也可以用 `is:inline` 主动退出处理；事件用标准 `addEventListener` 处理，服务端变量通过 `data-*` 属性传给客户端脚本。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「处理脚本和事件」页，并用「Astro 组件」「群岛架构」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 为什么需要客户端脚本
+
+官方说明，可以在组件模板里用 `<script>` 标签把 JavaScript 发送到浏览器，为 Astro 组件添加功能。
+
+脚本用于给网站添加交互性，例如处理事件或动态更新内容，而不需要 React、Svelte、Vue 这类 UI 框架。官方指出，这样可以避免随框架分发大量 JavaScript 的开销，也不需要额外框架知识。
+
+脚本能做的事包括添加事件监听器、发送分析数据、播放动画，以及所有 JavaScript 在 Web 上能做的事。
+
+**我的理解**：这正好接上第 2 篇的群岛架构。简单交互不必拉一个框架上岛，一个原生 `<script>` 就够了。
+
+## 脚本处理规则
+
+默认情况下，Astro 会处理不包含属性（`src` 除外）的 `<script>` 标签，规则有五条：
+
+- **TypeScript 支持**：所有脚本默认使用 TypeScript；
+- **导入打包**：导入本地文件或 npm 模块会被打包在一起；
+- **模块类型**：处理后的脚本会自动变成 `type="module"`；
+- **去重**：包含 `<script>` 的组件在页面上多次使用时，脚本只包含一次；
+- **自动内联**：脚本足够小时，Astro 会直接把它内联进 HTML 以减少请求。
+
+```astro title="src/components/Example.astro"
+<script>
+  // 会处理！会打包！TypeScript！
+  // 也可以导入本地脚本和 npm 包。
+</script>
+```
+
+官方示例里从 npm 包导入 `canvas-confetti`，再找到页面上带 `data-confetti-button` 的按钮，用 `addEventListener` 绑定点击：
+
+```astro title="src/components/ConfettiButton.astro"
+<button data-confetti-button>Celebrate!</button>
+
+<script>
+  // 从 npm 包导入
+  import confetti from "canvas-confetti";
+
+  // 找到页面上的组件 DOM。
+  const buttons = document.querySelectorAll("[data-confetti-button]");
+
+  // 当 button 被点击时，添加事件监听器来触发 confetti。
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => confetti());
+  });
+</script>
+```
+
+## 未处理的脚本与外部脚本
+
+Astro 不会处理包含除 `src` 之外任何属性的 `<script>` 标签。可以加 `is:inline` 指令明确选择不处理。
+
+```astro title="src/components/InlineScript.astro"
+<script is:inline>
+  // 将会被直接插入 HTML，不会有任何变化！
+  // 不会被转换：没有 TypeScript，也没有被 Astro 解析导入。
+  // 如果在组件内部使用，这段代码会为每个实例重复创建。
+</script>
+```
+
+**我的理解**：`is:inline` 的代价很直接：失去 TypeScript、导入解析和去重，组件用几次脚本就出现几次。
+
+### 引用本地脚本
+
+脚本在 `src/` 里时，用相对路径写 `src`。Astro 会按上面的脚本处理规则处理它，`.js` 和 `.ts` 都支持。
+
+```astro title="src/components/LocalScripts.astro"
+<!-- `src/scripts/local.js` 脚本的相对路径 -->
+<script src="../scripts/local.js"></script>
+
+<!-- 也适用于本地 TypeScript 文件 -->
+<script src="./script-with-types.ts"></script>
+```
+
+### 加载外部脚本
+
+脚本在 `public/` 或 CDN 上时，使用 `is:inline`。官方注明，这种方式会跳过 Astro 的 JavaScript 处理、打包和优化。
+
+```astro title="src/components/ExternalScripts.astro"
+<!-- `public/my-script.js` 脚本的绝对路径 -->
+<script is:inline src="/my-script.js"></script>
+
+<!-- 远程服务器上脚本的完整 URL -->
+<script is:inline src="https://my-analytics.com/script.js"></script>
+```
+
+## 处理事件与自定义元素
+
+### 用 addEventListener 处理事件
+
+官方说明，一些 UI 框架有自定义事件语法，例如 React/Preact 的 `onClick={...}` 或 Vue 的 `@click="..."`。Astro 更严格地遵循标准 HTML，不对事件使用自定义语法，而是用 `addEventListener`。
+
+```astro title="src/components/AlertButton.astro"
+<button class="alert">Click me!</button>
+
+<script>
+  // 在页面上找到所有带有 `alert` 类的按钮。
+  const buttons = document.querySelectorAll("button.alert");
+
+  // 处理每个按钮上的点击事件。
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      alert("按钮被点击了！");
+    });
+  });
+</script>
+```
+
+官方特别指出：页面上有多个 `<AlertButton />` 组件时，Astro 不会多次运行该脚本。脚本打包后每页只包含一次，因此要用 `querySelectorAll` 给每个匹配按钮都绑定事件。
+
+### 用自定义元素封装组件行为
+
+可以用 Web 组件的标准写法定义自定义元素，无需 UI 框架就能写交互组件。官方示例定义了一个 `<astro-heart>` 元素来记录点赞次数。
+
+```astro title="src/components/AstroHeart.astro"
+<!-- 将按钮包装在我们的自定义元素“astro-heart”中。 -->
+<astro-heart>
+  <button aria-label="Heart">💜</button> × <span>0</span>
+</astro-heart>
+
+<script>
+  // 为我们的新 HTML 自定义元素定义行为。
+  class AstroHeart extends HTMLElement {
+    connectedCallback() {
+      let count = 0;
+      const heartButton = this.querySelector("button");
+      const countSpan = this.querySelector("span");
+
+      // 每次单击按钮时，更新计数。
+      heartButton.addEventListener("click", () => {
+        count++;
+        countSpan.textContent = count.toString();
+      });
+    }
+  }
+
+  // 告诉浏览器将我们的 AstroHeart 类用于 <astro-heart> 元素。
+  customElements.define("astro-heart", AstroHeart);
+</script>
+```
+
+官方列出这种写法的两个好处：
+
+- 可以用 `this.querySelector()` 只在当前自定义元素实例里查找子元素，而不是用 `document.querySelector()` 搜整个页面；
+- 虽然 `<script>` 只运行一次，但浏览器每次在页面上遇到 `<astro-heart>` 都会调用 `connectedCallback()`。因此可以一次为一个组件写代码，同时安全地在页面里用多次。
+
+## frontmatter 变量怎么传给脚本
+
+frontmatter 里的代码在服务器上运行，不在浏览器里运行。要把服务端变量传给客户端脚本，官方给出的做法是用 `data-*` 属性把值存进 HTML，脚本再用 `dataset` 读取。
+
+```astro title="src/components/AstroGreet.astro"
+---
+const { message = "你好，世界！" } = Astro.props;
+---
+<!-- 将消息存储为数据属性。 -->
+<astro-greet data-message={message}>
+  <button>Say hi!</button>
+</astro-greet>
+
+<script>
+  class AstroGreet extends HTMLElement {
+    connectedCallback() {
+      // 从 data（数据）属性中读取消息。
+      const message = this.dataset.message;
+      const button = this.querySelector("button");
+      button.addEventListener("click", () => {
+        alert(message);
+      });
+    }
+  }
+
+  customElements.define("astro-greet", AstroGreet);
+</script>
+```
+
+这样同一个组件可以在页面里多次使用，每次拿到不同的 message。
+
+官方还给了一个「你知道吗」：把 props 传给 React 等 UI 框架组件时，其实也是 Astro 在幕后做的同样的事。对于带 `client:*` 指令的组件，Astro 会创建一个带 `props` 属性的 `<astro-island>` 自定义元素，把服务端 props 存在 HTML 输出里。
+
+## 与 UI 框架组件结合
+
+官方提醒，`<script>` 标签执行时，由 UI 框架渲染的元素可能还不可用。如果脚本需要处理 UI 框架组件，建议使用自定义元素。
+
+**我的理解**：这和脚本去重、框架水合时机是一组的。脚本每页只跑一次，框架组件可能稍后才渲染，所以要么用自定义元素等元素出现，要么在框架组件内部处理交互。
+
+## 和本站相关
+
+本站是 Next.js 应用，交互主要写在 React 组件里，用 `onClick` 这类事件属性绑定。Astro 的方式更接近原生 HTML：模板只负责输出 DOM，行为放进 `<script>`，用 `addEventListener` 绑定，再用 `data-*` 和自定义元素组织多实例。
+
+如果以后用 Astro 搭本站这类站点，文章页里的复制按钮、目录高亮、小挂件都可以直接用原生脚本加自定义元素实现，不必为它们引入一个框架运行时；图表、编辑器这类复杂交互再交给带 `client:*` 指令的框架组件。
+
+## 下一步
+
+这一篇覆盖了客户端脚本指南的主干。后续笔记可以继续看：
+
+1. 内容集合：schema、查询与渲染；
+2. 标记内容与自定义组件渲染；
+3. Markdown 与 MDX 的完整支持；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)

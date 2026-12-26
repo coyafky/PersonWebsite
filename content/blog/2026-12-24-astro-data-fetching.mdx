@@ -1,0 +1,182 @@
+---
+title: "Astro 数据获取：在组件脚本里用 fetch 与顶层 await"
+date: "2026-12-24"
+summary: >-
+  上一篇整理了图像，这一篇沿着官方「数据获取」指南展开：Astro 组件脚本里如何用全局 fetch() 获取远程数据，数据在构建时还是运行时获取，怎么通过顶层 await 把结果直接渲染并作为 props 传入组件，框架组件里的 fetch、GraphQL 查询、无头 CMS 接入，以及客户端重新获取等边界。
+tags:
+  - "Astro"
+  - "数据获取"
+  - "fetch"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 18
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part eighteen of the Astro study notes: data fetching. This note covers using global fetch() in .astro component scripts with top-level await, build-time versus SSR execution, passing fetched data to Astro and framework components, fetch in framework components, GraphQL queries, headless CMS integration, and the boundary of refetching data on the client."
+---
+
+上一篇整理了 [Astro 图像](/blog/2026-12-24-astro-images)，再往前看过了[内容集合](/blog/2026-12-24-astro-content-collections)、[端点](/blog/2026-12-24-astro-endpoints)和[中间件](/blog/2026-12-24-astro-middleware)。
+
+这一篇沿着官方 [数据获取](https://docs.astro.build/zh-cn/guides/data-fetching/) 指南，整理 Astro 组件里获取远程数据的方式与边界。
+
+> **一句话结论：`.astro` 组件的脚本可以使用全局 `fetch()` 和顶层 `await` 请求远程 API，用 `new URL("/api", Astro.url)` 指向站内按需渲染的页面或端点。fetch 在组件渲染时执行：静态构建时跑一次，启用 SSR 后在请求时执行；客户端多次重新获取数据需要框架组件或客户端脚本。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「数据获取」页，并用「内容集合」「端点」「Astro 组件」核对关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 在 Astro 中用 fetch()
+
+官方说明，`.astro` 文件可以在构建时获取远程数据来辅助页面生成。所有 Astro 组件都可以在组件脚本中用全局 `fetch()` 函数，以完整 URL（例如 `https://example.com/api`）向 API 发起 HTTP 请求。
+
+除了完整 URL，还可以用 `new URL("/api", Astro.url)` 构建 URL，指向项目中按需在服务器上渲染的页面和端点。
+
+`fetch` 调用会在构建时执行，数据可用于组件模板生成动态 HTML；如果启用 SSR 模式，任何 `fetch` 调用都会在运行时执行。
+
+官方提示了两个用法：在 Astro 组件脚本中使用顶层 `await`，以及把获取的数据作为参数传给 Astro 组件和框架组件。
+
+```astro title="src/components/User.astro"
+---
+import Contact from "../components/Contact.jsx";
+import Location from "../components/Location.astro";
+
+const response = await fetch("https://randomuser.me/api/");
+const data = await response.json();
+const randomUser = data.results[0];
+---
+<!-- 获取的数据可以在构建时在 HTML 中渲染 -->
+<h1>User</h1>
+<h2>{randomUser.name.first} {randomUser.name.last}</h2>
+
+<!-- 获取的数据可以在构建时传递给组件作为参数 -->
+<Contact client:load email={randomUser.email} />
+<Location city={randomUser.location.city} />
+```
+
+### 数据在什么时候获取
+
+官方用一段注意专门强调：Astro 组件里的所有数据都是在渲染组件时获取的。
+
+- 部署后的 Astro 站点会在构建时获取一次数据；
+- 在开发环境中，组件刷新时会看到数据获取；
+- 如果需要在客户端多次重新获取数据，要在 Astro 组件里使用框架组件或客户端脚本。
+
+**我的理解**：这也是很多「为什么数据不更新」问题的答案。静态构建时 fetch 只跑一次，页面部署后不会自动再请求；需要轮询、下拉刷新或按用户操作更新时，就应该把请求放到客户端脚本或带水合的框架组件里。
+
+## 在框架组件中使用 fetch()
+
+`fetch()` 也可以在任何框架组件中全局使用。官方给出的 Preact 示例中，在组件模块顶层 `await fetch(...)`，再在组件函数里输出 `JSON.stringify(data)`。
+
+```tsx title="src/components/Movies.tsx"
+import type { FunctionalComponent } from "preact";
+
+const data = await fetch("https://example.com/movies.json").then((response) =>
+  response.json(),
+);
+
+// 构建时渲染的组件也会输出日志到 CLI。
+// 当用 `client:*` 指令渲染时，它们也会输出到浏览器控制台。
+console.log(data);
+
+const Movies: FunctionalComponent = () => {
+  // 将结果输出到页面上
+  return <div>{JSON.stringify(data)}</div>;
+};
+
+export default Movies;
+```
+
+官方特别注明日志的位置差异：构建时渲染的组件输出到 CLI；带 `client:*` 指令渲染时，输出到浏览器控制台。
+
+**我的理解**：这段日志行为提醒我们区分两种渲染路径。构建时和水合后执行的环境不同，依赖服务端密钥的请求放在框架组件顶层时要确认它只在服务端执行。
+
+## GraphQL 查询
+
+Astro 也可以使用 `fetch()` 查询 GraphQL 服务器。写法是 POST 请求，设置 `Content-Type: application/json`，把 `query` 和 `variables` 用 `JSON.stringify()` 放进 body，再读取响应里的 `json.data`。
+
+```astro title="src/components/Film.astro"
+---
+const response = await fetch(
+  "https://swapi-graphql.netlify.app/.netlify/functions/index",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: `
+        query getFilm ($id:ID!) {
+          film(id: $id) {
+            title
+            releaseDate
+          }
+        }
+      `,
+      variables: {
+        id: "ZmlsbXM6MQ==",
+      },
+    }),
+  },
+);
+const json = await response.json();
+const { film } = json.data;
+---
+<h1>获取有关《星球大战：曙光乍现》的信息</h1>
+<h2>标题：{film.title}</h2>
+<p>年份：{film.releaseDate}</p>
+```
+
+页面没有引入 GraphQL 客户端库，只是用 `fetch()` 发一个普通的 POST 请求。
+
+## 从无头 CMS 获取数据
+
+官方说明，Astro 组件可以从 CMS 获取数据并渲染为页面内容；配合动态路由，甚至可以根据 CMS 内容生成页面。更完整的接入细节在 CMS 指南里，涉及 Storyblok、Contentful 和 WordPress 等。
+
+**我的理解**：CMS 场景通常更适合把远程内容放进[内容集合](/blog/2026-12-24-astro-content-collections)或自定义加载器，这样能统一 schema 校验、查询和缓存；直接用 `fetch()` 适合一次性或结构简单的接口。
+
+## 边界与注意点
+
+官方这一页很短，边界也说得很克制，可以归纳成几条：
+
+- **执行时机**：fetch 随组件渲染执行，静态构建时一次，SSR 时按请求执行；
+- **客户端重新获取**：静态页面无法靠组件里的 `fetch()` 在浏览器里重新请求，需要框架组件或客户端脚本；
+- **站内接口**：用 `new URL("/api", Astro.url)` 请求自己按需渲染的页面和端点；
+- **框架组件**：`fetch()` 在框架组件中可用，但要知道代码在构建时还是浏览器里执行；
+- **缓存与错误处理**：官方这一页没有展开内置缓存、重试、错误重试等机制。结构化远程内容可回看内容集合的加载器与缓存说明（第 15 篇），远程图片缓存与重新验证见第 17 篇。
+
+**我的理解**：这一页讲的是「组件里怎么取数据」这件事本身。需要缓存策略、鉴权封装、超时重试时，要自己实现，或者借助内容加载器和平台能力，不要假设 Astro 的 `fetch()` 自带这些行为。
+
+## 和本站相关
+
+本站是 Next.js 应用，页面组件在服务端读取 `content/blog/` 下的 Markdown/MDX 文件，由 `lib/content/reader.ts` 统一处理，而不是在渲染时用 `fetch()` 拉远程内容。本站的 YAML、Zod schema、状态过滤，与 Astro 的内容集合、本体数据校验是对应的分工。
+
+如果以后用 Astro 重写内容站，本地内容优先走内容集合；确需调用外部 API 时，再在 `.astro` 组件脚本或端点里用 `fetch()` 和顶层 `await`。涉及浏览器多次请求的交互，仍应交给客户端脚本或框架组件处理。
+
+## 下一步
+
+这一篇覆盖了数据获取指南的主干。后续笔记可以继续看：
+
+1. MDX：组件、JSX 表达式与配置；
+2. Actions 与 Sessions；
+3. 标记内容与集成；
+4. 端点与中间件的组合使用。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
+- [7 Astro 中间件](/blog/2026-12-24-astro-middleware)
+- [8 Astro 国际化](/blog/2026-12-24-astro-i18n)
+- [9 Astro 预获取](/blog/2026-12-24-astro-prefetch)
+- [10 视图过渡动画](/blog/2026-12-24-astro-view-transitions)
+- [11 Astro 组件](/blog/2026-12-24-astro-components)
+- [12 Astro 布局](/blog/2026-12-24-astro-layouts)
+- [13 Astro 样式和 CSS](/blog/2026-12-24-astro-styling)
+- [14 Astro 客户端脚本](/blog/2026-12-24-astro-client-scripts)
+- [15 Astro 内容集合](/blog/2026-12-24-astro-content-collections)
+- [16 Astro 中的 Markdown](/blog/2026-12-24-astro-markdown-content)
+- [17 Astro 图像](/blog/2026-12-24-astro-images)

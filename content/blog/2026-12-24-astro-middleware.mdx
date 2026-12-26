@@ -1,0 +1,287 @@
+---
+title: "Astro 中间件：在页面与端点之前统一拦截请求"
+date: "2026-12-24"
+summary: >-
+  前面几篇分别看了页面、路由和端点。这一篇沿官方「中间件」指南，整理中间件在什么时机运行、context 与 locals 如何共享请求信息、类型与链式调用怎么写，以及重写、错误页面和边界。
+tags:
+  - "Astro"
+  - "中间件"
+  - "Web 框架"
+  - "学习笔记"
+status: draft
+lang: zh
+series: "Astro 学习笔记"
+seriesOrder: 7
+domains: [ai-native]
+format: tutorial
+englishSummary: "Part seven of the Astro study notes: middleware. Middleware intercepts requests and responses before pages or endpoints render, and can share request-scoped data through locals. This note covers basic usage, context and locals, typing, sequencing, rewrites, error pages, and boundaries."
+---
+
+前面几篇分别整理了[页面](/blog/2026-12-24-astro-pages)、[路由](/blog/2026-12-24-astro-routing)和[端点](/blog/2026-12-24-astro-endpoints)。
+
+这一篇沿着官方 [中间件](https://docs.astro.build/zh-cn/guides/middleware/) 指南，看它在请求链路里的位置，以及它怎样和页面、路由、端点配合。
+
+> **一句话结论：Astro 中间件是在页面或端点渲染前后运行的拦截函数，入口是 `src/middleware` 文件或目录里的 `onRequest()`。它既能读取请求和响应，也能通过 `context.locals` 把本次请求的数据共享给 `.astro` 页面和 API 端点。**
+
+<Callout type="info" title="本文的资料依据">
+本文整理自 Astro 官方中文文档的「中间件」页，并用「路由」「API 端点」核对与请求拦截、重写和端点的关联。除标注为「我的理解」的部分外，正文是对上述页面内容的整理。
+</Callout>
+
+## 中间件在请求链路里的位置
+
+官方文档把中间件描述为：拦截请求和响应，并在即将渲染页面或端点时动态注入行为。
+
+运行时机取决于页面模式：
+
+- 对于预渲染页面，渲染发生在构建时。
+- 对于按需渲染页面，渲染发生在请求路由时。这时可以使用 Cookie、标头等额外的 SSR 功能。
+
+中间件还可以修改 `locals` 对象，用它设置并共享跨页面和端点的请求特定信息。这个对象在所有 Astro 组件和 API 端点中都可用；即使在构建时运行中间件，这个对象也可用。
+
+**我的理解**：页面负责「显示什么」，端点负责「返回什么数据」，中间件负责「在两者之前，请求要不要继续、要不要改写、要不要直接返回」。调用 `next()` 之后，同一个中间件还能检查或修改响应。
+
+```mermaid
+flowchart LR
+  REQ["请求"] --> MW["中间件：请求阶段"]
+  MW --> TARGET["页面或端点"]
+  TARGET --> RESP["Response"]
+  RESP --> MW2["中间件：响应阶段"]
+  MW2 --> OUT["返回浏览器"]
+```
+
+图中请求先进入中间件的请求阶段，再交给页面或端点。响应返回时再经过中间件的响应阶段。
+
+## 基本用法
+
+创建 `src/middleware.js`、`src/middleware.ts`、`src/middleware/index.js` 或 `src/middleware/index.ts`。
+
+在这个文件里，导出 `onRequest()` 函数。它接收 `context` 和 `next`，不能使用默认导出。
+
+```js title="src/middleware.js"
+export function onRequest(context, next) {
+  context.locals.title = "New title";
+  return next();
+}
+```
+
+在任意 `.astro` 文件中，通过 `Astro.locals` 访问这些数据。
+
+```astro title="src/components/Component.astro"
+---
+const data = Astro.locals;
+---
+<h1>{data.title}</h1>
+```
+
+## context 与 locals
+
+`context` 对象包含其他中间件、API 路由和 `.astro` 路由在渲染过程中需要的信息。
+
+它是传入 `onRequest()` 的参数，可能包含 `locals` 对象，以及渲染期间需要共享的其他属性。例如，认证所需的 Cookie 可以放在 `context` 上。
+
+### 在 context.locals 中存储数据
+
+`context.locals` 是一个可以在中间件中操作的对象，用来存放本次请求的数据。
+
+这个对象在请求处理过程中传递，并作为 `APIContext` 和 `AstroGlobal` 的属性可用。因此，中间件、API 路由和 `.astro` 页面之间可以共享数据。渲染步骤中需要保存请求特定信息时，例如用户数据，就很适合放在这里。
+
+官方文档说明，`locals` 可以存放任何类型的数据，包括字符串、数字，以及函数和映射等复杂类型。
+
+```js title="src/middleware.js"
+export function onRequest(context, next) {
+  context.locals.user = { name: "John Wick" };
+  context.locals.welcomeTitle = () => {
+    return "Welcome back " + context.locals.user.name;
+  };
+  return next();
+}
+```
+
+在页面里，可以直接读取这些值，也可以调用存放的函数。
+
+```astro title="src/pages/orders.astro"
+---
+const title = Astro.locals.welcomeTitle();
+---
+<h1>{title}</h1>
+```
+
+官方提醒了两条边界：
+
+- `locals` 是一个在单个 Astro 路由中创建和销毁的对象。页面渲染完成后，它会消失并创建一个新的。需要跨多个页面请求保持的信息，必须存储在其他地方。
+运行时不能覆盖 `locals` 的值。如果重新赋值 `locals`，Astro 会抛出错误。
+
+另外，集成可能会在 `locals` 中设置属性并提供功能。使用集成时，先查它的文档，确认你没有覆盖它的属性或做重复工作。
+
+<Callout type="warning" title="locals 只在单次请求中存在">
+官方说明，`locals` 在单个 Astro 路由中创建和销毁。我的判断：它适合传递本次请求的用户、权限或临时数据，不适合当会话存储。跨请求保留的信息，应交给 Cookie、服务端 Session 或数据库等持久化机制。
+</Callout>
+
+## 示例：删除敏感信息
+
+官方文档给出了一个响应阶段的例子：先 `await next()` 拿到响应，再读取 HTML，把「私人信息」替换成「已删除」。
+
+```js title="src/middleware.js"
+export const onRequest = async (context, next) => {
+  const response = await next();
+  const html = await response.text();
+  const redactedHtml = html.replaceAll("私人信息", "已删除");
+
+  return new Response(redactedHtml, {
+    status: 200,
+    headers: response.headers,
+  });
+};
+```
+
+**我的理解**：这种做法会先把整个响应读成文本，适合处理较小的 HTML 响应。示例把状态码固定成了 `200`，实际使用时需要根据原响应的状态码决定是否保留。
+
+## 类型安全
+
+可以导入 `defineMiddleware()` 工具函数，让 `context` 和 `next` 自动获得类型。
+
+```ts title="src/middleware.ts"
+import { defineMiddleware } from "astro:middleware";
+
+export const onRequest = defineMiddleware((context, next) => {
+  return next();
+});
+```
+
+如果使用 JsDoc 提供类型安全，可以用 `MiddlewareHandler`：
+
+```js title="src/middleware.js"
+/**
+ * @type {import("astro").MiddlewareHandler}
+ */
+export const onRequest = (context, next) => {
+  return next();
+};
+```
+
+要给 `Astro.locals` 里的信息定义类型，可以在 `src/env.d.ts` 中扩展全局命名空间 `App.Locals`：
+
+```ts title="src/env.d.ts"
+type User = {
+  id: number;
+  name: string;
+};
+
+declare namespace App {
+  interface Locals {
+    user: User;
+    welcomeTitle: () => string;
+    orders: Map<string, object>;
+    session: import("./lib/server/session").Session | null;
+  }
+}
+```
+
+完成后，中间件和 `.astro` 文件里的 `Astro.locals` 都会有自动补全和类型检查。
+
+## 中间件链式调用
+
+可以用 `sequence()` 按指定顺序连接多个中间件。
+
+```js title="src/middleware.js"
+import { sequence } from "astro:middleware";
+
+export const onRequest = sequence(validation, auth, greeting);
+```
+
+每个中间件在调用 `next()` 之前记录请求日志，在 `await next()` 之后记录响应日志。官方示例的控制台输出顺序是：
+
+```text
+验证请求
+授权请求
+问候请求
+问候响应
+授权响应
+验证响应
+```
+
+**我的理解**：这体现了中间件的洋葱模型。请求按 `sequence()` 的顺序进入，响应按相反顺序返回。
+
+## 重写
+
+`astro@4.13.0` 起，`APIContext` 暴露了 `rewrite()` 方法，工作方式与 `Astro.rewrite` 相同。
+
+在中间件里使用 `context.rewrite()`，可以在不把访问者重定向到新页面的情况下，显示另一个页面的内容。它会触发一个新的渲染阶段，Astro 会重新执行所有中间件。
+
+官方示例在用户未登录时，把请求重写到 `/login`，并通过请求头把原路径传过去。
+
+```js title="src/middleware.js"
+export function onRequest(context, next) {
+  if (!isLoggedIn(context)) {
+    return context.rewrite(
+      new Request("/login", {
+        headers: {
+          "x-redirect-to": context.url.pathname,
+        },
+      }),
+    );
+  }
+
+  return next();
+}
+```
+
+也可以给 `next()` 传一个可选路径，在原地重写当前 `Request`，不重新触发渲染阶段。路径可以是字符串、URL 或 `Request`。
+
+```js title="src/middleware.js"
+export function onRequest(context, next) {
+  if (!isLoggedIn(context)) {
+    return next(
+      new Request("/login", {
+        headers: {
+          "x-redirect-to": context.url.pathname,
+        },
+      }),
+    );
+  }
+
+  return next();
+}
+```
+
+当多个中间件通过 `sequence()` 连接时，向 `next()` 传入路径会原地重写 `Request`，中间件不会再次执行。链中的下一个中间件会收到新的 `Request` 和更新后的 `context`。
+
+官方文档提醒了一个限制：用这种方式调用 `next()` 时，Astro 会用旧的 `ctx.request` 创建一个新的 `Request`。在这之前或之后尝试使用 `Request.body`，都会引发运行时错误。使用 HTML 表单的 Astro Actions 经常会触发这个问题；官方建议在这种情况下改用 `Astro.rewrite()`。
+
+**我的理解**：需要完整重走渲染流程时，使用 `context.rewrite()`。只想原地改写本次请求，并继续交给后续中间件或页面、端点渲染时，使用 `next(path)`。涉及请求体时，优先避开 `next(path)`。
+
+## 错误页面
+
+即使没有匹配的路由，中间件也会尝试为所有按需渲染的页面运行。这包括 Astro 的默认空白 404 页面和任何自定义 404 页面。
+
+不过，是否运行这段代码取决于适配器。有些适配器可能会提供特定平台的错误页面。
+
+在提供 500 错误页面之前，中间件也会尝试运行，包括自定义的 500 页面。例外是服务器错误发生在中间件本身的执行过程中。如果你的中间件没有成功运行，就无法使用 `Astro.locals` 渲染 500 页面。
+
+**我的理解**：中间件不只服务于正常路由。它能看到 404 和 500 页面渲染前的请求，但不能把自身故障的兜底也交给 `locals`。
+
+## 和本站笔记相关的补充
+
+这一节对照本站现状，并加入我的判断，不是官方文档内容。
+
+本站目前没有全局 `middleware` 文件。对照 Astro 的概念，中间件适合放跨页面共用的请求逻辑，例如鉴权、统一改写，或给 `locals` 注入用户信息。单个路由自己的逻辑仍应留在页面或端点里。
+
+如果用 Astro 重建本站，可以在中间件里给 `locals` 填入用户或请求信息，让 `.astro` 页面和 API 端点直接读取。路由仍由[第五篇](/blog/2026-12-24-astro-routing)的规则决定，端点仍按[第六篇](/blog/2026-12-24-astro-endpoints)的方式返回 `Response`。中间件负责在请求进入页面或端点前统一拦截，也可以在响应返回后检查或改写响应，或直接返回响应。
+
+## 下一步
+
+这一篇覆盖了中间件指南的主干。后续笔记可以继续看：
+
+1. 内容集合：schema、查询与渲染；
+2. Actions 与 Sessions；
+3. 国际化（i18n）；
+4. 适配器与按需渲染。
+
+## 系列前文
+
+- [1 什么是 Astro](/blog/2026-12-24-what-is-astro)
+- [2 群岛架构](/blog/2026-12-24-astro-islands-architecture)
+- [3 和 AI 一起共建 Astro 站点](/blog/2026-12-24-astro-build-with-ai)
+- [4 Astro 页面](/blog/2026-12-24-astro-pages)
+- [5 Astro 路由](/blog/2026-12-24-astro-routing)
+- [6 Astro 端点](/blog/2026-12-24-astro-endpoints)
